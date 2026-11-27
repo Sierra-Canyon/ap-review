@@ -1,5 +1,5 @@
-// AP Physics 1 Unit 3 test: work, energy, and power.
-import { scene } from "../../diagrams.js";
+// AP Physics 1 Unit 3 test: work, energy, and power. 18 multiple choice (3.1: 2, 3.2: 2, 3.3: 2, 3.4: 9, 3.5: 3), then one Translation Between Representations question (12 points).
+import { scene, atwood } from "../../diagrams.js";
 import { graph } from "../../plot.js";
 const R = String.raw;
 
@@ -13,7 +13,6 @@ const trials = () => {
   }
   return scene({ width: 400, height: 350, alt: "Four trials of the same box on a level floor, each with one force acting on the box. Trial A: a 10 newton force points horizontally to the right. Trial B: a 16 newton force points up and to the right at 60 degrees above the horizontal. Trial C: a 12 newton force points up and to the right at 30 degrees above the horizontal. Trial D: a 20 newton force points up and to the right at 80 degrees above the horizontal.", items });
 };
-const optK = (f, label, alt) => graph({ x: [0, 4], y: [0, 48], step: { x: 1, y: 8 }, width: 300, height: 210, xname: "x (m)", yname: "K (J)", fns: [{ f }], labels: [[0.35, 42, label]], alt });
 const incl = () => {
   const x0 = 40, y0 = 30, a = (30 * Math.PI) / 180, run = 230 * Math.cos(a), rise = 230 * Math.sin(a), u = [Math.cos(a), Math.sin(a)], n = [-Math.sin(a), Math.cos(a)];
   const S = [x0 + u[0] * 4 + n[0] * 12, y0 + u[1] * 4 + n[1] * 12], E = [S[0] + u[0] * 44, S[1] + u[1] * 44], bw = 46, bh = 30;
@@ -33,11 +32,9 @@ const track = () => scene({ width: 440, height: 200, alt: "A block of mass 0.20 
 export const sets = {
   "t3-s1": { name: "Kinetic energy of a cart", label: "Graph", intro: R`A student measures the kinetic energy $K$ of a cart at several speeds $v$ and plots $K$ against $v^2$. The graph shows the data points and the best-fit line.`, sources: [{ title: "", blocks: [{ svg: graph({ x: [0, 24], y: [0, 30], step: { x: 4, y: 5 }, xname: "v² (m²/s²)", yname: "K (J)", fns: [{ f: (x) => 1.25 * x, from: 0, to: 24 }], dots: [[4, 5, "closed"], [8, 10, "closed"], [12, 15, "closed"], [16, 20, "closed"], [20, 25, "closed"]], alt: "Graph of kinetic energy in joules against the square of the speed in meters squared per second squared. Five data points lie on a straight line through the origin that passes through the point (16, 20)." }) }] }] },
   "t3-s2": { name: "Four forces on a box", label: "Diagram", intro: R`In each of four trials, a different force acts on the same box as the box moves $5.0$ m to the right along a level floor. The diagram shows the magnitude and direction of the force in each trial.`, sources: [{ title: "", blocks: [{ svg: trials() }] }] },
-  "t3-s3": { name: "A cart pushed from rest", label: "Graphs", intro: R`A $2.0$ kg cart starts from rest on a frictionless horizontal track. A constant horizontal force of $10$ N then pushes the cart along the track. Four graphs of the kinetic energy $K$ of the cart as a function of its position $x$ are shown, where $x = 0$ is the starting position.`, sources: [{ title: "", blocks: [
-    { svg: optK((x) => 2.5 * x * x, "Graph A", "Graph A. The curve rises from the origin, getting steeper, and reaches 40 joules at x = 4.0 meters."), caption: "" },
-    { svg: optK((x) => 20 * Math.sqrt(x), "Graph B", "Graph B. The curve rises steeply from the origin, then flattens, and reaches 40 joules at x = 4.0 meters."), caption: "" },
-    { svg: optK((x) => 10 * x, "Graph C", "Graph C. A straight line rises from the origin to 40 joules at x = 4.0 meters."), caption: "" },
-    { svg: optK(() => 40, "Graph D", "Graph D. A horizontal line at 40 joules for all positions from 0 to 4.0 meters."), caption: "" }] }] },
+  "t3-s8": { name: "Energies of a block on a track", label: "Table", intro: R`A block slides along a track from position A, to position B, to position C, which is the lowest point. The table gives the block's kinetic energy $K$ and the gravitational potential energy $U$ of the block and Earth system at each position. The zero of potential energy is at C.`, sources: [{ title: "", blocks: [{ table: { head: ["Position", "$K$ (J)", "$U$ (J)"], rows: [["A", "$0$", "$12$"], ["B", "$7.0$", "$5.0$"], ["C", "$5.0$", "$0$"]] } }] }] },
+  "t3-s9": { name: "Two blocks on a string", label: "Diagram", intro: R`A light string joins a block of mass $3m$ and a block of mass $m$ over a light, frictionless pulley. The blocks are released from rest, and the $3m$ block falls a distance $h$ before it reaches the floor.`, sources: [{ title: "", blocks: [{ svg: atwood({ m1: "3m", m2: "m", heavier: "left", motion: true, alt: "A pulley fixed to the ceiling with a block of mass 3m on the left and a block of mass m on the right joined by a string. The left block moves down and the right block moves up." }) }] }] },
+  "t3-s10": { name: "Velocity of a cart", label: "Graph", intro: R`A $3.0$ kg cart moves along a horizontal track. The graph shows the cart's velocity as a function of time.`, sources: [{ title: "", blocks: [{ svg: graph({ x: [0, 6], y: [0, 12], step: { x: 1, y: 2 }, xname: "t (s)", yname: "v (m/s)", segments: [[0, 0, 5, 10]], dots: [[5, 10, "closed"]], alt: "Graph of a cart's velocity in meters per second versus time in seconds. The velocity rises in a straight line from 0 at time 0 to 10 at 5.0 seconds." }) }] }] },
   "t3-s4": { name: "A spring with a table of data", label: "Table", intro: R`A student pulls on a spring that obeys Hooke's law and records the force $F$ needed to hold it at several stretches $x$ from its relaxed length.`, sources: [{ title: "", blocks: [{ table: { head: ["Stretch x (m)", "Force F (N)"], rows: [["0.050", "2.0"], ["0.100", "4.0"], ["0.150", "6.0"], ["0.200", "8.0"]] } }] }] },
   "t3-s5": { name: "A block slides down a rough incline", label: "Graph", intro: R`A block starts from rest at the top of a rough incline. The graph shows the kinetic energy $K$ of the block and the gravitational potential energy $U$ of the block and Earth system as functions of the distance $x$ the block has slid along the incline. The zero of potential energy is at the bottom of the incline.`, sources: [{ title: "", blocks: [{ svg: graph({ x: [0, 10], y: [0, 20], step: { x: 1, y: 4 }, xname: "x (m)", yname: "Energy (J)", fns: [{ f: (x) => 18 - 2 * x, from: 0, to: 9 }, { f: (x) => 1.5 * x, from: 0, to: 9 }], labels: [[1.0, 14.5, "U"], [7.3, 8.2, "K"]], alt: "Graph of two energies against distance along an incline from 0 to 9 meters. The potential energy U falls in a straight line from 18 joules at 0 to 0 at 9 meters. The kinetic energy K rises in a straight line from 0 at 0 to 13.5 joules at 9 meters. At 6.0 meters, U is 6.0 joules and K is 9.0 joules." }) }] }] },
   "t3-s6": { name: "A block and a spring on an incline", label: "Diagram", intro: R`A $0.50$ kg block is pressed against a spring with spring constant $400$ N/m, compressing it $0.10$ m, at the bottom of the frictionless $30^\circ$ incline shown. The block is not attached to the spring. It is released from rest and slides up the incline.`, sources: [{ title: "", blocks: [{ svg: incl() }] }] },
@@ -59,14 +56,13 @@ const items = [
       R`$1.25$ kg takes the slope to be the mass. The slope is $\dfrac{m}{2}$.`,
       R`$0.80$ kg is the reciprocal of the slope, $\dfrac{1}{1.25}$.`,
       R`$0.40$ kg is the reciprocal of $2$ times the slope, $\dfrac{1}{2(1.25)}$.`], answer: 0 },
-  { id: "t3-m03", type: "mcq", skill: "u3", topic: "3.2", difficulty: "easy",
-    stem: R`A stagehand slides a trunk across a stage floor with a horizontal force of $90$ N. The kinetic friction force on the trunk is $35$ N, and the trunk moves $4.0$ m.`,
-    question: R`How much work does the friction force do on the trunk?`,
-    choices: [R`$-140$ J`, R`$+140$ J`, R`$+360$ J`, R`$+220$ J`],
-    why: [R`Friction is opposite to the displacement, so $W_f = -fd\,= -(35)(4.0) = -140$ J.`,
-      R`$+140$ J has the right size but the wrong sign. The friction force points opposite to the motion, so its work is negative.`,
-      R`$+360$ J is the work done by the stagehand's force, $(90)(4.0)$.`,
-      R`$+220$ J is the net work, $(90 - 35)(4.0)$, not the work done by friction alone.`], answer: 0 },
+  { id: "t3-m03", type: "mcq", skill: "u3", topic: "3.4", difficulty: "moderate", set: "t3-s8",
+    question: "Which statement about friction on the block is correct?",
+    choices: [R`Friction acts between B and C only, because the sum of $K$ and $U$ decreases only on that part of the track.`, R`Friction acts on both parts of the track, because the block's kinetic energy changes on both parts.`, R`Friction acts between B and C only, because the block's kinetic energy decreases on that part.`, R`Friction acts on neither part, because the block has kinetic energy at every position after A.`],
+    why: [R`The total $K + U$ is $12$ J at A, $12$ J at B, and $5.0$ J at C. It is unchanged from A to B, so no friction acts there. It drops by $7.0$ J from B to C, and that energy becomes thermal energy through friction.`,
+      R`From A to B the kinetic energy rises, but the potential energy falls by the same amount, so the total is unchanged. A change in $K$ alone does not show friction.`,
+      R`The location is right, but the kinetic energy also falls when a frictionless block moves up a slope. The decrease in $K$ alone does not show friction. Here $U$ also decreases from B to C, yet $K + U$ drops.`,
+      R`Having kinetic energy does not mean friction is absent. The total $K + U$ falls from $12$ J to $5.0$ J between B and C, which shows that mechanical energy is lost.`], answer: 0 },
   { id: "t3-m04", type: "mcq", skill: "u3", topic: "3.2", difficulty: "moderate", set: "t3-s2",
     question: R`In which trial does the force do the greatest work on the box?`,
     choices: ["Trial C", "Trial A", "Trial B", "Trial D"],
@@ -74,21 +70,20 @@ const items = [
       R`Trial A does $(10)(5.0)\cos 0^\circ = 50$ J. The force is aligned with the motion, but it is smaller than the horizontal component of the force in trial C.`,
       R`Trial B does $(16)(5.0)\cos 60^\circ = 40$ J.`,
       R`Trial D has the largest force, but it is almost vertical: $(20)(5.0)\cos 80^\circ = 17$ J. Only the component along the displacement does work.`], answer: 0 },
-  { id: "t3-m05", type: "mcq", skill: "u3", topic: "3.2", difficulty: "moderate",
-    stem: R`A $70$ kg skydiver falls $300$ m at a constant speed after reaching terminal velocity.`,
-    question: R`How much work does the air do on the skydiver during this fall?`,
-    choices: [R`$-2.06 \times 10^{5}$ J`, R`$+2.06 \times 10^{5}$ J`, R`$-6.86 \times 10^{2}$ J`, R`$-1.03 \times 10^{5}$ J`],
-    why: [R`The speed is constant, so the net work is zero and the air does the opposite of the work done by gravity: $W_{air} = -mgh = -(70)(9.8)(300) = -2.06 \times 10^{5}$ J.`,
-      R`$+2.06 \times 10^{5}$ J is the work done by gravity. The drag force points up while the skydiver moves down, so its work is negative.`,
-      R`$-6.86 \times 10^{2}$ J is the size of the force, $mg = 686$ N, with the units of work. The force must be multiplied by the $300$ m.`,
-      R`$-1.03 \times 10^{5}$ J includes a factor of $\dfrac{1}{2}$, as if the drag force acted over only half of the distance.`], answer: 0 },
-  { id: "t3-m06", type: "mcq", skill: "u3", topic: "3.2", difficulty: "moderate", set: "t3-s3",
-    question: R`Which graph shows the kinetic energy of the cart as a function of position?`,
-    choices: ["Graph C", "Graph A", "Graph B", "Graph D"],
-    why: [R`The net work equals the change in kinetic energy: $K = Fx = (10)x$. The kinetic energy is proportional to $x$, a straight line through the origin that reaches $40$ J at $x = 4.0$ m.`,
-      R`Graph A has $K$ proportional to $x^2$. That would be true for $K$ as a function of time, not position, because the work is $Fx$ and is proportional to $x$.`,
-      R`Graph B has $K$ proportional to $\sqrt{x}$, which is the shape of the speed against position. The kinetic energy is proportional to $x$.`,
-      R`Graph D shows a constant kinetic energy, which would mean the net work is zero. The force does positive work as the cart moves.`], answer: 0 },
+  { id: "t3-m05", type: "mcq", skill: "u3", topic: "3.4", difficulty: "difficult", set: "t3-s9",
+    question: R`What is the speed of the blocks just before the $3m$ block reaches the floor?`,
+    choices: [R`$\sqrt{gh}$`, R`$\sqrt{2gh}$`, R`$\sqrt{\dfrac{3gh}{2}}$`, R`$\sqrt{\dfrac{gh}{2}}$`],
+    why: [R`Choose both blocks as the system. The $3m$ block loses $3mgh$ of potential energy and the $m$ block gains $mgh$, so the net loss is $2mgh$. Both blocks move at the same speed, so $2mgh = \dfrac{1}{2}(4m)v^2$ and $v = \sqrt{gh}$.`,
+      R`This gives all of the kinetic energy to the $3m$ block, $3mgh = \dfrac{1}{2}(3m)v^2$, and ignores the potential energy gained by the $m$ block and its kinetic energy.`,
+      R`This uses only the potential energy lost by the $3m$ block, $3mgh = \dfrac{1}{2}(4m)v^2$, and leaves out the potential energy gained by the $m$ block.`,
+      R`This leaves out the factor of $\dfrac{1}{2}$ in the kinetic energy, $2mgh = (4m)v^2$.`], answer: 0 },
+  { id: "t3-m06", type: "mcq", skill: "u3", topic: "3.5", difficulty: "moderate", set: "t3-s10",
+    question: "Which choice gives the work done by the net force on the cart and the average power delivered by the net force during the first $4.0$ s?",
+    choices: [R`$96$ J and $24$ W`, R`$96$ J and $48$ W`, R`$1.9 \times 10^{2}$ J and $48$ W`, R`$32$ J and $8.0$ W`],
+    why: [R`The slope of the graph gives $a = \dfrac{10}{5.0} = 2.0$ m/s², and at $4.0$ s the velocity is $8.0$ m/s. The work equals the gain in kinetic energy, $\dfrac{1}{2}(3.0)(8.0)^2 = 96$ J, and the average power is $\dfrac{96}{4.0} = 24$ W.`,
+      R`The work is correct, but $48$ W is the instantaneous power at $4.0$ s, $Fv = (6.0)(8.0)$. The average power is the work divided by the time.`,
+      R`This takes the distance to be $vt = (8.0)(4.0) = 32$ m, as if the cart moved at its final velocity for the whole time. The distance is the area under the graph, $16$ m, so the work is $(6.0)(16) = 96$ J.`,
+      R`This leaves out the mass, using $\dfrac{1}{2}v^2$ for the work.`], answer: 0 },
   { id: "t3-m07", type: "mcq", skill: "u3", topic: "3.2", difficulty: "difficult",
     stem: R`A worker raises a bucket of sand from the bottom of a well at constant speed. The bucket and sand start with a combined mass of $8.0$ kg. Sand leaks out of the bucket at a steady rate, so the combined mass is $2.0$ kg when the bucket reaches the top of the well, $10$ m above the start.`,
     question: R`How much work does the rope do on the bucket and sand?`,

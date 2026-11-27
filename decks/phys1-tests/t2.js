@@ -1,4 +1,4 @@
-// AP Physics 1 Unit 2 test: Force and Translational Dynamics. 20 multiple choice, then one Mathematical Routines question (10 points).
+// AP Physics 1 Unit 2 test: Force and Translational Dynamics. 20 multiple choice (2.1: 3, 2.2: 1, 2.3: 1, 2.4: 2, 2.5: 4, 2.6: 3, 2.7: 2, 2.8: 1, 2.9: 3), then one Mathematical Routines question (10 points).
 import { graph } from "../../plot.js";
 import { scene, atwood, tablePulley, incline } from "../../diagrams.js";
 const R = String.raw;
@@ -10,26 +10,13 @@ const xt = () => graph({ x: [0, 8], y: [0, 32], step: { x: 1, y: 4 }, xname: "t 
   alt: "Graph of an object's position in meters versus time in seconds. From 0 to 2 seconds the graph is a straight line rising from 0 to 4 meters. From 2 to 4 seconds it curves upward, getting steeper, to 12 meters. From 4 to 7 seconds it is a steeper straight line rising to 30 meters." });
 const carV = () => graph({ x: [0, 8], y: [0, 30], step: { x: 1, y: 5 }, xname: "t (s)", yname: "v (m/s)", segments: [[0, 10, 6, 25]],
   alt: "Graph of a car's velocity in meters per second versus time in seconds. The velocity rises in a straight line from 10 at time 0 to 25 at 6.0 seconds." });
-const twoSpheres = (l1, l2, r1, r2, alt) => scene({ width: 380, height: 150, alt, items: [
-  { circle: { x: 60, y: 75, r: r1, label: l1 } }, { circle: { x: 320, y: 75, r: r2, label: l2 } },
-  { arrow: { from: [60, 30], to: [320, 30], kind: "plain" } }, { arrow: { from: [320, 30], to: [60, 30], kind: "plain" } }, { label: { x: 190, y: 16, text: "d" } }] });
 const vsq = () => graph({ x: [0, 10], y: [0, 4], step: { x: 2, y: 1 }, xname: "v² (m²/s²)", yname: "F (N)", segments: [[0, 0, 9, 3.6]], dots: [[2, 0.8, "closed"], [4, 1.6, "closed"], [6, 2.4, "closed"], [8, 3.2, "closed"]],
   alt: "Graph of the tension F in newtons versus the square of the speed in square meters per second squared. Four data points lie on a straight line through the origin, including 4.0 and 1.6 and 8.0 and 3.2." });
-const vt = () => graph({ x: [0, 4], y: [0, 12], step: { x: 1, y: 2 }, xname: "t (s)", yname: "v (m/s)", segments: [[0, 0, 4, 12]], dots: [[2, 6, "closed"]],
-  alt: "Graph of the velocity of a falling ball in meters per second versus time in seconds. The velocity rises in a straight line from 0 at time 0 through 6.0 at 2.0 seconds." });
 const pushedSlider = () => scene({ width: 360, height: 150, alt: "An 8.0 kilogram box on a horizontal floor moves to the right. A horizontal arrow labeled 45 newtons points to the right, and a thin arrow labeled v also points to the right.", items: [
   { ground: { from: [20, 40], to: [340, 40] } }, { rect: { x: 210, y: 66, w: 70, h: 52, label: "8.0 kg" } }, { arrow: { from: [70, 66], to: [160, 66] } }, { label: { x: 115, y: 84, text: "45 N" } }, { arrow: { from: [210, 108], to: [290, 108], kind: "velocity", label: "v" } }] });
 const liftSpring = () => scene({ width: 300, height: 250, alt: "A block of mass m hangs from a spring attached to the ceiling of an elevator car. An upward arrow beside the elevator is labeled a equals 2.0 meters per second squared, showing the elevator accelerating upward.", items: [
   { rect: { x: 130, y: 120, w: 120, h: 190 } }, { ground: { from: [190, 215], to: [70, 215] } }, { spring: { from: [130, 215], to: [130, 140], coils: 7, amp: 9 } }, { rect: { x: 130, y: 118, w: 44, h: 40, label: "m" } },
   { arrow: { from: [235, 100], to: [235, 160], kind: "velocity", label: "a = 2.0 m/s²", dx: 30 } }] });
-const trackTop = () => {
-  const cx = 150, cy = 115, r = 70, pts = [];
-  for (let k = 0; k <= 72; k++) pts.push([cx + r * Math.cos((k * 5 * Math.PI) / 180), cy + r * Math.sin((k * 5 * Math.PI) / 180)]);
-  return scene({ width: 340, height: 240, alt: "A ball on a string moves counterclockwise in a horizontal circle, seen from above. The ball is at the right side of the circle. Four arrows start at the ball: arrow A points left toward the center, arrow B points right away from the center, arrow C points up along the direction of motion, and arrow D points down.", items: [
-    { rope: { points: pts } }, { rope: { points: [[cx, cy], [cx + r, cy]] } }, { dot: { x: cx, y: cy, r: 3 } }, { circle: { x: cx + r, y: cy, r: 7 } },
-    { arrow: { from: [cx + r - 9, cy], to: [cx + r - 62, cy], label: "A" } }, { arrow: { from: [cx + r + 9, cy], to: [cx + r + 62, cy], label: "B" } },
-    { arrow: { from: [cx + r, cy + 9], to: [cx + r, cy + 62], label: "C" } }, { arrow: { from: [cx + r, cy - 9], to: [cx + r, cy - 62], label: "D" } }] });
-};
 
 export const sets = {
   "t2-s01": { name: "Two skaters pulling on a rope", label: "Setup", intro: R`Two skaters stand $6.0$ m apart on level, frictionless ice and hold the ends of a rope of negligible mass. They pull themselves together along the rope.`, sources: [{ title: "", blocks: [{ svg: skaters() }] }] },
@@ -37,12 +24,8 @@ export const sets = {
   "t2-s05": { name: "Two blocks over a pulley", label: "Setup", intro: R`A $6.0$ kg block and a $2.0$ kg block hang from a light string over a light, frictionless pulley. The blocks are released from rest.`, sources: [{ title: "", blocks: [{ svg: atwood({ m1: "6.0 kg", m2: "2.0 kg", heavier: "left", motion: true, alt: "A pulley fixed to the ceiling with a 6.0 kilogram block on the left and a 2.0 kilogram block on the right joined by a string. The left block moves down and the right block moves up." }) }] }] },
   "t2-s06": { name: "A block on a table joined to a hanging block", label: "Setup", intro: R`A block of mass $M$ rests on a frictionless horizontal table. A light string runs from it over a light, frictionless pulley to a hanging block of mass $m$. The blocks are released from rest.`, sources: [{ title: "", blocks: [{ svg: tablePulley({ m1: "M", m2: "m", motion: true, alt: "A block of mass M on a table connected by a string over a pulley at the table's edge to a block of mass m hanging below. Arrows show the table block moving right and the hanging block moving down." }) }] }] },
   "t2-s07": { name: "Velocity of a car", label: "Graph", intro: R`An $800$ kg car moves in a straight line on a level road. A constant resistive force of $400$ N opposes its motion. The graph shows the car's velocity as a function of time.`, sources: [{ title: "", blocks: [{ svg: carV() }] }] },
-  "t2-s09": { name: "Two spheres", label: "Setup", intro: R`Two small spheres with masses $m_1$ and $m_2$ are a distance $d$ between centers. The magnitude of the gravitational force between them is $F$.`, sources: [{ title: "", blocks: [{ svg: twoSpheres("m_1", "m_2", 16, 16, "Two small spheres of masses m 1 and m 2 with the distance d between their centers marked.") }] }] },
-  "t2-s12": { name: "Two spheres on a line", label: "Setup", intro: R`Two small spheres are fixed a distance $d$ apart. One has mass $25M$ and the other has mass $M$. No other objects are nearby.`, sources: [{ title: "", blocks: [{ svg: twoSpheres("25M", "M", 24, 11, "Two small spheres a distance d apart. The left sphere has mass 25M and the right sphere has mass M.") }] }] },
-  "t2-s13": { name: "A ball dropped on Planet Rho", label: "Graph", intro: R`A ball is released from rest near the surface of Planet Rho, which has no atmosphere. The graph shows the ball's velocity as a function of time. Planet Rho is a uniform sphere of radius $2.0 \times 10^{6}$ m. Use $G = 6.67 \times 10^{-11}$ N·m²/kg².`, sources: [{ title: "", blocks: [{ svg: vt() }] }] },
   "t2-s16": { name: "A sliding box", label: "Setup", intro: R`An $8.0$ kg box slides to the right on a level floor. The coefficient of static friction between the box and the floor is $0.50$, and the coefficient of kinetic friction is $0.40$. A person pushes the box with a constant horizontal force of $45$ N.`, sources: [{ title: "", blocks: [{ svg: pushedSlider() }] }] },
   "t2-s17": { name: "A spring in an elevator", label: "Setup", intro: R`A block hangs from a light spring attached to the ceiling of an elevator car. When the elevator is at rest, the spring is stretched by $x_0$. The elevator then accelerates upward at $2.0$ m/s².`, sources: [{ title: "", blocks: [{ svg: liftSpring() }] }] },
-  "t2-s18": { name: "A ball on a string", label: "Diagram", intro: R`A ball on a string moves counterclockwise at constant speed in a horizontal circle on a frictionless table, as seen from above. At the instant shown, the string breaks.`, sources: [{ title: "", blocks: [{ svg: trackTop() }] }] },
   "t2-s19": { name: "Tension versus speed squared", label: "Graph", intro: R`A student moves a small object in a horizontal circle of radius $0.50$ m on a frictionless table and measures the tension $F$ in the string for several speeds $v$. The graph shows $F$ as a function of $v^2$.`, sources: [{ title: "", blocks: [{ svg: vsq() }] }] },
   "t2-s21": { name: "A block sliding down a rough incline", label: "Free response", frq: "MR", intro: R`A block of mass $m$ is released from rest at the top of a rough incline of length $d$ that makes an angle $\theta$ with the horizontal. The coefficient of kinetic friction between the block and the incline is $\mu$. Express algebraic answers in terms of $m$, $\theta$, $\mu$, $g$, and $d$ as needed.`, sources: [{ title: "", blocks: [{ svg: incline({ angle: 35, block: { label: "m" }, labels: { angle: "θ" }, forces: [], alt: "A block of mass m on a rough incline that rises to the right at an angle theta above the horizontal." }) }] }] },
 };
@@ -106,13 +89,14 @@ const items = [
       R`$4.00$ m/s² accounts for the doubled force but ignores the added mass.`,
       R`$1.50$ m/s² inverts the factor, $(2.00)\dfrac{1.5}{2}$.`,
       R`$6.00$ m/s² multiplies by both factors, $(2.00)(2)(1.5)$. The acceleration is inversely proportional to the mass.`], answer: 0 },
-  { id: "t2-m09", type: "mcq", skill: "u2", topic: "2.6", difficulty: "easy", set: "t2-s09",
-    question: R`The mass $m_1$ is doubled, and the distance between the spheres is halved. What is the magnitude of the gravitational force between the spheres now?`,
-    choices: [R`$8F$`, R`$4F$`, R`$2F$`, R`$16F$`],
-    why: [R`The force is proportional to $m_1$ and to $\dfrac{1}{d^2}$. Doubling $m_1$ gives a factor of $2$, and halving $d$ gives a factor of $\left(\dfrac{1}{1/2}\right)^2 = 4$. The new force is $8F$.`,
-      R`$4F$ accounts for the halved distance but not the doubled mass.`,
-      R`$2F$ accounts for the doubled mass but not the halved distance.`,
-      R`$16F$ squares the mass factor as well. The force is proportional to the mass, not to its square.`], answer: 0 },
+  { id: "t2-m09", type: "mcq", skill: "u2", topic: "2.1", difficulty: "easy",
+    stem: R`Two stars of masses $M$ and $3M$ are a distance $d$ apart, far from all other objects.`,
+    question: R`Which choice gives the distance from the center of the more massive star to the center of mass of the pair, and the ratio of the more massive star's acceleration to the other star's acceleration?`,
+    choices: [R`$\dfrac{d}{4}$ and $\dfrac{1}{3}$`, R`$\dfrac{3d}{4}$ and $\dfrac{1}{3}$`, R`$\dfrac{d}{4}$ and $3$`, R`$\dfrac{d}{2}$ and $1$`],
+    why: [R`The center of mass is closer to the more massive star: measured from it, $x_{cm} = \dfrac{(3M)(0) + (M)(d)}{4M} = \dfrac{d}{4}$. The two stars exert equal and opposite gravitational forces on each other, so $a = \dfrac{F}{m}$ is smaller for the star with three times the mass, by the factor $\dfrac{1}{3}$.`,
+      R`$\dfrac{3d}{4}$ is the distance from the less massive star. The ratio $\dfrac{1}{3}$ is correct.`,
+      R`The distance $\dfrac{d}{4}$ is correct, but the ratio is inverted. The larger mass has the smaller acceleration for the same force.`,
+      R`The midpoint would be the center of mass only for equal masses. Equal forces on unequal masses give unequal accelerations, so the ratio is not $1$.`], answer: 0 },
   { id: "t2-m10", type: "mcq", skill: "u2", topic: "2.6", difficulty: "moderate",
     stem: R`A planet has $6.0$ times the mass of Earth and $3.0$ times the radius of Earth. The free-fall acceleration at Earth's surface is $9.80$ m/s².`,
     question: R`What is the free-fall acceleration near the surface of the planet?`,
@@ -129,20 +113,21 @@ const items = [
       R`$600$ N divides by $1.5$ without squaring.`,
       R`$3600$ N takes the height, $0.5R$, as the distance from the center, $\dfrac{900}{0.5^2}$.`,
       R`$1350$ N multiplies by $1.5$. The force gets weaker with distance.`], answer: 0 },
-  { id: "t2-m12", type: "mcq", skill: "u2", topic: "2.6", difficulty: "difficult", set: "t2-s12",
-    question: R`At what distance from the sphere of mass $25M$, along the line between the spheres, is the net gravitational field zero?`,
-    choices: [R`$\dfrac{5d}{6}$`, R`$\dfrac{25d}{26}$`, R`$\dfrac{d}{2}$`, R`$\dfrac{d}{6}$`],
-    why: [R`Let $x$ be the distance from the $25M$ sphere. The fields are equal and opposite: $\dfrac{G(25M)}{x^2} = \dfrac{GM}{(d - x)^2}$. Taking the square root, $\dfrac{5}{x} = \dfrac{1}{d - x}$, so $x = \dfrac{5d}{6}$.`,
-      R`$\dfrac{25d}{26}$ uses the mass ratio $25$ instead of its square root, as if the field were proportional to $\dfrac{1}{r}$.`,
-      R`$\dfrac{d}{2}$ is the midpoint, where the larger mass would give the larger field.`,
-      R`$\dfrac{d}{6}$ is the distance from the sphere of mass $M$, not from the sphere of mass $25M$.`], answer: 0 },
-  { id: "t2-m13", type: "mcq", skill: "u2", topic: "2.6", difficulty: "moderate", set: "t2-s13",
-    question: R`What is the mass of Planet Rho?`,
-    choices: [R`$1.8 \times 10^{23}$ kg`, R`$3.6 \times 10^{23}$ kg`, R`$5.9 \times 10^{23}$ kg`, R`$9.0 \times 10^{16}$ kg`],
-    why: [R`The slope of the graph gives $g = \dfrac{6.0}{2.0} = 3.0$ m/s². Then $g = \dfrac{GM}{R^2}$ gives $M = \dfrac{gR^2}{G} = \dfrac{(3.0)(2.0 \times 10^{6})^2}{6.67 \times 10^{-11}} = 1.8 \times 10^{23}$ kg.`,
-      R`$3.6 \times 10^{23}$ kg uses the speed, $6.0$ m/s, as the free-fall acceleration.`,
-      R`$5.9 \times 10^{23}$ kg uses Earth's $9.8$ m/s² instead of the value read from the graph.`,
-      R`$9.0 \times 10^{16}$ kg does not square the radius, $\dfrac{gR}{G}$.`], answer: 0 },
+  { id: "t2-m12", type: "mcq", skill: "u2", topic: "2.1", difficulty: "moderate",
+    stem: R`A uniform plank of length $L$ and mass $4M$ lies along the $x$-axis with its left end at $x = 0$. A small block of mass $M$ is attached to the right end of the plank.`,
+    question: R`What is the $x$-coordinate of the center of mass of the plank and block together?`,
+    choices: [R`$\dfrac{3L}{5}$`, R`$\dfrac{L}{2}$`, R`$\dfrac{3L}{4}$`, R`$\dfrac{9L}{10}$`],
+    why: [R`The plank acts as if its mass were at its center, $x = \dfrac{L}{2}$. Then $x_{cm} = \dfrac{(4M)\left(\dfrac{L}{2}\right) + (M)(L)}{5M} = \dfrac{3L}{5}$.`,
+      R`$\dfrac{L}{2}$ is the center of the plank alone. The block shifts the center of mass toward the right end.`,
+      R`$\dfrac{3L}{4}$ is the simple average of the two positions, $\dfrac{L/2 + L}{2}$. It does not weight each position by its mass.`,
+      R`$\dfrac{9L}{10}$ swaps the masses, $\dfrac{(M)\left(\dfrac{L}{2}\right) + (4M)(L)}{5M}$.`], answer: 0 },
+  { id: "t2-m13", type: "mcq", skill: "u2", topic: "2.4", difficulty: "easy",
+    question: R`A steel ball sinks through a deep tank of thick syrup at a constant speed. Which statement about the forces on the ball is correct?`,
+    choices: [R`The upward force of the syrup equals the ball's weight, because the ball's velocity is constant.`, R`The upward force of the syrup is less than the ball's weight, because the ball moves downward.`, R`The upward force of the syrup is greater than the ball's weight, because the syrup slows the ball.`, R`Only the ball's weight acts on it, because the ball is moving at a constant speed.`],
+    why: [R`A constant velocity means a zero net force (Newton's first law). The upward force of the syrup must therefore equal the downward weight.`,
+      R`If the upward force were less than the weight, the net force would point downward and the ball would speed up. Moving downward does not require a net downward force.`,
+      R`If the upward force were greater than the weight, the net force would point upward and the ball would slow down. The ball's speed is constant.`,
+      R`The syrup pushes up on the ball. If only the weight acted, the ball would accelerate downward instead of moving at a constant speed.`], answer: 0 },
   { id: "t2-m14", type: "mcq", skill: "u2", topic: "2.6", difficulty: "easy",
     stem: R`A $0.25$ kg ball has a weight of $1.5$ N at the surface of Planet K.`,
     question: R`What is the free-fall acceleration near the surface of Planet K?`,
@@ -173,13 +158,14 @@ const items = [
       R`$0.80x_0$ subtracts the acceleration, $\dfrac{g - a}{g}$, which applies when the elevator accelerates downward.`,
       R`$1.0x_0$ assumes the spring force equals the weight. The block accelerates upward, so the spring force must exceed the weight.`,
       R`$4.9x_0$ is $\dfrac{g}{a}$. The stretch depends on the sum $g + a$ compared with $g$, not on their ratio.`], answer: 0 },
-  { id: "t2-m18", type: "mcq", skill: "u2", topic: "2.9", difficulty: "easy", set: "t2-s18",
-    question: R`Which arrow shows the path the ball follows just after the string breaks?`,
-    choices: ["Arrow C", "Arrow A", "Arrow B", "Arrow D"],
-    why: [R`When the string breaks, the only horizontal force disappears, so the ball moves in a straight line with the velocity it had. At the right side of a counterclockwise circle, that velocity is straight up, which is Arrow C.`,
-      R`Arrow A points toward the center, the direction of the string's pull. After the string breaks, no force pulls the ball inward.`,
-      R`Arrow B points outward. No force pushes the ball outward, and its velocity is tangent to the circle.`,
-      R`Arrow D points opposite the ball's velocity, which would need a force pushing back on the ball.`], answer: 0 },
+  { id: "t2-m18", type: "mcq", skill: "u2", topic: "2.9", difficulty: "easy",
+    stem: R`A cyclist rides at a constant speed around a circular track, counterclockwise as seen from above, with north at the top of the view. At one instant the cyclist is at the northernmost point of the track.`,
+    question: R`Which choice gives the directions of the cyclist's velocity, acceleration, and net force at that instant?`,
+    choices: [R`Velocity: west. Acceleration: south. Net force: south.`, R`Velocity: west. Acceleration: west. Net force: west.`, R`Velocity: south. Acceleration: south. Net force: south.`, R`Velocity: west. Acceleration: north. Net force: north.`],
+    why: [R`Counterclockwise motion at the northernmost point is toward the west. The acceleration and the net force point toward the center of the circle, which is south.`,
+      R`The velocity is west, but the acceleration and net force do not point along the velocity. A constant speed means they have no component along the velocity.`,
+      R`The acceleration and net force are correct, but the velocity points along the track, not toward the center. At the northernmost point, counterclockwise motion is toward the west.`,
+      R`The velocity is correct, but no force pushes the cyclist outward. The net force points toward the center of the circle.`], answer: 0 },
   { id: "t2-m19", type: "mcq", skill: "u2", topic: "2.9", difficulty: "moderate", set: "t2-s19",
     question: R`What is the mass of the object?`,
     choices: [R`$0.20$ kg`, R`$0.80$ kg`, R`$0.40$ kg`, R`$5.0$ kg`],
@@ -188,13 +174,13 @@ const items = [
       R`$0.40$ kg is the slope itself. The slope is $\dfrac{m}{r}$, so the radius still has to be included.`,
       R`$5.0$ kg is $\dfrac{1}{(0.40)(0.50)}$, the reciprocal of the correct value.`], answer: 0 },
   { id: "t2-m20", type: "mcq", skill: "u2", topic: "2.9", difficulty: "difficult",
-    stem: R`Satellite A moves in a circular orbit of radius $r$ around a planet with period $T$. Satellite B, which has twice the mass of A, moves in a circular orbit around the same planet with radius $4r$.`,
-    question: R`What is the period of satellite B?`,
-    choices: [R`$8T$`, R`$4T$`, R`$2T$`, R`$16T$`],
-    why: [R`Gravity provides the centripetal force: $\dfrac{GMm}{r^2} = \dfrac{mv^2}{r}$, so $v = \sqrt{\dfrac{GM}{r}}$. The period is $\dfrac{2\pi r}{v} \propto r^{3/2}$. With $4r$, the period is $4^{3/2}T = 8T$. The satellite's mass cancels.`,
-      R`$4T$ treats the period as proportional to the radius, which assumes the speed stays the same. The speed in a larger orbit is lower.`,
-      R`$2T$ is $\sqrt{4}\,T$. The period is proportional to $r^{3/2}$, not $r^{1/2}$.`,
-      R`$16T$ takes the period as proportional to $r^2$.`], answer: 0 },
+    stem: R`Two small blocks lie on a frictionless horizontal table. Light string 1 joins a fixed pivot to a block of mass $2m$. Light string 2 joins that block to a block of mass $m$. Each string has length $r$, and the strings stay straight along one line as the blocks move in horizontal circles about the pivot. The inner block moves at speed $v$.`,
+    question: R`What is the tension in string 1, the string attached to the pivot?`,
+    choices: [R`$\dfrac{4mv^2}{r}$`, R`$\dfrac{2mv^2}{r}$`, R`$\dfrac{5mv^2}{2r}$`, R`$\dfrac{6mv^2}{r}$`],
+    why: [R`The blocks stay in line, so the outer block, at radius $2r$, moves at $2v$. String 2 alone supplies the outer block's centripetal force: $T_2 = \dfrac{m(2v)^2}{2r} = \dfrac{2mv^2}{r}$. For the inner block, $T_1 - T_2 = \dfrac{2mv^2}{r}$, so $T_1 = \dfrac{4mv^2}{r}$.`,
+      R`This is $T_2$, the tension in string 2. String 1 also has to supply the force that string 2 pulls outward on the inner block.`,
+      R`This takes the outer block's speed to be $v$ instead of $2v$, so $T_2 = \dfrac{mv^2}{2r}$ and $T_1 = \dfrac{2mv^2}{r} + \dfrac{mv^2}{2r}$.`,
+      R`This treats both blocks as one object of mass $3m$ moving at the outer speed $2v$ at radius $2r$, $\dfrac{3m(2v)^2}{2r}$. The blocks are at different radii with different speeds.`], answer: 0 },
   { id: "t2-f1a", type: "frq", skill: "u2", topic: "2.7", set: "t2-s21", part: "(a)",
     prompt: R`On the dot below representing the block, draw and label the forces exerted on the block while it slides down the incline. Draw each force as a single arrow starting at the dot.`,
     rows: [{ name: "Forces and labels", earns: R`Draws and labels three arrows from the dot: the weight (or gravitational force) straight down, the normal force perpendicular to the incline and away from it, and the kinetic friction force.` },

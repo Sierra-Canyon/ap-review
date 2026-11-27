@@ -1,6 +1,6 @@
-// AP Physics 1 Unit 4 Test: Linear Momentum (4.1 to 4.4). 18 multiple choice, then one QQT free-response question.
+// AP Physics 1 Unit 4 Test: Linear Momentum (4.1 to 4.4). 18 multiple choice (4.1: 2, 4.2: 5, 4.3: 6, 4.4: 5), then one QQT free-response question.
 import { graph, bars } from "../../plot.js";
-import { scene } from "../../diagrams.js";
+import { scene, carts } from "../../diagrams.js";
 const R = String.raw;
 const pics = (word, svgs) => svgs.map((s, i) => ({ title: `${word} ${"ABCD"[i]}`, blocks: [{ svg: s }] }));
 const one = (blocks, title = "") => [{ title, blocks }];
@@ -9,16 +9,6 @@ const barsPQR = () => bars({ labels: ["Cart P", "Cart Q", "Cart R"], values: [6,
   alt: "Bar chart of momentum in kilogram meters per second. Cart P is 6, cart Q is negative 12, and cart R is 3." });
 const fKick = () => graph({ x: [0, 60], y: [0, 90], step: { x: 10, y: 10 }, labelEvery: 1, xname: "t (ms)", yname: "F (N)", segments: [[0, 0, 25, 72], [25, 72, 50, 0]],
   alt: "Graph of the force on the ball in newtons versus time in milliseconds. The force rises in a straight line from 0 at 0 milliseconds to 72 at 25 milliseconds, then falls in a straight line to 0 at 50 milliseconds." });
-const pPicks = [
-  [[0, 0, 2, 12], [2, 12, 6, 0]],
-  [[0, 6, 2, 6], [2, 6, 2, -3], [2, -3, 6, -3]],
-  [[0, 0, 2, 12], [2, 12, 6, 12]],
-  [[0, 0, 2, 12], [2, 12, 6, -12]],
-].map((segs, i) => graph({ x: [0, 7], y: [-14, 14], step: { x: 1, y: 4 }, xname: "t (s)", yname: "p (kg·m/s)", segments: segs,
-  alt: ["Momentum versus time. The line rises from 0 to 12 at 2 seconds, then falls in a straight line to 0 at 6 seconds.",
-    "Momentum versus time. The value is 6 from 0 to 2 seconds, then jumps to negative 3 and stays at negative 3 until 6 seconds.",
-    "Momentum versus time. The line rises from 0 to 12 at 2 seconds, then stays at 12 until 6 seconds.",
-    "Momentum versus time. The line rises from 0 to 12 at 2 seconds, then falls in a straight line to negative 12 at 6 seconds."][i] }));
 const fPicks = [
   { segs: [[0, 0, 0, 4], [0, 4, 3, 4], [3, 4, 3, 0]], alt: "Force versus time for object A. The force is a constant 4 newtons from 0 to 3 seconds, then 0." },
   { segs: [[0, 0, 2, 8], [2, 8, 4, 0]], alt: "Force versus time for object B. The force rises in a straight line from 0 to 8 newtons at 2 seconds, then falls in a straight line to 0 at 4 seconds." },
@@ -45,10 +35,34 @@ const skaters = () => scene({ width: 440, height: 150, alt: "Skater A of mass M 
   { ground: { from: [10, 30], to: [430, 30] } }, { rect: { x: 100, y: 70, w: 34, h: 80, label: "A", mass: "M" } }, { circle: { x: 138, y: 78, r: 8, label: "" } }, { label: { x: 138, y: 100, text: "m" } },
   { rect: { x: 330, y: 70, w: 34, h: 80, label: "B", mass: "M" } }, { label: { x: 220, y: 120, text: "Both skaters at rest" } }] });
 
+const cartsXY = () => carts({ carts: [{ label: "X", mass: "m", v: 3, vlabel: "3v" }, { label: "Y", mass: "2m", v: 1, vlabel: "v" }],
+  alt: "Cart X of mass m moves to the right with a long velocity arrow labeled 3v. Cart Y of mass 2m moves to the right with a short velocity arrow labeled v." });
+const snowSled = () => scene({ width: 420, height: 150, alt: "A snowball of mass 0.50 kilograms moves east with a velocity arrow labeled 6.0 meters per second toward a sled of mass 2.5 kilograms at rest on ice.", items: [
+  { ground: { from: [10, 40], to: [410, 40] } }, { circle: { x: 70, y: 58, r: 9 } }, { label: { x: 70, y: 82, text: "0.50 kg" } }, { arrow: { from: [84, 58], to: [160, 58], kind: "velocity", label: "6.0 m/s" } },
+  { rect: { x: 300, y: 58, w: 90, h: 36, label: "sled", mass: "2.5 kg" } }] });
+const ballWall = () => scene({ width: 420, height: 190, alt: "Two panels of a 0.50 kilogram ball and a wall attached to Earth. Before: the ball moves east toward the wall with a velocity arrow labeled 6.0 meters per second. After: the ball moves west, away from the wall, with a velocity arrow labeled 6.0 meters per second.", items: [
+  { label: { x: 14, y: 168, text: "Before", anchor: "start" } }, { ground: { from: [300, 100], to: [300, 175] } }, { circle: { x: 120, y: 140, r: 11 } }, { arrow: { from: [136, 140], to: [220, 140], kind: "velocity", label: "6.0 m/s" } },
+  { label: { x: 14, y: 78, text: "After", anchor: "start" } }, { ground: { from: [300, 10], to: [300, 85] } }, { circle: { x: 240, y: 50, r: 11 } }, { arrow: { from: [224, 50], to: [140, 50], kind: "velocity", label: "6.0 m/s" } }] });
+const cradle = () => {
+  const items = [{ ground: { from: [280, 170], to: [90, 170] } }], xs = [130, 158, 186, 214, 242], L = 110, a = (40 * Math.PI) / 180, bx = xs[0] - L * Math.sin(a), by = 170 - L * Math.cos(a);
+  items.push({ line: { from: [xs[0], 170], to: [bx, by] } });
+  xs.slice(1).forEach((x) => items.push({ line: { from: [x, 170], to: [x, 60] } }));
+  items.push({ circle: { x: bx, y: by, r: 14 } });
+  xs.slice(1).forEach((x) => items.push({ circle: { x, y: 60, r: 14 } }));
+  items.push({ label: { x: 296, y: 100, text: "four balls at rest", anchor: "start" } });
+  return scene({ width: 440, height: 190, alt: "Five identical steel balls hang side by side from strings of equal length attached to a support. The ball on the left end is pulled aside and up to the left, and the other four balls hang at rest touching one another.", items });
+};
+const cartsAB = () => carts({ title: "Before", carts: [{ label: "A", mass: "2.0 kg", v: 4, vlabel: "4.0 m/s", x: 80 }, { label: "B", mass: "4.0 kg", v: -1, vlabel: "1.0 m/s", x: 360 }],
+  alt: "Cart A of mass 2.0 kilograms moves to the right with a velocity arrow labeled 4.0 meters per second. Cart B of mass 4.0 kilograms is to its right and moves to the left with a shorter velocity arrow labeled 1.0 meter per second." });
+
 export const sets = {
   "t4-s02": { name: "Momenta of three carts", label: "Chart", intro: R`Three carts, P, Q, and R, move on a straight, level track. The bar chart shows the momentum of each cart, with the positive direction to the right.`, sources: one([{ svg: barsPQR() }]) },
   "t4-s03": { name: "A ball being kicked", label: "Graph", intro: R`A $0.15$ kg ball is at rest on a level field. A foot kicks it. The graph shows the horizontal force of the foot on the ball as a function of time. Ignore all other horizontal forces.`, sources: one([{ svg: fKick() }]) },
-  "t4-s05": { name: "Momentum of a cart", label: "Graphs", intro: R`A cart starts from rest on a level, low-friction track. A horizontal net force of $6.0$ N to the right acts on it for $2.0$ s. Then a horizontal net force of $3.0$ N to the left acts on it for $4.0$ s. Four graphs of the cart's momentum $p$ as a function of time $t$ are shown, with the positive direction to the right.`, sources: pics("Graph", pPicks) },
+  "t4-s20": { name: "Two carts", label: "Diagram", intro: R`Cart X and cart Y move on a straight track, as shown. The mass of cart Y is twice the mass of cart X, and cart X moves three times as fast as cart Y.`, sources: [{ title: "", blocks: [{ svg: cartsXY() }] }] },
+  "t4-s21": { name: "A snowball and a sled", label: "Diagram", intro: R`A $0.50$ kg snowball moving east at $6.0$ m/s hits a $2.5$ kg sled at rest on frictionless ice. The snowball sticks to the sled.`, sources: [{ title: "", blocks: [{ svg: snowSled() }] }] },
+  "t4-s22": { name: "A ball and a wall", label: "Diagram", intro: R`A $0.50$ kg ball moving east at $6.0$ m/s hits a vertical wall that is attached to Earth. The ball bounces straight back, moving west at $6.0$ m/s. Treat the ball, the wall, and Earth as an isolated system.`, sources: [{ title: "", blocks: [{ svg: ballWall() }] }] },
+  "t4-s23": { name: "Hanging steel balls", label: "Diagram", intro: R`Five identical steel balls hang side by side so that they touch. One ball is pulled aside and released, and it strikes the other four. The collisions are very nearly elastic.`, sources: [{ title: "", blocks: [{ svg: cradle() }] }] },
+  "t4-s24": { name: "Two carts collide", label: "Diagram", intro: R`A $2.0$ kg cart moving to the right at $4.0$ m/s collides head-on with a $4.0$ kg cart moving to the left at $1.0$ m/s on a low-friction track. The collision is elastic. Take the positive direction to be to the right.`, sources: [{ title: "", blocks: [{ svg: cartsAB() }] }] },
   "t4-s07": { name: "A puck on a string", label: "Diagram", intro: R`A $0.50$ kg puck is attached to a string and moves in a horizontal circle at a constant speed of $4.0$ m/s on a frictionless table. The diagram shows the circle from above. Point Q is diametrically opposite point P.`, sources: one([{ svg: puckCircle() }]) },
   "t4-s08": { name: "Three forces on three objects", label: "Graphs", intro: R`Three objects start from rest on a frictionless surface. Object A has a mass of $2.0$ kg, object B has a mass of $4.0$ kg, and object C has a mass of $1.5$ kg. A horizontal force acts on each object. The graphs show the force on each object as a function of time.`, sources: pics("Object", fPicks) },
   "t4-s12": { name: "Momentum of cart A", label: "Graph", intro: R`Cart A moves on a low-friction track and collides with cart B, which is at rest. The graph shows the momentum of cart A as a function of time, with the positive direction to the right. After the collision, cart B moves to the right at $2.0$ m/s.`, sources: one([{ svg: pCartA() }]) },
@@ -59,8 +73,7 @@ export const sets = {
 };
 
 const items = [
-  { id: "t4-m01", type: "mcq", skill: "u4", topic: "4.1", difficulty: "easy",
-    stem: R`Cart X has half the mass of cart Y. Cart X moves three times as fast as cart Y.`,
+  { id: "t4-m01", type: "mcq", skill: "u4", topic: "4.1", difficulty: "easy", set: "t4-s20",
     question: R`How does the magnitude of the momentum of cart X compare with that of cart Y?`,
     choices: [R`It is $1.5$ times as great.`, R`It is $3.0$ times as great.`, R`It is $4.5$ times as great.`, R`It is $0.50$ times as great.`],
     why: [R`Momentum is $p = mv$. With $m_X = \dfrac{m_Y}{2}$ and $v_X = 3v_Y$, $p_X = \left(\dfrac{m_Y}{2}\right)(3v_Y) = 1.5\,m_Y v_Y$.`,
@@ -90,21 +103,20 @@ const items = [
       R`This is the impulse, $60$ N·s, reported as the speed. The impulse is divided by the mass.`,
       R`This is the acceleration, $\dfrac{150}{50} = 3.0$ m/s², reported as the speed. The skater has that acceleration for $0.40$ s.`,
       R`This divides the force by the product of the mass and the time. The change in momentum is $F\Delta t$, which is divided by $m$ only.`], answer: 0 },
-  { id: "t4-m05", type: "mcq", skill: "u4", topic: "4.2", difficulty: "moderate", set: "t4-s05",
-    question: R`Which graph shows the cart's momentum as a function of time?`,
-    choices: [R`Graph A`, R`Graph B`, R`Graph C`, R`Graph D`],
-    why: [R`The rate of change of momentum is the net force. For the first $2.0$ s, $p$ rises at $6.0$ kg·m/s each second, reaching $12$ kg·m/s. Then it falls at $3.0$ kg·m/s each second for $4.0$ s, reaching $12 - 12 = 0$. This is graph A.`,
-      R`This graph shows the force instead of the momentum. The momentum is the area under the force graph, and it changes continuously.`,
-      R`This graph assumes the force stops after $2.0$ s. The $3.0$ N force to the left continues for $4.0$ s and reduces the momentum.`,
-      R`This graph uses a rate of $6.0$ kg·m/s each second for the second stage. The second force is $3.0$ N, so the momentum falls at half that rate.`], answer: 0 },
-  { id: "t4-m06", type: "mcq", skill: "u4", topic: "4.2", difficulty: "moderate",
-    stem: R`A $0.80$ kg drone starts from rest on the ground. Its propellers exert a constant vertical force of $12$ N on it for $2.5$ s. Ignore air resistance, and use $g = 9.8$ m/s².`,
-    question: R`What is the drone's speed at the end of the $2.5$ s?`,
-    choices: [R`$13$ m/s`, R`$38$ m/s`, R`$62$ m/s`, R`$35$ m/s`],
-    why: [R`The net force is $12 - (0.80)(9.8) = 4.16$ N, so the impulse is $(4.16)(2.5) = 10.4$ N·s. Then $v = \dfrac{10.4}{0.80} = 13$ m/s.`,
-      R`This ignores the drone's weight, $\dfrac{(12)(2.5)}{0.80}$. The impulse of gravity opposes the impulse of the propellers.`,
-      R`This adds the weight to the propeller force, $\dfrac{(12 + 7.84)(2.5)}{0.80}$. Gravity acts downward, opposite the propeller force.`,
-      R`This subtracts the mass, $0.80$, from the force instead of the weight, $(0.80)(9.8)$. The weight is a force of $7.84$ N.`], answer: 0 },
+  { id: "t4-m05", type: "mcq", skill: "u4", topic: "4.4", difficulty: "easy", set: "t4-s23",
+    question: "Which statement describes what is observed after the collision, and the reason?",
+    choices: [R`One ball swings out at the speed of the ball that hit, because momentum and energy are both conserved.`, R`Two balls swing out at half the speed of the ball that hit, because momentum is conserved in the collision.`, R`All five balls swing out together at one fifth the speed, because the collision is perfectly inelastic.`, R`Two balls swing out at the speed of the ball that hit, because kinetic energy is conserved in the collision.`],
+    why: [R`An elastic collision conserves both quantities. One ball of mass $m$ leaving at speed $v$ gives momentum $mv$ and kinetic energy $\tfrac{1}{2}mv^2$, the same as the incoming ball. No other outcome satisfies both conservation laws.`,
+      R`Two balls at $\dfrac{v}{2}$ have the right momentum, $2m\dfrac{v}{2} = mv$, but only half of the kinetic energy, $\tfrac{1}{4}mv^2$. The collision is nearly elastic, so kinetic energy is conserved too.`,
+      R`Five balls moving together would conserve momentum but would leave only one fifth of the kinetic energy. The balls bounce apart, so the collision is nearly elastic, not perfectly inelastic.`,
+      R`Two balls at speed $v$ would have twice the original momentum and twice the original kinetic energy. Conserving kinetic energy alone is not enough, and this outcome violates both laws.`], answer: 0 },
+  { id: "t4-m06", type: "mcq", skill: "u4", topic: "4.4", difficulty: "difficult", set: "t4-s24",
+    question: R`What is the velocity of the $4.0$ kg cart just after the collision?`,
+    choices: [R`$+2.3$ m/s`, R`$-2.7$ m/s`, R`$+0.67$ m/s`, R`$+3.0$ m/s`],
+    why: [R`Momentum and kinetic energy are both conserved. With $v_{A}' = -2.67$ m/s and $v_{B}' = +2.33$ m/s, the momentum is $(2.0)(-2.67) + (4.0)(2.33) = +4.0$ kg·m/s, equal to the initial $(2.0)(4.0) + (4.0)(-1.0)$, and the kinetic energy is $18$ J before and after.`,
+      R`This is the velocity of the $2.0$ kg cart after the collision, not the $4.0$ kg cart. The $4.0$ kg cart ends up moving to the right.`,
+      R`This is the common velocity if the carts stuck together, $\dfrac{4.0}{6.0}$. The collision is elastic, so the carts separate and kinetic energy is not lost.`,
+      R`This takes the initial velocity of the $4.0$ kg cart to be $+1.0$ m/s instead of $-1.0$ m/s. It moves to the left before the collision.`], answer: 0 },
   { id: "t4-m07", type: "mcq", skill: "u4", topic: "4.2", difficulty: "moderate", set: "t4-s07",
     question: R`What is the magnitude of the change in the puck's momentum as it moves from P to Q?`,
     choices: [R`$4.0$ kg·m/s`, R`$0.0$ kg·m/s`, R`$2.0$ kg·m/s`, R`$2.8$ kg·m/s`],
@@ -127,8 +139,7 @@ const items = [
       R`This uses the initial speed, not the average speed, to find the time, $\Delta t = \dfrac{0.80}{20} = 0.040$ s. The speed decreases during the stop.`,
       R`This divides the change in momentum by the distance, $\dfrac{(1200)(20)}{0.80}$. The impulse-momentum theorem uses the time.`,
       R`This uses half of the change in momentum, $\dfrac{12000}{0.080}$. The car's momentum drops from $24000$ to $0$ kg·m/s.`], answer: 0 },
-  { id: "t4-m10", type: "mcq", skill: "u4", topic: "4.3", difficulty: "easy",
-    stem: R`A $0.50$ kg snowball moving east at $6.0$ m/s hits a $2.5$ kg sled at rest on frictionless ice. The snowball sticks to the sled.`,
+  { id: "t4-m10", type: "mcq", skill: "u4", topic: "4.3", difficulty: "easy", set: "t4-s21",
     question: R`What is the speed of the sled just after the collision?`,
     choices: [R`$1.0$ m/s`, R`$1.2$ m/s`, R`$3.0$ m/s`, R`$5.0$ m/s`],
     why: [R`Momentum is conserved: $(0.50)(6.0) = (0.50 + 2.5)v$, so $v = 1.0$ m/s.`,
@@ -158,14 +169,13 @@ const items = [
       R`This halves the first result again, as if doubling the mass of the stationary block halved the speed. The speed depends on the ratio $\dfrac{m}{m + M}$.`,
       R`This uses the ratio of the stationary mass to the total mass, $\dfrac{2m}{3m}$. The moving block carries the momentum, so its mass goes in the numerator.`,
       R`This is the result of the first trial. The stationary block is heavier in the second trial, so the speed is smaller.`], answer: 0 },
-  { id: "t4-m14", type: "mcq", skill: "u4", topic: "4.3", difficulty: "moderate",
-    stem: R`A $0.50$ kg ball moving east at $6.0$ m/s hits a vertical wall that is attached to Earth. The ball bounces straight back, moving west at $6.0$ m/s. Treat the ball, the wall, and Earth as an isolated system.`,
-    question: R`What is the change in the momentum of the wall and Earth together?`,
-    choices: [R`$6.0$ kg·m/s east`, R`$6.0$ kg·m/s west`, R`$3.0$ kg·m/s east`, R`$0.0$ kg·m/s`],
+  { id: "t4-m14", type: "mcq", skill: "u4", topic: "4.3", difficulty: "moderate", set: "t4-s22",
+    question: R`Which statement gives the change in the momentum of the wall and Earth together, and the reason?`,
+    choices: [R`$6.0$ kg·m/s east, because the ball's change is $6.0$ kg·m/s west and momentum is conserved.`, R`$6.0$ kg·m/s west, because the wall must move in the same direction as the ball bounces off the wall.`, R`$3.0$ kg·m/s east, because the wall receives only the ball's initial momentum from the ball itself.`, R`$0.0$ kg·m/s, because Earth is so much more massive than the ball that it cannot be moved at all.`],
     why: [R`The ball's momentum changes from $+3.0$ to $-3.0$ kg·m/s, a change of $-6.0$ kg·m/s. The momentum of the isolated system is conserved, so the wall and Earth change by $+6.0$ kg·m/s, to the east.`,
-      R`This has the right size but the direction of the ball's change. The wall and Earth change in the opposite direction.`,
+      R`This has the right size but the direction of the ball's change. The wall pushes the ball west, so the ball pushes the wall east, and the wall and Earth change in the opposite direction from the ball.`,
       R`This is the ball's initial momentum, east. The ball reverses its direction, so its change in momentum is twice as large.`,
-      R`This assumes that an object that does not visibly move has no change in momentum. Earth's very large mass gives it a tiny velocity change but a change of $6.0$ kg·m/s in momentum.`], answer: 0 },
+      R`Earth's very large mass gives it a tiny velocity change, but its change in momentum is still $6.0$ kg·m/s. Momentum, not velocity, is conserved.`], answer: 0 },
   { id: "t4-m15", type: "mcq", skill: "u4", topic: "4.3", difficulty: "difficult", set: "t4-s15",
     question: R`What is the magnitude of the acceleration of the center of mass of the two carts?`,
     choices: [R`$2.0$ m/s²`, R`$5.0$ m/s²`, R`$3.3$ m/s²`, R`$4.2$ m/s²`],

@@ -38,7 +38,7 @@ export const sets = {
     id: "a6a-s04", name: "New Western states, 1864 to 1896", intro: "Use the map below to answer the questions that follow.",
     sources: [{ title: "Map", blocks: [
       { svg: maps["u6a-statehood"], caption: "Western states admitted to the Union, 1864 to 1896, and the territories still waiting in 1896 (present-day state lines shown; Oklahoma was then Oklahoma Territory and Indian Territory, and the Dakotas were one territory until both became states in 1889)" },
-      { cite: "Map drawn for this review from Natural Earth land outlines and U.S. Census Bureau state boundaries (public domain). Places and dates checked against the Congressional Research Service report Admission of States to the Union: A Historical Reference Guide (R47747) and the U.S. Senate's States in the Senate pages.", kind: "map" },
+      { cite: "Map drawn for this review from Natural Earth land outlines and U.S. Census Bureau state boundaries (public domain). Dates checked against Encyclopaedia Britannica, \"U.S. State Admission Dates,\" and the United States Senate Manual, \"States Admitted into the Union Since Adoption of the Constitution\" (GovInfo).", kind: "map" },
     ] }],
   },
   "a6a-s05": {
@@ -61,7 +61,7 @@ export const sets = {
     id: "a6a-s07", name: "Wars on the Plains and in the Far West, 1864 to 1890", intro: "Use the map below to answer the questions that follow.",
     sources: [{ title: "Map", blocks: [
       { svg: maps["u6a-plainswars"], caption: "Some major clashes between the U.S. Army and Plains nations, 1864 to 1890 (present-day state lines shown; Sand Creek, the Washita, and the Little Bighorn lay in territories at the time, and Oklahoma was then Indian Territory)" },
-      { cite: "Map drawn for this review from Natural Earth land outlines and U.S. Census Bureau state boundaries (public domain). Places and dates checked against National Park Service pages for the Sand Creek, Washita, and Little Bighorn sites and the Encyclopedia of the Great Plains (University of Nebraska-Lincoln) entries on the Sioux Wars, Sand Creek, the Washita, the Little Bighorn, and Wounded Knee.", kind: "map" },
+      { cite: "Map drawn for this review from Natural Earth land outlines and U.S. Census Bureau state boundaries (public domain). Places and dates checked against the National Park Service pages for the Sand Creek Massacre, Washita Battlefield, and Little Bighorn Battlefield sites, Encyclopaedia Britannica, \"Sand Creek Massacre\" and \"Wounded Knee Massacre,\" the Oklahoma Historical Society, \"Washita, Battle of the,\" the Montana Memory Project, \"Little Bighorn Battlefield National Monument,\" and the Library of Congress Research Guide \"Wounded Knee Massacre: Topics in Chronicling America.\"", kind: "map" },
     ] }],
   },
   "a6a-s08": {
@@ -203,7 +203,7 @@ export const sets = {
     id: "a6a-s23", name: "Cattle trails from Texas, 1866 to the 1880s", intro: "Use the map below to answer all parts of the question that follows.",
     sources: [{ title: "Map", blocks: [
       { svg: maps["u6a-cattle"], caption: "Three cattle trails from Texas, 1866 to the 1880s, and the railroad towns where many drives ended (present-day state lines shown; Oklahoma was then Indian Territory)" },
-      { cite: "Map drawn for this review from Natural Earth land outlines and U.S. Census Bureau state boundaries (public domain). Places and dates checked against the Texas State Historical Association's Handbook of Texas entries on the Chisholm, Western, and Goodnight-Loving Trails and the Encyclopedia of the Great Plains (University of Nebraska-Lincoln) entries Cattle Trails and Western Trail.", kind: "map" },
+      { cite: "Map drawn for this review from Natural Earth land outlines and U.S. Census Bureau state boundaries (public domain). Places and dates checked against the Texas State Historical Association's Handbook of Texas entries on the Chisholm, Western, and Goodnight-Loving Trails and the Kansas Historical Society's Kansapedia entry on the Chisholm Trail.", kind: "map" },
     ] }],
   },
   // FREE-RESPONSE SETS
@@ -229,7 +229,7 @@ export default [
   { id: "a6a-m002", skill: "u6", type: "mcq", set: "a6a-s01", topic: "6.1", difficulty: "easy", reasoning: "Continuity and Change",
     question: "The excerpt most directly reflects which development of the late nineteenth century?",
     choices: [
-      "The concentration of wealth in large business combinations",
+      "The concentration of wealth in business combinations",
       "The spread of small family farms across the Great Plains",
       "The decline of manufacturing in the Northeast after 1865",
       "The rise of strong federal agencies regulating corporations",
@@ -275,7 +275,7 @@ export default [
   { id: "a6a-m005", skill: "u6", type: "mcq", set: "a6a-s02", topic: "6.1", difficulty: "easy",
     question: "Which of the following would best support Historian B's argument?",
     choices: [
-      "The Supreme Court's acceptance of segregation laws in 1896",
+      "The Supreme Court's acceptance of segregation in 1896",
       "The joining of the first transcontinental railroad in 1869",
       "The growth of Chicago as a center of meatpacking and grain",
       "The adoption of the Bessemer process in Carnegie's mills",
@@ -309,7 +309,7 @@ export default [
       "The Pacific Railway Acts, which gave land and loans to rail companies",
       "The Freedmen's Bureau, which ran schools in the South after 1865",
       "The Federal Reserve Act, which set up a system of central banks",
-      "The Social Security Act, which created pensions for older workers",
+      "The Social Security Act, which created federal pensions for older workers",
     ],
     why: [
       "Correct. The Pacific Railway Acts of 1862 and 1864 gave railroad companies land grants and government bonds to build the transcontinental line, a direct federal push for economic growth.",
@@ -337,7 +337,7 @@ export default [
     question: "The government policies described in the passage most closely resemble which earlier program?",
     choices: [
       "Henry Clay's American System of tariffs and internal improvements",
-      "Thomas Jefferson's cuts to the federal debt, army, and navy",
+      "Thomas Jefferson's cuts to the federal debt, the army, and the navy",
       "Andrew Jackson's veto of the Second Bank of the United States",
       "The Articles of Confederation's limits on national taxing power",
     ],
@@ -353,7 +353,7 @@ export default [
   { id: "a6a-m010", skill: "u6", type: "mcq", set: "a6a-s04", topic: "6.2", difficulty: "easy", reasoning: "Causation",
     question: "Which development most directly explains the admission of six states in 1889 and 1890, as shown on the map?",
     choices: [
-      "Rapid settlement that followed railroad building on the northern Plains",
+      "Rapid settlement after railroad building on the northern Plains",
       "The gold rush that followed the discovery at Sutter's Mill in California",
       "The Kansas-Nebraska Act's opening of the Plains to popular sovereignty",
       "The end of Reconstruction and the return of Southern votes in Congress",
@@ -371,7 +371,7 @@ export default [
       "The Lakota and other Plains nations, whose reservations were cut down",
       "The Cherokee and Creek, who had been removed from the Southeast",
       "Mexican landowners in California who lost their ranchos in court",
-      "The Seminole of Florida, who fought removal in the 1830s and 1840s",
+      "The Seminole of Florida, who fought forced removal in the 1830s and 1840s",
     ],
     why: [
       "Correct. As the northern Plains filled with settlers, Congress broke up the Great Sioux Reservation in 1889, the same year the Dakotas, Montana, and Washington became states.",
@@ -384,7 +384,7 @@ export default [
     question: "Which of the following best explains why Utah, settled in the 1840s, did not become a state until 1896?",
     choices: [
       "Congress refused until the Mormon church ended polygamy",
-      "Utah had too few residents to qualify until the 1890s",
+      "Utah had too few residents to qualify for statehood until the 1890s",
       "Mining strikes in Utah led Congress to delay admission",
       "Utah's leaders had sided with the Confederacy in 1861",
     ],
@@ -415,7 +415,7 @@ export default [
     question: "The conditions Powell describes best help explain which development in the West in the 1870s and 1880s?",
     choices: [
       "The rise of large cattle ranches and open-range grazing",
-      "The spread of cotton plantations into western Kansas",
+      "The spread of cotton plantations into the plains of western Kansas",
       "The growth of sugar plantations on the northern Plains",
       "The decline of mining towns in Colorado and Nevada",
     ],
@@ -448,11 +448,11 @@ export default [
       "Frederick Jackson Turner's view of the frontier as a source of independence",
       "Josiah Strong's warning that cities were the danger spots of American life",
       "Alfred Thayer Mahan's argument that national power rests on a large navy",
-      "W. E. B. Du Bois's argument that Black Americans must demand full rights",
+      "W. E. B. Du Bois's argument that Black Americans must demand full civil rights",
     ],
     why: [
       "Correct. Turner's frontier thesis of 1893 described the West as the source of American individualism and democracy; the passage calls the West \"less a frontier of independence than a colony.\"",
-      "Strong's book Our Country (1885) concerned cities and immigrants, not the economics of the West.",
+      "Strong's 1885 book on cities and immigrants was not about the economics of the West.",
       "Mahan's The Influence of Sea Power upon History (1890) dealt with naval strategy and overseas expansion.",
       "Du Bois wrote about civil rights and racial equality, not about the settlement of the West.",
     ],
@@ -462,7 +462,7 @@ export default [
     choices: [
       "Eastern and British investors owned many large Western cattle companies.",
       "Many homesteaders built sod houses because the Plains had few trees.",
-      "Mormon settlers dug irrigation canals in Utah through their own labor.",
+      "Mormon settlers dug irrigation canals in Utah through their own shared labor.",
       "Cowboys of many backgrounds drove Texas cattle north to Kansas towns.",
     ],
     why: [
@@ -493,7 +493,7 @@ export default [
     question: "The conflicts shown on the map were most directly caused by",
     choices: [
       "settlers, miners, and railroads moving onto Native lands",
-      "Mexican efforts to retake land lost in the war of 1846",
+      "Mexican efforts to retake land lost in the war with the United States",
       "Confederate raids into the Western territories",
       "British aid to Native nations from bases in Canada",
     ],
@@ -523,7 +523,7 @@ export default [
     question: "The killing of Lakota people at Wounded Knee in 1890 followed federal efforts to suppress",
     choices: [
       "the Ghost Dance, a religious movement that promised renewal",
-      "a Lakota alliance with Mexican ranchers along the border",
+      "a Lakota alliance with Mexican ranchers along the Rio Grande border",
       "the Nez Perce flight toward Canada led by Chief Joseph",
       "a Lakota campaign to block the Union Pacific Railroad",
     ],
@@ -614,7 +614,7 @@ export default [
   { id: "a6a-m027", skill: "u6", type: "mcq", set: "a6a-s09", topic: "6.3", difficulty: "easy",
     question: "Which law put into effect the kind of measure Arthur recommends?",
     choices: [
-      "The Dawes Severalty Act of 1887",
+      "The Dawes Act of 1887",
       "The Indian Removal Act of 1830",
       "The Indian Reorganization Act of 1934",
       "The Indian Citizenship Act of 1924",
@@ -629,7 +629,7 @@ export default [
   { id: "a6a-m028", skill: "u6", type: "mcq", set: "a6a-s09", topic: "6.3", difficulty: "difficult", reasoning: "Causation",
     question: "Which of the following was a major effect of the policy Arthur recommends?",
     choices: [
-      "Native nations lost about two thirds of their land by 1934.",
+      "Native nations lost most of their land by 1934.",
       "Most Native families became prosperous commercial farmers.",
       "Tribal governments gained more control over reservation land.",
       "All Native peoples gained full citizenship and voting rights in 1887.",
@@ -801,7 +801,7 @@ export default [
       "The Interstate Commerce Act's ban on rate discrimination",
       "The Sherman Act's suit against the sugar refining trust",
       "The Pacific Railway Act's land grants to new rail lines",
-      "The Hepburn Act's grant of power to set maximum rates",
+      "The Hepburn Act's grant of power to set maximum railroad rates",
     ],
     why: [
       "Correct. The Interstate Commerce Act of 1887 required railroad rates to be \"reasonable and just,\" banned rebates and pools, and created the Interstate Commerce Commission.",
@@ -860,7 +860,7 @@ export default [
     question: "Wells's reference to \"the discontent of labor\" is best explained by which development of the 1870s and 1880s?",
     choices: [
       "Wage cuts and lost jobs as machines replaced skilled work",
-      "A steady fall in real wages for most industrial workers",
+      "A steady fall in real wages for most industrial workers across the period",
       "State laws that banned all labor unions in the North",
       "The end of immigration after the Chinese Exclusion Act",
     ],
@@ -894,7 +894,7 @@ export default [
       "protective tariffs helped American workers as well as owners",
       "railroad land grants were needed to settle the Great Plains",
       "free silver would raise farm prices and ease farmers' debts",
-      "limits on immigration would protect American workers' jobs",
+      "limits on immigration would protect American workers' jobs and wages",
     ],
     why: [
       "Correct. Defenders of high tariffs said protecting \"our industries\" kept American wages high; the wage tags on the goods show how little workers actually earned.",
@@ -955,7 +955,7 @@ export default [
       "It narrowed the law by placing manufacturing outside its reach.",
       "It widened the law to cover labor unions and their strikes.",
       "It struck the law down as an attack on freedom of contract.",
-      "It forced the sugar trust to split into competing companies.",
+      "It forced the sugar trust to split up into several competing companies.",
     ],
     why: [
       "Correct. Fuller ruled that \"commerce succeeds to manufacture, and is not a part of it,\" so a trust that controlled sugar refining was beyond the Sherman Act's power over interstate commerce.",
@@ -1029,7 +1029,7 @@ export default [
     question: "Which development of the 1890s followed most directly from the position in the platform?",
     choices: [
       "The McKinley Tariff of 1890 raised rates to new highs.",
-      "The Wilson-Gorman Tariff of 1894 lowered many rates.",
+      "The Wilson-Gorman Tariff of 1894 lowered many rates on imports.",
       "The Underwood Tariff of 1913 cut rates sharply.",
       "The Mills bill passed and cut tariffs in 1888.",
     ],
@@ -1198,7 +1198,7 @@ export default [
     question: "The link Declaration XIV draws between machinery and the eight-hour day suggests that the Knights believed",
     choices: [
       "workers deserved a share of the gains from rising productivity",
-      "machines should be destroyed to protect the jobs of craftsmen",
+      "machines should be destroyed to protect the jobs of skilled craftsmen",
       "shorter hours would sharply reduce the output of factories",
       "the government should own the factories and their machines",
     ],
@@ -1214,7 +1214,7 @@ export default [
     question: "The passage's main argument is that unions stayed weak because of",
     choices: [
       "employer and government power and divisions among workers",
-      "workers' general satisfaction with their wages and hours",
+      "workers' general satisfaction with their wages and working hours",
       "federal laws that made labor unions illegal to join",
       "skilled craftsmen's lack of interest in organizing",
     ],

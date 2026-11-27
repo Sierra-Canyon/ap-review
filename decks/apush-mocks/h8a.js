@@ -1,0 +1,208 @@
+// AP U.S. History, Unit 8 test (1945 to 1980): 20 multiple choice, 2 short-answer questions, 1 long essay.
+import { maps } from "../apush/maps.js";
+const PRACTICE = { cite: "Practice passage written for this review, summarizing an interpretation held by many historians.", kind: "practice" };
+const mcq = (id, set, topic, difficulty, reasoning, question, choices, why) => ({ id, skill: "u8", type: "mcq", set, topic, difficulty, ...(reasoning ? { reasoning } : {}), question, choices, why, answer: 0 });
+const saq = (id, set, part, topic, lead, parts) => parts.map((p, i) => ({ id: id + "abc"[i], skill: "u8", type: "fr", set, part, sub: "abc"[i], topic, lead, ...p }));
+const mapCite = (a, b) => ({ cite: `Map drawn for this review from Natural Earth land outlines and U.S. Census Bureau state boundaries (public domain). Places and dates checked against ${a} and ${b}.`, kind: "map" });
+
+export const sets = {
+  "h8a-s1": {
+    id: "h8a-s1", name: "The election of 1968", label: "Map", intro: "Use the map below to answer the questions that follow.",
+    sources: [{ title: "Map", blocks: [
+      { svg: maps["f8b-election1968"], caption: "Electoral votes by state in the presidential election of 1968 (contiguous states shown with present-day state lines; Nixon also carried Alaska, Humphrey carried Hawaii and the District of Columbia, and these are too small or distant to show). Nixon won 301 electoral votes, Humphrey 191, and Wallace 46." },
+      mapCite("the American Presidency Project, \"Election of 1968\"", "the National Archives, 1968 Electoral College results"),
+    ] }],
+  },
+  "h8a-s2": {
+    id: "h8a-s2", name: "King and Malcolm X at the Capitol, 1964", label: "Image", intro: "Use the image below to answer the questions that follow.",
+    sources: [{ title: "Image", blocks: [
+      { img: "images/apush/u8-king-and-malcolm-x.jpg", alt: "A black and white photograph in a hallway of the United States Capitol. Martin Luther King Jr., in a dark suit and tie, stands in the center, smiling slightly and looking toward Malcolm X, who stands at the right, taller, in glasses, a dark overcoat, and tie, smiling as he looks down at King. An older white Capitol police officer in a peaked cap stands in the left foreground, and several other men in suits, Black and white, crowd behind them. A frame number is handwritten along the left edge.", caption: "A photograph by Marion S. Trikosko for U.S. News & World Report of Martin Luther King Jr. and Malcolm X at the Capitol on March 26, 1964, while the Senate filibustered the civil rights bill. It was the only time the two men met.", credit: "Library of Congress, Prints and Photographs Division, U.S. News & World Report Magazine Photograph Collection, LC-USZ6-1847", license: "public domain, Library of Congress (no known restrictions on publication)", url: "https://www.loc.gov/item/92522562/" },
+      { cite: "Marion S. Trikosko, Martin Luther King and Malcolm X after King's press conference at the U.S. Capitol about the Senate debate on the Civil Rights Act of 1964, U.S. News & World Report, March 26, 1964. Library of Congress.", url: "https://www.loc.gov/item/92522562/", kind: "primary" },
+    ] }],
+  },
+  "h8a-s3": {
+    id: "h8a-s3", name: "The election of 1980", label: "Map", intro: "Use the map below to answer the questions that follow.",
+    sources: [{ title: "Map", blocks: [
+      { svg: maps["f8b-election1980"], caption: "Electoral votes by state in the presidential election of 1980 (contiguous states shown with present-day state lines; Carter also carried Hawaii and the District of Columbia, and Reagan carried Alaska, which are too small or distant to show). Reagan won 489 electoral votes and Carter 49." },
+      mapCite("the American Presidency Project, \"Election of 1980\"", "the National Archives, 1980 Electoral College results"),
+    ] }],
+  },
+  "h8a-s4": {
+    id: "h8a-s4", name: "The Cold War at home and abroad", intro: "Use the passage below to answer the questions that follow.",
+    sources: [{ title: "Source", blocks: [
+      { p: "After World War II, the United States and the Soviet Union became rivals. The Truman administration adopted a policy of containment, which aimed to stop the spread of communism without a direct war. It sent aid to Greece and Turkey, launched the Marshall Plan to rebuild Western Europe, and joined the North Atlantic Treaty Organization in 1949. In 1950, when North Korea invaded South Korea, the United States led a United Nations force to defend the South. At home, fear of Soviet spies and of the Soviet atomic bomb led to loyalty reviews of federal employees, hearings by the House Un-American Activities Committee, and charges by Senator Joseph McCarthy that communists had infiltrated the government. Critics said these actions threatened civil liberties." },
+      PRACTICE,
+    ] }],
+  },
+  "h8a-s5": {
+    id: "h8a-s5", name: "Suburban growth after 1945", intro: "Use the passage below to answer the questions that follow.",
+    sources: [{ title: "Source", blocks: [
+      { p: "After 1945 millions of American families moved to the suburbs. The GI Bill gave veterans low-interest home loans, and the Federal Housing Administration insured mortgages, which made it cheaper to buy a new house than to rent. Builders such as William Levitt used mass-production methods to put up thousands of similar houses. The Federal-Aid Highway Act of 1956 funded an interstate system that made it easier to live far from work. Yet many Black families were kept out of the new suburbs by discriminatory practices of builders and real estate agents and by lenders who refused to finance homes in Black neighborhoods, and many cities lost jobs and tax revenue as white families left." },
+      PRACTICE,
+    ] }],
+  },
+  "h8a-s6": {
+    id: "h8a-s6", name: "Nixon's policies in Asia", intro: "Use the passage below to answer the questions that follow.",
+    sources: [{ title: "Source", blocks: [
+      { p: "In 1969 President Nixon announced a policy called Vietnamization, in which South Vietnamese troops would take over the ground fighting while American troops were gradually withdrawn. At the same time he widened the air war and sent troops into Cambodia in 1970, which set off new protests. Nixon also changed the larger Cold War by visiting China in 1972, after more than two decades without official contact, and by signing arms control agreements with the Soviet Union that year. The Paris Peace Accords of January 1973 ended direct American fighting, and South Vietnam fell to the North in 1975." },
+      PRACTICE,
+    ] }],
+  },
+  "h8a-s7": {
+    id: "h8a-s7", name: "The vote at eighteen", intro: "Use the passage below to answer the questions that follow.",
+    sources: [{ title: "Source", blocks: [
+      { p: "By the late 1960s, as the Vietnam War continued, many Americans argued that young men who could be drafted at eighteen should be able to vote at eighteen. Supporters used the slogan \"old enough to fight, old enough to vote.\" Congress passed the Twenty-sixth Amendment in March 1971, and the states ratified it in about three months, faster than any other amendment, so that Americans eighteen and older could vote in all elections." },
+      PRACTICE,
+    ] }],
+  },
+  "h8a-s8": {
+    id: "h8a-s8", name: "Two views of the Vietnam War", intro: "Use the passages below to answer all parts of the question that follows.",
+    sources: [
+      { title: "Passage 1", blocks: [
+        { p: "The United States fought in Vietnam to contain communism. After the communist victory in China in 1949 and the Korean War, leaders in both parties believed that the fall of one country to communism would lead its neighbors to fall next, a belief called the domino theory. They also feared that abandoning an ally would damage American credibility around the world. In this view, the war was a mistaken but understandable effort to apply the policy of containment to Southeast Asia." },
+        PRACTICE,
+      ] },
+      { title: "Passage 2", blocks: [
+        { p: "American leaders misread the nature of the conflict in Vietnam. Ho Chi Minh and his followers were above all nationalists who had fought French colonial rule, and the fighting in the South was in large part a civil war among Vietnamese. By treating the conflict as part of a global struggle against communism, the United States took the place of the French and backed governments that lacked support among their own people. In this view, the war was a misguided intervention in a local struggle." },
+        PRACTICE,
+      ] },
+    ],
+  },
+  "h8a-s9": {
+    id: "h8a-s9", name: "Nixon announces his resignation, 1974", intro: "Use the excerpt below to answer all parts of the question that follows.",
+    sources: [{ title: "Source", blocks: [
+      { p: "In the past few days, however, it has become evident to me that I no longer have a strong enough political base in the Congress to justify continuing that effort. ... From the discussions I have had with Congressional and other leaders, I have concluded that because of the Watergate matter, I might not have the support of the Congress that I would consider necessary to back the very difficult decisions and carry out the duties of this office in the way the interests of the Nation will require. I have never been a quitter. To leave office before my term is completed is abhorrent to every instinct in my body. But as President, I must put the interests of America first. America needs a full-time President and a full-time Congress, particularly at this time with problems we face at home and abroad." },
+      { cite: "Richard Nixon, Address to the Nation Announcing Decision To Resign the Office of President of the United States, August 8, 1974. The American Presidency Project.", url: "https://www.presidency.ucsb.edu/documents/address-the-nation-announcing-decision-resign-the-office-president-the-united-states", kind: "primary" },
+    ] }],
+  },
+};
+
+const items = [
+  mcq("h8a-m01", "h8a-s1", "8.14", "easy", null, "Which statement is supported by the map?",
+    ["Nixon won most of the West, and Wallace won five Deep South states.","Humphrey carried every state of the Northeast and the Midwest region.","Wallace carried more states than either Nixon or Humphrey.","Nixon carried every state from Texas to the Atlantic coast."],
+    ["Correct. Nixon won most states from the Pacific coast to the Midwest, and Wallace won Alabama, Arkansas, Georgia, Louisiana, and Mississippi.", "Nixon carried New Jersey, New Hampshire, Vermont, Ohio, Indiana, Illinois, Iowa, and Wisconsin, so Humphrey did not carry every state in these regions.", "Wallace carried five states, and Nixon carried about thirty.", "Wallace carried five southern states, and Humphrey carried Texas."]),
+  mcq("h8a-m02", "h8a-s1", "8.10", "moderate", "Causation", "Which development of the mid-1960s most directly explains Wallace's victory in the states shaded gray?",
+    ["white southern opposition to federal civil rights laws","southern anger over the creation of the Medicare program","southern demands for an immediate end to the Vietnam War","southern anger over the lottery for the military draft"],
+    ["Correct. Wallace, who had resisted desegregation as governor of Alabama, won white southern voters angry at the Civil Rights Act of 1964 and the Voting Rights Act of 1965.", "Medicare was popular with older voters in every region and was not the main basis of Wallace's appeal.", "Wallace supported the war and wanted to win it.", "The draft lottery began in December 1969, after the election."]),
+  mcq("h8a-m03", "h8a-s1", "8.14", "difficult", "Continuity and Change", "The results in the South shown on the map most clearly reflect which change?",
+    ["the breakup of the Democratic Party's hold on the white South","the rise of the Populist Party in the Deep South and Midwest","the growth of Republican strength among Black voters in the South","the return of the Whig Party as a major force in Southern politics"],
+    ["Correct. The white South voted mostly Democratic from the end of Reconstruction until 1948, and in 1968 the region split between Nixon and Wallace while Humphrey carried only Texas.", "The Populists were a party of the 1890s and were not active in 1968.", "Black voters in the South, newly able to vote, voted heavily for Humphrey and not for Republicans.", "The Whig Party ended in the 1850s."]),
+  mcq("h8a-m04", "h8a-s1", "8.8", "moderate", "Causation", "Which development most directly weakened Humphrey's campaign in 1968?",
+    ["Democratic splits over Vietnam, shown at the Chicago convention","the Watergate scandal that began with a break-in in 1972","the seizure of American hostages in Iran during his campaign","the Cuban Missile Crisis and the Bay of Pigs invasion of Cuba"],
+    ["Correct. Johnson's withdrawal, antiwar challenges from Eugene McCarthy and Robert Kennedy, and the violence at the Chicago convention left Humphrey's party badly divided.", "The Watergate break-in occurred in 1972.", "The hostage crisis began in 1979.", "The Cuban Missile Crisis took place in 1962."]),
+  mcq("h8a-m05", "h8a-s2", "8.10", "easy", null, "The two men were at the Capitol at the time of the photograph because of the Senate's debate over",
+    ["the Civil Rights Act of 1964","the Voting Rights Act of 1965 under Johnson","the Civil Rights Act of 1957 under Eisenhower","the Fair Housing Act of 1968 under Johnson"],
+    ["Correct. The caption says that the Senate was filibustering the civil rights bill in March 1964, and it was passed that June.", "The Voting Rights Act was debated in 1965.", "The Civil Rights Act of 1957 was passed seven years earlier.", "The Fair Housing Act was passed in 1968."]),
+  mcq("h8a-m06", "h8a-s2", "8.10", "moderate", "Comparison", "Which statement best describes a difference between the approaches of the two men in 1964?",
+    ["King sought integration by nonviolence, while Malcolm X urged self-defense and nationalism.","King urged armed self-defense, while Malcolm X urged nonviolent protest and integration.","King favored a separate Black nation, while Malcolm X favored the Civil Rights Act.","King opposed civil rights legislation, while Malcolm X urged Black Americans to vote."],
+    ["Correct. King led the nonviolent integration campaign of the SCLC, and Malcolm X, who had just left the Nation of Islam, emphasized self-defense and Black pride.", "This reverses their positions.", "King sought integration, not a separate nation, and Malcolm X criticized the pace of legislative change.", "King strongly supported civil rights legislation and the vote."]),
+  mcq("h8a-m07", "h8a-s2", "8.11", "difficult", "Comparison", "The disagreement between the two men most closely resembles which earlier disagreement?",
+    ["the clash between the NAACP and Marcus Garvey's movement","the dispute between the Radical Republicans and Andrew Johnson","the debate between Federalists and Democratic-Republicans over a bank","the argument between the Populists and the Bourbon Democrats"],
+    ["Correct. The NAACP sought integration through law and protest, while Garvey urged racial pride and separate Black institutions, as Malcolm X did.", "The Radical Republicans and Johnson argued over how to treat the defeated South after the Civil War.", "The Federalists and Democratic-Republicans argued over federal economic powers.", "The Populists and Bourbon Democrats argued over farm credit and money."]),
+  mcq("h8a-m08", "h8a-s3", "8.14", "moderate", "Causation", "Which development of 1979 and 1980 most directly hurt Carter's chances in the election?",
+    ["inflation and the seizure of American hostages in Iran","the Watergate scandal and Nixon's resignation in 1974","the escalation of the American ground war in Vietnam","the launch of Sputnik and the start of the space race"],
+    ["Correct. Inflation, an energy crisis, and the Iran hostage crisis made Carter look weak, and Reagan won in a landslide.", "Watergate happened under Nixon in 1973 and 1974 and helped Carter in 1976.", "The war in Vietnam ended in 1975.", "Sputnik was launched in 1957."]),
+  mcq("h8a-m09", "h8a-s3", "8.14", "moderate", "Causation", "Which group most helped Reagan carry southern states in 1980?",
+    ["evangelicals organized by groups such as the Moral Majority","members of industrial unions in the Northeast and Midwest","Black voters who left the Democratic Party in large numbers","leaders of the civil rights movement such as Jesse Jackson"],
+    ["Correct. Falwell's Moral Majority and other religious groups registered and mobilized conservative evangelicals, who voted heavily for Reagan.", "Union members in the Northeast were a base of the Democratic Party, though some voted for Reagan.", "Black voters stayed strongly Democratic in 1980.", "Civil rights leaders supported Carter and the Democrats."]),
+  mcq("h8a-m10", "h8a-s3", "8.15", "difficult", "Continuity and Change", "Compared with the election of 1976, the map shows that in 1980 Carter",
+    ["lost nearly every southern state he won in 1976","carried every state of the Northeast region","won all three states of the Pacific coast","won more electoral votes than Ronald Reagan did"],
+    ["Correct. In 1976 Carter carried every southern state except Virginia, and in 1980 he kept only Georgia, his home state, in that region.", "Carter lost most northeastern states, such as New York and Pennsylvania, in 1980.", "Carter lost California, Oregon, and Washington in 1980.", "Reagan won 489 electoral votes and Carter 49."]),
+  mcq("h8a-m11", "h8a-s4", "8.2", "easy", null, "Which action in the passage shows containment applied in Western Europe?",
+    ["the Marshall Plan's aid to rebuild economies","the defense of South Korea against invasion","the charges made by Senator McCarthy in 1950","the loyalty reviews of federal employees"],
+    ["Correct. The Marshall Plan of 1948 gave billions of dollars to rebuild Western Europe and limit the appeal of communism there.", "The defense of South Korea in 1950 took place in Asia.", "McCarthy's charges concerned communists inside the United States.", "Loyalty reviews were a domestic measure and did not concern Europe."]),
+  mcq("h8a-m12", "h8a-s4", "8.2", "difficult", "Continuity and Change", "The Korean War most directly changed American Cold War policy by",
+    ["a large rise in defense spending and troop strength","ending containment in favor of a policy of isolation","persuading the United States to withdraw its troops from NATO","ending Marshall Plan aid to Western Europe in 1950"],
+    ["Correct. The war led Truman to approve NSC-68 and to expand the military sharply in the early 1950s.", "The war applied containment in Asia and did not end it.", "The United States remained a leading member of NATO and added troops in Europe.", "The Marshall Plan continued until 1951, and its end was not caused by the war."]),
+  mcq("h8a-m13", "h8a-s4", "8.3", "moderate", "Causation", "Which was a direct result of the fears described at the end of the passage?",
+    ["loyalty investigations and blacklists of suspected communists","the repeal of the Smith Act and the release of its prisoners","a Supreme Court ruling that outlawed the Communist Party in 1951","the end of the military draft soon after the Korean War began"],
+    ["Correct. After HUAC hearings in 1947, studios blacklisted the Hollywood Ten and others, and the loyalty program reviewed federal workers.", "The Smith Act was used against Communist Party leaders and was not repealed.", "The Court upheld convictions of party leaders in 1951 but did not outlaw the party.", "The draft continued during the Korean War."]),
+  mcq("h8a-m14", "h8a-s5", "8.4", "moderate", "Causation", "Which factor most directly made suburban home buying affordable for many families?",
+    ["federally backed loans and mortgage insurance","the abolition of the federal income tax in 1946","falling prices for cars and household appliances","state ownership of the land that builders sold"],
+    ["Correct. The GI Bill and the Federal Housing Administration lowered down payments and interest rates, so owning cost less than renting.", "The income tax was not abolished.", "Cars helped suburbs grow but did not make houses cheaper to buy.", "States did not own the land that builders sold."]),
+  mcq("h8a-m15", "h8a-s5", "8.6", "difficult", "Continuity and Change", "Which statement best describes the effect of federal housing policy on racial inequality?",
+    ["It widened the gap as federal help went mostly to white families.","It closed the gap by funding new suburbs for Black families.","It had no effect on race because lenders were private firms.","It ended segregation in housing across the nation's cities."],
+    ["Correct. The passage says that lenders refused to finance homes in Black neighborhoods, and federally insured loans went mostly to white buyers.", "Federal programs did not fund Black suburbs on a large scale.", "The Federal Housing Administration was a federal agency, and its insurance rules shaped private lending.", "Segregation in cities persisted after 1960."]),
+  mcq("h8a-m16", "h8a-s5", "8.5", "easy", null, "Suburban growth most directly increased demand for",
+    ["cars, appliances, and televisions","streetcar lines in the city center","public housing projects in cities","passenger railroad service between cities"],
+    ["Correct. Families in new suburban houses bought cars to commute and appliances and televisions to fill their homes.", "Streetcar lines declined as more Americans drove.", "Public housing was built in cities and was not tied to suburban growth.", "Passenger rail service declined as highways spread."]),
+  mcq("h8a-m17", "h8a-s6", "8.8", "moderate", null, "The policy of Vietnamization was intended to",
+    ["shift the ground fighting to South Vietnamese troops","end the bombing of North Vietnam at once in 1969","force North Vietnam to surrender to the United States","increase the number of American draftees sent to Vietnam"],
+    ["Correct. Nixon planned to withdraw American ground troops gradually while building up South Vietnam's army.", "Nixon widened the air war during these years.", "The goal was a negotiated settlement and not the surrender of North Vietnam.", "Troop levels fell, and the draft ended in 1973."]),
+  mcq("h8a-m18", "h8a-s6", "8.7", "difficult", "Causation", "Nixon's visit to China in 1972 was most directly aimed at",
+    ["using the China-Soviet split to gain leverage over Moscow","setting up full diplomatic relations between the two that year","creating a military alliance with China against North Vietnam","defeating the Soviet Union in a conflict along its border"],
+    ["Correct. Nixon and Kissinger hoped that closer ties with China would give the Soviet Union a reason to make agreements with the United States.", "Full diplomatic relations began in 1979 under Carter.", "The visit did not create an alliance with China.", "The policy aimed at easing tensions through diplomacy and not at a military victory."]),
+  mcq("h8a-m19", "h8a-s7", "8.12", "easy", null, "The slogan in the passage reflected the argument that",
+    ["men who could be drafted for the war should be able to vote","the military draft should be ended in every state at once","voting should be made compulsory for all adult citizens","the war in Vietnam should be fought by volunteers only"],
+    ["Correct. Supporters said that eighteen-year-olds sent to fight in Vietnam should have a voice in choosing the leaders who sent them.", "The slogan concerned voting, not ending the draft.", "The slogan did not call for compulsory voting.", "The slogan did not call for an all-volunteer army."]),
+  mcq("h8a-m20", "h8a-s7", "8.12", "moderate", "Comparison", "Which earlier amendment was most similar to the Twenty-sixth in expanding the electorate?",
+    ["the Nineteenth Amendment, which gave women the vote in 1920", "the Seventeenth Amendment, which provided for direct election of senators", "the Twenty-second Amendment, which limited presidents to two terms", "the Twelfth Amendment, which changed the electoral vote"],
+    ["Correct. The Nineteenth Amendment, like the Twenty-sixth, gave a group of citizens the right to vote.", "The Seventeenth Amendment changed how senators were chosen and did not add voters.", "The Twenty-second Amendment limited presidential terms.", "The Twelfth Amendment separated electoral votes for president and vice president."]),
+  ...saq("h8a-q1", "h8a-s8", "SAQ 1", "8.8", "Use the passages below to answer all parts of the question that follows.", [
+    { prompt: "Describe ONE major difference between the interpretation of the Vietnam War in Passage 1 and the interpretation in Passage 2.",
+      earns: "Describes a difference: Passage 1 says the war was an effort to contain communism, and Passage 2 says the United States misread a nationalist and civil conflict.",
+      yes: ["Passage 1 says the United States fought to contain communism, while Passage 2 says the conflict was a local nationalist struggle.", "Passage 1 treats the war as part of a global Cold War, while Passage 2 treats it as largely a civil war among Vietnamese."],
+      no: ["Both passages discuss the Vietnam War (a similarity).", "Passage 2 mentions the French (names a detail without a contrast)."],
+      example: "Passage 1 argues that the United States entered Vietnam to contain communism and to follow the domino theory. Passage 2 argues that the conflict was mainly a nationalist and civil struggle that American leaders misread as part of a global contest.",
+      notExample: "The passages have different views of the war." },
+    { prompt: "Explain ONE piece of evidence from 1945 to 1975, not mentioned in Passage 1, that supports the interpretation in Passage 1.",
+      earns: "Names specific evidence of containment or the domino theory in Vietnam policy and explains how it supports Passage 1.",
+      yes: ["President Eisenhower described the domino theory in 1954, saying that the fall of Indochina would lead to the fall of its neighbors.", "The Gulf of Tonkin Resolution of 1964 let Johnson use force in Southeast Asia, which he defended as a way to stop communist aggression.", "Truman gave aid to France's war in Indochina in 1950 after the communist victory in China."],
+      no: ["The United States did not like communism (too general).", "The Viet Minh fought the French (supports Passage 2)."],
+      example: "President Eisenhower explained the domino theory in 1954, arguing that if Indochina fell to communism, other countries in Southeast Asia would fall after it. This supports Passage 1 because it shows that leaders saw Vietnam as part of containment.",
+      notExample: "The Cold War was happening." },
+    { prompt: "Explain ONE piece of evidence from 1945 to 1975, not mentioned in Passage 2, that supports the interpretation in Passage 2.",
+      earns: "Names specific evidence of Vietnamese nationalism or civil conflict and explains how it supports Passage 2.",
+      yes: ["The Viet Minh, led by Ho Chi Minh, fought French colonial rule from 1946 to 1954, which showed the nationalist roots of the conflict.", "After the Geneva Accords of 1954, South Vietnam's leader Ngo Dinh Diem blocked the planned national elections, and the National Liberation Front rose in the South.", "Ho Chi Minh's declaration of independence in 1945 borrowed language from the American Declaration of Independence, which showed his nationalist aims."],
+      no: ["Many Vietnamese disliked the war (too general).", "The domino theory was widely believed (supports Passage 1)."],
+      example: "The Viet Minh, led by Ho Chi Minh, fought French colonial rule in a war that ended in 1954. This supports Passage 2 because it shows that the movement the United States opposed grew out of a struggle for independence.",
+      notExample: "Ho Chi Minh was a leader." },
+  ]),
+  ...saq("h8a-q2", "h8a-s9", "SAQ 2", "8.14", "Use the excerpt below to answer all parts of the question that follows.", [
+    { prompt: "Describe ONE reason Nixon gives for resigning.",
+      earns: "Describes a reason, such as that he no longer had enough support in Congress, that the country needed a full-time president, or that he must put the nation's interests first.",
+      yes: ["Nixon says that he no longer had a strong enough political base in Congress.", "Nixon says that he would not have the congressional support needed to carry out the duties of his office.", "Nixon says that the country needs a full-time president and a full-time Congress."],
+      no: ["Nixon says that he was guilty of crimes (not in the excerpt).", "Nixon resigned because he wanted to retire (contradicts the excerpt)."],
+      example: "Nixon says that because of Watergate he no longer has a strong enough political base in Congress, and that the country needs a full-time president and a full-time Congress.",
+      notExample: "Nixon resigned." },
+    { prompt: "Explain ONE development, not mentioned in the excerpt, that led Congress to turn against Nixon.",
+      earns: "Explains how a specific development, such as the Saturday Night Massacre, the discovery of the tapes, the House Judiciary Committee's articles of impeachment, or United States v. Nixon, weakened his support.",
+      yes: ["The Saturday Night Massacre of October 1973, when Nixon had the special prosecutor fired, caused public outrage and calls for impeachment.", "The Supreme Court's decision in United States v. Nixon in July 1974 ordered him to release tapes, one of which showed that he had taken part in the cover-up.", "The House Judiciary Committee voted articles of impeachment in July 1974, including obstruction of justice."],
+      no: ["Watergate was a scandal (restates the cause named in the excerpt).", "Ford pardoned Nixon (after the resignation)."],
+      example: "In United States v. Nixon in July 1974, the Supreme Court ordered Nixon to give his tapes to the special prosecutor. One tape showed that he had tried to block the investigation, and the loss of his remaining support in Congress led him to resign.",
+      notExample: "Congress did not like Nixon." },
+    { prompt: "Explain ONE effect of the Watergate scandal on American politics between 1974 and 1980.",
+      earns: "Explains a specific effect, such as lower trust in government, reform laws, a Democratic gain in 1974, or Carter's outsider campaign.",
+      yes: ["Many Americans lost trust in government and the presidency, which affected politics for years.", "Congress passed reforms such as the Federal Election Campaign Act amendments of 1974 and the Ethics in Government Act of 1978.", "Jimmy Carter, a former governor with no Washington experience, won the 1976 election by promising honesty."],
+      no: ["Nixon left office (not an effect after 1974).", "The Vietnam War ended (not an effect of Watergate)."],
+      example: "Watergate led Congress to pass the Ethics in Government Act of 1978, which required financial disclosure by high officials and created a way to appoint independent prosecutors.",
+      notExample: "People were upset." },
+  ]),
+  { id: "h8a-leq1", skill: "u8", type: "essay", kind: "leq", topic: "8.4", reasoning: "Causation",
+    prompt: "After 1945 the way that Americans lived and worked changed greatly, as families moved to suburbs, jobs shifted toward the South and West, and the economy slowed in the 1970s. Evaluate the extent to which government policies shaped these changes in American life in the period from 1945 to 1980. You may focus on any example(s) of government policy, such as the GI Bill, the interstate highway system, defense spending, or responses to the energy crisis. You are not expected to address the entire period.",
+    rows: [
+      { name: "Thesis/Claim", max: 1, levels: ["Does not respond to the prompt, or only restates it.", "Responds with a defensible claim that states how far government policy shaped changes in American life, for example that federal housing and highway policy were the main forces behind suburban growth but that outside forces such as the oil embargo shaped the 1970s."] },
+      { name: "Contextualization", max: 1, levels: ["Does not describe a broader historical context.", "Describes a broader context for the argument, such as the end of World War II and the return of millions of veterans, the Cold War economy, or the New Deal's expansion of the federal government."] },
+      { name: "Evidence", max: 2, levels: ["Provides only general statements about the economy or about government.", "Provides two specific examples of government policy or economic change, such as the GI Bill, the Federal Housing Administration, or the Federal-Aid Highway Act of 1956.", "Uses at least two specific, relevant examples to support an argument about how far government policy shaped changes in American life."] },
+      { name: "Analysis and Reasoning", max: 2, levels: ["Does not use a historical reasoning process.", "Uses causation or continuity and change to explain how policy shaped changes, for example how federal mortgage insurance and highways produced suburban growth.", "Demonstrates a complex understanding, for example by weighing government policy against private choices, defense spending, the baby boom, and the OPEC embargo, or by showing that policies that helped some groups, such as white veterans, excluded others."] },
+    ],
+    evidence: [
+      "The Servicemen's Readjustment Act (GI Bill, 1944) gave veterans loans for homes, businesses, and education.",
+      "The Federal Housing Administration and Veterans Administration insured mortgages, and FHA rules and lender practices (redlining) steered help mostly to white families.",
+      "Levittown and other mass-produced suburbs, with the baby boom and the rise of car ownership.",
+      "The Federal-Aid Highway Act of 1956 funded 41,000 miles of interstate highways, which sped suburban growth and the decline of city centers.",
+      "Cold War defense spending and military bases fed the growth of the Sunbelt, including aircraft plants in California and the space program in Texas and Florida.",
+      "Air conditioning and population shifts to the South and West, with Sunbelt politics changing as a result.",
+      "The Great Society programs of the 1960s, such as Medicare, Medicaid, and the War on Poverty, expanded the federal role in everyday life.",
+      "The OPEC oil embargo of 1973 and 1974, stagflation, and foreign competition in steel and autos hurt the industrial Northeast and Midwest.",
+      "Government responses to the energy crisis: the 55 mile per hour speed limit, fuel economy standards, the Department of Energy (1977).",
+      "Counterpoint: Black families excluded from suburbs by discrimination, and deindustrialization that policy did not prevent.",
+    ],
+    model: "Thesis: Government policy was the most important force behind the postwar move to the suburbs and the rise of the Sunbelt, but in the 1970s outside forces, such as the oil embargo and foreign competition, shaped change more than policy did. Context: After World War II the New Deal had enlarged the federal role, and the Cold War gave the government new tools and new spending. Body 1: The GI Bill and federal mortgage insurance made home buying cheap for veterans and white families, and the Federal-Aid Highway Act of 1956 made long commutes possible, which produced suburbs such as Levittown. Body 2: Defense spending built the Sunbelt economy by placing military bases and aerospace plants in the South and West, and air conditioning added to the migration. Body 3: In the 1970s the OPEC embargo, stagflation, and imports of steel and cars hurt the Northeast and Midwest, and the government's responses, such as the speed limit and the Department of Energy, softened the effects but did not stop the slowdown. Complexity: the same policies that created opportunity for white families excluded Black families through redlining and discrimination." },
+];
+
+export default {
+  forms: [
+    { id: "h8a", name: "Unit 8 Test", group: "Unit 8: 1945 to 1980", items },
+  ],
+};

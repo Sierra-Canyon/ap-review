@@ -35,13 +35,13 @@ const election1800 = {
     { kind: "c", text: "Electors split (Jefferson to Adams)" },
   ],
   legendAt: "bottom-left", legendWidth: 250,
-  checked: ["National Archives, Electoral College results, 1800 election", "Wikipedia, \"1800 United States presidential election\" (results by state)"],
+  checked: ["National Archives, Electoral College results, 1800 election", "Founders Online (National Archives), \"Electoral Votes, 1800\" table, in the introductory note to Hamilton to Theodore Sedgwick, 4 May 1800"],
 };
 
 const northwest = {
   id: "u3b-northwest",
-  caption: "The war for the Ohio country, 1790 to 1795, and the Treaty of Greenville line (present-day state lines shown; the land north of the Ohio River was then the federal Northwest Territory)",
-  alt: "Map of present-day Ohio, Indiana, Michigan, and Kentucky with present-day state lines (lakes are not drawn). Fort Washington, at present-day Cincinnati on the Ohio River, is marked as the main U.S. base. X marks show three battles: Harmar's defeat near Kekionga, at present-day Fort Wayne, Indiana, in October 1790; St. Clair's defeat at the site of later Fort Recovery, Ohio, on November 4, 1791; and Fallen Timbers on the Maumee River near present-day Toledo, August 20, 1794. Fort Greenville, where the treaty was signed on August 3, 1795, is marked, and so is Detroit, a British post until 1796. A dashed line shows the Greenville treaty line, which runs from the mouth of the Cuyahoga River on Lake Erie south to the Tuscarawas River, west to Loramie's store and Fort Recovery, and southwest to the Ohio River opposite the mouth of the Kentucky River. Land to the south and east of the line was given up to the United States.",
+  caption: "The Battle of Fallen Timbers, 1794, and the Treaty of Greenville line, 1795 (present-day state lines shown; the land north of the Ohio River was then the federal Northwest Territory)",
+  alt: "Map of present-day Ohio, Indiana, Michigan, and Kentucky with present-day state lines (lakes are not drawn). An X marks the Battle of Fallen Timbers on the Maumee River near present-day Toledo, August 20, 1794. A dot marks Fort Greenville, where the Treaty of Greenville was signed on August 3, 1795. A dashed line shows the Greenville treaty line, which runs from the mouth of the Cuyahoga River on Lake Erie south to the Tuscarawas River and Fort Laurens, west to Loramie's store and Fort Recovery, and southwest to the Ohio River opposite the mouth of the Kentucky River. Land to the south and east of the line was given up to the United States.",
   bbox: [-87.6, 37.6, -80.0, 43.0], width: 640, height: 470, states: true,
   regions: [
     { name: "Ohio River", at: [-83.2, 38.35], size: 11 },
@@ -53,21 +53,16 @@ const northwest = {
     { kind: "route2", through: [[-81.7, 41.5], [-81.62, 41.25], [-81.52, 41.05], [-81.45, 40.65], [-82.4, 40.5], [-84.37, 40.35], [-84.78, 40.41], [-85.18, 38.68]] },
   ],
   places: [
-    { name: "Fort Washington (Cincinnati)", at: [-84.51, 39.1], kind: "major", label: "right" },
-    { name: "Harmar's defeat, Oct. 1790", at: [-85.14, 41.08], kind: "battle", label: "left" },
-    { name: "St. Clair's defeat, Nov. 1791", at: [-84.78, 40.41], kind: "battle", label: "left" },
     { name: "Fallen Timbers, Aug. 1794", at: [-83.68, 41.57], kind: "battle", label: "left" },
     { name: "Fort Greenville, treaty Aug. 1795", at: [-84.63, 40.1], label: "right" },
-    { name: "Detroit (British until 1796)", at: [-83.05, 42.33], label: "left" },
     { name: "Mouth of the Cuyahoga", at: [-81.7, 41.5], label: [6, 14] },
   ],
   legend: [
     { kind: "battle", text: "Battle" },
     { kind: "route2", text: "Greenville treaty line, 1795" },
-    { kind: "major", text: "Main U.S. Army base" },
   ],
   legendAt: "top-right", legendWidth: 220,
-  checked: ["the Treaty of Greenville, Article III (Avalon Project, Yale Law School) for the treaty line", "Wikipedia, \"Northwest Indian War\" and \"Treaty of Greenville,\" and the National Park Service, Fallen Timbers Battlefield, for the battle and fort sites"],
+  checked: ["Treaty of Greenville, Article III (Avalon Project, Yale Law School)", "Encyclopaedia Britannica, \"Treaty of Greenville\" and \"Battle of Fallen Timbers\"", "National Park Service (Fallen Timbers Battlefield and Fort Miamis page)", "Michigan Technological University, \"The Fort at Greene Ville, 1793\""],
 };
 
 export const maps = [election1800, northwest];

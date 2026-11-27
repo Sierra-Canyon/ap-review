@@ -4,14 +4,13 @@
 const fiwar = {
   id: "u3a-fiwar",
   caption: "Major battles and sieges of the French and Indian War in North America, 1754 to 1760, with the year and the side that won (present-day state lines shown for reference)",
-  alt: "Map of northeastern North America from the Ohio River to Cape Breton Island, with present-day state lines. X marks show battles and sieges with the year and winner: Fort Necessity, 1754, French; at the forks of the Ohio River, Braddock's defeat, 1755, French, and the taking of Fort Duquesne, 1758, British; Fort William Henry, 1757, French; Louisbourg, 1758, British; Quebec, 1759, British; and Montreal, 1760, British. A dot marks Albany, New York. Region names read Ohio Country, New France, and British colonies.",
+  alt: "Map of northeastern North America from the Ohio River to Cape Breton Island, with present-day state lines. X marks show battles and sieges with the year and winner: Fort Necessity, 1754, French; at the forks of the Ohio River, Braddock's defeat, 1755, French, and the taking of Fort Duquesne, 1758, British; Fort William Henry, 1757, French; Louisbourg, 1758, British; Quebec, 1759, British; and Montreal, 1760, British. Region names read Ohio Country, New France, and British colonies.",
   bbox: [-87.0, 36.0, -58.5, 48.5], width: 660, height: 440,
   states: true,
   places: [
     { name: "Fort Necessity, 1754\n(French)", at: [-79.59, 39.81], kind: "battle", label: [8, 14] },
     { name: "Forks of the Ohio: Braddock's\ndefeat, 1755 (French); Fort\nDuquesne taken, 1758 (British)", at: [-80.01, 40.44], kind: "battle", label: [10, -36] },
     { name: "Fort William Henry,\n1757 (French)", at: [-73.71, 43.42], kind: "battle", label: "left" },
-    { name: "Albany", at: [-73.76, 42.65], kind: "city", label: "right" },
     { name: "Montreal, 1760\n(British)", at: [-73.57, 45.50], kind: "battle", label: "left" },
     { name: "Quebec, 1759\n(British)", at: [-71.21, 46.81], kind: "battle", label: "left" },
     { name: "Louisbourg, 1758\n(British)", at: [-59.99, 45.92], kind: "battle", label: "below" },
@@ -23,10 +22,9 @@ const fiwar = {
   ],
   legend: [
     { kind: "battle", text: "Battle or siege (year, winner)" },
-    { kind: "city", text: "Town" },
   ],
   legendAt: "bottom-right", legendWidth: 210,
-  checked: ["Fred Anderson, Crucible of War: The Seven Years' War and the Fate of Empire in British North America, 1754 to 1766", "Encyclopaedia Britannica, \"French and Indian War\" and its entries for each battle"],
+  checked: ["Encyclopaedia Britannica, \"French and Indian War\" and its summary \"Why the French and Indian War happened and what its major battles were\"","Encyclopaedia Britannica, \"Battle of Quebec (North America, 1759)\"","Mount Vernon Digital Encyclopedia, \"Fort Duquesne\"","Dartmouth Libraries, Occom Circle, \"Fort William Henry\"","Parks Canada, Fortress of Louisbourg National Historic Site of Canada","The Canadian Encyclopedia, \"Seven Years' War\" and \"Capitulation of Montreal 1760\""],
 };
 
 const resistance = {
@@ -50,7 +48,7 @@ const resistance = {
     { kind: "battle", text: "Battle" },
   ],
   legendAt: "bottom-right", legendWidth: 210,
-  checked: ["Robert Middlekauff, The Glorious Cause: The American Revolution, 1763 to 1789", "Encyclopaedia Britannica's entries for the Stamp Act, the Boston Massacre, the Gaspee Affair, the Boston Tea Party, the Continental Congress, the Edenton Tea Party, and the Battles of Lexington and Concord"],
+  checked: ["Encyclopaedia Britannica, \"Stamp Act Congress\", \"Boston Massacre\", \"Boston Tea Party\", \"Burning of the Gaspee\", and \"Battles of Lexington and Concord\"","Library of Congress, \"No Taxation Without Representation\" (Magna Carta: Muse and Mentor)","Encyclopedia Virginia, \"The Stamp Act in Virginia\" and \"Causes of the American Revolution in Virginia\"","National Park Service, \"Boston Massacre Site,\" \"Boston Tea Party Timeline,\" and Minute Man National Historical Park, \"April 19, 1775\"","Gaspee Virtual Archives, \"Revolutionary Fire: The Gaspee Incident\"","Carpenters' Hall, \"Timeline\" and Britannica Kids, \"Continental Congress\"","NCpedia, \"Edenton Tea Party\" and the North Carolina Department of Natural and Cultural Resources, \"Women of Edenton Resolve to Forego English Tea, 1774\""],
 };
 
 const revwar = {
@@ -74,7 +72,7 @@ const revwar = {
     { kind: "battle", text: "Battle (year, winner)" },
   ],
   legendAt: "top-left", legendWidth: 180,
-  checked: ["Robert Middlekauff, The Glorious Cause: The American Revolution, 1763 to 1789", "National Park Service and Encyclopaedia Britannica entries for each battle"],
+  checked: ["Encyclopaedia Britannica, \"Battle of Quebec (American Revolution, 1775)\", \"Battles of Trenton and Princeton\", \"Siege of Charleston\", and \"Battle of Camden\"","The Canadian Encyclopedia, \"The Invasion of Canada during the American Revolution\"","Mount Vernon Digital Encyclopedia, \"Battle of Trenton\"","National Park Service pages for Minute Man, Saratoga, Kings Mountain, Cowpens, and Yorktown","South Carolina Encyclopedia, \"Charleston, Siege of (April-May 1780)\" and the South Carolina State Library, \"Key Battles in South Carolina\""],
 };
 
 export const maps = [fiwar, resistance, revwar];

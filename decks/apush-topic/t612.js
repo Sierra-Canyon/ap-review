@@ -1,0 +1,91 @@
+// AP U.S. History, Unit 6 topic quiz 6.12: Controversies over the Role of Government in the Gilded Age.
+const PRACTICE = { cite: "Practice passage written for this review, summarizing an interpretation held by many historians.", kind: "practice" };
+const mcq = (id, set, difficulty, reasoning, question, choices, why) => ({ id, skill: "u6", type: "mcq", set, topic: "6.12", difficulty, ...(reasoning ? { reasoning } : {}), question, choices, why, answer: 0 });
+
+export const sets = {
+  "t612-s1": {
+    id: "t612-s1", name: "The Grange and the Granger laws", intro: "Use the passage below to answer the questions that follow.",
+    sources: [{ title: "Source", blocks: [
+      { p: `The Patrons of Husbandry, called the Grange, was founded in 1867 and grew rapidly in the Midwest and South in the 1870s. Farmers complained that railroads charged high rates, that grain elevator owners set high storage fees, and that middlemen took much of what they earned. Local Granges held social events and set up cooperative stores, and members also pressed state legislatures to act. Illinois, Iowa, Minnesota, and Wisconsin passed laws that set maximum rates for railroads and grain warehouses, which were called Granger laws. In Munn v. Illinois in 1877, the Supreme Court upheld a state's power to regulate such businesses.` },
+      PRACTICE,
+    ] }],
+  },
+  "t612-s2": {
+    id: "t612-s2", name: "Wabash v. Illinois, 1886", intro: "Use the excerpt below to answer the questions that follow.",
+    sources: [{ title: "Source", blocks: [
+      { p: `It cannot be too strongly insisted upon that the right of continuous transportation, from one end of the country to the other, is essential, in modern times, to that freedom of commerce, from the restraints which the states might choose to impose upon it, that the commerce clause was intended to secure. ... And it would be a very feeble and almost useless provision, but poorly adapted to secure the entire freedom of commerce among the states which was deemed essential to a more perfect union by the framers of the constitution, if, at every stage of the transportation of goods and chattels through the country, the state within whose limits a part of this transportation must be done could impose regulations concerning the price, compensation, or taxation, or any other restrictive regulation interfering with and seriously embarressing this commerce.` },
+      { cite: "Justice Samuel F. Miller, opinion of the Court, Wabash, St. Louis & Pacific Railway Co. v. Illinois, 118 U.S. 557 (1886). Legal Information Institute, Cornell Law School.", url: "https://www.law.cornell.edu/supremecourt/text/118/557", kind: "primary" },
+    ] }],
+  },
+  "t612-s3": {
+    id: "t612-s3", name: "Justice Field on the income tax, 1895", intro: "Use the excerpt below to answer all parts of the question that follows.",
+    sources: [{ title: "Source", blocks: [
+      { p: `If the provisions of the constitution can be set aside by an act of congress, where is the course of usurpation to end? The present assault upon capital is but the beginning. It will be but the stepping-stone to others, larger and more sweeping, till our political contests will become a war of the poor against the rich ... If the purely arbitrary limitation of four thousand dollars in the present law can be sustained, none having less than that amount of income being assessed or taxed for the support of the government, the limitation of future congresses may be fixed at a much larger sum ...` },
+      { cite: "Justice Stephen J. Field, concurring opinion, Pollock v. Farmers' Loan & Trust Co., 157 U.S. 429 (1895), in which the Supreme Court struck down the federal income tax passed in 1894. Legal Information Institute, Cornell Law School.", url: "https://www.law.cornell.edu/supremecourt/text/157/429", kind: "primary" },
+    ] }],
+  },
+};
+
+export default {
+  forms: [
+    { id: "t612", name: "Topic 6.12 Quiz: Controversies over the Role of Government in the Gilded Age", group: "Unit 6: 1865 to 1898",
+      items: [
+        mcq("t612-m01", "t612-s1", "easy", null,
+          "Besides holding social events, how did Grange members work to improve conditions for farmers?",
+          ["They ran cooperative stores and pressed legislatures", "They organized a national strike of farm laborers", "They boycotted every bank in the Midwest and South", "They marched on Washington to demand a new tariff"],
+          ["Correct. The passage says local Granges ran cooperative stores and members pressed legislatures to act.", "The passage does not describe a strike of farm laborers.", "The passage does not describe a boycott of banks.", "A march on Washington by unemployed workers came later, in 1894, under Jacob Coxey."]),
+        mcq("t612-m02", "t612-s1", "moderate", "Causation",
+          "Which grievance most directly led many farmers to join the Grange in the 1870s?",
+          ["High rates for railroads and grain storage", "A shortage of cheap farmland in the Midwest", "Heavy federal taxes on the income of farmers", "Competition from imported goods in city stores"],
+          ["Correct. Farmers depended on railroads and grain elevators to reach markets and often paid rates they thought unfair.", "Land was still available under the Homestead Act in the 1870s.", "The federal government did not tax farm income in this period.", "Imported goods were not the main cause of the grievances that led to the Grange."]),
+        mcq("t612-m03", "t612-s1", "easy", null,
+          "Which result is most directly linked to the Grange's campaigns in the 1870s?",
+          ["Midwestern states passed laws limiting railroad rates", "Congress bought the railroads and ran them for farmers", "A national law fixed the price of wheat for farmers", "The tariff on imported farm machinery was repealed"],
+          ["Correct. These state laws, called Granger laws, were upheld in Munn v. Illinois in 1877.", "Congress did not nationalize the railroads.", "No national law fixed crop prices in this period.", "The tariff was not repealed."]),
+        mcq("t612-m04", "t612-s1", "difficult", "Continuity and Change",
+          "Which later movement grew most directly out of the farm organizing that the Grange began?",
+          ["The Farmers' Alliances and Populists", "The Progressive Party of Theodore Roosevelt", "The Liberal Republican Party of 1872", "The Know-Nothing movement of the 1850s"],
+          ["Correct. The Farmers' Alliances of the 1880s built on the Grange's model and led to the People's Party in 1892.", "The Progressive Party of 1912 grew from a split among Republicans.", "The Liberal Republicans of 1872 broke from the Republican Party over corruption and Reconstruction policies.", "The Know-Nothings of the 1850s opposed immigration."]),
+        mcq("t612-m05", "t612-s2", "easy", null,
+          "Which principle does the Court state in the excerpt?",
+          ["Congress alone may regulate rates for interstate shipments", "States may set any rate for any railroad within their borders", "Railroads may charge whatever rates they wish to charge", "Shippers may sue railroads under the Sherman Antitrust Act"],
+          ["Correct. The Court said that state rate rules on a continuous journey across states interfered with the freedom of commerce.", "The Court limited the states' power over shipments that crossed state lines.", "The Court did not say that railroads were free of all regulation.", "The Sherman Act was not passed until 1890."]),
+        mcq("t612-m06", "t612-s2", "moderate", "Causation",
+          "Which action by Congress followed most directly from this decision?",
+          ["The Interstate Commerce Act of 1887", "The Sherman Antitrust Act of 1890", "The Pendleton Civil Service Act of 1883", "The Dawes Severalty Act of 1887"],
+          ["Correct. After the Court limited state regulation, Congress passed the Interstate Commerce Act in 1887, which created the Interstate Commerce Commission.", "The Sherman Act targeted monopolies and trusts and came later.", "The Pendleton Act dealt with the civil service and came before this ruling.", "The Dawes Act dealt with Native American land."]),
+        mcq("t612-m07", "t612-s2", "difficult", "Comparison",
+          "Which group would most likely have welcomed this decision?",
+          ["Owners of railroads whose lines crossed several states", "Grange leaders who had won rate laws in Illinois", "Illinois legislators who had written the rate law", "Merchants who depended on state rate limits"],
+          ["Correct. The ruling limited state rate laws, which lowered the number of rules that railroads faced.", "Grange leaders lost an important tool when the Court struck down the Illinois rule as applied to interstate shipments.", "The Illinois legislators saw their law limited by the Court.", "Merchants who relied on state limits lost that protection."]),
+        mcq("t612-m08", "t612-s2", "moderate", null,
+          "Which part of the Constitution did the Court use as the basis for its reasoning?",
+          ["The commerce clause giving Congress power over trade among states", "The Tenth Amendment reserving powers to the states and people", "The general welfare clause giving Congress power to tax and spend", "The Fourteenth Amendment's guarantee of equal protection"],
+          ["Correct. The excerpt refers to \"the commerce clause,\" which gives Congress power over commerce among the states.", "The Tenth Amendment would support state power, which is the opposite of the Court's holding.", "The excerpt does not rely on the general welfare clause.", "The excerpt does not mention citizenship."]),
+        { id: "t612-q1a", skill: "u6", type: "fr", set: "t612-s3", part: "SAQ 1", sub: "a", topic: "6.12",
+          lead: "Use the excerpt below to answer all parts of the question that follows.",
+          prompt: "Describe ONE argument the Court makes about the power of the national government.",
+          earns: "Describes an argument: the national government may use all its strength, including the army, to keep interstate commerce and the mail moving.",
+          yes: ["The Court argues that the national government may use its full power, even the army, to remove obstructions to interstate commerce and the mail.", "The Court says that the national government is not powerless and may enforce its laws in any part of the country."],
+          no: ["The Court was deciding a case about Debs (does not describe an argument).", "The Court thought strikes were wrong (not stated in the excerpt)."],
+          example: "The Court argues that the national government may use the entire strength of the nation, including the army, to remove anything that blocks interstate commerce or the mail.",
+          notExample: "The Court heard a case in 1895." },
+        { id: "t612-q1b", skill: "u6", type: "fr", set: "t612-s3", part: "SAQ 1", sub: "b", topic: "6.12",
+          lead: "Use the excerpt below to answer all parts of the question that follows.",
+          prompt: "Explain ONE way that a development from 1865 to 1894 led to the conflict in which the Court issued this ruling.",
+          earns: "Explains a development such as the growth of large railroad corporations, the Pullman Company's wage cuts and the strike that followed, or the American Railway Union's boycott of Pullman cars.",
+          yes: ["George Pullman cut wages in 1894 without lowering rents in his company town, and the American Railway Union boycotted Pullman cars, which stopped trains that carried the mail.", "Railroads had grown into large national corporations, so a strike on one line could stop the mail and interstate commerce across the country."],
+          no: ["The Civil War ended slavery (not a development that led to this conflict).", "Workers wanted more money (too general)."],
+          example: "In 1894 the Pullman Company cut wages without lowering rents in its company town. The American Railway Union then boycotted trains with Pullman cars, which disrupted the mail and interstate commerce and led to a federal injunction.",
+          notExample: "There was a strike." },
+        { id: "t612-q1c", skill: "u6", type: "fr", set: "t612-s3", part: "SAQ 1", sub: "c", topic: "6.12",
+          lead: "Use the excerpt below to answer all parts of the question that follows.",
+          prompt: "Explain ONE effect of this ruling on the American labor movement in the late nineteenth century.",
+          earns: "Explains an effect such as the weakening of the American Railway Union, Debs's imprisonment, or the later use of court injunctions to break strikes.",
+          yes: ["The ruling backed the injunction that sent Debs to jail and broke the Pullman strike, which weakened the American Railway Union.", "It made court injunctions a common tool for ending strikes, which limited what unions could do."],
+          no: ["The ruling gave workers the right to strike (it did the opposite).", "Many workers joined unions (not an effect of the ruling)."],
+          example: "The Court upheld the injunction against Debs and the American Railway Union. This helped end the Pullman strike and made court injunctions a common way for employers to break strikes in later years.",
+          notExample: "The ruling was important." },
+      ] },
+  ],
+};

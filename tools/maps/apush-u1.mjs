@@ -3,44 +3,37 @@
 const entradas = {
   id: "u1-entradas",
   caption: "Three Spanish expeditions into North America, 1528 to 1543 (routes approximate; present-day state lines shown)",
-  alt: "Map of the southern part of present-day United States and northern Mexico, with present-day state lines. A dashed line traces the Narvaez expedition from Tampa Bay in 1528 to Apalachee in northern Florida, then by raft along the Gulf coast to near Galveston Island; from there the survivors led by Cabeza de Vaca cross Texas and northern Mexico on foot and reach Spaniards near Culiacan on the Pacific side of Mexico in 1536. A solid line traces Hernando de Soto's expedition from Tampa Bay in 1539 north through Apalachee into Georgia, the Carolinas, and Tennessee, south to the battle at Mabila in Alabama in 1540, west across Mississippi to the Mississippi River in 1541, through Arkansas, and down the Mississippi to the Gulf; survivors reached Panuco in Mexico in 1543. A second solid line traces Francisco Vazquez de Coronado's expedition from Compostela in western Mexico in 1540 north to the Zuni town of Hawikuh, which the Spanish called Cibola, east to the Tiguex pueblos on the Rio Grande, and across the plains of Texas and Oklahoma to Quivira in present-day Kansas in 1541. Mexico City and St. Augustine, founded in 1565, are also marked.",
+  alt: "Map of the southern part of present-day United States and northern Mexico, with present-day state lines. A dashed line traces the Narvaez expedition of 1528 from Tampa Bay along the Gulf coast to Galveston Island. A solid line traces Hernando de Soto's expedition from Tampa Bay in 1539 through northern Florida to Mabila in Alabama in 1540 and west to the Mississippi River in 1541; a point marks the Panuco River in Mexico, where survivors arrived in 1543. A second solid line traces Francisco Vazquez de Coronado's expedition of 1540 to 1542 from the Zuni town of Hawikuh, which the Spanish called Cibola, to the Tiguex pueblos and on to Quivira in present-day Kansas. St. Augustine, founded in 1565, is also marked.",
   bbox: [-112, 17, -77, 40], width: 720, height: 470, states: true,
   regions: [
     { name: "Gulf of Mexico", at: [-90.5, 25.2], size: 12 },
     { name: "Atlantic Ocean", at: [-78.2, 28.5], size: 10 },
-    { name: "Coronado, 1540 to 1542", at: [-103.6, 37.6], size: 11 },
+    { name: "Coronado, 1540 to 1542", at: [-110.5, 38.3], size: 11 },
     { name: "De Soto, 1539 to 1543", at: [-86.2, 36.6], size: 11 },
-    { name: "Narváez and Cabeza de Vaca,", at: [-101.4, 27.3], size: 10 },
-    { name: "1528 to 1536", at: [-101.4, 26.5], size: 10 },
+    { name: "Narváez, 1528", at: [-94.2, 27.4], size: 10 },
   ],
   routes: [
-    // Narvaez: Tampa Bay to Apalachee, then rafts along the Gulf coast to near Galveston Island
-    { kind: "route2", through: [[-82.6, 27.9], [-82.9, 29.0], [-83.8, 30.1], [-84.3, 30.45], [-84.4, 30.0], [-85.6, 29.7], [-87.5, 30.2], [-89.4, 30.0], [-91.5, 29.4], [-93.6, 29.6], [-94.8, 29.25]] },
-    // Cabeza de Vaca: across Texas and northern Mexico to Culiacan (route debated)
-    { kind: "route2", through: [[-94.8, 29.25], [-96.6, 28.5], [-98.2, 28.0], [-99.8, 27.6], [-101.5, 28.6], [-103.2, 29.4], [-104.4, 29.56], [-106.4, 29.6], [-108.4, 28.7], [-109.4, 27.3], [-108.6, 25.6], [-107.4, 24.8]] },
-    // De Soto
-    { kind: "route", through: [[-82.6, 27.9], [-82.4, 29.2], [-83.0, 30.0], [-84.3, 30.45], [-84.1, 31.6], [-83.6, 32.5], [-82.0, 33.3], [-80.6, 34.25], [-81.7, 35.75], [-83.1, 35.6], [-84.3, 35.6], [-84.9, 34.5], [-86.2, 33.0], [-87.6, 31.9], [-88.7, 34.26], [-90.4, 34.6], [-91.8, 35.2], [-93.1, 35.0], [-92.6, 34.0], [-91.2, 33.6], [-91.1, 31.6], [-90.4, 30.1], [-89.5, 29.3], [-91.5, 28.9], [-93.8, 29.4], [-95.6, 28.5], [-97.1, 27.2], [-97.4, 25.2], [-97.7, 23.4], [-97.9, 22.1]] },
-    // Coronado
-    { kind: "route", through: [[-104.9, 21.24], [-107.4, 24.8], [-109.0, 27.4], [-110.0, 29.6], [-110.2, 31.3], [-109.3, 33.7], [-108.9, 35.0], [-106.55, 35.3], [-104.0, 35.0], [-101.7, 34.9], [-100.0, 36.2], [-98.2, 38.3]] },
+    // Narvaez: Tampa Bay along the Gulf coast to Galveston Island (approximate)
+    { kind: "route2", through: [[-82.6, 27.9], [-83.0, 29.0], [-84.3, 30.0], [-85.6, 29.7], [-87.5, 30.2], [-89.4, 30.0], [-91.5, 29.4], [-93.6, 29.6], [-94.8, 29.25]] },
+    // De Soto: Tampa Bay, northern Florida, Mabila, the Mississippi River (approximate)
+    { kind: "route", through: [[-82.6, 27.9], [-84.3, 30.45], [-87.6, 31.9], [-90.4, 34.6]] },
+    // Coronado: Hawikuh, Tiguex, Quivira (approximate)
+    { kind: "route", through: [[-108.9, 35.0], [-106.55, 35.3], [-98.2, 38.3]] },
   ],
   places: [
-    { name: "Tampa Bay, 1528, 1539", at: [-82.6, 27.9], label: "right" },
-    { name: "Apalachee", at: [-84.3, 30.45], label: [6, -6] },
+    { name: "Tampa Bay", at: [-82.6, 27.9], label: "right" },
     { name: "Galveston Island", at: [-94.8, 29.25], label: [-6, -8] },
-    { name: "Culiacán, 1536", at: [-107.4, 24.8], label: "left" },
     { name: "Mabila, 1540", at: [-87.6, 31.9], kind: "battle", label: "left" },
     { name: "Mississippi River, 1541", at: [-90.4, 34.6], label: [-10, -12] },
     { name: "Pánuco, 1543", at: [-97.9, 22.1], label: "left" },
-    { name: "Compostela, 1540", at: [-104.9, 21.24], label: "left" },
     { name: "Hawikuh (Cíbola)", at: [-108.9, 35.0], label: "left" },
     { name: "Tiguex pueblos", at: [-106.55, 35.3], label: [4, -8] },
-    { name: "Quivira, 1541", at: [-98.2, 38.3], label: "right" },
-    { name: "Mexico City", at: [-99.13, 19.43], kind: "major", label: "right" },
+    { name: "Quivira", at: [-98.2, 38.3], label: "right" },
     { name: "St. Augustine, 1565", at: [-81.31, 29.9], kind: "major", label: "right" },
   ],
-  legend: [{ kind: "route", text: "De Soto and Coronado" }, { kind: "route2", text: "Narváez and Cabeza de Vaca" }, { kind: "battle", text: "Battle" }],
+  legend: [{ kind: "route", text: "De Soto and Coronado" }, { kind: "route2", text: "Narváez" }, { kind: "battle", text: "Battle" }],
   legendAt: "bottom-left", legendWidth: 220,
-  checked: ["National Park Service: De Soto National Memorial brochure (2023), \"Hernando De Soto\" (nps.gov/people), and Coronado National Memorial history", "Texas State Historical Association, Handbook of Texas: \"Cabeza de Vaca, Álvar Núñez,\" \"Coronado Expedition,\" and \"Moscoso Expedition\""],
+  checked: ["National Park Service, De Soto National Memorial brochure (2023), and Coronado National Memorial brochure (2019) and \"History & Culture\" page","Encyclopaedia Britannica, \"Álvar Núñez Cabeza de Vaca\"; Texas Beyond History, \"Learning From Cabeza de Vaca\"; Alabama Legacy, \"Battle of Mabila\"; Texas State Historical Association, Handbook of Texas, \"Moscoso Expedition\"; National Park Service, Lower Mississippi Delta, \"De Soto Expedition, 1539 to 1542\"; National Park Service, Timucuan Ecological and Historic Preserve, \"Chronology of Fort Caroline\" (for St. Augustine) and Castillo de San Marcos"],
 };
 
 const footholds = {
@@ -64,13 +57,13 @@ const footholds = {
   ],
   legend: [{ kind: "major", text: "Still held by its founders in 1610" }, { kind: "city", text: "Abandoned or destroyed by 1610" }],
   legendAt: "bottom-left", legendWidth: 260,
-  checked: ["National Park Service, Timucuan Preserve, \"Chronology of Fort Caroline\"", "National Park Service pages for Fort Raleigh National Historic Site, Historic Jamestowne, El Camino Real de Tierra Adentro, and the Saint Croix Island timeline"],
+  checked: ["National Park Service, Timucuan Ecological and Historic Preserve, \"Chronology of Fort Caroline\" and \"Colony and Conflict\"; National Park Service, Castillo de San Marcos National Monument; National Park Service, Fort Raleigh National Historic Site, \"1587: The Lost Colony\" and \"History & Culture\"; National Park Service, Historic Jamestowne, \"First Permanent English Settlement\" and \"The First Residents of Jamestown\"","National Park Service, El Camino Real de Tierra Adentro timeline; Encyclopaedia Britannica, \"Juan de Oñate\" and \"Samuel de Champlain\"; The Canadian Encyclopedia, \"Champlain and the Founding of Quebec\""],
 };
 
 const exchange = {
   id: "u1-exchange",
   caption: "Some plants, animals, and diseases carried across the Atlantic Ocean after 1492",
-  alt: "Map of the Atlantic world: the Americas on the left, Europe and Africa on the right. An arrow line crosses the ocean from the Americas to Europe and Africa, labeled with plants first grown in the Americas: maize (corn), potatoes, cassava (manioc), tomatoes, peanuts, and tobacco. A second line crosses from Europe and Africa to the Americas, labeled with plants, animals, and diseases from the Eastern Hemisphere: wheat, sugarcane, rice, bananas, horses, cattle, pigs, sheep, smallpox, measles, and malaria.",
+  alt: "Map of the Atlantic world: the Americas on the left, Europe and Africa on the right. An arrow line crosses the ocean from the Americas to Europe and Africa, labeled with plants first grown in the Americas: maize (corn), potatoes, cassava (manioc), tomatoes, peanuts, and tobacco. A second line crosses from Europe and Africa to the Americas, labeled with plants, animals, and diseases from the Eastern Hemisphere: wheat, sugar, rice, bananas, horses, cattle, pigs, sheep, smallpox, measles, and malaria.",
   bbox: [-110, -25, 30, 55], width: 720, height: 460,
   regions: [
     { name: "THE AMERICAS", at: [-95, 40], size: 12 },
@@ -81,7 +74,7 @@ const exchange = {
     { name: "maize (corn), potatoes, cassava,", at: [-38, 48.6], size: 11 },
     { name: "tomatoes, peanuts, tobacco", at: [-38, 45.7], size: 11 },
     { name: "To the Americas:", at: [-25, 3], size: 11 },
-    { name: "wheat, sugarcane, rice, bananas;", at: [-25, 0], size: 11 },
+    { name: "wheat, sugar, rice, bananas;", at: [-25, 0], size: 11 },
     { name: "horses, cattle, pigs, sheep;", at: [-25, -3], size: 11 },
     { name: "smallpox, measles, malaria", at: [-25, -6], size: 11 },
   ],
@@ -91,7 +84,7 @@ const exchange = {
   ],
   legend: [{ kind: "route", text: "From the Americas" }, { kind: "route2", text: "To the Americas" }],
   legendAt: "bottom-left", legendWidth: 190,
-  checked: ["Encyclopaedia Britannica, \"Columbian Exchange\" (J. R. McNeill)", "Smithsonian Magazine, \"Alfred W. Crosby on the Columbian Exchange\" (2011)"],
+  checked: ["Encyclopaedia Britannica, \"Columbian Exchange\" (J. R. McNeill)","Britannica Kids, \"Columbian Exchange\" (Students)"],
 };
 
 const maize = {
@@ -106,13 +99,13 @@ const maize = {
   ],
   places: [
     { name: "Tenochtitlan (Mexica capital)", at: [-99.13, 19.43], kind: "major", label: "right" },
-    { name: "Chaco Canyon, c. 850 to 1150", at: [-107.96, 36.06], kind: "major", label: [-8, 14] },
-    { name: "Mesa Verde, c. 1180 to 1300", at: [-108.49, 37.18], kind: "major", label: "left" },
+    { name: "Chaco Canyon, from c. 850", at: [-107.96, 36.06], kind: "major", label: [-8, 14] },
+    { name: "Mesa Verde", at: [-108.49, 37.18], kind: "major", label: "left" },
     { name: "Cahokia, largest c. 1050 to 1150", at: [-90.06, 38.66], kind: "major", label: [-8, -8] },
   ],
   legend: [{ kind: "major", text: "Large center" }],
   legendAt: "bottom-left", legendWidth: 200,
-  checked: ["National Park Service, Chaco Culture National Historical Park, \"History & Culture,\" and Mesa Verde National Park, \"Cliff Dwellings\"", "UNESCO World Heritage Centre, \"Cahokia Mounds State Historic Site\""],
+  checked: ["National Park Service, Chaco Culture National Historical Park, \"History & Culture\"; Encyclopaedia Britannica, \"Chaco Culture National Historical Park\" and \"Mesa Verde National Park\"; National Park Service, Mesa Verde National Park, \"History & Culture\"","UNESCO World Heritage Centre, \"Cahokia Mounds State Historic Site\"; University of Illinois, Mythic Mississippi, \"Ancient Cahokia and the Mississippian Culture\"; Encyclopaedia Britannica, \"Tenochtitlan\" and \"Hernán Cortés\""],
 };
 
 export const maps = [entradas, footholds, exchange, maize];

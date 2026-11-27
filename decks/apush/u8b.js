@@ -235,6 +235,45 @@ export const sets = {
       { cite: "Unemployment: U.S. Bureau of Labor Statistics, Current Population Survey, Table 1, \"Employment status of the civilian noninstitutional population, 1950 to date.\"", url: "https://www.bls.gov/cps/aa2020/cpsaat01.htm", kind: "data" },
     ] }],
   },
+  "a8b-dbq": {
+    id: "a8b-dbq", name: "The federal government and equality for women, 1961 to 1980", intro: "Read the seven documents below and use them to answer the document-based question.",
+    sources: [
+      { title: "Document 1", blocks: [
+        { p: "WHEREAS prejudices and outmoded customs act as barriers to the full realization of women's basic rights which should be respected and fostered as part of our Nation's commitment to human dignity, freedom, and democracy; ... and" },
+        { p: "WHEREAS a Governmental Commission should be charged with the responsibility for developing recommendations for overcoming discriminations in government and private employment on the basis of sex and for developing recommendations for services which will enable women to continue their role as wives and mothers while making a maximum contribution to the world around them: ..." },
+        { p: "SEC. 101. There is hereby established the President's Commission on the Status of Women, referred to herein as the \"Commission\"." },
+        { cite: "John F. Kennedy, Executive Order 10980, Establishing the President's Commission on the Status of Women, December 14, 1961. The American Presidency Project.", url: "https://www.presidency.ucsb.edu/documents/executive-order-10980-establishing-the-presidents-commission-the-status-women", kind: "primary" },
+      ] },
+      { title: "Document 2", blocks: [
+        { p: "It shall be an unlawful employment practice for an employer ... to fail or refuse to hire or to discharge any individual, or otherwise to discriminate against any individual with respect to his compensation, terms, conditions, or privileges of employment, because of such individual's race, color, religion, sex, or national origin; or ... to limit, segregate, or classify his employees or applicants for employment in any way which would deprive or tend to deprive any individual of employment opportunities or otherwise adversely affect his status as an employee, because of such individual's race, color, religion, sex, or national origin." },
+        { cite: "Civil Rights Act of 1964, Title VII, Section 703(a), July 2, 1964. U.S. Equal Employment Opportunity Commission.", url: "https://www.eeoc.gov/statutes/title-vii-civil-rights-act-1964", kind: "primary" },
+      ] },
+      { title: "Document 3", blocks: [
+        { p: "The crucial question, however, is whether [the Idaho law] advances that objective in a manner consistent with the command of the Equal Protection Clause. We hold that it does not. To give a mandatory preference to members of either sex over members of the other, merely to accomplish the elimination of hearings on the merits, is to make the very kind of arbitrary legislative choice forbidden by the Equal Protection Clause of the Fourteenth Amendment; and whatever may be said as to the positive values of avoiding intrafamily controversy, the choice in this context may not lawfully be mandated solely on the basis of sex." },
+        { cite: "Chief Justice Warren E. Burger, opinion for the Court, Reed v. Reed, 404 U.S. 71, November 22, 1971 (the case struck down an Idaho law that preferred men to women as administrators of a dead person's estate).", url: "https://supreme.justia.com/cases/federal/us/404/71/", kind: "primary" },
+      ] },
+      { title: "Document 4", blocks: [
+        { p: "Ninth, for the Federal Government to plunge headlong financially into supporting child development would commit the vast moral authority of the National Government to the side of communal approaches to child rearing over against the family-centered approach. This President, this Government, is unwilling to take that step." },
+        { cite: "Richard Nixon, Veto of the Economic Opportunity Amendments of 1971 (a bill that included a national system of child care), December 9, 1971. The American Presidency Project.", url: "https://www.presidency.ucsb.edu/documents/veto-the-economic-opportunity-amendments-1971", kind: "primary" },
+      ] },
+      { title: "Document 5", blocks: [
+        { table: { head: ["Year (January)", "Women 16 and older in the labor force (percent)"], rows: [
+          ["1950", "33.4"], ["1955", "34.7"], ["1960", "37.0"], ["1965", "38.7"], ["1970", "43.3"], ["1975", "46.3"], ["1980", "51.6"],
+        ] } },
+        { cite: "U.S. Bureau of Labor Statistics, Labor Force Participation Rate, Women (series LNS11300002), January values, seasonally adjusted. Federal Reserve Bank of St. Louis, FRED.", url: "https://fred.stlouisfed.org/data/LNS11300002.txt", kind: "data" },
+      ] },
+      { title: "Document 6", blocks: [
+        { p: "No person in the United States shall, on the basis of sex, be excluded from participation in, be denied the benefits of, or be subjected to discrimination under any education program or activity receiving Federal financial assistance ..." },
+        { cite: "Education Amendments of 1972, Title IX, June 23, 1972, 20 U.S.C. section 1681(a). U.S. Department of Justice.", url: "https://www.justice.gov/crt/title-ix-education-amendments-1972", kind: "primary" },
+      ] },
+      { title: "Document 7", blocks: [
+        { p: "Section 1. Equality of rights under the law shall not be denied or abridged by the United States or by any State on account of sex." },
+        { p: "Section 2. The Congress shall have the power to enforce, by appropriate legislation, the provisions of this article." },
+        { p: "Section 3. This amendment shall take effect two years after the date of ratification." },
+        { cite: "Proposed Equal Rights Amendment to the Constitution, as sent by Congress to the states for ratification, March 1972. Wikisource.", url: "https://en.wikisource.org/wiki/Equal_Rights_Amendment", kind: "primary" },
+      ] },
+    ],
+  },
 };
 
 export default [
@@ -364,7 +403,7 @@ export default [
     ],
     answer: 0 },
   { id: "a8b-m009", skill: "u8", type: "mcq", set: "a8b-s03", topic: "8.9", difficulty: "difficult", reasoning: "Causation",
-    question: "A historian arguing that the War on Poverty was not the only cause of falling poverty would most likely point out that the chart shows",
+    question: "A historian arguing that the War on Poverty, declared in 1964, was not the only cause of falling poverty would most likely cite which evidence from the chart?",
     choices: [
       "a drop from 22.4 to 19.5 percent between 1959 and 1963",
       "older Americans gaining more than other Americans after 1966",
@@ -1519,5 +1558,53 @@ export default [
       "Poverty fell from 19.0 percent in 1964 to 11.1 percent in 1973, and poverty among the elderly fell sharply after Medicare.",
     ],
     model: "Thesis: The Great Society changed the role of the federal government to a large extent, because programs such as Medicare, Medicaid, and federal school aid made Washington lastingly responsible for health care and education, but its War on Poverty was cut short by the Vietnam War and a political backlash, so the change was deepest where programs served the middle class as well as the poor. Outline: (1) Context: the New Deal built a safety net in the 1930s, but by the early 1960s Michael Harrington and others showed that tens of millions remained poor amid postwar affluence, and the civil rights movement pressed for federal action. (2) Lasting change: Medicare and Medicaid (1965) and the ESEA (1965) created federal roles that grew under later presidents; poverty among the elderly fell from 28.5 percent in 1966 to 14.6 percent in 1974. (3) Continuity across parties: Nixon kept these programs, tied Social Security to inflation, and created the EPA, showing that a larger federal role was accepted by both parties. (4) Limits: the Office of Economic Opportunity's community action programs angered local officials and were closed in 1974, Vietnam drained money, and the stagflation and tax revolt of the 1970s set up Reagan's attack on big government. (5) Complexity: the Great Society changed the federal role most where its programs served broad, middle class constituencies, and least where they served only the poor."
+  },
+
+  // ---------- Document-based question ----------
+  { id: "a8b-dbq1", skill: "u8", type: "essay", kind: "dbq", set: "a8b-dbq", topic: "8.14", reasoning: "Continuity and change",
+    prompt: "Evaluate the extent to which the federal government advanced equality for women in the period from 1961 to 1980.",
+    rows: [
+      { name: "Thesis/Claim", max: 1, levels: [
+        "0 points: no claim, a claim that only restates the prompt or is too vague to take a position (for example, \"The government did many things for women\"), or a claim that is not historically defensible.",
+        "1 point: a historically defensible claim that evaluates how far the federal government advanced women's equality and sets out a line of reasoning, such as arguing that Congress, the president, and the courts opened workplaces and schools to women through law, but that Congress and the president stopped short of an equal rights amendment and of public child care.",
+      ] },
+      { name: "Contextualization", max: 1, levels: [
+        "0 points: no relevant broader context, or only a passing phrase.",
+        "1 point: describes a broader context relevant to the prompt, such as the postwar return of many women to the home after World War II, the growth of women's paid work in the 1950s and 1960s, the publication of Betty Friedan's The Feminine Mystique (1963), or the example of the civil rights movement.",
+      ] },
+      { name: "Evidence", max: 3, levels: [
+        "0 points: no accurate use of the documents, or only quotes without explanation.",
+        "1 point: accurately describes the content of at least three documents in a way that addresses the prompt.",
+        "2 points: supports an argument in response to the prompt using at least four documents.",
+        "3 points: earns the 2 points for document evidence and also uses at least one additional piece of specific outside evidence relevant to the argument, such as the Equal Pay Act of 1963, the founding of the National Organization for Women in 1966, or Phyllis Schlafly's STOP ERA campaign.",
+      ] },
+      { name: "Analysis and Reasoning", max: 2, levels: [
+        "0 points: no sourcing and no complex understanding.",
+        "1 point: for at least two documents, explains how or why the document's point of view, purpose, historical situation, or audience is relevant to the argument, for example explaining that Nixon vetoed child care to appeal to conservatives who held that government should not replace the family, or that Kennedy created the commission to study women's status rather than to pass a law.",
+        "2 points: earns the sourcing point and shows complex understanding, for example by explaining that change came from all three branches but at different speeds, by showing that the law's reach (Title VII, Title IX) depended on enforcement and on women's own pressure, or by explaining that the labor force data show a change that was already under way and that laws helped sustain it.",
+      ] },
+    ],
+    docs: [
+      "Document 1 (Executive Order 10980, 1961): Kennedy creates a commission to recommend ways to end sex discrimination in employment and to help women remain wives and mothers. Use it to show the federal government beginning to study women's status; sourcing: it only orders a study, and it pairs equality with women's family roles, which reflects the assumptions of 1961.",
+      "Document 2 (Title VII of the Civil Rights Act, 1964): forbids employers to discriminate because of sex as well as race. Use it as a law that opened jobs; sourcing: the word sex was added during the debate in the House, and the new Equal Employment Opportunity Commission at first enforced the sex provision weakly.",
+      "Document 3 (Reed v. Reed, 1971): the Supreme Court holds for the first time that a law favoring men over women violates the Equal Protection Clause. Use it for the courts as a branch advancing equality; sourcing: a unanimous opinion of the Court, a government body speaking in an official role, on a narrow Idaho law.",
+      "Document 4 (Nixon's veto, 1971): rejects national child care because it would favor communal child rearing over the family. Use it to show limits on the federal role; sourcing: a president explaining a veto to Congress and to conservative voters, defending a view of the family.",
+      "Document 5 (BLS labor force data, 1950 to 1980): women's participation rises from 33.4 percent to 51.6 percent. Use it to show change in women's work that laws followed and supported; sourcing: government statistics, which show a trend but not its causes, so they cannot by themselves show what the laws did.",
+      "Document 6 (Title IX, 1972): bars sex discrimination in education programs that receive federal money. Use it for a broad new federal protection; sourcing: a law passed by Congress, whose effect on schools and sports depended on later rules and enforcement.",
+      "Document 7 (the Equal Rights Amendment, 1972): Congress sends the states an amendment barring denial of rights on account of sex. Use it to show strong support in Congress and the limits of that support; sourcing: it is a proposal, and the states did not ratify it by the 1982 deadline.",
+    ],
+    evidence: [
+      "The Presidential Commission's report, American Women (1963), documented unequal pay and job barriers.",
+      "Equal Pay Act (1963): required equal pay for equal work regardless of sex.",
+      "Betty Friedan, The Feminine Mystique (1963), and the founding of the National Organization for Women (1966).",
+      "Executive Order 11375 (1967) added sex to the bases on which federal contractors may not discriminate.",
+      "Frontiero v. Richardson (1973) and later cases applied closer review to sex classifications in law.",
+      "Roe v. Wade (1973) recognized a constitutional right to privacy that included the abortion decision.",
+      "Phyllis Schlafly's STOP ERA campaign and the failure of the ERA to win ratification by three fourths of the states; Congress extended the deadline from 1979 to 1982 but no more states ratified.",
+      "Pregnancy Discrimination Act (1978) barred employers from treating pregnancy as grounds for unequal treatment.",
+      "Title IX led to a large rise in girls' and women's sports and in women's college enrollment in the following decades.",
+      "Congress passed the Comprehensive Child Development Act in 1971, and Nixon vetoed it.",
+    ],
+    model: "Thesis: The federal government advanced women's equality to a large extent between 1961 and 1980, because Congress, the Supreme Court, and the executive branch all ended major legal barriers in work and education, but the advance was limited where change would alter family roles or require a constitutional amendment, as the veto of child care and the failure of the Equal Rights Amendment show. Outline: (1) Context: after World War II many women left war jobs, yet by 1960 more women were working, and Betty Friedan and the civil rights movement gave women a language and a model for demanding equal treatment. (2) Early steps: Document 1 shows Kennedy creating a commission to study discrimination, and outside evidence, the Equal Pay Act of 1963, made unequal pay for the same work illegal. (3) Broad laws: Document 2 (Title VII, 1964) and Document 6 (Title IX, 1972) banned discrimination in jobs and in schools, and Document 3 shows the Court beginning to treat sex discrimination in law as a constitutional wrong in 1971. (4) Limits: Document 4 shows Nixon refusing public child care because he wanted to support the family-centered approach, and Document 7 shows that an equal rights amendment passed Congress in 1972 but, as outside evidence shows, stalled after Phyllis Schlafly and others organized against it. (5) Complexity: Document 5 shows women's labor force participation rising from 33.4 to 51.6 percent, so the laws followed and supported a change already under way; laws gave women legal tools, but enforcement and women's own organizing, such as NOW, determined how much changed."
   },
 ];

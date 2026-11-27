@@ -265,6 +265,8 @@ How a course grows after its first build: new units, topic quizzes, unit tests, 
 
 **Working with JD's copy.** JD edits and commits too (pictures, small fixes). Before any work, copy his repo from his computer into the session fresh and compare checksums; after the work, copy back only the files changed (never `firebase-config.js`), check `git status` on his computer, and commit as JD. A stale session copy is how a merge conflict happened on 11/7.
 
+**Course notes, AP U.S. History.** Built 11/23 to 11/28 with `../private/briefs/apush-*.md` (review writer, forms writer, picture scouts, rebalance) and per-part assignments from Albert's topic counts. Two things learned: run several browser-using agents only with each in its own tab (they share the desktop app's browser pane), and give the forms writers the key-length target (key longest 20 to 28 percent) up front, since a key that is never longest is as much a tell as one that always is.
+
 ## Keeping a course current
 
 When JD says "look at the upcoming quizzes for <course> and update the site," the routine is:

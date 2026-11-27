@@ -155,7 +155,7 @@ export const sets = {
   "a6b-s13": {
     id: "a6b-s13", name: "United States v. E. C. Knight Co., 1895", intro: "Use the excerpt below to answer the questions that follow.",
     sources: [{ title: "Source", blocks: [
-      { p: "Doubtless the power to control the manufacture of a given thing involves, in a certain sense, the control of its disposition, but this is a secondary, and not the primary, sense; and, although the exercise of that power may result in bringing the operation of commerce into play, it does not control it, and affects it only incidentally and indirectly. Commerce succeeds to manufacture, and is not a part of it. The power to regulate commerce is the power to prescribe the rule by which commerce shall be governed, and is a power independent of the power to suppress monopoly. But it may operate in repression of monopoly whenever that comes within the rules by which commerce is governed, or whenever the transaction is itself a monopoly of commerce." },
+      { p: "The argument is that the power to control the manufacture of refined sugar is a monopoly over a necessary of life, to the enjoyment of which by a large part of the population of the United States interstate commerce is indispensable, and that, therefore, the general government, in the exercise of the power to regulate commerce, may repress such monopoly directly, and set aside the instruments which have created it. But this argument cannot be confined to necessaries of life merely, and must include all articles of general consumption. ... The fact that an article is manufactured for export to another state does not of itself make it an article of interstate commerce, and the intent of the manufacturer does not determine the time when the article or product passes from the control of the state and belongs to commerce." },
       { cite: "Chief Justice Melville Fuller, majority opinion, United States v. E. C. Knight Co., 156 U.S. 1 (1895), a suit by the federal government under the Sherman Antitrust Act against the sugar refining trust. Legal Information Institute, Cornell Law School.", url: "https://www.law.cornell.edu/supremecourt/text/156/1", kind: "primary" },
     ] }],
   },
@@ -315,7 +315,7 @@ export default [
   { id: "a6b-m003", skill: "u6", type: "mcq", set: "a6b-s01", topic: "6.9", difficulty: "moderate", reasoning: "Continuity and Change",
     question: "The act was the first federal law to",
     choices: [
-      "bar laborers of one nationality from entering the country",
+      "bar laborers of one nationality from entering the United States",
       "set yearly quotas for each nation based on an old census",
       "require that adult immigrants pass a reading test to enter",
       "open a federal station on Ellis Island to inspect arrivals",
@@ -486,7 +486,7 @@ export default [
   { id: "a6b-m014", skill: "u6", type: "mcq", set: "a6b-s04", topic: "6.10", difficulty: "moderate",
     question: "Which development of the period most directly served the kind of household spending Veblen describes?",
     choices: [
-      "Department stores such as Macy's and Wanamaker's",
+      "Large department stores such as Macy's and Wanamaker's",
       "Settlement houses such as Hull House in Chicago",
       "The Grange's cooperative stores for rural members",
       "Company stores run by mine owners in coal towns",
@@ -533,7 +533,7 @@ export default [
   { id: "a6b-m017", skill: "u6", type: "mcq", set: "a6b-s05", topic: "6.11", difficulty: "easy",
     question: "Bellamy uses the image of the coach mainly to criticize",
     choices: [
-      "an economy in which the many toiled so the few could ride",
+      "an economy in which the many toiled so that the few could ride",
       "a government that taxed the rich to pay for aid to the poor",
       "railroads that charged farmers unfair rates to ship crops",
       "immigrants who took the places of workers born in America",

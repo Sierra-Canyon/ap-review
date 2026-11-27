@@ -1,0 +1,101 @@
+// AP U.S. History, Unit 7 topic quiz 7.12: World War II: Mobilization.
+const mcq = (id, set, difficulty, reasoning, question, choices, why) => ({ id, skill: "u7", type: "mcq", set, topic: "7.12", difficulty, ...(reasoning ? { reasoning } : {}), question, choices, why, answer: 0 });
+const PRACTICE = "Practice passage written for this review, summarizing an interpretation held by many historians.";
+
+export const sets = {
+  "t712-s1": {
+    id: "t712-s1", name: "A store in Oakland, California, March 1942", label: "Image", intro: "Use the image below to answer the questions that follow.",
+    sources: [{ title: "Image", blocks: [
+      { img: "images/apush/u7-i-am-an-american.jpg",
+        alt: "A black and white photograph of a closed corner grocery store. Large letters across the top of the building read Grocery, with Wanto at the right, and a smaller sign above reads White and Pollard. Painted window lettering advertises Fruits and Vegetables, and the windows carry the name Wanto Co. A long banner stretched across the front windows reads in big bold capitals I Am An American. A parked 1930s coupe sits at the curb in front of the empty store.",
+        caption: "A photograph by Dorothea Lange for the War Relocation Authority, March 1942. The owner, a Japanese American graduate of the University of California, put up the sign the day after Pearl Harbor; the store was closed when people of Japanese descent were ordered to leave the West Coast.",
+        credit: "Library of Congress, Prints and Photographs Division, LOT 1801, LC-USZ62-23602",
+        license: "public domain, Library of Congress (no known restrictions on publication)", url: "https://www.loc.gov/item/2004665381/" },
+      { cite: "Dorothea Lange, photograph of a closed grocery store with an \"I Am An American\" sign, Oakland, California, March 1942, for the War Relocation Authority. Library of Congress.", url: "https://www.loc.gov/item/2004665381/", kind: "primary" },
+    ] }],
+  },
+  "t712-s2": {
+    id: "t712-s2", name: "Hirabayashi v. United States, 1943", intro: "Use the excerpt below to answer the questions that follow.",
+    sources: [{ title: "Source", blocks: [
+      { p: "Distinctions between citizens solely because of their ancestry are by their very nature odious to a free people whose institutions are founded upon the doctrine of equality. For that reason, legislative classification or discrimination based on race alone has often been held to be a denial of equal protection. ... We may assume that these considerations would be controlling here were it not for the fact that the danger of espionage and sabotage, in time of war and of threatened invasion, calls upon the military authorities to scrutinize every relevant fact bearing on the loyalty of populations in the danger areas." },
+      { cite: "Chief Justice Harlan F. Stone, opinion of the Court, Hirabayashi v. United States, 320 U.S. 81 (1943). The Court upheld a curfew that applied to people of Japanese ancestry on the West Coast. Legal Information Institute, Cornell Law School.", url: "https://www.law.cornell.edu/supremecourt/text/320/81", kind: "primary" },
+    ] }],
+  },
+  "t712-s3": {
+    id: "t712-s3", name: "Why Japanese Americans were removed from the West Coast: two interpretations", intro: "Use the passages below to answer all parts of the question that follows.",
+    sources: [
+      { title: "Source 1", blocks: [
+        { p: "The removal of Japanese Americans in 1942 grew out of a long history of anti-Asian prejudice on the West Coast. Since the Chinese Exclusion Act of 1882, white Californians had pressed for laws against Asian immigrants. The Gentlemen's Agreement of 1907 and the Immigration Act of 1924 cut off Japanese immigration, and California's alien land laws kept Japanese immigrants from owning farmland. When war with Japan began, groups that had competed with Japanese American farmers and merchants joined the call for removal. Pearl Harbor did not create the prejudice; it gave it an opening that earlier laws had prepared." },
+        { cite: PRACTICE, kind: "practice" },
+      ] },
+      { title: "Source 2", blocks: [
+        { p: "The removal came as a result of wartime panic more than of old prejudice alone. After Pearl Harbor in December 1941, rumors of sabotage and of a Japanese landing on the coast spread through the West. General John DeWitt, who commanded the region, warned that the danger was great, and elected officials in California, Oregon, and Washington demanded action. Under this pressure, Franklin Roosevelt signed Executive Order 9066 in February 1942. No Japanese American was ever convicted of sabotage, and Italian and German noncitizens were not removed in comparable numbers. The decision shows how fear in a crisis can overwhelm the protection of rights." },
+        { cite: PRACTICE, kind: "practice" },
+      ] },
+    ],
+  },
+};
+
+export default {
+  forms: [
+    { id: "t712", name: "Topic 7.12 Quiz: World War II: Mobilization", group: "Unit 7: 1890 to 1945",
+      items: [
+        mcq("t712-m01", "t712-s1", "easy", "Causation",
+          "Which policy led to the closing of the store shown in the photograph?",
+          ["Executive Order 9066, which removed Japanese Americans from the coast", "The Immigration Act of 1924, which ended immigration from Japan", "A wartime rationing order that closed many small grocery stores", "A federal ban on stores run by foreign-born merchants and owners"],
+          ["Correct. After Executive Order 9066 (February 1942), people of Japanese descent, citizens and noncitizens, were ordered out of the coastal zone.", "The 1924 law limited new immigration and did not close stores that were already open.", "The wartime rationing system regulated sales and did not close stores on this basis.", "No federal law banned businesses owned by the foreign-born, and the owner was a citizen."]),
+        mcq("t712-m02", "t712-s1", "moderate", "Comparison",
+          "The owner most likely hung the \"I Am An American\" sign in order to",
+          ["declare his loyalty after the attack on Pearl Harbor", "advertise goods that were in short supply during the war", "support a campaign to sell war bonds to neighbors", "protest the peacetime draft that began in 1940"],
+          ["Correct. The sign was put up on December 8, 1941, the day after the attack, to claim his citizenship and loyalty.", "The sign says nothing about goods for sale.", "A war bond drive would use a different message and was not the aim of this banner.", "The banner affirms loyalty to the nation and does not protest national policy."]),
+        mcq("t712-m03", "t712-s1", "moderate", "Causation",
+          "Which factor most strongly contributed to the removal of Japanese Americans from the West Coast?",
+          ["Anti-Asian prejudice joined with fear after Pearl Harbor", "Proof of widespread sabotage by Japanese Americans", "A Supreme Court order issued before the attack on Pearl Harbor", "A request from Japan's government for its people to return"],
+          ["Correct. Decades of prejudice in the West combined with wartime panic and pressure from military and political leaders.", "No Japanese American was convicted of sabotage; a later federal commission found no military necessity.", "The Court's decisions on the policy came in 1943 and 1944, after the removal began.", "Most of those removed were American-born citizens, and no such request shaped the policy."]),
+        mcq("t712-m04", "t712-s1", "moderate", "Continuity and Change",
+          "Which was an immediate result of the removal for many Japanese American families?",
+          ["They lost homes, farms, and businesses sold quickly at a loss", "They received farmland in the interior to keep after the war", "They were paid the same wages as other war workers", "They were quickly granted full compensation for their losses"],
+          ["Correct. Families had days or weeks to settle their affairs, and much property was sold cheaply or lost.", "Families were sent to camps in remote areas but were not given land to keep.", "Most lived in camps and were paid very low wages for any work there.", "The government did not pay full compensation; a limited claims law came in 1948 and the larger payments came only in 1988."]),
+        mcq("t712-m05", "t712-s2", "easy", null,
+          "In the first sentence of the excerpt, the Court says that distinctions based on ancestry are",
+          ["by their nature odious to a free people", "required by the Fifth Amendment in time of war", "allowed whenever Congress passes a law", "unconstitutional in every circumstance"],
+          ["Correct. The Court calls them \"odious to a free people whose institutions are founded upon the doctrine of equality.\"", "The Fifth Amendment does not require such distinctions.", "The Court says discrimination based on race alone has often been held to deny equal protection, so Congress is not given free rein.", "The Court goes on to allow an exception in wartime, so it does not call them unconstitutional in every case."]),
+        mcq("t712-m06", "t712-s2", "moderate", "Causation",
+          "The Court upheld the curfew because it accepted that",
+          ["military leaders could weigh the danger of sabotage in wartime", "Hirabayashi had admitted that he spied for Japan", "Congress had declared martial law on the West Coast", "the Fourteenth Amendment did not protect those of Japanese descent"],
+          ["Correct. The Court deferred to military judgments about the danger to the coast in time of war.", "The case concerned a curfew violation by a citizen, and no spying charge was involved.", "Congress passed no such declaration, and the Court did not rest on martial law.", "The Fourteenth Amendment applies to citizens, and the Court did not say it did not apply."]),
+        mcq("t712-m07", "t712-s2", "difficult", "Comparison",
+          "The Court's willingness to accept limits on individual rights because of wartime danger is most similar to its reasoning in",
+          ["Schenck v. United States (1919)", "Plessy v. Ferguson (1896)", "Brown v. Board of Education (1954)", "Marbury v. Madison (1803)"],
+          ["Correct. In Schenck the Court allowed limits on speech during World War I because of the danger in wartime.", "Plessy upheld segregation in ordinary times and did not rest on wartime danger.", "Brown (1954) struck down school segregation and so went the opposite way.", "Marbury established judicial review and did not deal with wartime limits on rights."]),
+        mcq("t712-m08", "t712-s2", "moderate", "Continuity and Change",
+          "Which later action most directly reflected a change in the nation's view of the policy this decision upheld?",
+          ["The Civil Liberties Act of 1988, which apologized and paid survivors", "The Smith Act of 1940, which limited the rights of those who advocated revolution", "The Immigration Act of 1924, which set national origin quotas", "Executive Order 8802 of 1941, which banned discrimination in defense jobs"],
+          ["Correct. In 1988 Congress apologized to Japanese Americans and paid each surviving former prisoner $20,000.", "The Smith Act of 1940 restricted speech and went the opposite direction.", "The 1924 law came earlier and restricted immigration.", "Executive Order 8802 dealt with defense jobs in 1941 and came before the removal."]),
+        { id: "t712-q1a", skill: "u7", type: "fr", set: "t712-s3", part: "SAQ 1", sub: "a", topic: "7.12",
+          lead: "Use the passages below to answer all parts of the question that follows.",
+          prompt: "Describe ONE major difference between Source 1 and Source 2 in their explanations of why Japanese Americans were removed from the West Coast.",
+          earns: "Describes a difference: Source 1 stresses long-standing anti-Asian prejudice, while Source 2 stresses wartime panic and pressure after Pearl Harbor.",
+          yes: ["Source 1 says the removal grew from decades of anti-Asian prejudice, while Source 2 says it came from fear and pressure after Pearl Harbor.", "Source 1 stresses laws and economic competition before the war, while Source 2 stresses rumors and the demands of military and elected leaders in 1942."],
+          no: ["Both sources are about Japanese Americans (does not identify a difference).", "Source 1 says the removal was just and Source 2 says it was unjust (inaccurate; neither source defends it)."],
+          example: "Source 1 argues that the removal grew out of decades of prejudice against Asians on the West Coast. Source 2 argues that it came mainly from wartime panic and political pressure after Pearl Harbor.",
+          notExample: "The sources are about World War II." },
+        { id: "t712-q1b", skill: "u7", type: "fr", set: "t712-s3", part: "SAQ 1", sub: "b", topic: "7.12",
+          lead: "Use the passages below to answer all parts of the question that follows.",
+          prompt: "Explain ONE way that a development from 1882 to 1941 supports the interpretation in Source 1.",
+          earns: "Explains a development that shows earlier prejudice or legal discrimination against Asian immigrants, such as the Chinese Exclusion Act, the Gentlemen's Agreement, California's alien land laws, or the Immigration Act of 1924.",
+          yes: ["California's alien land laws, beginning in 1913, kept Japanese immigrants from owning farmland, which shows prejudice long before Pearl Harbor.", "The Immigration Act of 1924 ended Japanese immigration, which shows that anti-Asian feeling was strong in national law before the war."],
+          no: ["Japan attacked Pearl Harbor in 1941 (does not show earlier prejudice).", "Roosevelt signed Executive Order 9066 (in 1942, outside the years asked)."],
+          example: "California's alien land laws, which began in 1913, barred Japanese immigrants from owning farmland. This supports Source 1, because it shows anti-Asian prejudice in the law long before Pearl Harbor.",
+          notExample: "People did not like Japanese Americans." },
+        { id: "t712-q1c", skill: "u7", type: "fr", set: "t712-s3", part: "SAQ 1", sub: "c", topic: "7.12",
+          lead: "Use the passages below to answer all parts of the question that follows.",
+          prompt: "Explain ONE way that a development from 1941 to 1942 supports the interpretation in Source 2.",
+          earns: "Explains a development that shows wartime fear and pressure, such as the attack on Pearl Harbor, rumors of sabotage, General DeWitt's recommendation, or Executive Order 9066.",
+          yes: ["The attack on Pearl Harbor in December 1941 produced rumors of sabotage and invasion on the West Coast, which created pressure for removal.", "General John DeWitt's warnings and the demands of West Coast officials led Roosevelt to sign Executive Order 9066 in February 1942."],
+          no: ["The Chinese Exclusion Act was passed in 1882 (outside the years and supports Source 1).", "Many Japanese Americans were loyal (not a development that supports Source 2)."],
+          example: "After the attack on Pearl Harbor in December 1941, rumors of sabotage and a Japanese landing spread along the coast. Military and political leaders demanded action, and in February 1942 Roosevelt signed Executive Order 9066, which supports Source 2's claim of wartime panic.",
+          notExample: "There was a war." },
+      ] },
+  ],
+};

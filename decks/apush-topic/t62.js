@@ -1,0 +1,101 @@
+// AP U.S. History, Unit 6 topic quiz 6.2: Westward Expansion: Economic Development.
+const PRACTICE = { cite: "Practice passage written for this review, summarizing an interpretation held by many historians.", kind: "practice" };
+const mcq = (id, set, difficulty, reasoning, question, choices, why) => ({ id, skill: "u6", type: "mcq", set, topic: "6.2", difficulty, ...(reasoning ? { reasoning } : {}), question, choices, why, answer: 0 });
+
+export const sets = {
+  "t62-s1": {
+    id: "t62-s1", name: "\"Gift for the Grangers,\" 1873", label: "Image", intro: "Use the image below to answer the questions that follow.",
+    sources: [{ title: "Image", blocks: [
+      { img: "images/apush/u6-gift-for-the-grangers.jpg",
+        alt: "A tall color print. In the center stands a young farmer in a wide hat, white shirt, and high boots, resting his hands on a shovel handle; a ribbon at his feet reads \"I pay for all.\" Behind him stretch fields, orchards, a farmhouse, and grazing animals. Three female figures in robes float in a burst of light at the top under the title \"Gift for the Grangers.\" Small framed scenes around the edges show farm families at home, harvesting, feeding animals, and a lodge meeting. The words \"Faith, Hope, Charity, Fidelity\" are printed near the bottom.",
+        caption: "A print published in Cincinnati in 1873 for members of the Patrons of Husbandry, known as the Grange, a farmers' organization founded in 1867.",
+        credit: "Library of Congress, Prints and Photographs Division, LC-DIG-pga-04170",
+        license: "public domain, Library of Congress (no known restrictions on publication)", url: "https://www.loc.gov/item/96512563/" },
+      { cite: "J. Hale Powers & Co., publisher, and Strobridge & Co., lithographer, \"Gift for the Grangers,\" color lithograph, Cincinnati, 1873. Library of Congress.", url: "https://www.loc.gov/item/96512563/", kind: "primary" },
+    ] }],
+  },
+  "t62-s2": {
+    id: "t62-s2", name: "The cattle trade on the Plains", intro: "Use the passage below to answer the questions that follow.",
+    sources: [{ title: "Source", blocks: [
+      { p: "After the Civil War, cowboys drove herds of Texas longhorns hundreds of miles north to Kansas towns such as Abilene and Dodge City. There the cattle were loaded onto railroad cars and shipped to packing houses in Chicago, where they were slaughtered and sold as beef in Eastern cities. Cattle grazed on open range that no one owned, and ranchers made large profits at first. By the 1880s the system was changing. Farm families were taking up land along the rail lines, and ranchers began to fence their pastures. Overgrazing and the harsh winter of 1886 to 1887 killed huge numbers of cattle, and the long drives came to an end." },
+      PRACTICE,
+    ] }],
+  },
+  "t62-s3": {
+    id: "t62-s3", name: "Wheat farming on the Plains", intro: "Use the passage below to answer the questions that follow.",
+    sources: [{ title: "Source", blocks: [
+      { p: "In the 1870s and 1880s, farmers poured onto the Great Plains and planted wheat, corn, and other crops for sale. Steel plows broke the tough sod, and new reapers and threshers let one family farm far more land than before. Most farmers borrowed money to buy land and machinery, and they depended on railroads to carry their crops to market and on distant buyers to set the price. Farmers in other countries were also raising more grain, and the price of wheat fell through most of the period. Many Plains farmers found it hard to pay what they owed, and a dry year could cost them their land." },
+      PRACTICE,
+    ] }],
+  },
+  "t62-s4": {
+    id: "t62-s4", name: "Glidden's barbed wire patent, 1874", label: "Source", intro: "Use the excerpt below to answer all parts of the question that follows.",
+    sources: [{ title: "Source", blocks: [
+      { p: "This invention has relation to means for preventing cattle from breaking through wire-fences; and it consists in combining, with the twisted fence-wires, a short transverse wire, coiled or bent at its central portion about one of the wire strands of the twist, with its free ends projecting in opposite directions, the other wire strand serving to bind the spur-wire firmly to its place, and in position, with its spur ends perpendicular to the direction of the fence-wire, lateral movement, as well as vibration, being prevented." },
+      { cite: "Joseph F. Glidden, \"Improvement in Wire-Fences,\" U.S. Patent No. 157,124, application filed October 27, 1873, patent dated November 24, 1874. Google Patents.", url: "https://patents.google.com/patent/US157124A/en", kind: "primary" },
+    ] }],
+  },
+};
+
+export default {
+  forms: [
+    { id: "t62", name: "Topic 6.2 Quiz: Westward Expansion: Economic Development", group: "Unit 6: 1865 to 1898", items: [
+      mcq("t62-m01", "t62-s1", "easy", null,
+        "The ribbon reading \"I pay for all\" most directly expresses which view?",
+        ["Farmers produce the food that supports everyone else.", "Farmers should pay no taxes to the government.", "Farmers wish to buy goods from merchants at fair prices.", "Farmers want the railroads to run on their farmland."],
+        ["Correct. The print honors the farmer as the honest producer on whose labor the whole nation depends.", "The print does not ask for tax relief, and \"pay for all\" is about the farmer's role as a producer.", "The print shows farmers as sellers of food, and it makes no point about merchants' prices.", "Nothing in the print mentions railroads."]),
+      mcq("t62-m02", "t62-s1", "moderate", "Causation",
+        "Which problem most directly led farmers to join the Grange in the 1870s?",
+        ["High freight rates and the fees of middlemen", "A shortage of free land for new settlers on the Plains", "Competition from Chinese farmers in California", "New federal taxes on the sale of farm land to settlers"],
+        ["Correct. Many farmers had only one railroad to carry their crops, and they blamed high rates and the costs of storage and sale for their poor earnings.", "The Homestead Act still offered free land, so a land shortage was not the main complaint.", "Chinese workers were an issue for Western wage earners, not a cause of the Grange.", "There was no federal tax on the sale of farmland in the 1870s."]),
+      mcq("t62-m03", "t62-s1", "moderate", null,
+        "Which was the greatest political success of the Grange in the 1870s?",
+        ["State laws that set railroad and grain elevator rates", "A federal law that broke up the largest railroads", "The Interstate Commerce Act of 1887", "A constitutional amendment for the direct election of senators"],
+        ["Correct. Granger legislatures in states such as Illinois passed rate laws, and the Supreme Court upheld them in Munn v. Illinois (1877).", "Congress did not break up the railroads in the 1870s.", "The Interstate Commerce Act came in 1887, after the Granger movement had faded.", "Direct election of senators came with the Seventeenth Amendment in 1913."]),
+      mcq("t62-m04", "t62-s1", "difficult", "Continuity and Change",
+        "Which statement best compares the Grange of the 1870s with the Populists of the 1890s?",
+        ["The Grange won state laws, while the Populists sought national changes in money and railroads.", "The Grange wanted public ownership of all industry, while the Populists accepted private ownership of railroads.", "The Grange ran candidates for president, while the Populists stayed out of elections.", "The Grange drew most of its members from cities, while the Populists were mostly farmers."],
+        ["Correct. Granger laws were mostly state rate laws, while the Omaha Platform of 1892 called for a national currency and federal control of railroads.", "The Grange did not seek public ownership of all industry, and the Populists asked for government ownership of railroads.", "The Populists ran James Weaver for president in 1892, and the Grange stayed out of party politics.", "Both groups drew members mainly from farm families."]),
+      mcq("t62-m05", "t62-s2", "easy", null,
+        "Which development most directly made it possible to sell Texas cattle in Eastern cities?",
+        ["Railroads that linked Kansas towns to Chicago packing houses", "Steamboats that carried the herds up the Mississippi River", "Canals that ran from Texas to the Great Lakes", "Telegraph lines that set the price of cattle in Texas"],
+        ["Correct. Cattle were shipped by rail from Abilene and Dodge City to Chicago, where they were slaughtered and sold as beef.", "Herds were driven overland to railheads, not carried up the Mississippi.", "There were no canals between Texas and the Great Lakes.", "The telegraph carried prices, but it did not move the cattle to market."]),
+      mcq("t62-m06", "t62-s2", "easy", null,
+        "Which development most directly ended the long cattle drives?",
+        ["The settlement of farmers and the fencing of the open range", "A decline in the demand for beef in Eastern cities", "A federal law that banned grazing on public land", "The movement of Texas ranchers to the Pacific Coast"],
+        ["Correct. Farm families took up land near the rail lines and ranchers fenced pastures with barbed wire, which closed the open range.", "Demand for beef kept growing in the 1880s as cities grew.", "Congress did not ban grazing on public land in this period.", "Ranchers moved north to the northern Plains, not to the Pacific Coast."]),
+      mcq("t62-m07", "t62-s3", "moderate", "Causation",
+        "Which statement best explains why many Plains farmers fell into debt?",
+        ["They borrowed to buy land and machinery while crop prices were falling.", "They lost their land to railroads when the Homestead Act ended.", "They were forced to sell their wheat to the government at fixed prices.", "They paid high taxes to support the Union army."],
+        ["Correct. Falling grain prices left farmers with less money to repay loans for land, plows, and reapers.", "The Homestead Act did not end in this period, and railroads did not seize homesteads.", "The government did not set a price for wheat in the 1800s.", "The Union army had been demobilized, and the debts in the passage came from private loans."]),
+      mcq("t62-m08", "t62-s3", "difficult", null,
+        "Which factor best explains why falling prices hurt farmers in debt more than other groups?",
+        ["Their loans had to be repaid in dollars that bought more as prices fell.", "Their crops sold only in foreign markets that banned American grain.", "Their labor was paid in the same dollars as workers in cities.", "Their loans carried interest rates set by the federal government."],
+        ["Correct. When prices fell, each dollar a farmer owed was worth more crops, so debts became harder to pay. This idea underlay the Populist demand for more money in circulation.", "Foreign markets bought large amounts of American wheat, and the passage says prices fell because other countries raised more grain.", "The passage describes family farms, and families do not receive wages from their own labor.", "Interest rates on farm loans were set by banks and lenders, not by the federal government."]),
+      { id: "t62-q1a", skill: "u6", type: "fr", set: "t62-s4", part: "SAQ 1", sub: "a", topic: "6.2",
+        lead: "Use the excerpt below to answer all parts of the question that follows.",
+        prompt: "Describe ONE purpose of the invention described in the excerpt.",
+        earns: "Describes the purpose: to keep cattle from breaking through a fence, so that land could be enclosed and animals controlled.",
+        yes: ["The wire was meant to keep cattle from pushing through fences.", "The spurs on the wire were meant to make a fence strong enough to enclose land on open ground."],
+        no: ["It was a kind of railroad (not in the excerpt).", "It was invented in 1874 (a date, not a purpose)."],
+        example: "The purpose of Glidden's invention was to keep cattle from breaking through a fence. The sharp spurs on the twisted wire made a fence that was cheap to build and hard for animals to push over.",
+        notExample: "It was a tool for planting wheat." },
+      { id: "t62-q1b", skill: "u6", type: "fr", set: "t62-s4", part: "SAQ 1", sub: "b", topic: "6.2",
+        lead: "Use the excerpt below to answer all parts of the question that follows.",
+        prompt: "Explain ONE way that barbed wire, or a development like it that is not mentioned in the excerpt, changed the economy of the Great Plains from 1865 to 1898.",
+        earns: "Explains a specific change, such as ending the open range, helping farmers protect crops, or leading to conflict between ranchers and farmers, and ties it to the economy of the Plains.",
+        yes: ["Barbed wire let farmers fence their crops away from roaming cattle, which helped them settle land that had been open range.", "Barbed wire let ranchers enclose their own pastures, which ended the open range and the long cattle drives.", "Cheap fencing led to fence-cutting wars between ranchers and farmers, as in Texas in the early 1880s."],
+        no: ["Barbed wire is sharp (describes the wire, not a change).", "Settlers moved west (no link to fencing)."],
+        example: "Barbed wire let ranchers and farmers fence large areas of treeless Plains cheaply. This helped end the open range and the long cattle drives, because cattle could be kept in fenced pastures and farmers could protect their crops.",
+        notExample: "Barbed wire was patented in Illinois." },
+      { id: "t62-q1c", skill: "u6", type: "fr", set: "t62-s4", part: "SAQ 1", sub: "c", topic: "6.2",
+        lead: "Use the excerpt below to answer all parts of the question that follows.",
+        prompt: "Explain ONE effect of the settlement of the West from 1865 to 1898, not mentioned in the excerpt, on Native Americans.",
+        earns: "Names a specific effect on Native Americans and explains how the settlement of the West caused it.",
+        yes: ["The railroads and the hunters they brought nearly wiped out the buffalo by the 1880s, which destroyed the economy of the Plains nations.", "As settlers filled the Plains, the government moved tribes onto reservations, and many tribes lost land.", "Gold seekers and settlers entered the Black Hills in the 1870s, which led to war with the Sioux and the loss of that land."],
+        no: ["Native Americans lived in the West (not an effect).", "Some settlers farmed wheat (not about Native Americans)."],
+        example: "As railroads crossed the Plains, hunters killed buffalo by the millions for hides. By the 1880s the herds were nearly gone, which destroyed the way of life of the Plains nations and forced many onto reservations.",
+        notExample: "Native Americans fought in the Civil War." },
+    ] },
+  ],
+};

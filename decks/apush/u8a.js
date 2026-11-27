@@ -56,8 +56,8 @@ export const sets = {
         { cite: "Harry S. Truman, Veto of the Internal Security Bill, September 22, 1950. The American Presidency Project.", url: "https://www.presidency.ucsb.edu/documents/veto-the-internal-security-bill", kind: "primary" },
       ] },
       { title: "Source 2", blocks: [
-        { p: "The exercise of these rights should not cost one single American citizen his reputation or his right to a livelihood nor should he be in danger of losing his reputation or livelihood merely because he happens to know someone who holds unpopular beliefs. Who of us does not? Otherwise none of us could call our souls our own. Otherwise thought control would have set in." },
-        { cite: "Senator Margaret Chase Smith (Republican, Maine), \"Declaration of Conscience,\" speech in the U.S. Senate, June 1, 1950. U.S. Senate Historical Office.", url: "https://www.senate.gov/artandhistory/history/resources/pdf/SmithDeclaration.pdf", kind: "primary" },
+        { p: "The exercise of these rights should not cost one single American citizen his reputation or his right to a livelihood nor should he be in danger of losing his reputation or livelihood merely because he happens to know someone who holds unpopular beliefs. Who of us doesn't? Otherwise none of us could call our souls our own. Otherwise thought control would have set in." },
+        { cite: "Senator Margaret Chase Smith (Republican, Maine), \"Declaration of Conscience,\" speech in the U.S. Senate, June 1, 1950. Text as published by the Declaration Project and in Gifts of Speech (University of Massachusetts Amherst Libraries).", url: "https://declarationproject.org/?p=2181", kind: "primary" },
       ] },
     ],
   },

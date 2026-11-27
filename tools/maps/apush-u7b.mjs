@@ -4,16 +4,16 @@
 const aggression = {
   id: "u7b-aggression",
   caption: "Acts of aggression by Japan, Italy, and Germany, 1931 to 1939, with the year of each",
-  alt: "Map of Europe, Africa, and Asia with seven labeled points. In Asia: Mukden, Manchuria, 1931, and Beijing, China, 1937 (Japan). In Africa: Addis Ababa, Ethiopia, 1935 (Italy). In Europe: the Rhineland at Cologne, 1936; Vienna, Austria, 1938; Prague, 1939; and Warsaw, Poland, 1939 (Germany).",
+  alt: "Map of Europe, Africa, and Asia with seven labeled points. In Asia: Mukden, Manchuria, 1931, and the Beijing area, China, 1937 (Japan). In Africa: Addis Ababa, Ethiopia, 1935 to 1936 (Italy). In Europe: the Rhineland at Cologne, 1936; Vienna, Austria, 1938; Bohemia and Moravia (Prague), 1939; and Warsaw, Poland, 1939 (Germany).",
   bbox: [-14, 2, 128, 58], width: 720, height: 420,
   places: [
     { name: "Rhineland 1936", at: [6.96, 50.94], label: [-7, 18] },
     { name: "Vienna 1938", at: [16.37, 48.21], label: "below" },
-    { name: "Prague 1939", at: [14.42, 50.08], label: "above" },
+    { name: "Bohemia and Moravia 1939", at: [14.42, 50.08], label: [0, -34] },
     { name: "Warsaw 1939", at: [21.01, 52.23], label: "right" },
-    { name: "Addis Ababa 1935", at: [38.75, 9.03], label: "right" },
+    { name: "Ethiopia 1935 to 1936", at: [38.75, 9.03], label: "right" },
     { name: "Mukden 1931", at: [123.43, 41.8], label: "left" },
-    { name: "Beijing 1937", at: [116.4, 39.9], label: "left" },
+    { name: "Beijing area 1937", at: [116.4, 39.9], label: "left" },
   ],
   regions: [
     { name: "ITALY", at: [13.5, 41.5], size: 9 },
@@ -23,20 +23,16 @@ const aggression = {
     { name: "JAPAN", at: [127.5, 35], size: 10 },
     { name: "SOVIET UNION", at: [62, 54], size: 12 },
   ],
-  checked: ["United States Holocaust Memorial Museum, Holocaust Encyclopedia, \"World War II: Key Dates,\" \"German Foreign Policy, 1933 to 1945,\" and \"German Prewar Expansion\"", "Office of the Historian, U.S. Department of State, Milestones: \"The Mukden Incident of 1931 and the Stimson Doctrine,\" \"Japan, China, the United States and the Road to Pearl Harbor, 1937 to 1941,\" \"The Neutrality Acts, 1930s,\" and the country guide for Ethiopia"],
+  checked: ["United States Holocaust Memorial Museum, Holocaust Encyclopedia, \"World War II: Key Dates\" and \"German Prewar Expansion\"","Encyclopaedia Britannica, \"Anschluss\" and \"Invasion of Poland (1939)\"","Office of the Historian, U.S. Department of State, Milestones: \"The Mukden Incident of 1931 and the Stimson Doctrine,\" \"Japan, China, the United States and the Road to Pearl Harbor, 1937 to 1941,\" and \"The Neutrality Acts, 1930s,\" and the country guide for Ethiopia"],
 };
 
 const camps = {
   id: "u7b-camps",
   caption: "The ten War Relocation Authority camps for Japanese Americans, 1942 to 1946 (present-day state lines shown)",
-  alt: "Map of the western and central United States with present-day state lines. Ten dots mark the War Relocation Authority camps: Tule Lake and Manzanar in California; Minidoka in Idaho; Heart Mountain in Wyoming; Topaz in Utah; Poston and Gila River in Arizona; Granada, also called Amache, in Colorado; and Rohwer and Jerome in Arkansas. Larger dots mark Seattle, Portland, San Francisco, and Los Angeles on the West Coast.",
+  alt: "Map of the western and central United States with present-day state lines. Ten dots mark the War Relocation Authority camps: Tule Lake and Manzanar in California; Minidoka in Idaho; Heart Mountain in Wyoming; Topaz in Utah; Poston and Gila River in Arizona; Granada, also called Amache, in Colorado; and Rohwer and Jerome in Arkansas.",
   bbox: [-125, 30.5, -89, 49.5], width: 660, height: 420,
   states: true,
   places: [
-    { name: "Seattle", at: [-122.33, 47.61], kind: "major", label: "right" },
-    { name: "Portland", at: [-122.68, 45.52], kind: "major", label: "right" },
-    { name: "San Francisco", at: [-122.42, 37.77], kind: "major", label: "right" },
-    { name: "Los Angeles", at: [-118.24, 34.05], kind: "major", label: "left" },
     { name: "Tule Lake", at: [-121.37, 41.89], label: "right" },
     { name: "Manzanar", at: [-118.15, 36.73], label: "right" },
     { name: "Minidoka", at: [-114.24, 42.68], label: "right" },
@@ -50,10 +46,9 @@ const camps = {
   ],
   legend: [
     { kind: "city", text: "War Relocation Authority camp" },
-    { kind: "major", text: "West Coast city" },
   ],
   legendAt: "bottom-left", legendWidth: 230,
-  checked: ["National Park Service, \"War Relocation Centers\"", "National Park Service, Confinement and Ethnicity: An Overview of World War II Japanese American Relocation Sites, chapter 1"],
+  checked: ["National Park Service, Manzanar National Historic Site, \"War Relocation Centers\" brochure","National Archives, \"Japanese Relocation During World War II\" (teaching with documents)"],
 };
 
 const pacific = {
@@ -84,7 +79,7 @@ const pacific = {
     { kind: "major", text: "Atomic bombing" },
   ],
   legendAt: "bottom-right", legendWidth: 170,
-  checked: ["National Park Service, Pearl Harbor National Memorial, \"Pacific Battles\"", "Naval History and Heritage Command, \"Pacific Air Attacks and Land Campaigns,\" and PBS American Experience, \"The War in the Pacific, 1944 to 1945\""],
+  checked: ["National Park Service, Pearl Harbor National Memorial, \"Pacific Battles\"","Encyclopaedia Britannica, \"Pearl Harbor attack,\" \"Battle of Midway,\" \"Battle of Guadalcanal,\" \"Tarawa,\" \"Battle of Saipan,\" \"Battle of Leyte Gulf,\" \"Battle of Okinawa,\" and \"Atomic bombings of Hiroshima and Nagasaki\"","Naval History and Heritage Command, \"Battle for Iwo Jima: February-March 1945\""],
 };
 
 const elections = {
@@ -102,7 +97,7 @@ const elections = {
     { kind: "c", text: "Hoover (Republican), 59 electoral votes" },
   ],
   legendAt: "bottom-left", legendWidth: 270,
-  checked: ["The American Presidency Project, election results for 1928 and 1932", "National Archives, Electoral College results for 1928 and 1932"],
+  checked: ["The American Presidency Project, election results for 1928 and 1932","National Archives, Electoral College results for 1928 and 1932"],
 };
 
 export const maps = [aggression, camps, pacific, elections];

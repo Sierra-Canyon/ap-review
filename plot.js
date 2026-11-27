@@ -90,8 +90,11 @@ ${out.join("\n").replace(/url\(#g-arrow\)/g, `url(#${id}a)`)}
 export function bars(o) {
   // One series: { labels, values }. Several (grouped bars, with a legend): { labels, series: [{ name, values }, ...] } (up to 3).
   const series = o.series || [{ name: "", values: o.values }];
-  const leg = series.length > 1 ? 22 : 0;
-  const width = o.width || 520, height = (o.height || 300) + leg, L = 48, R = 12, T = 26 + leg, B = 34;
+  const width0 = o.width || 520;
+  // The legend sits in one row, or one name per row when a name would not fit its share of the row.
+  const stack = series.length > 1 && series.some((s) => String(s.name).length * 6.6 + 24 > (width0 - 60) / series.length);
+  const leg = series.length > 1 ? (stack ? 18 * series.length + 4 : 22) : 0;
+  const width = width0, height = (o.height || 300) + leg, L = 48, R = 12, T = 26 + leg, B = 34;
   const [y0, y1] = o.y, step = o.step || 1, n = o.labels.length, k = series.length;
   const sy = (v) => height - B - ((v - y0) / (y1 - y0)) * (height - T - B);
   const bw = (width - L - R) / n;
@@ -115,8 +118,8 @@ export function bars(o) {
   });
   out.push(`<line class="g-axis" x1="${L}" y1="${p(sy(Math.max(y0, Math.min(0, y1))))}" x2="${width - R}" y2="${p(sy(Math.max(y0, Math.min(0, y1))))}"/>`);
   if (leg) series.forEach((s, j) => {
-    const x = L + j * ((width - L - R) / k);
-    out.push(`<rect class="g-bar g-s${j}" x="${p(x)}" y="6" width="14" height="12"/><text class="g-tick" x="${p(x + 20)}" y="16">${escx(s.name)}</text>`);
+    const x = stack ? L : L + j * ((width - L - R) / k), y = stack ? 6 + 18 * j : 6;
+    out.push(`<rect class="g-bar g-s${j}" x="${p(x)}" y="${y}" width="14" height="12"/><text class="g-tick" x="${p(x + 20)}" y="${y + 10}">${escx(s.name)}</text>`);
   });
   if (o.yname) out.push(`<text class="g-name" x="${L - 40}" y="${T - 10}">${escx(o.yname)}</text>`);
   if (o.xname) out.push(`<text class="g-name" x="${width - R}" y="${height - 4}" text-anchor="end">${escx(o.xname)}</text>`);

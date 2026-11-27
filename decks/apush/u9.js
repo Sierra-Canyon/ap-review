@@ -294,7 +294,7 @@ export default [
   { id: "a9-m001", skill: "u9", type: "mcq", set: "a9-s01", topic: "9.1", difficulty: "easy", reasoning: "Causation",
     question: "Carter's speech was given during a period marked by",
     choices: [
-      "inflation, gasoline shortages, and slow growth",
+      "inflation, gasoline shortages, and slow economic growth",
       "postwar prosperity and the rapid spread of suburbs",
       "mass unemployment after a stock market crash",
       "a wave of campus protests over the draft in Vietnam",
@@ -309,7 +309,7 @@ export default [
   { id: "a9-m002", skill: "u9", type: "mcq", set: "a9-s01", topic: "9.1", difficulty: "moderate", reasoning: "Causation",
     question: "The public mood Carter describes most directly contributed to which development in the following year?",
     choices: [
-      "Ronald Reagan's victory in the 1980 election",
+      "Ronald Reagan's victory over Carter in the 1980 election",
       "Carter's easy reelection on a plan to save energy",
       "A broad revival of support for Great Society programs",
       "The ratification of the Equal Rights Amendment",
@@ -339,7 +339,7 @@ export default [
   { id: "a9-m004", skill: "u9", type: "mcq", set: "a9-s02", topic: "9.1", difficulty: "easy", reasoning: "Continuity and Change",
     question: "Clinton's statement that \"The era of big Government is over\" most directly reflects",
     choices: [
-      "the spread of conservative ideas about government",
+      "the spread of conservative ideas about the role of government",
       "the success of the Great Society in ending poverty",
       "a Democratic return to the liberalism of the New Deal",
       "public demand for wartime controls over the economy",
@@ -414,7 +414,7 @@ export default [
   { id: "a9-m009", skill: "u9", type: "mcq", set: "a9-s04", topic: "9.1", difficulty: "easy",
     question: "The passage's main argument is that the period after 1980",
     choices: [
-      "was shaped by economic and social change as much as by politics",
+      "was shaped by economic and social change as much as by electoral politics",
       "was defined almost entirely by the triumph of conservative politics",
       "saw liberal ideas regain control of both major political parties",
       "was a time of falling immigration and growing national unity",
@@ -476,7 +476,7 @@ export default [
   { id: "a9-m013", skill: "u9", type: "mcq", set: "a9-s05", topic: "9.2", difficulty: "difficult",
     question: "Reagan's statement that he was \"only reducing the rate of increase\" in taxing and spending was most likely meant to",
     choices: [
-      "calm fears of deep cuts to existing federal programs",
+      "calm fears of deep cuts to existing federal social programs",
       "promise that tax rates would rise to pay for defense",
       "signal his support for expanding Great Society programs",
       "explain why he would raise the federal minimum wage",
@@ -506,7 +506,7 @@ export default [
   { id: "a9-m015", skill: "u9", type: "mcq", set: "a9-s06", topic: "9.2", difficulty: "moderate", reasoning: "Causation",
     question: "Which of the following was a long-term effect of Reagan's response to the strike?",
     choices: [
-      "Private employers more often replaced strikers.",
+      "Private employers more often hired replacements for strikers.",
       "Union membership rose sharply in private industry.",
       "Congress gave federal employees the right to strike.",
       "The National Labor Relations Board was abolished.",
@@ -641,7 +641,7 @@ export default [
   { id: "a9-m024", skill: "u9", type: "mcq", set: "a9-s09", topic: "9.2", difficulty: "easy",
     question: "The law described in the excerpt best reflects which broader trend of the 1990s?",
     choices: [
-      "Both parties adopting conservative welfare ideas",
+      "Both parties adopting conservative ideas about welfare reform",
       "A return to the federal job programs of the New Deal",
       "Rising support for a guaranteed national income",
       "Growing federal control over state budgets",
@@ -671,7 +671,7 @@ export default [
   { id: "a9-m026", skill: "u9", type: "mcq", set: "a9-s10", topic: "9.2", difficulty: "easy",
     question: "Which of the following best states the passage's main argument?",
     choices: [
-      "The conservative victory of 1980 grew from years of grassroots organizing.",
+      "The conservative victory of 1980 grew from many years of grassroots organizing.",
       "Reagan's personal popularity alone explains the conservative victory of 1980.",
       "Conservatives in 1980 agreed on a single plan to replace liberal programs.",
       "The New Right drew its main strength from the cities of the Northeast.",
@@ -732,7 +732,7 @@ export default [
   { id: "a9-m030", skill: "u9", type: "mcq", set: "a9-s11", topic: "9.3", difficulty: "moderate", reasoning: "Causation",
     question: "Which of Gorbachev's policies most directly contributed to the situation the cartoon shows?",
     choices: [
-      "Glasnost and perestroika, which loosened central control",
+      "Glasnost and perestroika, which loosened central control over society",
       "The invasion of Afghanistan to defend a communist ally",
       "The building of the Berlin Wall to stop emigration",
       "The Brezhnev Doctrine of crushing reform in Eastern Europe",
@@ -777,7 +777,7 @@ export default [
   { id: "a9-m033", skill: "u9", type: "mcq", set: "a9-s12", topic: "9.3", difficulty: "moderate", reasoning: "Causation",
     question: "Which development most directly made the treaty possible?",
     choices: [
-      "Gorbachev's rise to power and his reforms",
+      "Gorbachev's rise to power in 1985 and his reforms",
       "The Soviet invasion of Afghanistan in 1979",
       "The American withdrawal from Vietnam in 1973",
       "The SALT I agreement of Nixon and Brezhnev",
@@ -959,7 +959,7 @@ export default [
   { id: "a9-m045", skill: "u9", type: "mcq", set: "a9-s16", topic: "9.4", difficulty: "moderate", reasoning: "Causation",
     question: "The \"revolution\" Clinton mentions was driven most directly by",
     choices: [
-      "the spread of personal computers and the internet",
+      "the rapid spread of personal computers and the internet",
       "the growth of radio networks in the 1920s and 1930s",
       "the interstate highway system begun in 1956",
       "the space race that followed Sputnik in 1957",
@@ -989,7 +989,7 @@ export default [
   { id: "a9-m047", skill: "u9", type: "mcq", set: "a9-s17", topic: "9.4", difficulty: "easy",
     question: "According to Bush, one cause of the crisis was",
     choices: [
-      "lending to borrowers who could not repay",
+      "easy lending to borrowers who could not repay",
       "high interest rates that made credit scarce",
       "a sudden end to foreign investment",
       "falling demand for homes in the early 2000s",
@@ -1126,7 +1126,7 @@ export default [
   { id: "a9-m056", skill: "u9", type: "mcq", set: "a9-s20", topic: "9.5", difficulty: "easy",
     question: "The structure in the photograph was built mainly to",
     choices: [
-      "reduce unauthorized crossings from Mexico",
+      "reduce unauthorized crossings from Mexico into the United States",
       "mark a new boundary set by a treaty in 2006",
       "keep farm workers from leaving the fields",
       "protect crops from floods on the Rio Grande",
@@ -1156,7 +1156,7 @@ export default [
   { id: "a9-m058", skill: "u9", type: "mcq", set: "a9-s21", topic: "9.5", difficulty: "easy",
     question: "Which conclusion does the map most directly support?",
     choices: [
-      "Political power was moving to the South and West.",
+      "Political power was shifting toward the South and West.",
       "Most new immigrants were settling in the Northeast.",
       "The total number of House seats grew after 2010.",
       "Most states of the Great Plains lost House seats.",

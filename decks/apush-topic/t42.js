@@ -1,0 +1,97 @@
+// AP U.S. History, Unit 4 topic quiz 4.2: The Rise of Political Parties and the Era of Jefferson.
+const mcq = (id, set, difficulty, reasoning, question, choices, why) => ({ id, skill: "u4", type: "mcq", set, topic: "4.2", difficulty, ...(reasoning ? { reasoning } : {}), question, choices, why, answer: 0 });
+
+export const sets = {
+  "t42-s1": {
+    id: "t42-s1", name: "Jefferson's second inaugural, 1805", intro: "Use the excerpt below to answer the questions that follow.",
+    sources: [{ title: "Source", blocks: [
+      { p: "The suppression of unnecessary offices, of useless establishments and expenses, enabled us to discontinue our internal taxes. These covering our land with officers, and opening our doors to their intrusions, had already begun that process of domiciliary vexation which, once entered, is scarcely to be restrained from reaching successively every article of produce and property. ... These contributions enable us to support the current expenses of the government, to fulfil contracts with foreign nations, to extinguish the native right of soil within our limits, to extend those limits, and to apply such a surplus to our public debts, as places at a short day their final redemption ..." },
+      { cite: "Thomas Jefferson, Second Inaugural Address, March 4, 1805. The Avalon Project, Yale Law School.", url: "https://avalon.law.yale.edu/19th_century/jefinau2.asp", kind: "primary" },
+    ] }],
+  },
+  "t42-s2": {
+    id: "t42-s2", name: "The Louisiana Purchase Treaty, 1803", intro: "Use the excerpt below to answer the questions that follow.",
+    sources: [{ title: "Source", blocks: [
+      { p: "The inhabitants of the ceded territory shall be incorporated in the Union of the United States and admitted as soon as possible according to the principles of the federal Constitution to the enjoyment of all these rights, advantages and immunities of citizens of the United States, and in the mean time they shall be maintained and protected in the free enjoyment of their liberty, property and the Religion which they profess." },
+      { cite: "Treaty between the United States of America and the French Republic (Louisiana Purchase Treaty), Article III, April 30, 1803. The Avalon Project, Yale Law School.", url: "https://avalon.law.yale.edu/19th_century/louis1.asp", kind: "primary" },
+    ] }],
+  },
+  "t42-s3": {
+    id: "t42-s3", name: "The Embargo Act, 1807", intro: "Use the excerpt below to answer the questions that follow.",
+    sources: [{ title: "Source", blocks: [
+      { p: "Be it enacted by the Senate and House of Representatives of the United States of America in Congress assembled, That an embargo be, and hereby is laid on all ships and vessels in the ports and places within the limits or jurisdiction of the United States, cleared or not cleared, bound to any foreign port or place; and that no clearance be furnished to any ship or vessel bound to such foreign port or place, except vessels under the immediate direction of the President of the United States: and that the President be authorized to give such instructions to the officers of the revenue, and of the navy and revenue cutters of the United States, as shall appear best adapted for carrying the same into full effect ..." },
+      { cite: "An Act laying an Embargo on all ships and vessels in the ports and harbors of the United States, December 22, 1807, United States Statutes at Large, vol. 2, 10th Congress, 1st session, chap. 5. Wikisource.", url: "https://en.wikisource.org/wiki/United_States_Statutes_at_Large/Volume_2/10th_Congress/1st_Session/Chapter_5", kind: "primary" },
+    ] }],
+  },
+  "t42-s4": {
+    id: "t42-s4", name: "Jefferson to the Danbury Baptists, 1802", intro: "Use the excerpt below to answer all parts of the question that follows.",
+    sources: [{ title: "Source", blocks: [
+      { p: "Believing with you that religion is a matter which lies solely between Man & his God, that he owes account to none other for his faith or his worship, that the legitimate powers of government reach actions only, & not opinions, I contemplate with sovereign reverence that act of the whole American people which declared that their legislature should \"make no law respecting an establishment of religion, or prohibiting the free exercise thereof,\" thus building a wall of separation between Church & State." },
+      { cite: "Thomas Jefferson, letter to a committee of the Danbury Baptist Association, Connecticut, January 1, 1802. Wikisource, from the Library of Congress copy.", url: "https://en.wikisource.org/wiki/Letter_to_the_Danbury_Baptists", kind: "primary" },
+    ] }],
+  },
+};
+
+export default {
+  forms: [
+    { id: "t42", name: "Topic 4.2 Quiz: The Rise of Political Parties and the Era of Jefferson", group: "Unit 4: 1800 to 1848",
+      items: [
+        mcq("t42-m01", "t42-s1", "easy", null,
+          "Which policy does Jefferson defend in the excerpt?",
+          ["Cutting offices and expenses so that taxes could be lowered", "Raising taxes to pay for a much larger standing army and navy", "Chartering a national bank to manage the public debt", "Building new federal agencies to regulate trade"],
+          ["Correct. Jefferson says that ending needless offices and expenses let the government drop its internal taxes, a Republican goal of small, cheap government.", "The excerpt says taxes were removed, and Jefferson's Republicans cut the army rather than enlarging it.", "The excerpt does not mention a bank, and Jefferson had opposed Hamilton's national bank.", "The excerpt praises the suppression of offices and establishments, the opposite of adding agencies."]),
+        mcq("t42-m02", "t42-s1", "difficult", null,
+          "Which Federalist policy was most closely tied to the \"internal taxes\" that Jefferson says were discontinued?",
+          ["Hamilton's excise tax on whiskey", "The charter of the First Bank of the United States", "The tariff passed by the First Congress in 1789", "The Alien Enemies Act of 1798 on enemy aliens"],
+          ["Correct. The whiskey excise of 1791 was the best-known internal tax of the Federalist years, and the Republican Congress repealed it and the other internal taxes in 1802.", "The Bank's charter was not a tax, and Jefferson let the Bank stand until its charter expired in 1811.", "The tariff of 1789 taxed imports, and Jefferson's passage says that kind of revenue remained.", "The Alien Enemies Act dealt with citizens of enemy nations and was not a tax."]),
+        mcq("t42-m03", "t42-s1", "moderate", null,
+          "Which action of Jefferson's presidency best illustrates the revenue's use \"to extend those limits\"?",
+          ["The purchase of Louisiana from France in 1803", "The passage of the Embargo Act in 1807", "The repeal of the Judiciary Act of 1801", "The signing of the Treaty of Ghent in 1814"],
+          ["Correct. In 1803 the government paid France about $15 million for Louisiana, which doubled the nation's size.", "The Embargo Act restricted trade and did not add land.", "Repealing the Judiciary Act of 1801 removed judgeships created in Adams's last days and did not change the nation's boundaries.", "The Treaty of Ghent ended the War of 1812 and came after Jefferson left office."]),
+        mcq("t42-m04", "t42-s2", "moderate", null,
+          "Why did Article III trouble Jefferson, who favored a strict reading of the Constitution?",
+          ["The Constitution did not clearly allow adding new territory and people", "The Constitution barred treaties that bound the United States to European powers", "The Senate had no part in approving treaties with foreign nations", "The article gave citizenship to every enslaved person in Louisiana"],
+          ["Correct. Jefferson doubted that the Constitution gave the federal government power to acquire land and promise statehood and citizenship to its people, and he drafted an amendment before going ahead with the treaty.", "The Constitution allows treaties with foreign powers, with the Senate's consent.", "The Senate must approve treaties by a two-thirds vote, and it ratified this one in 1803.", "Article III promised rights to the \"inhabitants,\" and it did not free enslaved people."]),
+        mcq("t42-m05", "t42-s2", "difficult", "Causation",
+          "Which was a long-term result of the acquisition that the treaty describes?",
+          ["It raised the question of slavery's spread into the new land", "It gave the United States clear control of the entire Oregon Country", "It brought the Republic of Texas into the Union", "It ended Spanish control of Florida and the Gulf coast"],
+          ["Correct. Whether slavery could enter lands from the Louisiana Purchase led to the Missouri crisis of 1819 and 1820 and to later sectional fights.", "The Oregon Country was not part of the purchase, and its boundary was settled with Britain in 1846.", "Texas was not part of the Louisiana Purchase, and it was annexed in 1845.", "Spain ceded Florida in the Adams-Onis Treaty of 1819, which is separate from this treaty with France."]),
+        mcq("t42-m06", "t42-s3", "easy", "Causation",
+          "The embargo was a response to which problem?",
+          ["British and French seizures of American ships and cargoes", "Attacks on American ships by Barbary pirates", "Spain's closing of New Orleans to American trade", "Native attacks on settlers in the Northwest"],
+          ["Correct. During the Napoleonic Wars, Britain and France seized neutral American ships, and Britain also impressed sailors, so Jefferson tried to pressure both by cutting off trade.", "The Barbary conflict ended in 1805, before the embargo was passed.", "Spain's closing of New Orleans in 1802 led to the Louisiana Purchase, not to the embargo.", "Native resistance in the Northwest mattered later, but it was not the reason for stopping trade with foreign ports."]),
+        mcq("t42-m07", "t42-s3", "moderate", "Causation",
+          "What was the most immediate effect of the embargo on northeastern seaports?",
+          ["Exports fell, and merchants and sailors lost work", "Shipping profits rose as rival nations left the seas", "Customs revenue climbed as more ships entered port", "Manufacturing slowed while shipping boomed"],
+          ["Correct. With ships barred from foreign trade, American exports dropped and ports such as Boston and Salem suffered, and many New Englanders turned against the policy.", "Shipping profits did not rise, because American ships were forbidden to sail to foreign ports.", "Customs revenue fell because far fewer goods were imported.", "Shipping was the sector that was shut down, and domestic manufacturing gained from the loss of imports."]),
+        mcq("t42-m08", "t42-s3", "moderate", "Comparison",
+          "Why did the embargo seem to conflict with Jefferson's earlier political ideas?",
+          ["It gave the federal government sweeping power over trade", "It depended on the Bank of the United States to enforce the law", "It was put in place by executive order without a vote of Congress", "It violated the Treaty of Paris of 1783 with Britain"],
+          ["Correct. Jefferson had argued for limited federal power, yet the embargo, backed by later enforcement acts, let officials control ordinary citizens' trade, which critics said betrayed his own principles.", "The embargo's enforcement did not depend on a bank.", "Congress passed the act on December 22, 1807, as the text shows.", "The Treaty of Paris ended the Revolution and had no bearing on this law."]),
+        { id: "t42-q1a", skill: "u4", type: "fr", set: "t42-s4", part: "SAQ 1", sub: "a", topic: "4.2",
+          lead: "Use the excerpt below to answer all parts of the question that follows.",
+          prompt: "Identify ONE principle about the role of government in religion that Jefferson expresses in the excerpt.",
+          earns: "Identifies a principle found in the excerpt, such as separation of church and state or government power over actions and not opinions.",
+          yes: ["Government should not establish a religion, which Jefferson calls a wall of separation between church and state.", "The powers of government reach actions only and not opinions, so government should not judge a person's beliefs."],
+          no: ["Jefferson was the third president (not a principle in the excerpt).", "Everyone should be Baptist (not in the excerpt)."],
+          example: "Jefferson says that government may regulate actions but not opinions and that the First Amendment built a wall of separation between church and state.",
+          notExample: "Jefferson wrote to a group in Connecticut." },
+        { id: "t42-q1b", skill: "u4", type: "fr", set: "t42-s4", part: "SAQ 1", sub: "b", topic: "4.2",
+          lead: "Use the excerpt below to answer all parts of the question that follows.",
+          prompt: "Explain ONE way that the political context of the early 1800s helps explain why Jefferson wrote this letter.",
+          earns: "Explains a link between the letter and the context: the Baptists were a minority under Connecticut's established Congregational church and supported the Republicans, who opposed the Federalist alliance of church and state.",
+          yes: ["In Connecticut the Congregational church was supported by the state and tied to the Federalists, so a Republican president answered Baptist dissenters by backing religious freedom.", "Jefferson's election in 1800 followed a harsh campaign in which Federalist ministers attacked him as an unbeliever, so he used the reply to state his view of religious liberty."],
+          no: ["The country was growing (too general).", "Jefferson wrote many letters (does not connect to the context)."],
+          example: "Connecticut still supported the Congregational church with public money, and its leaders were mostly Federalists. The Danbury Baptists were a minority who backed Jefferson's Republicans, so he answered them by affirming that government should not favor any religion.",
+          notExample: "Jefferson was a famous president and many people wrote to him." },
+        { id: "t42-q1c", skill: "u4", type: "fr", set: "t42-s4", part: "SAQ 1", sub: "c", topic: "4.2",
+          lead: "Use the excerpt below to answer all parts of the question that follows.",
+          prompt: "Explain ONE development between 1800 and 1848 that reflected the principle you identified in part (a) or that challenged it.",
+          earns: "Names a specific development from 1800 to 1848 and explains how it reflected or challenged the principle of separating government from religion.",
+          yes: ["Connecticut's constitution of 1818 ended the state's support for the Congregational church, which put the separation principle into practice.", "Massachusetts ended its tax support for the established church in 1833, which carried the principle to the last New England state.", "The Second Great Awakening spread through voluntary churches and societies with no state support, which reflected the idea that religion thrives apart from government."],
+          no: ["Religion was important to Americans (too general).", "The Civil War ended slavery (outside the topic and the dates)."],
+          example: "Connecticut's constitution of 1818 ended public support for the Congregational church. This put into law the idea Jefferson described, that religion should rest on free choice and not on government favor.",
+          notExample: "Many people attended church in the 1830s." },
+      ] },
+  ],
+};

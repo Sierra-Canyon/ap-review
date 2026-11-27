@@ -102,7 +102,7 @@ const kansas = {
     { name: "Marais des Cygnes, May 19, 1858", at: [-94.66, 38.29], kind: "battle", label: [-4, 18] },
   ],
   regions: [{ name: "KANSAS TERRITORY", at: [-96.5, 38.0], size: 12 }, { name: "MISSOURI", at: [-93.95, 37.9], size: 12 }],
-  legend: [{ kind: "city", text: "Town" }, { kind: "battle", text: "Killings or battle" }],
+  legend: [{ kind: "city", text: "Town" }, { kind: "major", text: "Free-state town" }, { kind: "battle", text: "Killings or battle" }],
   legendAt: "top-left", legendWidth: 160,
   checked: ["Kansas Historical Society, Kansapedia, \"Bleeding Kansas\" and \"Sack of Lawrence\"", "National Park Service, Fort Scott National Historic Site, \"Bleeding Kansas\""],
 };

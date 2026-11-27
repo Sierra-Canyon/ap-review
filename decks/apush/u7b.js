@@ -145,7 +145,7 @@ export const sets = {
     id: "a7b-s07", name: "Aggression in Europe, Africa, and Asia, 1931 to 1939", intro: "Use the map below to answer the questions that follow.", label: "Map",
     sources: [{ title: "Map", blocks: [
       { svg: maps["u7b-aggression"], caption: "Acts of aggression by Japan, Italy, and Germany, 1931 to 1939, with the year of each" },
-      { cite: "Map drawn for this review from Natural Earth land outlines (public domain). Places and dates checked against the United States Holocaust Memorial Museum's Holocaust Encyclopedia (\"World War II: Key Dates\" and \"German Foreign Policy, 1933 to 1945\") and \"German Prewar Expansion\") and the Office of the Historian, U.S. Department of State (Milestones pages on the Mukden Incident, the road to Pearl Harbor, and the Neutrality Acts, and its country guide for Ethiopia).", kind: "map" },
+      { cite: "Map drawn for this review from Natural Earth land outlines (public domain). Places and dates checked against the United States Holocaust Memorial Museum's Holocaust Encyclopedia (\"World War II: Key Dates\" and \"German Prewar Expansion\"), Encyclopaedia Britannica (\"Anschluss\" and \"Invasion of Poland\"), and the Office of the Historian, U.S. Department of State (Milestones pages on the Mukden Incident, the road to Pearl Harbor, and the Neutrality Acts, and its country guide for Ethiopia).", kind: "map" },
     ] }],
   },
   "a7b-s10": {
@@ -161,7 +161,7 @@ export const sets = {
     id: "a7b-s12", name: "The War Relocation Authority camps", intro: "Use the map below to answer the questions that follow.", label: "Map",
     sources: [{ title: "Map", blocks: [
       { svg: maps["u7b-camps"], caption: "The ten War Relocation Authority camps for Japanese Americans, 1942 to 1946 (present-day state lines shown)" },
-      { cite: MAPCITE("the National Park Service, \"War Relocation Centers,\" and the National Park Service, Confinement and Ethnicity: An Overview of World War II Japanese American Relocation Sites, chapter 1"), kind: "map" },
+      { cite: MAPCITE("the National Park Service, Manzanar National Historic Site, \"War Relocation Centers\" brochure, and the National Archives, \"Japanese Relocation During World War II\""), kind: "map" },
     ] }],
   },
   "a7b-s13": {
@@ -175,7 +175,7 @@ export const sets = {
     id: "a7b-s14", name: "The war in the Pacific, 1941 to 1945", intro: "Use the map below to answer the questions that follow.", label: "Map",
     sources: [{ title: "Map", blocks: [
       { svg: maps["u7b-pacific"], caption: "Major battles of the war in the Pacific, 1941 to 1945, with the year of each" },
-      { cite: "Map drawn for this review from Natural Earth land outlines (public domain). Places and dates checked against the National Park Service, Pearl Harbor National Memorial, \"Pacific Battles,\" the Naval History and Heritage Command, \"Pacific Air Attacks and Land Campaigns,\" and PBS American Experience, \"The War in the Pacific, 1944 to 1945.\"", kind: "map" },
+      { cite: "Map drawn for this review from Natural Earth land outlines (public domain). Places and dates checked against the National Park Service, Pearl Harbor National Memorial, \"Pacific Battles,\" Encyclopaedia Britannica (entries on Pearl Harbor, Midway, Guadalcanal, Tarawa, Saipan, Leyte Gulf, Okinawa, and the atomic bombings), and the Naval History and Heritage Command, \"Battle for Iwo Jima.\"", kind: "map" },
     ] }],
   },
   "a7b-s17": {
@@ -748,7 +748,7 @@ export default [
     ],
     why: [
       "Correct. Army orders removed Japanese Americans from coastal military areas, so the War Relocation Authority built camps in remote inland places, from the deserts of Arizona and Utah to the swamps of Arkansas.",
-      "The map shows the camps far from Seattle, Portland, San Francisco, and Los Angeles, and most were in thinly settled country.",
+      "The map shows the camps in the interior of the country, away from the West Coast, and most were in thinly settled country.",
       "Only two camps, Poston and Gila River, are near the Southwest, and the people held there were not deported to Mexico.",
       "No camp is in the Midwest's industrial region; the easternmost are in rural Arkansas.",
     ],

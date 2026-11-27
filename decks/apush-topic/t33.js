@@ -1,0 +1,69 @@
+// AP U.S. History, Unit 3 topic quiz 3.3: Taxation Without Representation.
+const mcq = (id, set, difficulty, reasoning, question, choices, why) => ({ id, skill: "u3", type: "mcq", set, topic: "3.3", difficulty, ...(reasoning ? { reasoning } : {}), question, choices, why, answer: 0 });
+const fr = (id, sub, prompt, earns, yes, no, example, notExample) => ({ id, skill: "u3", type: "fr", set: "t33-s3", part: "SAQ 3", sub, topic: "3.3", lead: "Use the image below to answer all parts of the question that follows.", prompt, earns, yes, no, example, notExample });
+
+export const sets = {
+  "t33-s1": {
+    id: "t33-s1", name: "Celebrating repeal, London, 1766", intro: "Use the image below to answer the questions that follow.", label: "Image",
+    sources: [{ title: "Image", blocks: [
+      { img: "images/apush/u3-the-repeal-funeral-of-miss-ame-stamp.jpg", alt: "An engraving of a mock funeral on the London docks. A line of gloomy British politicians in wigs and mourning clothes walks toward an open family vault. A clergyman reading a burial service leads them, and George Grenville, author of the Stamp Act, carries a small child's coffin labeled for the dead act. Two men carry black flags. Two skulls on poles stand over the vault. On the right, bales and boxes on the dock are marked \"Stamps from America\" and \"Black cloth from America,\" returned unused. Behind them, cheerful warehouses and ships on the Thames are labeled with names of the merchants' friends, and a sign reads \"Goods now shipp'd for America.\" A long printed key under the picture explains the figures in small type.",
+        caption: "A British cartoon published in London in 1766 celebrating Parliament's repeal of the Stamp Act, which had been met by colonial protest and a boycott of British goods.",
+        credit: "Library of Congress, Prints and Photographs Division, LC-DIG-ppmsca-15709", license: "public domain, Library of Congress (no known restrictions on publication)", url: "https://www.loc.gov/item/2006678564/" },
+      { cite: "Unsigned engraving, The repeal, or the funeral of Miss Ame=Stamp, London, 1766. Library of Congress.", url: "https://www.loc.gov/item/2006678564/", kind: "primary" },
+    ] }],
+  },
+  "t33-s2": {
+    id: "t33-s2", name: "Two revenue acts, 1764 and 1767", intro: "Use the excerpts below to answer the questions that follow.",
+    sources: [
+      { title: "Source 1", blocks: [
+        { p: "Whereas it is expedient that new provisions and regulations should be established for improving the revenue of this kingdom, and for extending and securing the navigation and commerce between Great Britain and your Majestys dominions in America, which, by the peace, have been so happily enlarged: and whereas it is just and necessary, that a revenue be raised, in your Majestys said dominions in America, for defraying the expences of defending, protecting, and securing the same; we, your Majestys most dutiful and loyal subjects, the commons of Great Britain, in parliament assembled, being desirous to make some provision, in this present session of parliament, towards raising the said revenue in America, have resolved to give and grant unto your Majesty the several rates and duties herein after-mentioned ..." },
+        { cite: "Parliament of Great Britain, The Sugar Act (American Revenue Act), 1764. Avalon Project, Yale Law School.", url: "https://avalon.law.yale.edu/18th_century/sugar_act_1764.asp", kind: "primary" } ] },
+      { title: "Source 2", blocks: [
+        { p: "WHEREAS it is expedient that a revenue should be raised in your Majestys dominions in America, for making a more certain and adequate provision for defraying the charge of the administration of justice, and the support of civil government, in such provinces where it shall be found necessary; and towards further defraying the expenses of defending, protecting, and securing, the said dominions; we, your Majestys most dutiful and loyal subjects, the commons of Great Britain, in parliament assembled, have therefore resolved to give and grant unto your Majesty the several rates and duties herein after mentioned ..." },
+        { cite: "Parliament of Great Britain, The Townshend Act (Revenue Act), November 20, 1767. Avalon Project, Yale Law School.", url: "https://avalon.law.yale.edu/18th_century/townsend_act_1767.asp", kind: "primary" } ] },
+    ],
+  },
+  "t33-s3": {
+    id: "t33-s3", name: "Tarring and feathering, 1774", intro: "Use the image below to answer all parts of the question that follows.", label: "Image",
+    sources: [{ title: "Image", blocks: [
+      { img: "images/apush/u3-tarring-and-feathering.jpg", alt: "A dark mezzotint print. Five Boston men in workingmen's clothes and hats crowd around a British customs collector who has been stripped, covered in tar and feathers, and forced to his knees. One man holds a large teapot and pours tea into the collector's mouth; another grips a rope looped around the victim's neck; one holds a club. Behind them stands the Liberty Tree with a noose hanging from a branch and a paper notice (the Stamp Act) nailed upside down on its trunk. At left, men on a ship's deck dump chests of tea into the harbor. A tar bucket sits in the foreground. The title is printed beneath the scene.",
+        caption: "A London print published in October 1774, based on the January 1774 tarring and feathering of customs official John Malcolm by a Boston crowd, a few weeks after the Boston Tea Party.",
+        credit: "Library of Congress, Prints and Photographs Division, LC-USZC4-14078", license: "public domain, Library of Congress (no known restrictions on publication)", url: "https://www.loc.gov/item/2004673302/" },
+      { cite: "Mezzotint, The Bostonian's paying the excise-man, or tarring & feathering, published by Robert Sayer and John Bennett, London, October 31, 1774. Library of Congress.", url: "https://www.loc.gov/item/2004673302/", kind: "primary" },
+    ] }],
+  },
+};
+
+export default {
+  forms: [
+    { id: "t33", name: "Topic 3.3 Quiz: Taxation Without Representation", group: "Unit 3: 1754 to 1800", items: [
+      mcq("t33-m01", "t33-s1", "easy", undefined, "The print celebrates which action by Parliament?",
+        ["Repealing the Stamp Act", "Passing the new Stamp Act", "Closing the port of Boston", "Raising the duty on imported tea"],
+        ["Correct. The funeral of Miss Ame=Stamp mocks the dead Stamp Act, and the returned stamps and new goods for America show the repeal of 1766.", "Parliament passed the Stamp Act in 1765, and the print mourns its end.", "The Boston Port Act was passed in 1774, eight years later.", "The print shows trade resuming, and it does not show a new tax."]),
+      mcq("t33-m02", "t33-s1", "moderate", "Causation", "Which colonial action most directly led British merchants like those in the print to favor repeal?",
+        ["A colonial boycott of British goods", "An armed attack on British troops in Boston", "The destruction of tea in Boston harbor", "A plan of union adopted at Albany"],
+        ["Correct. Colonial nonimportation agreements cut British merchants' sales, and the merchants pressed Parliament to repeal the act.", "The Boston Massacre of 1770 came four years after repeal.", "The Boston Tea Party was in 1773, long after repeal.", "The Albany Plan of 1754 was a proposal for colonial unity before the Stamp Act."]),
+      mcq("t33-m03", "t33-s1", "easy", undefined, "The artist most likely intended the print to",
+        ["mock the ministers behind the act and praise the end of it", "persuade colonists to accept and pay the stamp tax", "urge Parliament to send more troops to enforce the act", "call on the colonies to declare independence from Britain"],
+        ["Correct. The ministers are in mourning while the warehouses and ships on the Thames prepare goods for America, which presents repeal as a win for merchants.", "The print shows the act dead and the stamps returned.", "The print has no troops and no call for military action.", "A London print of 1766 would not call for American independence, and nothing in the picture does."]),
+      mcq("t33-m04", "t33-s1", "moderate", "Continuity and Change", "Which action did Parliament take at the same time as repeal in 1766?",
+        ["It passed the Declaratory Act, claiming power to make laws for the colonies", "It offered the colonies seats in Parliament to settle the dispute", "It ended the Navigation Acts, which had long regulated colonial trade", "It passed the Townshend duties to replace the stamp tax that year"],
+        ["Correct. The Declaratory Act of March 1766 said Parliament could bind the colonies in all cases, so repeal did not end the dispute over authority.", "Parliament never offered the colonies seats.", "The Navigation Acts stayed in force.", "The Townshend duties were passed in 1767, the next year."]),
+      mcq("t33-m05", "t33-s2", "easy", undefined, "The \"peace\" that enlarged Britain's dominions in Source 1 refers to the",
+        ["Treaty of Paris ending the Seven Years' War", "Treaty of Paris ending the Revolution", "Treaty of Utrecht ending Queen Anne's War", "Treaty of Tordesillas dividing the Americas"],
+        ["Correct. The Treaty of Paris of 1763 gave Britain Canada and the land east of the Mississippi, which enlarged its American dominions.", "The treaty ending the Revolution was signed in 1783, after the Sugar Act.", "The Treaty of Utrecht of 1713 ended the earlier war and did not come just before 1764.", "The Treaty of Tordesillas was signed in 1494 between Spain and Portugal."]),
+      mcq("t33-m06", "t33-s2", "moderate", "Comparison", "Both sources justify new revenue by pointing to the cost of",
+        ["defending and governing the colonies", "paying for the punishment of the Tea Party", "fighting a new war against Spain", "answering colonial petitions for taxes"],
+        ["Correct. Source 1 cites the expense of defending the dominions, and Source 2 adds the cost of administering justice and civil government.", "The Tea Party occurred in 1773, after both acts.", "Neither source mentions a war with Spain.", "Colonists had not petitioned for new taxes."]),
+      mcq("t33-m07", "t33-s2", "difficult", "Causation", "What made Source 2 more alarming to many colonists than Source 1?",
+        ["Its revenue could pay royal officials and lessen assembly power", "It was the first law that taxed the colonists directly", "It ordered colonial assemblies to stop meeting for a year", "It extended British taxes to settlers in the Ohio country"],
+        ["Correct. The Townshend revenue could pay officials who had depended on assemblies for their salaries, and the assemblies lost leverage.", "The Sugar Act of 1764 already set duties, and the Stamp Act of 1765 was a direct tax.", "The act did not ban assemblies from meeting.", "The Townshend duties were on imported goods and said nothing about the Ohio country."]),
+      mcq("t33-m08", "t33-s2", "moderate", "Causation", "Colonists responded to the measure in Source 2 most directly with",
+        ["boycotts of British goods and protests in port cities", "the Stamp Act Congress meeting in New York", "the First Continental Congress meeting in Philadelphia", "a petition asking Parliament to add colonial members"],
+        ["Correct. After 1767, merchants and the Sons of Liberty organized nonimportation agreements and protests against the new duties.", "The Stamp Act Congress met in 1765, before the Townshend Act.", "The First Continental Congress met in 1774, seven years later.", "Colonists did not ask for seats in Parliament."]),
+      fr("t33-q3a", "a", "Identify ONE colonial grievance reflected in the print.", "A grievance, such as taxes on tea or customs enforcement.", ["Colonists objected to taxes passed by Parliament, such as the tax on tea, because they had no representatives there.", "The print shows anger at customs officers who enforced trade laws and collected duties."], ["The colonists wanted independence in 1774 (not a grievance shown).", "The Proclamation of 1763 (not shown)."], "The tea poured into the victim's mouth and the tea dumped from the ship show colonial anger at taxes on tea passed by a Parliament in which colonists had no vote.", "The colonists were unhappy."),
+      fr("t33-q3b", "b", "Explain ONE way the print reflects the point of view of a London publisher in 1774.", "A way the print shows British disapproval of the crowd.", ["The print shows the crowd as cruel and lawless, which suggests the colonial protesters were a mob that had to be put down.", "The print shows a royal officer as a helpless victim of violence, which invites British viewers to side with him."], ["The print shows the colonists as heroes (opposite of this view).", "The print was drawn in Boston (it was published in London)."], "The printmaker shows five men torturing a customs collector with tar, feathers, and a noose, which presents the Boston resisters as a violent mob and invites British viewers to support firm action against them.", "The print was made in 1774."),
+      fr("t33-q3c", "c", "Explain ONE way Parliament or the British government responded to colonial actions like the one in the print, from 1773 to 1775.", "A response, with how it answered the protests.", ["Parliament passed the Coercive Acts in 1774, including the Boston Port Act, to punish Massachusetts for the Tea Party.", "Britain sent more troops to Boston under General Gage and made him governor of Massachusetts.", "The Massachusetts Government Act of 1774 reduced town meetings and gave the Crown more control over the colony."], ["Parliament repealed the Stamp Act (1766, earlier).", "Parliament passed the Sugar Act (1764, earlier)."], "After the Boston Tea Party, Parliament passed the Boston Port Act in 1774, which closed the harbor until the tea was paid for and was meant to punish the town for its resistance.", "Britain was angry."),
+    ] },
+  ],
+};

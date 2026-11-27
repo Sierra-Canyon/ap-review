@@ -20,7 +20,7 @@ const statehood = {
     { kind: "d", text: "Still a territory in 1896" },
   ],
   legendAt: "bottom-left", legendWidth: 200,
-  checked: ["Congressional Research Service, Admission of States to the Union: A Historical Reference Guide (R47747)", "U.S. Senate, States in the Senate, state introduction pages"],
+  checked: ["Encyclopaedia Britannica, \"U.S. State Admission Dates\"", "United States Senate Manual, \"States Admitted into the Union Since Adoption of the Constitution\" (GovInfo)"],
 };
 
 const plainswars = {
@@ -43,7 +43,7 @@ const plainswars = {
     { kind: "battle", text: "Battle or massacre (year)" },
   ],
   legendAt: "bottom-left", legendWidth: 190,
-  checked: ["National Park Service pages for Sand Creek Massacre National Historic Site, Washita Battlefield National Historic Site, and Little Bighorn Battlefield National Monument", "Encyclopedia of the Great Plains (University of Nebraska-Lincoln) entries Sioux Wars, Sand Creek Massacre, Washita (Battle of the), Little Bighorn (Battle of the), and Wounded Knee Massacre"],
+  checked: ["National Park Service pages for Sand Creek Massacre National Historic Site, Washita Battlefield National Historic Site, and Little Bighorn Battlefield National Monument","Encyclopaedia Britannica, \"Sand Creek Massacre\" and \"Wounded Knee Massacre\"; Oklahoma Historical Society, Encyclopedia of Oklahoma History and Culture, \"Washita, Battle of the\"; Montana Memory Project, \"Little Bighorn Battlefield National Monument\"; Library of Congress Research Guides, \"Wounded Knee Massacre: Topics in Chronicling America\""],
 };
 
 const cattle = {
@@ -77,7 +77,7 @@ const cattle = {
     { kind: "major", text: "Railroad town" },
   ],
   legendAt: "bottom-right", legendWidth: 190,
-  checked: ["Texas State Historical Association, Handbook of Texas entries Chisholm Trail, Western Trail, and Goodnight-Loving Trail", "Encyclopedia of the Great Plains (University of Nebraska-Lincoln) entries Cattle Trails and Western Trail"],
+  checked: ["Texas State Historical Association, Handbook of Texas entries Chisholm Trail, Western Trail, and Goodnight-Loving Trail", "Kansas Historical Society, Kansapedia entry Chisholm Trail"],
 };
 
 export const maps = [statehood, plainswars, cattle];

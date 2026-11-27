@@ -2,7 +2,7 @@
 import { maps } from "./maps.js";
 
 const MAPCITE = "Map drawn for this review from Natural Earth land outlines and U.S. Census Bureau state boundaries (public domain). Places and dates checked against ";
-const MAPCITE_EXCHANGE = "Map drawn for this review from Natural Earth land outlines (public domain). Plants, animals, and diseases checked against Encyclopaedia Britannica, \"Columbian Exchange\" (J. R. McNeill), and Smithsonian Magazine, \"Alfred W. Crosby on the Columbian Exchange\" (2011).";
+const MAPCITE_EXCHANGE = "Map drawn for this review from Natural Earth land outlines (public domain). Plants, animals, and diseases checked against Encyclopaedia Britannica, \"Columbian Exchange\" (J. R. McNeill), and Britannica Kids, \"Columbian Exchange.\"";
 const PRACTICE = { cite: "Practice passage written for this review, summarizing an interpretation held by many historians.", kind: "practice" };
 
 export const sets = {
@@ -17,7 +17,7 @@ export const sets = {
     id: "a1-s02", name: "Cabeza de Vaca on the peoples of the Texas coast", intro: "Use the excerpt below to answer the questions that follow.",
     sources: [{ title: "Source", blocks: [
       { p: "Their support is principally roots, of two or three kinds, and they look for them over the face of all the country. The food is poor and gripes the persons who eat it. ... These Indians are so accustomed to running, that without rest or fatigue they follow a deer from morning to night. ... Their houses are of matting, placed upon four hoops. They carry them on the back, and remove every two or three days in search of food. Nothing is planted for support. ... To them the happiest part of the year is the season of eating prickly pears; they have hunger then no longer, pass all the time in dancing, and eat day and night." },
-      { cite: "Álvar Núñez Cabeza de Vaca, Relación (first published 1542), chapter 18, describing peoples of the Texas coast among whom he lived as a captive and trader after the Narváez expedition was wrecked in 1528. Translated by Buckingham Smith (1871), in Frederick W. Hodge, ed., Spanish Explorers in the Southern United States, 1528 to 1543 (New York: Scribner's, 1907). Project Gutenberg eBook #42841.", url: "https://mirror.fi.ossplanet.net/gutenberg/4/2/8/4/42841/42841-0.txt", kind: "primary" },
+      { cite: "Álvar Núñez Cabeza de Vaca, Relación (first published 1542), chapter 18, describing peoples of the Texas coast among whom he lived as a captive and trader after the Narváez expedition was wrecked in 1528. Translated by Buckingham Smith (1871), in Frederick W. Hodge, ed., Spanish Explorers in the Southern United States, 1528 to 1543 (New York: Scribner's, 1907). Internet Archive scan of the 1907 edition.", url: "https://archive.org/details/spanishexplorers00n", kind: "primary" },
     ] }],
   },
   "a1-s03": {
@@ -47,7 +47,7 @@ export const sets = {
     id: "a1-s05", name: "Spanish expeditions into North America, 1528 to 1543", intro: "Use the map below to answer the questions that follow.", label: "Map",
     sources: [{ title: "Map", blocks: [
       { svg: maps["u1-entradas"], caption: "Three Spanish expeditions into North America, 1528 to 1543 (routes approximate; present-day state lines shown)" },
-      { cite: MAPCITE + "the National Park Service (De Soto National Memorial brochure, its Hernando De Soto page, and Coronado National Memorial history) and the Texas State Historical Association's Handbook of Texas entries on Cabeza de Vaca, the Coronado Expedition, and the Moscoso Expedition.", kind: "map" },
+      { cite: MAPCITE + "the National Park Service (De Soto National Memorial brochure, 2023; Coronado National Memorial brochure and History and Culture page; Timucuan Ecological and Historic Preserve, Chronology of Fort Caroline; Castillo de San Marcos), Encyclopaedia Britannica, \"Álvar Núñez Cabeza de Vaca,\" Texas Beyond History, \"Learning From Cabeza de Vaca,\" Alabama Legacy, \"Battle of Mabila,\" the National Park Service Lower Mississippi Delta page on the De Soto expedition, and the Texas State Historical Association, Handbook of Texas, \"Moscoso Expedition.\" Routes are approximate and join only the places named.", kind: "map" },
     ] }],
   },
   "a1-s06": {
@@ -64,7 +64,7 @@ export const sets = {
     id: "a1-s07", name: "European footholds in North America, 1564 to 1608", intro: "Use the map below to answer the questions that follow.", label: "Map",
     sources: [{ title: "Map", blocks: [
       { svg: maps["u1-footholds"], caption: "Some European colonies and settlements in North America north of Mexico, 1564 to 1608, with the European power and the year founded (present-day state lines shown)" },
-      { cite: MAPCITE + "the National Park Service's Chronology of Fort Caroline (Timucuan Preserve) and the National Park Service's pages for Fort Raleigh National Historic Site, Historic Jamestowne, El Camino Real de Tierra Adentro, and the Saint Croix Island timeline.", kind: "map" },
+      { cite: MAPCITE + "the National Park Service (Timucuan Ecological and Historic Preserve, Chronology of Fort Caroline and Colony and Conflict; Castillo de San Marcos; Fort Raleigh, \"1587: The Lost Colony\" and History and Culture; Historic Jamestowne, \"First Permanent English Settlement\" and \"The First Residents of Jamestown\"; El Camino Real de Tierra Adentro timeline), Encyclopaedia Britannica, \"Juan de Oñate\" and \"Samuel de Champlain,\" and The Canadian Encyclopedia, \"Champlain and the Founding of Quebec.\"", kind: "map" },
     ] }],
   },
   "a1-s08": {
@@ -81,14 +81,14 @@ export const sets = {
     id: "a1-s09", name: "Thomas Hariot on sickness at Roanoke, 1588", intro: "Use the excerpt below to answer the questions that follow.",
     sources: [{ title: "Source", blocks: [
       { p: "There was no towne where we had any subtile deuise practised against vs, we leauing it vnpunished or not reuenged (because wee sought by all meanes possible to win them by gentlenesse) but that within a few dayes after our departure from euerie such towne, the people began to die very fast ... The disease also so strange, that they neither knew what it was, nor how to cure it ... Insomuch that when some of the inhabitantes which were our friends & especially the Wiroans Wingina had obserued such effects in foure or fiue towns to follow their wicked practises, they were preswaded that it was the worke of our God through our meanes, and that wee by him might kil and slai whom we would without weapons and not come neere them." },
-      { cite: "Thomas Hariot, A Briefe and True Report of the New Found Land of Virginia (London, 1588), \"Of the nature and manners of the people.\" Hariot, a scientist, spent 1585 to 1586 at Raleigh's Roanoke colony and wrote the report to answer critics and encourage investors. Project Gutenberg eBook #4247. A \"Wiroans\" was a chief; Wingina led the Roanoke people.", url: "https://mirror.fi.ossplanet.net/gutenberg/4/2/4/4247/4247-0.txt", kind: "primary" },
+      { cite: "Thomas Hariot, A Briefe and True Report of the New Found Land of Virginia (London, 1588), \"Of the nature and manners of the people.\" Hariot, a scientist, spent 1585 to 1586 at Raleigh's Roanoke colony and wrote the report to answer critics and encourage investors. Text and spelling as in Project Gutenberg eBook #4247. A \"Wiroans\" was a chief; Wingina led the Roanoke people.", url: "https://www.gutenberg.org/ebooks/4247", kind: "primary" },
     ] }],
   },
   "a1-s10": {
     id: "a1-s10", name: "De Soto's captives, 1539", intro: "Use the excerpt below to answer the questions that follow.",
     sources: [{ title: "Source", blocks: [
       { p: "Two captains having been sent in opposite directions, in quest of Indians, a hundred men and women were taken, one or two of whom were chosen out for the Governor ... dividing the others among themselves and companions. They were led off in chains, with collars about the neck, to carry luggage and grind corn, doing the labor proper to servants. Sometimes it happened that, going with them for wood or maize, they would kill the Christian, and flee, with the chain on, which others would file at night with a splinter of stone, in the place of iron ... The women and youths, when removed a hundred leagues from their country, no longer cared, and were taken along loose, doing the work, and in a very little time learning the Spanish language." },
-      { cite: "A Gentleman of Elvas (a Portuguese member of the expedition), The Discovery of Florida (first published 1557), chapter 12, on Hernando de Soto's march through northern Florida in 1539. \"The Governor\" is de Soto. Translated by Buckingham Smith (1866), in Frederick W. Hodge, ed., Spanish Explorers in the Southern United States, 1528 to 1543 (New York: Scribner's, 1907). Project Gutenberg eBook #42841.", url: "https://mirror.fi.ossplanet.net/gutenberg/4/2/8/4/42841/42841-0.txt", kind: "primary" },
+      { cite: "A Gentleman of Elvas (a Portuguese member of the expedition), The Discovery of Florida (first published 1557), chapter 12, on Hernando de Soto's march through northern Florida in 1539. \"The Governor\" is de Soto. Translated by Buckingham Smith (1866), in Frederick W. Hodge, ed., Spanish Explorers in the Southern United States, 1528 to 1543 (New York: Scribner's, 1907). Internet Archive scan of the 1907 edition.", url: "https://archive.org/details/spanishexplorers00n", kind: "primary" },
     ] }],
   },
   "a1-s11": {
@@ -96,14 +96,14 @@ export const sets = {
     sources: [{ title: "Source", blocks: [
       { p: "The second reason was that if there chanced to be in those lands some population of Christians, or some havens, into which it would be possible to sail without peril, many kinds of merchandise might be brought to this realm, which would find a ready market, and reasonably so, because no other people of these parts traded with them, nor yet people of any other that were known; and also the products of this realm might be taken there, which traffic would bring great profit to our countrymen. ..." },
       { p: "The fifth reason was his great desire to make increase in the faith of our Lord Jesus Christ and to bring to him all the souls that should be saved ... whom the said Lord Infant by his travail and spending would fain bring into the true path." },
-      { cite: "Gomes Eanes de Zurara, royal chronicler of Portugal, The Chronicle of the Discovery and Conquest of Guinea (written 1453), chapter 7, on the reasons Prince Henry of Portugal (\"the Infant\") sent ships down the West African coast from the 1420s. Translated by Charles Raymond Beazley and Edgar Prestage (London: Hakluyt Society, 1896). Project Gutenberg eBook #35738.", url: "https://mirror.fi.ossplanet.net/gutenberg/3/5/7/3/35738/35738-0.txt", kind: "primary" },
+      { cite: "Gomes Eanes de Zurara, royal chronicler of Portugal, The Chronicle of the Discovery and Conquest of Guinea (written 1453), chapter 7, on the reasons Prince Henry of Portugal (\"the Infant\") sent ships down the West African coast from the 1420s. Translated by Charles Raymond Beazley and Edgar Prestage (London: Hakluyt Society, 1896). Internet Archive scan of the 1896 edition.", url: "https://archive.org/details/chronicleofdisco01zura", kind: "primary" },
     ] }],
   },
   "a1-s12": {
     id: "a1-s12", name: "Large Native centers before 1492", intro: "Use the map below to answer the questions that follow.", label: "Map",
     sources: [{ title: "Map", blocks: [
       { svg: maps["u1-maize"], caption: "Some large Native centers north of the Valley of Mexico before 1492, with approximate dates (present-day state lines shown)" },
-      { cite: MAPCITE + "the National Park Service's History and Culture page for Chaco Culture National Historical Park and its Cliff Dwellings page for Mesa Verde National Park, and the UNESCO World Heritage Centre's page on Cahokia Mounds State Historic Site.", kind: "map" },
+      { cite: MAPCITE + "the National Park Service's History and Culture pages for Chaco Culture National Historical Park and Mesa Verde National Park, Encyclopaedia Britannica's entries for Chaco Culture, Mesa Verde, Tenochtitlan, and Hernán Cortés, the UNESCO World Heritage Centre's page on Cahokia Mounds State Historic Site, and the University of Illinois, Mythic Mississippi, \"Ancient Cahokia and the Mississippian Culture.\"", kind: "map" },
     ] }],
   },
   "a1-s13": {
@@ -192,8 +192,8 @@ export const sets = {
   "a1-s24": {
     id: "a1-s24", name: "The Requerimiento, 1513", intro: "Use the excerpt below to answer all parts of the question that follows.",
     sources: [{ title: "Source", blocks: [
-      { p: "Wherefore, as best we can, we ask and require you that you consider what we have said to you ... and that you acknowledge the Church as the ruler and superior of the whole world, But if you do not do this, and maliciously make delay in it, I certify to you that, with the help of God, we shall powerfully enter into your country, and shall make war against you in all ways and manners that we can, and shall subject you to the yoke and obedience of the Church and of their highnesses; we shall take you, and your wives, and your children, and shall make slaves of them, and as such shall sell and dispose of them as their highnesses may command ..." },
-      { cite: "The Requerimiento (Requirement), drafted in 1513 by the Spanish jurist Juan López de Palacios Rubios for the Spanish crown and read aloud, in Spanish, by conquistadors to Native peoples before they attacked. \"Their highnesses\" are the Spanish monarchs. English translation as published by the U.S. National Library of Medicine, Native Voices timeline.", url: "https://www.nlm.nih.gov/nativevoices/timeline/178.html", kind: "primary" },
+      { p: "Wherefore, as best we can, we ask and require you that you consider what we have said to you ... and that you acknowledge the Church as the ruler and superior of the whole world ... But, if you do not do this, and maliciously make delay in it, I certify to you that, with the help of God, we shall powerfully enter into your country, and shall make war against you in all ways and manners that we can ... we shall take you, and your wives, and your children, and shall make slaves of them, and as such shall sell and dispose of them as their highnesses may command ... and we protest that the deaths and losses which shall accrue from this are your fault, and not that of their highnesses, or ours ..." },
+      { cite: "The Requerimiento (Requirement), drafted in 1513 by the Spanish jurist Juan López de Palacios Rubios for the Spanish crown and read aloud, in Spanish, by conquistadors to Native peoples before they attacked. \"Their highnesses\" are the Spanish monarchs. English translation by Arthur Helps, The Spanish Conquest in America, vol. 1 (New York: Harper and Brothers, 1856), as reproduced by the Equality Before the Law project, University of Nebraska-Lincoln.", url: "https://teachinglegalhistory.unl.edu/s/oer/item/1289", kind: "primary" },
     ] }],
   },
   "a1-s25": {
@@ -218,7 +218,7 @@ export default [
     answer: 0 },
   { id: "a1-m002", skill: "u1", type: "mcq", set: "a1-s01", topic: "1.1", difficulty: "moderate", reasoning: "Causation",
     question: "Which development most directly explains the interest of Spanish and Portuguese rulers described at the end of the passage?",
-    choices: ["The search for sea routes to Asian spices and silk", "The Protestant Reformation's split of the Catholic Church", "The spread of American crops onto European farms", "The founding of English joint-stock trading companies"],
+    choices: ["The search for new sea routes to the Asian spice and silk trade", "The Protestant Reformation's split of the Catholic Church", "The spread of American crops onto European farms", "The founding of English joint-stock trading companies"],
     why: ["Correct. Iberian rulers paid for voyages such as Vasco da Gama's around Africa (1497 to 1498) and Columbus's westward voyage (1492) to reach Asian goods by sea and cut out the middlemen of the overland trade.",
       "The Reformation began in 1517, after the voyages the passage describes, and Spain and Portugal stayed Catholic.",
       "American crops reached Europe only after 1492, so they were a result of the voyages, not a cause.",
@@ -226,7 +226,7 @@ export default [
     answer: 0 },
   { id: "a1-m003", skill: "u1", type: "mcq", set: "a1-s01", topic: "1.1", difficulty: "moderate", reasoning: "Continuity and Change",
     question: "Which later development most directly built on the Portuguese activity described in the passage?",
-    choices: ["The transatlantic trade in enslaved Africans", "The encomienda grants of Native labor to settlers", "The Treaty of Tordesillas giving Brazil to Spain", "The French fur trade along the St. Lawrence River"],
+    choices: ["The transatlantic trade in enslaved Africans after 1500", "The encomienda grants of Native labor to settlers", "The Treaty of Tordesillas giving Brazil to Spain", "The French fur trade along the St. Lawrence River"],
     why: ["Correct. Portuguese trade for captives on the West African coast in the 1400s grew after 1500 into the transatlantic slave trade that carried Africans to Brazil and the Spanish Caribbean.",
       "The encomienda assigned Native, not African, labor to Spanish colonists, and it grew out of Spanish conquest in the Caribbean rather than Portuguese trade in Africa.",
       "The 1494 treaty did follow Portugal's African voyages, but its line put Brazil on Portugal's side, not Spain's.",
@@ -235,7 +235,7 @@ export default [
 
   { id: "a1-m078", skill: "u1", type: "mcq", set: "a1-s01", topic: "1.2", difficulty: "easy", reasoning: "Comparison",
     question: "Which example best fits the passage's description of the peoples of the eastern woodlands?",
-    choices: ["Towns that grew maize and also hunted and fished", "Bands that moved to gather seeds in a desert basin", "Empires that collected tribute from many cities", "Villages that lived by hunting whales in the Arctic"],
+    choices: ["Towns that grew maize, beans, and squash and also hunted and fished", "Bands that moved to gather seeds in a desert basin", "Empires that collected tribute from many cities", "Villages that lived by hunting whales in the Arctic"],
     why: ["Correct. Peoples such as the Haudenosaunee and the Powhatan grew maize, beans, and squash near their towns and also hunted and fished, as the passage describes.",
       "Mobile bands gathering seeds fit the Great Basin, which the passage names separately.",
       "Tribute empires describe the Mexica and the Inca, not the eastern woodlands.",
@@ -245,7 +245,7 @@ export default [
   // ---------------------------------------------------------------- 1.2 Cabeza de Vaca on the Texas coast
   { id: "a1-m004", skill: "u1", type: "mcq", set: "a1-s02", topic: "1.2", difficulty: "easy", reasoning: "Causation",
     question: "The way of life described in the excerpt is best explained by which feature of the region?",
-    choices: ["A dry environment poorly suited to growing maize", "Spanish raids that had destroyed the people's farms", "Long-distance trade that brought food from Mexico", "A dense population crowded into permanent towns"],
+    choices: ["A dry environment in southern Texas poorly suited to growing maize", "Spanish raids that had destroyed the people's farms", "Long-distance trade that brought food from Mexico", "A dense population crowded into permanent towns"],
     why: ["Correct. On the dry plains of southern Texas, peoples gathered roots and prickly pears, hunted, and moved often; the excerpt says that \"nothing is planted for support.\"",
       "The excerpt describes a people who never farmed, and few Spaniards had reached the region before Cabeza de Vaca's party was shipwrecked in 1528.",
       "The excerpt describes people searching the land around them for roots and game, not depending on traded food.",
@@ -280,7 +280,7 @@ export default [
   // ---------------------------------------------------------------- 1.3 Tordesillas and the Raleigh charter (paired)
   { id: "a1-m007", skill: "u1", type: "mcq", set: "a1-s03", topic: "1.3", difficulty: "easy", reasoning: "Causation",
     question: "Source 1 was most directly a response to which development?",
-    choices: ["Columbus's return from his first voyage in 1493", "Magellan's crew sailing around the world in 1522", "Spain's conquest of the Mexica capital in 1521", "England's colony on Roanoke Island in 1585"],
+    choices: ["Columbus's return from his first voyage to the Americas in 1493", "Magellan's crew sailing around the world in 1522", "Spain's conquest of the Mexica capital in 1521", "England's colony on Roanoke Island in 1585"],
     why: ["Correct. Columbus's return in 1493 set off a dispute between Spain and Portugal over the lands he had reached, which the treaty settled in 1494.",
       "The voyage begun by Magellan ended in 1522, nearly thirty years after the treaty.",
       "Cortés took Tenochtitlan in 1521, long after the treaty of 1494.",
@@ -288,7 +288,7 @@ export default [
     answer: 0 },
   { id: "a1-m008", skill: "u1", type: "mcq", set: "a1-s03", topic: "1.3", difficulty: "moderate", reasoning: "Causation",
     question: "The agreement in Source 1 most directly helps explain which of the following?",
-    choices: ["Brazil became a Portuguese, not a Spanish, colony.", "The Andes silver mines came under Portuguese rule.", "Spain and Portugal fought a long war in the Caribbean.", "England and France agreed to stay out of the Americas."],
+    choices: ["Brazil, east of the treaty line, became a Portuguese colony.", "The Andes silver mines came under Portuguese rule.", "Spain and Portugal fought a long war in the Caribbean.", "England and France agreed to stay out of the Americas."],
     why: ["Correct. The eastern bulge of South America lay east of the treaty line, so Portugal claimed Brazil after Pedro Álvares Cabral reached it in 1500.",
       "The Andes lay west of the line, and Spain ruled the mines of Potosí.",
       "The treaty was written \"for the sake of peace and concord,\" and the two kingdoms did not fight a long war over the Caribbean.",
@@ -314,7 +314,7 @@ export default [
   // ---------------------------------------------------------------- 1.3 First landing of Columbus (image)
   { id: "a1-m011", skill: "u1", type: "mcq", set: "a1-s04", topic: "1.3", difficulty: "easy",
     question: "The royal banner, sword, and friar in the image most directly represent which motives for Spanish exploration?",
-    choices: ["Gaining land for the crown and spreading Christianity", "Trading peacefully with the Native peoples as equals", "Escaping religious persecution at home in Catholic Spain", "Finding farmland for Spain's growing population"],
+    choices: ["Gaining land for the Spanish crown and spreading Christianity", "Trading peacefully with the Native peoples as equals", "Escaping religious persecution at home in Catholic Spain", "Finding farmland for Spain's growing population"],
     why: ["Correct. The banner of Castile and León and the sword stand for the claims of the monarchs Ferdinand and Isabella, and the friar for the goal of converting Native peoples to Catholic Christianity.",
       "Nothing in the scene shows trade; the Native people watch from the edges while the Spaniards claim the land.",
       "Escaping persecution was a motive of some later English Protestants such as the Pilgrims, not of Columbus's Catholic crew.",
@@ -340,7 +340,7 @@ export default [
   // ---------------------------------------------------------------- 1.4 Spanish expeditions into North America (map)
   { id: "a1-m014", skill: "u1", type: "mcq", set: "a1-s05", topic: "1.4", difficulty: "easy", reasoning: "Causation",
     question: "The expeditions of de Soto and Coronado shown on the map were most directly efforts to",
-    choices: ["find rich cities like those of Mexico and Peru", "set up trading posts for the beaver fur trade", "escape Spanish rule by settling far from Mexico", "drive English colonists from the Atlantic coast"],
+    choices: ["find rich cities and gold like those of Mexico and Peru", "set up trading posts for the beaver fur trade", "escape Spanish rule by settling far from Mexico", "drive English colonists from the Atlantic coast"],
     why: ["Correct. After Cortés took the Mexica capital (1521) and Pizarro the Inca Empire (1532 to 1533), Spaniards hoped to find more gold and rich cities to the north, such as the rumored Seven Cities of Cíbola that Coronado sought.",
       "Trading posts for beaver furs are a mark of French and Dutch colonization in the 1600s, not of these Spanish expeditions.",
       "Both leaders served the Spanish crown and claimed land for it.",
@@ -348,7 +348,7 @@ export default [
     answer: 0 },
   { id: "a1-m015", skill: "u1", type: "mcq", set: "a1-s05", topic: "1.4", difficulty: "easy", reasoning: "Causation",
     question: "Which was a common result of expeditions like those shown on the map?",
-    choices: ["Violence and disease that weakened Native societies", "Large Spanish towns founded along each route by 1545", "Alliances that made Native peoples Spanish citizens", "Discovery of rich silver mines in the Mississippi Valley"],
+    choices: ["Violence, enslavement, and disease that weakened Native societies", "Large Spanish towns founded along each route by 1545", "Alliances that made Native peoples Spanish citizens", "Discovery of rich silver mines in the Mississippi Valley"],
     why: ["Correct. De Soto's army seized food, porters, and women and fought battles such as Mabila (1540), and the diseases it carried helped empty many Southeastern chiefdoms.",
       "The expeditions left almost no lasting settlements; Spain's first lasting town in the present-day United States was St. Augustine (1565).",
       "The expeditions took captives and demanded supplies; they did not grant Native peoples the rights of Spanish subjects.",
@@ -364,7 +364,7 @@ export default [
     answer: 0 },
   { id: "a1-m017", skill: "u1", type: "mcq", set: "a1-s05", topic: "1.4", difficulty: "difficult", reasoning: "Comparison",
     question: "Which best explains why the expeditions on the map produced few lasting Spanish settlements, unlike the conquest of central Mexico?",
-    choices: ["The regions lacked rich empires and mines to take over.", "Native peoples there had no contact with European disease.", "Spanish law forbade settlement north of the Rio Grande.", "French colonists already held most of the lands crossed."],
+    choices: ["The regions lacked rich empires and mines like those of Mexico and Peru.", "Native peoples there had no contact with European disease.", "Spanish law forbade settlement north of the Rio Grande.", "French colonists already held most of the lands crossed."],
     why: ["Correct. In Mexico the Spanish took over the Mexica tribute system and later rich silver mines; the expeditions to the north found farming towns and chiefdoms but no gold or tribute empire worth holding.",
       "The expeditions spread disease along their routes, so this is false.",
       "No such law existed; Spain later founded New Mexico in 1598.",
@@ -408,7 +408,7 @@ export default [
     answer: 0 },
   { id: "a1-m022", skill: "u1", type: "mcq", set: "a1-s07", topic: "1.1", difficulty: "moderate", reasoning: "Causation",
     question: "Which development best explains why England and France held no lasting colonies on the map until after 1600?",
-    choices: ["Religious wars and conflict with Spain at home", "Laws forbidding their subjects to leave Europe", "The Tordesillas line, which both countries obeyed", "The collapse of their trade with Asia after 1500"],
+    choices: ["Religious wars and conflict with Spain that drained money and ships", "Laws forbidding their subjects to leave Europe", "The Tordesillas line, which both countries obeyed", "The collapse of their trade with Asia after 1500"],
     why: ["Correct. France's Wars of Religion (1562 to 1598) and England's war with Spain (1585 to 1604) used up money and ships; lasting colonies came soon after, at Jamestown (1607) and Quebec (1608).",
       "Neither kingdom forbade its subjects to leave; both licensed voyages, such as Raleigh's charter of 1584.",
       "Both kingdoms ignored the 1494 treaty, which was an agreement between Spain and Portugal.",
@@ -424,7 +424,7 @@ export default [
     answer: 0 },
   { id: "a1-m024", skill: "u1", type: "mcq", set: "a1-s07", topic: "1.7", difficulty: "difficult", reasoning: "Comparison",
     question: "The pattern on the map most directly supports which claim about the period from 1491 to 1607?",
-    choices: ["Spain held the strongest position north of Mexico.", "England's colonies outnumbered Spain's by 1607.", "French and English colonies relied on encomienda labor.", "Native peoples had left the Atlantic coast by 1607."],
+    choices: ["Spain held the strongest position north of Mexico by 1607.", "England's colonies outnumbered Spain's by 1607.", "French and English colonies relied on encomienda labor.", "Native peoples had left the Atlantic coast by 1607."],
     why: ["Correct. By 1607 Spain held St. Augustine and New Mexico and had ruled Mexico for nearly ninety years, while England and France had only just founded Jamestown and Quebec.",
       "This reverses the pattern: England's only lasting colony on the map, Jamestown, dates from 1607.",
       "The encomienda was a Spanish system; the French relied on trade with Native peoples, and the English mainly on their own settlers and servants.",
@@ -442,7 +442,7 @@ export default [
     answer: 0 },
   { id: "a1-m026", skill: "u1", type: "mcq", set: "a1-s08", topic: "1.6", difficulty: "moderate",
     question: "Which best explains the purpose of the image for its European readers?",
-    choices: ["To show the Timucua as friendly allies of France", "To show the Timucua as conquered subjects of France", "To warn the French against settling in Florida", "To record Timucua religious beliefs accurately"],
+    choices: ["To show the Timucua as friendly allies of France in Florida", "To show the Timucua as conquered subjects of France", "To warn the French against settling in Florida", "To record Timucua religious beliefs accurately"],
     why: ["Correct. The chief's arm on the commander's shoulder and the offerings at the French column present the Timucua as welcoming allies, supporting France's case for a colony in land Spain also claimed.",
       "The scene shows friendship and honor, not conquest; no fighting or submission appears.",
       "The image makes Florida look fertile and its people friendly, which encourages settlement.",
@@ -458,7 +458,7 @@ export default [
     answer: 0 },
   { id: "a1-m028", skill: "u1", type: "mcq", set: "a1-s08", topic: "1.6", difficulty: "difficult", reasoning: "Comparison",
     question: "The relationship shown in the image is most similar to which later pattern in New France?",
-    choices: ["French reliance on alliances with Native trading partners", "French use of encomienda labor in Canadian mines", "French removal of Native peoples to clear land for farms", "French refusal to trade with peoples who were not Christian"],
+    choices: ["French reliance on alliances with Native trading partners such as the Huron", "French use of encomienda labor in Canadian mines", "French removal of Native peoples to clear land for farms", "French refusal to trade with peoples who were not Christian"],
     why: ["Correct. In Canada after 1608, the French depended on alliances with the Huron, Algonquin, and other peoples, who supplied furs and fought beside them.",
       "The encomienda was a Spanish system, and New France had no mines worked by Native labor.",
       "Removing Native peoples for farms fits English colonies, which had far more settlers; New France had few farmers and needed Native partners.",
@@ -467,7 +467,7 @@ export default [
   // ---------------------------------------------------------------- 1.6 Hariot on sickness at Roanoke
   { id: "a1-m029", skill: "u1", type: "mcq", set: "a1-s09", topic: "1.6", difficulty: "easy", reasoning: "Causation",
     question: "The deaths described in the excerpt were most likely caused by",
-    choices: ["English diseases to which Natives had no immunity", "punishments that the English carried out with weapons", "a famine after the English seized Native crops", "a war between Wingina's people and their enemies"],
+    choices: ["Old World diseases to which Native peoples had no immunity", "punishments that the English carried out with weapons", "a famine after the English seized Native crops", "a war between Wingina's people and their enemies"],
     why: ["Correct. Hariot describes a strange new sickness that followed the English from town to town; Old World diseases such as smallpox and measles killed huge numbers of Native people who had never been exposed to them.",
       "Hariot says the people died \"without weapons\" and that the English left the towns \"vnpunished.\"",
       "Hariot describes a disease no one could cure, not hunger.",
@@ -493,7 +493,7 @@ export default [
   // ---------------------------------------------------------------- 1.4, 1.5, 1.6 De Soto's captives
   { id: "a1-m032", skill: "u1", type: "mcq", set: "a1-s10", topic: "1.4", difficulty: "easy",
     question: "The practices described in the excerpt most directly reflect",
-    choices: ["Spanish reliance on forced Native labor during conquest", "Spanish efforts to end Native slavery under the New Laws", "a trade agreement between de Soto and Native leaders", "the use of enslaved Africans as porters in Florida"],
+    choices: ["Spanish reliance on forced Native labor and captives during conquest", "Spanish efforts to end Native slavery under the New Laws", "a trade agreement between de Soto and Native leaders", "the use of enslaved Africans as porters in Florida"],
     why: ["Correct. De Soto's army seized Native men and women and forced them to carry loads and grind corn, as Spanish conquerors did across the Americas.",
       "The New Laws of 1542 came after this march, and the excerpt shows Natives being enslaved, not freed.",
       "The captives were taken in raids and chained, not traded for by agreement.",
@@ -509,7 +509,7 @@ export default [
     answer: 0 },
   { id: "a1-m034", skill: "u1", type: "mcq", set: "a1-s10", topic: "1.5", difficulty: "moderate", reasoning: "Comparison",
     question: "The treatment of captives in the excerpt is most similar to which other Spanish practice of the 1500s?",
-    choices: ["The enslavement of Native people in the Caribbean", "The repartimiento drafts that paid Natives fair wages", "The missions that freed Native converts from labor", "The headright grants that gave land to each settler"],
+    choices: ["The enslavement of Native people in the Caribbean after 1492", "The repartimiento drafts that paid Natives fair wages", "The missions that freed Native converts from labor", "The headright grants that gave land to each settler"],
     why: ["Correct. On Hispaniola and other islands after 1492, Spaniards captured and enslaved Native people for mines and fields, the same raiding for captive labor that de Soto's men carried on.",
       "This is half right: the repartimiento was a labor draft, but its wages were low and the work forced, and it was not raiding for captives.",
       "Missions also put converts to work; they did not free them from labor.",
@@ -518,7 +518,7 @@ export default [
   // ---------------------------------------------------------------- 1.3 Zurara on Prince Henry's motives
   { id: "a1-m035", skill: "u1", type: "mcq", set: "a1-s11", topic: "1.3", difficulty: "easy",
     question: "The excerpt best shows that early Portuguese exploration was driven by",
-    choices: ["hopes of profit and of spreading Christianity", "a search for land to settle Portugal's poor", "an effort to escape the authority of the pope", "rivalry with England for colonies in Africa"],
+    choices: ["hopes of profit and of spreading Christianity in Africa", "a search for land to settle Portugal's poor", "an effort to escape the authority of the pope", "rivalry with England for colonies in Africa"],
     why: ["Correct. Zurara names trade that \"would bring great profit\" and the desire to \"make increase in the faith\" among Prince Henry's reasons for the voyages.",
       "The excerpt says nothing of settling the poor; it speaks of trade and converts.",
       "Portugal was a Catholic kingdom, and the excerpt aims to spread the faith, not escape the Church.",
@@ -552,7 +552,7 @@ export default [
   // ---------------------------------------------------------------- 1.2 Native farming centers (map)
   { id: "a1-m039", skill: "u1", type: "mcq", set: "a1-s12", topic: "1.2", difficulty: "easy",
     question: "The map best supports which conclusion about North America before 1492?",
-    choices: ["Large centers arose in several regions before 1492.", "Large centers existed only in the Valley of Mexico.", "Maize first reached North America from Europe.", "All Native peoples lived in permanent farming towns."],
+    choices: ["Large farming centers arose in several regions before 1492.", "Large centers existed only in the Valley of Mexico.", "Maize first reached North America from Europe.", "All Native peoples lived in permanent farming towns."],
     why: ["Correct. The map shows large centers in the Southwest, the Mississippi valley, and central Mexico, each supported by farming, chiefly of maize.",
       "Cahokia and Chaco Canyon were large centers far north of the Valley of Mexico.",
       "This reverses the exchange: maize was first grown in Mexico and spread north long before Europeans arrived.",

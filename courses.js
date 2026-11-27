@@ -9,6 +9,7 @@ import calc from "./decks/calc.js";
 import gov from "./decks/gov.js";
 import precalc from "./decks/precalc.js";
 import phys1 from "./decks/phys1.js";
+import apush from "./decks/apush.js";
 
 export const courses = [
   { id: "csp", name: "AP Computer Science Principles", short: "AP CSP", period: "Period D", book: true, decks: [cspQ3] },
@@ -37,6 +38,8 @@ export const courses = [
   // AP Physics 1 (11/25): built before its teacher and sections are set; only an admin sees it until a roster names it.
   // When the sections are known, give each its own line on the same deck and add the ids to deckCourses.
   { id: "phys1", name: "AP Physics 1", short: "AP Physics 1", period: "Sections to come", book: false, passwords: true, decks: [phys1] },
+  // AP U.S. History (11/28): built before its teacher and sections are set; only an admin sees it until a roster names it.
+  { id: "apush", name: "AP U.S. History", short: "AP U.S. History", period: "Sections to come", book: false, passwords: true, decks: [apush] },
 ];
 export const courseById = (id) => courses.find((c) => c.id === id);
 export const coursesOf = (rosterEntry) => (rosterEntry?.courses?.length ? rosterEntry.courses : ["csp"]).filter((id) => courseById(id));

@@ -22,12 +22,23 @@ function arrow(x1, y1, x2, y2, h = 0.4) {
   ];
 }
 
+// One small graph of a parametric path, with its endpoints marked.
+const small = (fx, fy, t0, t1, ends, name, alt) => ({ title: name, blocks: [{ svg: graph({
+  x: [-4, 4], y: [-4, 4], step: 1, labelEvery: 2, width: 240, height: 200, xname: "x", yname: "y",
+  segments: path(fx, fy, t0, t1), dots: ends.map(([x, y]) => [x, y, "closed"]), alt,
+}) }] });
+
 export const sets = {
-  "pt4-s1": {
-    name: "A parametric function in a table",
-    label: "Table",
-    intro: String.raw`Selected values of the parametric function $f(t) = \left(x(t), y(t)\right)$ are given in the table below.`,
-    sources: [{ title: "", blocks: [{ table: { head: ["$t$", "$-1$", "$0$", "$1$", "$2$"], rows: [["$x(t)$", "$5$", "$3$", "$1$", "$-1$"], ["$y(t)$", "$2$", "$1$", "$2$", "$5$"]] } }] }],
+  "pt4-s6": {
+    name: "Four parametric paths",
+    label: "Graph",
+    intro: String.raw`Four graphs are shown below. In each graph, the endpoints of the path are marked with dots.`,
+    sources: [
+      small((t) => t + 1, (t) => 1 - t * t, -2, 1, [[-1, -3], [2, 0]], "Graph A", "Graph A. A curve that opens downward with its highest point at (1, 1), from the endpoint (-1, -3) at the lower left to the endpoint (2, 0) at the right."),
+      small((t) => t * t - 1, (t) => t + 1, -2, 1, [[3, -1], [0, 2]], "Graph B", "Graph B. A curve that opens to the right with its leftmost point at (-1, 1), from the endpoint (3, -1) at the lower right to the endpoint (0, 2) at the top."),
+      small((t) => 1 - t * t, (t) => t + 1, -2, 1, [[-3, -1], [0, 2]], "Graph C", "Graph C. A curve that opens to the left with its rightmost point at (1, 1), from the endpoint (-3, -1) at the lower left to the endpoint (0, 2) at the upper right."),
+      small((t) => 1 - t * t, (t) => t + 1, -2, 2, [[-3, -1], [-3, 3]], "Graph D", "Graph D. A curve that opens to the left with its rightmost point at (1, 1), from the endpoint (-3, -1) at the bottom to the endpoint (-3, 3) at the top."),
+    ],
   },
   "pt4-s2": {
     name: "A parabola that opens left",
@@ -69,14 +80,14 @@ export const sets = {
 
 const items = [
   // Part A: no calculator
-  { id: "pt4-m01", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "easy", set: "pt4-s1",
-    question: String.raw`Which parametric function could give the values in the table?`,
-    choices: [String.raw`$\left(3 - 2t,\ t^{2} + 1\right)$`, String.raw`$\left(3 - 2t,\ |t| + 1\right)$`, String.raw`$\left(2t - 3,\ t^{2} + 1\right)$`, String.raw`$\left(t^{2} + 1,\ 3 - 2t\right)$`],
+  { id: "pt4-m01", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "easy", set: "pt4-s6",
+    question: String.raw`The parametric function $f(t) = \left(1 - t^{2},\ t + 1\right)$ is defined for $-2 \le t \le 1$. Which of the graphs shows the path of $f$?`,
+    choices: ["Graph C", "Graph A", "Graph B", "Graph D"],
     why: [
-      String.raw`Check every column: $3 - 2t$ gives $5, 3, 1, -1$ and $t^{2} + 1$ gives $2, 1, 2, 5$ for $t = -1, 0, 1, 2$.`,
-      String.raw`$|t| + 1$ matches the first three columns, but at $t = 2$ it gives $3$, not $5$. Every column must match.`,
-      String.raw`$2t - 3$ gives $x(0) = -3$, but the table has $x(0) = 3$. The $x$-values fall by $2$ as $t$ increases by $1$, so the slope is $-2$.`,
-      String.raw`This switches the two coordinates. At $t = 0$ it gives the point $(1, 3)$, but the table gives $(3, 1)$.`,
+      String.raw`At $t = -2$ the point is $(-3, -1)$, at $t = 0$ it is $(1, 1)$, and at $t = 1$ it is $(0, 2)$. Since $x = 1 - (y - 1)^{2}$, the path opens to the left with its rightmost point at $(1, 1)$, as Graph C shows.`,
+      String.raw`Graph A switches the coordinates, using $x = t + 1$ and $y = 1 - t^{2}$. Here $x$ is the quadratic expression and $y$ is linear.`,
+      String.raw`Graph B has $x = t^{2} - 1$, which opens to the right. The $x$-coordinate is $1 - t^{2}$, which is at most $1$.`,
+      String.raw`Graph D continues to $t = 2$, where the point is $(-3, 3)$. The path stops at $t = 1$, the point $(0, 2)$.`,
     ], answer: 0 },
   { id: "pt4-m02", type: "mcq", skill: "u4", topic: "4.3", calc: false, difficulty: "easy",
     question: String.raw`A particle moves in the $xy$-plane so that its position at time $t$ is $\left(5 - t^{2},\ 2^{t}\right)$. For $1 < t < 3$, in which directions is the particle moving?`,
@@ -142,13 +153,13 @@ const items = [
       String.raw`$t^{2} - 4 < 0$ holds for $-2 < t < 2$, but the motion is defined only for $0 < t < 5$.`,
     ], answer: 0 },
   { id: "pt4-m09", type: "mcq", skill: "u4", topic: "4.10", calc: false, difficulty: "easy",
-    question: String.raw`Let $A = \begin{bmatrix} 2 & -1 \\ 4 & 3 \end{bmatrix}$ and $\vec{v} = \begin{bmatrix} 3 \\ 1 \end{bmatrix}$. What is $A\vec{v}$?`,
-    choices: [String.raw`$\begin{bmatrix} 5 \\ 15 \end{bmatrix}$`, String.raw`$\begin{bmatrix} 10 \\ 0 \end{bmatrix}$`, String.raw`$\begin{bmatrix} 7 \\ 15 \end{bmatrix}$`, String.raw`$\begin{bmatrix} 6 & -1 \\ 12 & 3 \end{bmatrix}$`],
+    question: String.raw`Matrix $A$ has $2$ rows and $3$ columns, and matrix $B$ has $3$ rows and $2$ columns. Which of the following statements are true? $$\begin{aligned} &\text{I. } AB \text{ is a } 2 \times 2 \text{ matrix.} \\ &\text{II. } BA \text{ is a } 3 \times 3 \text{ matrix.} \\ &\text{III. } AB = BA. \end{aligned}$$`,
+    choices: ["I and II only", "I only", "II and III only", "I, II, and III"],
     why: [
-      String.raw`Each entry is a row of $A$ times $\vec{v}$: $2(3) + (-1)(1) = 5$ and $4(3) + 3(1) = 15$.`,
-      String.raw`This multiplies the columns of $A$ by $\vec{v}$: $2(3) + 4(1) = 10$ and $-1(3) + 3(1) = 0$. Each entry of $A\vec{v}$ uses a row of $A$.`,
-      String.raw`The entry $7$ treats $(-1)(1)$ as $+1$. The first entry is $6 - 1 = 5$.`,
-      String.raw`This multiplies column $1$ of $A$ by $3$ and column $2$ by $1$ but does not add the columns. A $2 \times 2$ matrix times a $2 \times 1$ vector is $2 \times 1$.`,
+      String.raw`A $2 \times 3$ matrix times a $3 \times 2$ matrix is $2 \times 2$, so I is true. A $3 \times 2$ matrix times a $2 \times 3$ matrix is $3 \times 3$, so II is true. A $2 \times 2$ matrix cannot equal a $3 \times 3$ matrix, so III is false.`,
+      String.raw`II is also true. The product $BA$ has the rows of $B$ and the columns of $A$, so it is $3 \times 3$.`,
+      String.raw`I is true, and III is false: $AB$ is $2 \times 2$ and $BA$ is $3 \times 3$, so they have different dimensions.`,
+      String.raw`III is false. Matrices with different dimensions are not equal, and $AB$ is $2 \times 2$ while $BA$ is $3 \times 3$.`,
     ], answer: 0 },
   { id: "pt4-m10", type: "mcq", skill: "u4", topic: "4.12", calc: false, difficulty: "difficult",
     question: String.raw`The linear transformation $T$ is given by $T(\vec{v}) = A\vec{v}$, where $A = \begin{bmatrix} 2 & 1 \\ 5 & 3 \end{bmatrix}$. Two input vectors have outputs $\langle 1, 2 \rangle$ and $\langle 3, 7 \rangle$. Which matrix has the two input vectors as its columns, in that order?`,
@@ -187,14 +198,14 @@ const items = [
       String.raw`$\langle 3.953, 4.623 \rangle$ switches sine and cosine in the rotation matrix.`,
       String.raw`$\langle 6.052, -0.609 \rangle$ evaluates $\cos 50$ and $\sin 50$ in radian mode. The angle is in degrees.`,
     ], answer: 0 },
-  { id: "pt4-m14", type: "mcq", skill: "u4", topic: "4.14", calc: true, difficulty: "easy",
-    question: String.raw`Each day, every rental scooter in a city ends the day in either the downtown zone (D) or the campus zone (C). Of the scooters in zone D one day, $72\%$ are in zone D the next day. Of the scooters in zone C one day, $35\%$ are in zone D the next day. Today, $60\%$ of the scooters are in zone D. What percent of the scooters will be in zone D tomorrow?`,
-    choices: [String.raw`$57.2\%$`, String.raw`$54.4\%$`, String.raw`$42.8\%$`, String.raw`$49.8\%$`],
+  { id: "pt4-m14", type: "mcq", skill: "u4", topic: "4.13", calc: true, difficulty: "moderate",
+    question: String.raw`The linear transformation $T$ is given by $T(\vec{v}) = A\vec{v}$, where $A = \begin{bmatrix} 2.4 & -0.7 \\ 1.1 & 3.2 \end{bmatrix}$. A triangle in the plane has area $6.4$ square units. What is the area of the image of the triangle under $T$, in square units?`,
+    choices: [String.raw`$54.080$`, String.raw`$44.224$`, String.raw`$8.450$`, String.raw`$456.976$`],
     why: [
-      String.raw`With today's zone as the columns, $T = \begin{bmatrix} 0.72 & 0.35 \\ 0.28 & 0.65 \end{bmatrix}$, and $T\begin{bmatrix} 0.6 \\ 0.4 \end{bmatrix}$ has first entry $0.72(0.6) + 0.35(0.4) = 0.572$, or $57.2\%$.`,
-      String.raw`$54.4\% = 0.72(0.6) + 0.28(0.4)$ uses $0.28$, the share of zone D scooters that move to zone C. Scooters from zone C move to zone D at the rate $0.35$.`,
-      String.raw`$42.8\%$ is the share in zone C tomorrow.`,
-      String.raw`$49.8\% = 0.72(0.4) + 0.35(0.6)$ switches today's shares of the two zones.`,
+      String.raw`A linear transformation multiplies every area by $|\det A|$. Here $\det A = 2.4(3.2) - (-0.7)(1.1) = 8.45$, so the image has area $8.45(6.4) = 54.08$ square units.`,
+      String.raw`$44.224$ uses $2.4(3.2) - 0.7(1.1) = 6.91$ for the determinant, which drops the sign of the $-0.7$ entry. Then $6.91(6.4) = 44.224$.`,
+      String.raw`$8.450$ is the determinant, the factor by which the area is multiplied. The image area is the determinant times $6.4$.`,
+      String.raw`$456.976$ multiplies the area by the square of the determinant, $8.45^{2}(6.4)$. Areas are multiplied by $|\det A|$, not by its square.`,
     ], answer: 0 },
   { id: "pt4-m15", type: "mcq", skill: "u4", topic: "4.14", calc: true, difficulty: "difficult",
     question: String.raw`Each week, a student studies either at a coffee shop (C) or at home (H). If the student studies at the coffee shop one week, the probability of studying there the next week is $0.55$. If the student studies at home one week, the probability of switching to the coffee shop the next week is $0.3$. The probability that the student studies at the coffee shop this week is $0.4125$. What is the probability that the student studied at the coffee shop two weeks ago?`,

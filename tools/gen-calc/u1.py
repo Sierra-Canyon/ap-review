@@ -486,18 +486,20 @@ def t16_abs(r):
 
 def t16_cube(r):
     a = r.choice([2, 4, -1, -3])
-    val = 3 * a**2
-    chk((x**3 - a**3) / (x - a), a, val)
+    val = Rational(3 * a, 2)
+    chk((x**3 - a**3) / (x**2 - a**2), a, val)
     if a > 0:
-        q = rf"What is $\displaystyle \lim_{{x \to {a}}} \frac{{x^{{3}} - {a**3}}}{{x - {a}}}$?"
-        fac = rf"x^{{3}} - {a**3} = (x - {a})(x^{{2}} + {a}x + {a**2})"
+        q = rf"What is $\displaystyle \lim_{{x \to {a}}} \frac{{x^{{3}} - {a**3}}}{{x^{{2}} - {a**2}}}$?"
+        fac = rf"x^{{3}} - {a**3} = (x - {a})(x^{{2}} + {a}x + {a**2})$ and $x^{{2}} - {a**2} = (x - {a})(x + {a})"
+        after = rf"\dfrac{{x^{{2}} + {a}x + {a**2}}}{{x + {a}}}"
     else:
-        q = rf"What is $\displaystyle \lim_{{x \to {a}}} \frac{{x^{{3}} + {-a**3}}}{{x + {-a}}}$?"
-        fac = rf"x^{{3}} + {-a**3} = (x + {-a})(x^{{2}} - {-a}x + {a**2})" if a != -1 else r"x^{3} + 1 = (x + 1)(x^{2} - x + 1)"
-    return dz(item("1.6", q, (num(val), rf"${fac}$. After canceling, substituting $x = {a}$ gives ${a**2} + {a**2} + {a**2} = {val}$."),
-        [(num(a**2), rf"${a**2}$ is only one of the three terms of the quadratic factor at $x = {a}$."),
-         (num(3 * a), rf"This is $3({a})$. The quadratic factor at $x = {a}$ is $3({a})^{{2}} = {val}$."),
-         (text_choice("The limit does not exist."), r"$\dfrac{0}{0}$ is indeterminate. Factoring the sum or difference of cubes removes the zero factor.")]), "moderate")
+        q = rf"What is $\displaystyle \lim_{{x \to {a}}} \frac{{x^{{3}} + {-a**3}}}{{x^{{2}} - {a**2}}}$?"
+        fac = (rf"x^{{3}} + {-a**3} = (x + {-a})(x^{{2}} - {-a}x + {a**2})" if a != -1 else r"x^{3} + 1 = (x + 1)(x^{2} - x + 1)") + rf"$ and $x^{{2}} - {a**2} = (x + {-a})(x - {-a})"
+        after = rf"\dfrac{{x^{{2}} - {-a}x + {a**2}}}{{x - {-a}}}"
+    return dz(item("1.6", q, (num(val), rf"${fac}$. After canceling the common factor, the limit is ${after}$ at $x = {a}$, which is $\dfrac{{{3 * a**2}}}{{{2 * a}}} = {num(val)}$."),
+        [(num(3 * a**2), rf"This cancels the common factor but leaves out the remaining denominator factor. At $x = {a}$ the denominator factor is ${2 * a}$, not $1$."),
+         (num(3 * a), rf"This divides by ${a}$ instead of ${2 * a}$. The remaining denominator factor at $x = {a}$ is ${2 * a}$."),
+         (text_choice("The limit does not exist."), r"$\dfrac{0}{0}$ is indeterminate. Factoring the numerator and the denominator removes the zero factor.")]), "moderate")
 
 def t16_hidden(r):
     a = r.choice([2, 4, 6]); h0 = a // 2; side = r.choice(["-", "+"])
@@ -1003,13 +1005,13 @@ def t115_ha(r):
 
 def t115_diff(r):
     k = r.choice([4, 8, 12, 20])
-    val = Rational(k, 4)
-    chk(sqrt(4 * x**2 + k * x) - 2 * x, oo, val)
-    q = rf"What is $\displaystyle \lim_{{x \to \infty}} \left(\sqrt{{4x^{{2}} + {k}x}} - 2x\right)$?"
-    return dz(item("1.15", q, (num(val), rf"Multiply by $\dfrac{{\sqrt{{4x^{{2}} + {k}x}} + 2x}}{{\sqrt{{4x^{{2}} + {k}x}} + 2x}}$: the expression becomes $\dfrac{{{k}x}}{{\sqrt{{4x^{{2}} + {k}x}} + 2x}}$. Dividing by $x$ gives $\dfrac{{{k}}}{{\sqrt{{4 + {k}/x}} + 2}} \to \dfrac{{{k}}}{{4}} = {L(val)}$."),
-        [("0", r"$\infty - \infty$ is indeterminate, not $0$."),
-         (num(Rational(k, 2)), rf"This uses $2x$ for the denominator after the conjugate. It is about $2x + 2x = 4x$."),
-         (r"\infty", r"The two terms grow at the same rate, and their difference approaches a finite number.")]), "difficult")
+    val = Rational(k, 2)
+    chk(x * (sqrt(x**2 + k) - x), oo, val)
+    q = rf"What is $\displaystyle \lim_{{x \to \infty}} x\left(\sqrt{{x^{{2}} + {k}}} - x\right)$?"
+    return dz(item("1.15", q, (num(val), rf"The factor $\sqrt{{x^{{2}} + {k}}} - x$ approaches $0$ while $x$ grows, so multiply by the conjugate $\dfrac{{\sqrt{{x^{{2}} + {k}}} + x}}{{\sqrt{{x^{{2}} + {k}}} + x}}$: the expression becomes $\dfrac{{{k}x}}{{\sqrt{{x^{{2}} + {k}}} + x}}$. Dividing by $x$ gives $\dfrac{{{k}}}{{\sqrt{{1 + {k}/x^{{2}}}} + 1}} \to \dfrac{{{k}}}{{2}} = {L(val)}$."),
+        [("0", r"The form $\infty \cdot 0$ is indeterminate. The factor $x$ grows exactly as fast as the difference of roots shrinks."),
+         (num(k), rf"This uses $x$ alone for the denominator after the conjugate. It is about $x + x = 2x$."),
+         (r"\infty", r"The second factor shrinks at the rate $\dfrac{1}{x}$, which cancels the growth of $x$, so the product approaches a finite number.")]), "difficult")
 
 def t115_trig(r):
     n = r.choice([1, 2]); fn = r.choice(["sin", "cos"]); k = r.choice([2, 3])

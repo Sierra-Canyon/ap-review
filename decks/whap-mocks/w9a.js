@@ -12,9 +12,9 @@ export const sets = {
     ],
   },
   "w9a-s2": {
-    id: "w9a-s2", name: "Carbon dioxide, 1970 to 2023", intro: "Use the table below to answer the questions that follow.",
+    id: "w9a-s2", name: "Carbon dioxide, 1970 to 2023", intro: "Use the two sources below to answer the questions that follow.",
     sources: [
-      { title: "Source", blocks: [
+      { title: "Source 1", blocks: [
         { p: "Carbon dioxide in the atmosphere and carbon dioxide emissions, selected years. The first column gives the yearly average concentration of carbon dioxide measured at Mauna Loa, Hawaii, in parts per million (ppm). The other columns give carbon dioxide emissions in millions of metric tons." },
         { table: {
           head: ["Year", "Concentration at Mauna Loa (ppm)", "World emissions", "China", "United States", "India"],
@@ -28,6 +28,10 @@ export const sets = {
         } },
         { cite: "Concentration: National Oceanic and Atmospheric Administration (NOAA), Global Monitoring Laboratory, \"Mauna Loa CO2 annual mean data\" (co2_annmean_mlo.txt), annual mean carbon dioxide as a mole fraction in dry air, in ppm, file created October 5, 2024.", url: "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_mlo.txt", kind: "data" },
         { cite: "Emissions: World Bank, World Development Indicators, \"Carbon dioxide (CO2) emissions (total) excluding LULUCF (Mt CO2e)\" (indicator EN.GHG.CO2.MT.CE.AR5), data last updated October 8, 2026. Figures rounded to the nearest million metric tons.", url: "https://api.worldbank.org/v2/country/CHN;USA;IND;WLD/indicator/EN.GHG.CO2.MT.CE.AR5?format=json&date=1970:2023&per_page=1000", kind: "data" },
+      ] },
+      { title: "Source 2", blocks: [
+        { p: "Many historians argue that international agreements on climate change have struggled because states disagree about who should bear the costs. The Kyoto Protocol of 1997 set binding limits on greenhouse gas emissions only for wealthy industrialized states, on the argument that they had produced most of the gases already in the air. China and India, then poorer and with growing industries, had no binding limits. The United States signed the protocol but never approved it. The Paris Agreement of 2015 took a different approach: nearly every state, including China and India, pledged its own targets, which were voluntary rather than binding." },
+        { cite: "Practice passage written for this review, summarizing an interpretation held by many historians.", kind: "practice" },
       ] },
     ],
   },
@@ -176,18 +180,18 @@ export default {
           ],
           answer: 0 },
         { id: "w9a-m06", skill: "u9", type: "mcq", set: "w9a-s2", topic: "9.4", reasoning: "Comparison", difficulty: "difficult",
-          question: "Which of the following best explains the difference between the change in China's emissions and the change in United States emissions from 2000 to 2023?",
+          question: "Which of the following best explains why the Paris Agreement of 2015 in Source 2 included China and India, given the data in Source 1?",
           choices: [
-            "China's export industry boomed, while the United States relied more on services and natural gas.",
-            "China's export factories grew rapidly, while the United States built many new coal-fired power plants.",
-            "China returned to central planning, while the United States lost most of its industry.",
-            "The United States population fell, while China's population doubled.",
+            "Their emissions had risen so much that limits only on wealthy states would not be enough.",
+            "Their emissions had fallen so far that they no longer needed targets.",
+            "Their populations had fallen, which let them agree to binding limits.",
+            "Their emissions had stayed equal to those of the United States since 1970.",
           ],
           why: [
-            "Correct. Many factories that produce goods for export were located in China, while the United States lost manufacturing jobs, grew its service sector, and replaced much of its coal power with natural gas and renewable energy.",
-            "The first half is true, but United States coal use fell after the late 2000s as power companies switched to natural gas and renewable energy, which helped lower its emissions.",
-            "China moved away from central planning after the late 1970s, and the United States still has large manufacturing industries.",
-            "The United States population grew between 2000 and 2023, and China's population grew only slightly.",
+            "Source 1 shows China's emissions rising from 3,648 million tons in 2000 to far above the United States by 2010, so agreements covering only wealthy states left out the fastest-growing emitters.",
+            "Source 1 shows China's and India's emissions rising, not falling.",
+            "Source 2 says the targets in the Paris Agreement were voluntary, not binding, and nothing in the sources says the populations fell.",
+            "Source 1 shows that China and India produced far less than the United States in 1970, so their emissions were not equal.",
           ],
           answer: 0 },
 
@@ -223,18 +227,18 @@ export default {
           ],
           answer: 0 },
         { id: "w9a-m09", skill: "u9", type: "mcq", set: "w9a-s3", topic: "9.8", reasoning: "Continuity and change", difficulty: "moderate",
-          question: "The goal \"to employ international machinery for the promotion of the economic and social advancement of all peoples\" is best reflected in the later work of which of the following?",
+          question: "Each of the following is an international organization founded after 1945 to promote cooperation among states EXCEPT",
           choices: [
-            "UN agencies such as the WHO and UNICEF, which ran health programs worldwide",
-            "NATO, which joined the United States and Western Europe in a military alliance",
-            "The European Economic Community, which built a common market among six states",
-            "OPEC, which coordinated oil policy to raise its members' income",
+            "the League of Nations",
+            "the World Health Organization",
+            "the United Nations Children's Fund",
+            "the World Trade Organization",
           ],
           why: [
-            "Correct. The WHO (1948) and UNICEF (1946) are parts of the UN system that worked across borders on vaccination, disease control, nutrition, and children's health.",
-            "NATO was a Cold War military alliance, not an agency for the social advancement of all peoples.",
-            "The European Economic Community promoted the economies of its own member states in Western Europe, not the advancement of \"all peoples.\"",
-            "OPEC worked for the benefit of its own member states, not for \"all peoples,\" and it is not part of the United Nations.",
+            "Correct as the exception. The League of Nations was founded in 1920, after the First World War, and it ended in 1946.",
+            "The World Health Organization was founded in 1948, so it was founded after 1945.",
+            "The United Nations Children's Fund was founded in 1946, so it was founded after 1945.",
+            "The World Trade Organization was founded in 1995, so it was founded after 1945.",
           ],
           answer: 0 },
 
@@ -257,13 +261,13 @@ export default {
         { id: "w9a-m11", skill: "u9", type: "mcq", set: "w9a-s4", topic: "9.4", reasoning: "Sourcing and situation", difficulty: "moderate",
           question: "Clinton's purpose in the excerpt was most likely to",
           choices: [
-            "persuade Americans that trade with China would serve both business and freedom",
-            "warn China that the United States would raise tariffs unless China opened its markets",
-            "announce a military alliance with China against the Soviet Union and its allies",
-            "criticize the WTO for lowering trade barriers too quickly for American workers",
+            "persuade Americans that trade with China would serve both business and freedom, because it opened markets and ideas",
+            "warn China that tariffs would rise, because China had not opened its markets",
+            "announce a military alliance with China, because both states opposed the Soviet Union",
+            "criticize the WTO, because it lowered trade barriers too quickly for American workers",
           ],
           why: [
-            "Correct. In 2000 Clinton was asking Congress to approve permanent normal trade relations with China, and the excerpt argues that trade would bring both markets for \"our products\" and political change.",
+            "In 2000 Clinton was asking Congress to approve permanent normal trade relations with China, and the excerpt argues that trade would bring both markets for \"our products\" and political change.",
             "Clinton describes China lowering its own tariffs and does not threaten new American tariffs.",
             "The Soviet Union had broken up in 1991, nine years before this speech.",
             "Clinton praises the effects of joining the WTO rather than criticizing the organization.",

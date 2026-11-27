@@ -1,5 +1,5 @@
 // Checks AP Precalculus files (a copy of check-calc.mjs with Precalculus's topics and test shape) before they go into the site: shapes, LaTeX that renders, point totals, and writing rules.
-// Usage: node tools/check-precalc.mjs <review|test|quiz> <file.js> [more files]
+// Usage: node tools/check-precalc.mjs <review|test|quiz|exam> <file.js> [more files]
 //   review: export const sets; export default [items]
 //   test, quiz: export const sets; export default { forms: [ { id, name, group, items } ] }
 import katex from "../vendor/katex.js";
@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const [kind, ...files] = process.argv.slice(2);
-if (!["review", "test", "quiz"].includes(kind) || !files.length) { console.log("usage: node tools/check-precalc.mjs <review|test|quiz> <file.js> ..."); process.exit(2); }
+if (!["review", "test", "quiz", "exam"].includes(kind) || !files.length) { console.log("usage: node tools/check-precalc.mjs <review|test|quiz|exam> <file.js> ..."); process.exit(2); }
 const range = (n) => Array.from({ length: n }, (_, k) => k + 1);
 // The CED's topics: Units 1 to 3 are on the AP exam; Unit 4 is taught but not tested.
 const TOPICS = { u1: range(14), u2: range(15), u3: range(15), u4: range(14) };
@@ -88,7 +88,14 @@ for (const f of files) {
       const frqSets = [...new Set(frq.map((x) => x.set))];
       const frqPts = frqSets.map((s) => frq.filter((x) => x.set === s).reduce((t, x) => t + pts(x), 0));
       if (!form.id || !form.name || !form.group) bad(form.id, "a form needs id, name, group");
-      if (kind === "test") {
+      if (kind === "exam") {
+        // A full practice exam in the AP's shape: Section I, 28 multiple choice without a calculator then 12 with one;
+        // Section II, 4 free-response questions of 6 points, the 2 calculator ones first.
+        if (mcq.length !== 40 || mcq.slice(0, 28).some((x) => x.calc) || mcq.slice(28).some((x) => !x.calc)) bad(form.id, "a practice exam has 40 multiple choice: 28 without a calculator, then 12 with one");
+        if (frqSets.length !== 4 || frqPts.some((p) => p !== 6)) bad(form.id, `a practice exam has 4 free-response questions of 6 points (got ${frqPts})`);
+        if (!frqSets.every((s, i) => frq.filter((x) => x.set === s).every((x) => !!x.calc === i < 2))) bad(form.id, "free response: the 2 calculator questions first, then the rest without");
+        if (form.items.findIndex((x) => x.type === "frq") !== 40) bad(form.id, "multiple choice first, then free response");
+      } else if (kind === "test") {
         if (mcq.length !== 15 || mcq.slice(0, 10).some((x) => x.calc) || mcq.slice(10).some((x) => !x.calc)) bad(form.id, "a unit test has 15 multiple choice: 10 without a calculator, then 5 with one");
         if (frqSets.length !== 2 || frqPts.some((p) => p !== 6)) bad(form.id, `a unit test has 2 free-response questions of 6 points each (got ${frqPts})`);
         if (frqSets.length === 2 && !(frq.filter((x) => x.set === frqSets[0]).every((x) => x.calc) && frq.filter((x) => x.set === frqSets[1]).every((x) => !x.calc))) bad(form.id, "free response: the calculator question first, then the one without");

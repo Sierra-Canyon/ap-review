@@ -317,13 +317,13 @@ def t43_sand(r):
 # ================================================================ 4.4 related rates
 def t44_square(r):
     s = r.choice([5, 7, 9]); ds = r.choice([2, 3])
-    val = 2 * s * ds
-    distinct(val, 2 * s, s**2 * ds, 4 * ds)
-    q = rf"Each side of a square is growing at ${ds}$ centimeters per second. How fast is the area of the square growing when each side is ${s}$ centimeters long, in square centimeters per second?"
-    return I("easy", "4.4", q, (fr(val), rf"$A = s^{{2}}$, so $\dfrac{{dA}}{{dt}} = 2s\dfrac{{ds}}{{dt}} = 2({s})({ds}) = {val}$."),
-        [(fr(2 * s), r"This is $\dfrac{dA}{ds} = 2s$. It still needs the factor $\dfrac{ds}{dt}$."),
-         (fr(s**2 * ds), r"This multiplies the area by the rate instead of differentiating."),
-         (fr(4 * ds), r"This is the rate of change of the perimeter, $4\dfrac{ds}{dt}$.")])
+    val = 2 * pi * s * ds
+    distinct(val, 2 * pi * s, pi * s**2 * ds, 2 * pi * ds)
+    q = rf"The radius of a circular oil slick on a calm pond is growing at ${ds}$ meters per minute. How fast is the area of the slick growing when the radius is ${s}$ meters, in square meters per minute?"
+    return I("easy", "4.4", q, (L(val), rf"$A = \pi r^{{2}}$, so $\dfrac{{dA}}{{dt}} = 2\pi r\dfrac{{dr}}{{dt}} = 2\pi({s})({ds}) = {L(val)}$."),
+        [(L(2 * pi * s), r"This is $\dfrac{dA}{dr} = 2\pi r$. It still needs the factor $\dfrac{dr}{dt}$."),
+         (L(pi * s**2 * ds), r"This multiplies the area by the rate instead of differentiating."),
+         (L(2 * pi * ds), r"This is the rate of change of the circumference, $2\pi\dfrac{dr}{dt}$.")])
 
 def t44_chain(r):
     k = r.choice([2, 3]); c = r.choice([3, 5]); dxdt = r.choice([4, -3]); x0 = r.choice([-1, 2])
@@ -341,10 +341,10 @@ def t44_surface(r):
     rr = r.choice([3, 5]); dr = r.choice([Rational(1, 2), 2])
     val = 8 * pi * rr * dr
     distinct(val, 8 * pi * rr, 4 * pi * rr**2 * dr, 4 * pi * rr * dr)
-    q = rf"The radius of a spherical balloon increases at ${fr(dr)}$ inch per second. The surface area of a sphere is $S = 4\pi r^{{2}}$. At what rate is the surface area increasing when the radius is ${rr}$ inches, in square inches per second?".replace("at $2$ inch", "at $2$ inches")
-    return I("easy", "4.4", q, (L(val), rf"$\dfrac{{dS}}{{dt}} = 8\pi r\dfrac{{dr}}{{dt}} = 8\pi({rr})\left({fr(dr)}\right) = {L(val)}$."),
-        [(L(8 * pi * rr), r"This is $\dfrac{dS}{dr}$. It still needs the factor $\dfrac{dr}{dt}$."),
-         (L(4 * pi * rr**2 * dr), r"This multiplies the surface area by $\dfrac{dr}{dt}$ instead of differentiating."),
+    q = rf"A cylinder has a fixed height of $4$ inches. Its radius increases at ${fr(dr)}$ inch per second. The volume of the cylinder is $V = 4\pi r^{{2}}$. At what rate is the volume increasing when the radius is ${rr}$ inches, in cubic inches per second?".replace("at $2$ inch", "at $2$ inches")
+    return I("easy", "4.4", q, (L(val), rf"$\dfrac{{dV}}{{dt}} = 8\pi r\dfrac{{dr}}{{dt}} = 8\pi({rr})\left({fr(dr)}\right) = {L(val)}$."),
+        [(L(8 * pi * rr), r"This is $\dfrac{dV}{dr}$. It still needs the factor $\dfrac{dr}{dt}$."),
+         (L(4 * pi * rr**2 * dr), r"This multiplies the volume by $\dfrac{dr}{dt}$ instead of differentiating."),
          (L(4 * pi * rr * dr), r"The power rule brings down a $2$: the derivative of $4\pi r^{2}$ is $8\pi r$, not $4\pi r$.")])
 
 def t44_gas(r):

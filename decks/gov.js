@@ -82,6 +82,8 @@ import * as t510 from "./gov-topic/t510.js";
 import * as t511 from "./gov-topic/t511.js";
 import * as t512 from "./gov-topic/t512.js";
 import * as t513 from "./gov-topic/t513.js";
+import * as gove1 from "./gov-exams/e1.js";
+import * as gove2 from "./gov-exams/e2.js";
 
 const units = [u1, u2a, u2b, u3, u4, u5a, u5b];
 const mocks = [g1a, g2a, g3a, g4a, g5a];
@@ -97,9 +99,13 @@ const forms = [1, 2, 3, 4, 5].flatMap((n) => {
   return unit.map((f) => ({ ...f, ...(date ? { date } : {}) }));
 });
 
-const SETS = Object.assign({}, ...units.map((u) => u.sets), ...mocks.map((m) => m.sets), ...topics.map((m) => m.sets));
+// Full practice exams in the AP exam's shape, after every unit's quizzes and tests.
+const exams = [gove1, gove2];
+const SETS = Object.assign({}, ...exams.map((m) => m.sets), ...units.map((u) => u.sets), ...mocks.map((m) => m.sets), ...topics.map((m) => m.sets));
 // A question on a chart or a data table: its set has a source with an svg, img, or table block.
 const isVisual = (it) => !!SETS[it.set]?.sources?.some((src) => (src.blocks || []).some((b) => b.svg || b.img || b.table));
+
+const examForms = exams.flatMap((m) => m.default.forms).map((f, i) => ({ ...f, group: "Practice exams", short: "PE" + (i + 1), total: total(f) }));
 
 export default {
   id: "gov",
@@ -130,16 +136,17 @@ export default {
     { id: "u5", name: "Unit 5: Political Participation", from: "Topics 5.1 to 5.13", short: "U5" },
   ],
   sets: SETS,
-  forms,
+  forms: [...forms, ...examForms],
   mock: {
     name: "Quizzes and tests",
     title: "Topic quizzes and unit tests",
     cta: "Take a quiz or test",
-    stat: [forms.length, "quizzes and tests"],
+    stat: [forms.length + examForms.length, "quizzes, tests, and exams"],
     total: 30,
     clock: null,
     blurb: "A quiz for each topic and a test for each unit in the shape of the AP exam. None of their sources or questions are in review.",
     intro: [
+      ["Practice exams", "are the whole AP exam: 55 multiple-choice questions, then concept application, quantitative analysis, SCOTUS comparison, and an argument essay."],
       ["Topic quizzes", "check one topic at a time: 8 multiple-choice questions and one concept application question of three parts, 11 points."],
       ["Unit tests", "are the AP exam in miniature: Section I is 20 multiple-choice questions; Section II is two free-response questions, one concept application or quantitative analysis question and one SCOTUS comparison or argument essay. 1 point for each multiple-choice question and each free-response part, and the rubric's points for the essay."],
       ["How scoring works.", "Multiple choice is scored for you. When you finish, you score each free-response part and the essay yourself, with the AP scoring guidelines, before the model answers appear."],

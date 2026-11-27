@@ -24,6 +24,8 @@ const quizzes = deck.forms.filter((f) => f.id.startsWith("t")), tests = deck.for
 assert(quizzes.length === 60 && tests.length === 5, `60 topic quizzes and 5 unit tests, got ${quizzes.length} and ${tests.length}`);
 for (const f of deck.forms) {
   const n = (t) => f.items.filter((x) => x.type === t).length;
+  // The full practice exams (11/27) span every unit.
+  if (f.group === "Practice exams") { assert(n("mcq") === 55 && f.total === 72, `${f.name}: 55 multiple choice, total ${f.total}`); continue; }
   if (f.id.startsWith("t")) {
     assert(n("mcq") === 8 && n("fr") === 3 && f.total === 11, `${f.name}: 8 multiple choice, 3 concept application parts, 11 points`);
     assert(f.items.every((x) => x.topic === `${f.id[1]}.${f.id.slice(2)}`), `${f.name}: every item on its topic`);
@@ -63,13 +65,13 @@ const listOf = (page, unit) => page.$$eval(".fgroup", (gs, u) => { const g = gs.
   await page.waitForSelector("#coursepick");
   await page.selectOption("#coursepick", "gov-b");
   await page.waitForSelector("text=Take a quiz or test");
-  assert(/65\s*quizzes and tests/.test(await page.textContent(".panel.mode:has-text('Quizzes and tests')")), "the home page counts 65 quizzes and tests");
+  assert(/67\s*quizzes, tests, and exams/.test(await page.textContent(".panel.mode:has-text('Quizzes and tests')")), "the home page counts 67 quizzes, tests, and exams");
   assert(await page.$("#sectionpick option[value=gov-h]"), "Period H is offered as the other section");
   await page.screenshot({ path: `${out}/g01-home.png`, fullPage: true });
 
   await page.click("nav a[href='#mock']");
   await page.waitForSelector(".fgroup");
-  assert((await page.$$(".fgroup")).length === 5, "five units on the page");
+  assert((await page.$$(".fgroup")).length === 6, "five units and the practice exams on the page");
   const sizes = { 1: 9, 2: 15, 3: 13, 4: 10, 5: 13 };
   for (const [u, n] of Object.entries(sizes)) {
     const list = await listOf(page, u);

@@ -37,7 +37,7 @@ await page.click("[data-as=teacher]");
 await page.waitForSelector("#coursepick");
 await page.selectOption("#coursepick", { label: "AP Calc AB" });
 await page.waitForSelector("text=Take a quiz or test");
-assert(/89\s*quizzes and tests/.test(await page.textContent(".panel.mode:has-text('Quizzes and tests')")), "the home page counts 89 quizzes and tests");
+assert(/91\s*quizzes, tests, and exams/.test(await page.textContent(".panel.mode:has-text('Quizzes and tests')")), "the home page counts 91 quizzes, tests, and exams");
 
 // A review set: math renders as MathML, and no raw LaTeX shows.
 await page.click("button[data-focus='']");

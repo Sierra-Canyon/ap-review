@@ -21,9 +21,11 @@ for (const it of all) if (it.set) assert(deck.sets[it.set], "missing set " + it.
 for (const it of all) if (it.type === "mcq") assert(it.choices.length === 4 && it.why.length === 4 && it.answer === 0, "mcq shape " + it.id);
 for (const it of all) if (it.type === "essay") assert(it.rows.every((r) => r.levels.length === r.max + 1) && it.model, "essay shape " + it.id);
 const nTopic = deck.forms.filter((f) => f.id.startsWith("t")).length;
-assert(deck.forms.length === 11 + nTopic && nTopic >= 26, "eleven unit assessments and the topic quizzes, got " + deck.forms.length);
+assert(deck.forms.length === 13 + nTopic && nTopic >= 26, "eleven unit assessments, two practice exams, and the topic quizzes, got " + deck.forms.length);
 for (const f of deck.forms) {
   const n = (t) => f.items.filter((x) => x.type === t).length;
+  // The full practice exams (11/27) span every unit.
+  if (f.group === "Practice exams") { assert(n("mcq") === 55 && f.total === 77, `${f.name}: 55 multiple choice, total ${f.total}`); continue; }
   if (f.id.startsWith("t")) {
     assert(n("mcq") === 8 && n("fr") === 3 && f.total === 11, `${f.name}: 8 multiple choice, 3 short-answer parts, 11 points`);
     assert(f.items.every((x) => x.topic === `${f.id[1]}.${f.id.slice(2)}`), `${f.name}: every item on its topic`);
@@ -63,7 +65,7 @@ const overflow = (page) => page.evaluate(() => document.documentElement.scrollWi
   await page.waitForSelector("#coursepick");
   await page.selectOption("#coursepick", "whap");
   await page.waitForSelector("text=Take a quiz or test");
-  assert(new RegExp(deck.forms.length + "\\s*quizzes and tests").test(await page.textContent(".panel.mode:has-text('Quizzes and tests')")), "the home page counts the quizzes and tests");
+  assert(new RegExp(deck.forms.length + "\\s*quizzes, tests, and exams").test(await page.textContent(".panel.mode:has-text('Quizzes and tests')")), "the home page counts the quizzes and tests");
   assert(/Unit 2 Test/.test(await page.textContent(".hero")), "the countdown names the Unit 2 Test");
   await page.screenshot({ path: `${out}/w01-home.png`, fullPage: true });
 
@@ -72,7 +74,7 @@ const overflow = (page) => page.evaluate(() => document.documentElement.scrollWi
   const first = await page.textContent(".fgroup h3");
   log("first assessment listed:", first.trim());
   assert(/^Unit 2: Networks of Exchange/.test(first.trim()), "Unit 2 is listed first");
-  assert((await page.$$(".fgroup")).length === 9, "nine units on the page");
+  assert((await page.$$(".fgroup")).length === 10, "nine units and the practice exams on the page");
   const firstForms = await page.$eval(".fgroup", (g) => [...g.querySelectorAll(".formrow b")].map((x) => x.textContent));
   const earlier = await page.$$eval(".pastforms .fgroup h3", (h) => h.map((x) => x.textContent.trim()));
   assert(earlier.length === 1 && /^Unit 1: The Global Tapestry/.test(earlier[0]), "Unit 1 is under Earlier this year: " + earlier.join(" | "));

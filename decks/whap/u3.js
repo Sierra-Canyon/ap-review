@@ -264,7 +264,7 @@ export const sets = {
             "p": "..."
           },
           {
-            "p": "Enforce the payment of taxes, for thereby you avoid the imposition of fines."
+            "p": "Instruct the youth, for thus you prevent crime."
           },
           {
             "cite": "The Kangxi Emperor of the Qing dynasty, the Sacred Edict (1670), selected maxims, translated by Paul Carus and D. T. Suzuki as \"The 'Holy Edict' of K'ang-Hi,\" The Monist, vol. 14 (Chicago: Open Court, 1904).",
@@ -1329,7 +1329,7 @@ export default [
       "Document 2 (Busbecq, 1555): Ottoman officials rose by merit, not birth, so the sultan's power rested on a trained, loyal service class. Use it to qualify the argument: Ottoman strength did not rest on religion alone. Sourcing: Busbecq, a Habsburg diplomat, wrote for European readers and stressed Ottoman merit to contrast it with European societies where birth decided rank.",
       "Document 3 (Abu'l-Fazl, c. 1590s): Mughal kingship is a divine light given directly by God, and a good king ends sectarian strife. Use it to show religion legitimizing rule through tolerance rather than one faith. Sourcing: the author was Akbar's court historian and friend.",
       "Document 4 (James I, 1610): Kings are called gods and subjects may not question them, but just kings declare what they will do, or they incur the curse of God. Use it for divine right and for its limits. Sourcing: James spoke to a Parliament that was resisting his demands for money.",
-      "Document 5 (Kangxi, 1670): The Sacred Edict promotes Confucian morality, schools, the orthodox doctrine, laws, and tax payment. Use it to show a Manchu ruler using Confucian orthodoxy to win Chinese loyalty and secure revenue. Sourcing: the maxims were read aloud to villagers, so the audience was ordinary subjects.",
+      "Document 5 (Kangxi, 1670): The Sacred Edict promotes Confucian morality, schools, the orthodox doctrine, laws, and the instruction of youth. Use it to show a Manchu ruler using Confucian orthodoxy to win Chinese loyalty and keep order. Sourcing: the maxims were read aloud to villagers, so the audience was ordinary subjects.",
       "Document 6 (Bossuet, c. 1679): The royal throne is the throne of God, and attacking the king is sacrilege. Use it as the clearest statement of divine right absolutism. Sourcing: Bossuet was a bishop teaching the heir of Louis XIV.",
       "Document 7 (Louis XIV, 1685): The king revokes the Edict of Nantes and orders Protestant churches destroyed to restore religious unity. Use it to show a ruler enforcing one faith to strengthen royal power. Sourcing: the edict claims most Protestants had already converted, a claim that hides the pressure used against them."
     ],

@@ -64,17 +64,17 @@ t31_power.max = 2
 def t31_trig_expr(r):
     k = r.choice([2, 3]); fn = r.choice(["sin", "cos"]); dk = "2x" if k == 2 else f"{k}x^{{{k - 1}}}"
     if fn == "sin":
-        right = rf"{dk}\cos\left(x^{{{k}}}\right)"
-        wr = [(rf"\cos\left(x^{{{k}}}\right)", rf"This leaves out the derivative of the inside, $x^{{{k}}}$."),
-              (rf"{dk}\cos\left({dk}\right)", rf"This evaluates the outer derivative at the inside's derivative, ${dk}$. The outer derivative is evaluated at the inside itself, $x^{{{k}}}$."),
-              (rf"-{dk}\cos\left(x^{{{k}}}\right)", r"The derivative of $\sin u$ is $\cos u$, with no negative sign.")]
+        right = rf"{dk}\cos\left(x^{{{k}}} + 1\right)"
+        wr = [(rf"\cos\left(x^{{{k}}} + 1\right)", rf"This leaves out the derivative of the inside, $x^{{{k}}} + 1$."),
+              (rf"{dk}\cos\left({dk}\right)", rf"This evaluates the outer derivative at the inside's derivative, ${dk}$. The outer derivative is evaluated at the inside itself, $x^{{{k}}} + 1$."),
+              (rf"-{dk}\cos\left(x^{{{k}}} + 1\right)", r"The derivative of $\sin u$ is $\cos u$, with no negative sign.")]
     else:
-        right = rf"-{dk}\sin\left(x^{{{k}}}\right)"
-        wr = [(rf"-\sin\left(x^{{{k}}}\right)", rf"This leaves out the derivative of the inside, $x^{{{k}}}$."),
-              (rf"{dk}\sin\left(x^{{{k}}}\right)", r"The derivative of $\cos u$ is $-\sin u$; the sign is lost."),
-              (rf"-{dk}\sin\left({dk}\right)", rf"This evaluates the outer derivative at the inside's derivative, ${dk}$. The outer derivative is evaluated at the inside itself, $x^{{{k}}}$.")]
-    q = rf"What is $\dfrac{{d}}{{dx}}\left[\{fn}\left(x^{{{k}}}\right)\right]$?"
-    return lv(item("3.1", q, (right, rf"By the chain rule, the derivative is the outer derivative at $x^{{{k}}}$ times the derivative of $x^{{{k}}}$, which is ${L(k * x**(k - 1))}$."), wr), "easy")
+        right = rf"-{dk}\sin\left(x^{{{k}}} + 1\right)"
+        wr = [(rf"-\sin\left(x^{{{k}}} + 1\right)", rf"This leaves out the derivative of the inside, $x^{{{k}}} + 1$."),
+              (rf"{dk}\sin\left(x^{{{k}}} + 1\right)", r"The derivative of $\cos u$ is $-\sin u$; the sign is lost."),
+              (rf"-{dk}\sin\left({dk}\right)", rf"This evaluates the outer derivative at the inside's derivative, ${dk}$. The outer derivative is evaluated at the inside itself, $x^{{{k}}} + 1$.")]
+    q = rf"What is $\dfrac{{d}}{{dx}}\left[\{fn}\left(x^{{{k}}} + 1\right)\right]$?"
+    return lv(item("3.1", q, (right, rf"By the chain rule, the derivative is the outer derivative at $x^{{{k}}} + 1$ times the derivative of $x^{{{k}}} + 1$, which is ${L(k * x**(k - 1))}$."), wr), "easy")
 t31_trig_expr.max = 2
 
 def t31_exp(r):
@@ -142,24 +142,23 @@ def t31_tan(r):
 t31_tan.max = 1
 
 def t31_trigsq(r):
-    # the cube of a trig function of a linear term (two chain layers inside the power)
+    # the fourth power of a trig function of a linear term (two chain layers inside the power)
     k = r.choice([2, 3, 4]); fn = r.choice(["sin", "cos"])
-    s_, c_ = rf"\sin({k}x)", rf"\cos({k}x)"
-    F = sin(k * x)**3 if fn == "sin" else cos(k * x)**3
+    F = sin(k * x)**4 if fn == "sin" else cos(k * x)**4
     if fn == "sin":
-        right = rf"{3 * k}\sin^{{2}}({k}x)\cos({k}x)"
-        assert simplify(diff(F, x) - 3 * k * sin(k * x)**2 * cos(k * x)) == 0
-        wr = [(rf"3\sin^{{2}}({k}x)\cos({k}x)", rf"This leaves out the factor ${k}$, the derivative of the innermost function ${k}x$."),
-              (rf"{3 * k}\sin^{{2}}({k}x)", rf"This differentiates the cube and multiplies by ${k}$, but leaves out the derivative of the sine, $\cos({k}x)$."),
-              (rf"{3 * k}\cos^{{2}}({k}x)", rf"This differentiates the sine and keeps the power: $\cos^{{2}}({k}x)$ is not the derivative of $\sin^{{3}}({k}x)$. The power rule gives $3\sin^{{2}}({k}x)$, which is then multiplied by $\cos({k}x)$ and ${k}$.")]
+        right = rf"{4 * k}\sin^{{3}}({k}x)\cos({k}x)"
+        assert simplify(diff(F, x) - 4 * k * sin(k * x)**3 * cos(k * x)) == 0
+        wr = [(rf"4\sin^{{3}}({k}x)\cos({k}x)", rf"This leaves out the factor ${k}$, the derivative of the innermost function ${k}x$."),
+              (rf"{4 * k}\sin^{{3}}({k}x)", rf"This differentiates the fourth power and multiplies by ${k}$, but leaves out the derivative of the sine, $\cos({k}x)$."),
+              (rf"{4 * k}\cos^{{3}}({k}x)", rf"This differentiates the sine and keeps the power: $\cos^{{3}}({k}x)$ is not the derivative of $\sin^{{4}}({k}x)$. The power rule gives $4\sin^{{3}}({k}x)$, which is then multiplied by $\cos({k}x)$ and ${k}$.")]
     else:
-        right = rf"-{3 * k}\cos^{{2}}({k}x)\sin({k}x)"
-        assert simplify(diff(F, x) + 3 * k * cos(k * x)**2 * sin(k * x)) == 0
-        wr = [(rf"-3\cos^{{2}}({k}x)\sin({k}x)", rf"This leaves out the factor ${k}$, the derivative of the innermost function ${k}x$."),
-              (rf"{3 * k}\cos^{{2}}({k}x)\sin({k}x)", r"The derivative of $\cos u$ is $-\sin u$; the sign is lost."),
-              (rf"-{3 * k}\sin^{{2}}({k}x)", rf"This differentiates the cosine and keeps the power: $\sin^{{2}}({k}x)$ is not the derivative of $\cos^{{3}}({k}x)$. The power rule gives $3\cos^{{2}}({k}x)$, which is then multiplied by $-\sin({k}x)$ and ${k}$.")]
-    q = rf"What is $\dfrac{{d}}{{dx}}\left[\{fn}^{{3}}({k}x)\right]$?"
-    return lv(item("3.1", q, (right, rf"Write $\{fn}^{{3}}({k}x) = \left(\{fn}({k}x)\right)^{{3}}$. The chain rule is used twice: $3\{fn}^{{2}}({k}x)$, times the derivative of $\{fn}({k}x)$, times ${k}$, the derivative of ${k}x$."), wr), "moderate")
+        right = rf"-{4 * k}\cos^{{3}}({k}x)\sin({k}x)"
+        assert simplify(diff(F, x) + 4 * k * cos(k * x)**3 * sin(k * x)) == 0
+        wr = [(rf"-4\cos^{{3}}({k}x)\sin({k}x)", rf"This leaves out the factor ${k}$, the derivative of the innermost function ${k}x$."),
+              (rf"{4 * k}\cos^{{3}}({k}x)\sin({k}x)", r"The derivative of $\cos u$ is $-\sin u$; the sign is lost."),
+              (rf"-{4 * k}\sin^{{3}}({k}x)", rf"This differentiates the cosine and keeps the power: $\sin^{{3}}({k}x)$ is not the derivative of $\cos^{{4}}({k}x)$. The power rule gives $4\cos^{{3}}({k}x)$, which is then multiplied by $-\sin({k}x)$ and ${k}$.")]
+    q = rf"What is $\dfrac{{d}}{{dx}}\left[\{fn}^{{4}}({k}x)\right]$?"
+    return lv(item("3.1", q, (right, rf"Write $\{fn}^{{4}}({k}x) = \left(\{fn}({k}x)\right)^{{4}}$. The chain rule is used twice: $4\{fn}^{{3}}({k}x)$, times the derivative of $\{fn}({k}x)$, times ${k}$, the derivative of ${k}x$."), wr), "moderate")
 t31_trigsq.max = 2
 
 def t31_table(r):

@@ -56,13 +56,17 @@ export const sets = {
     ],
   },
   "w5a-s5": {
-    id: "w5a-s5", name: "The Chartists' National Petition", intro: "Use the source below to answer the questions that follow.",
+    id: "w5a-s5", name: "The Chartists' National Petition", intro: "Use the two sources below to answer the questions that follow.",
     sources: [
-      { title: "Source", blocks: [
+      { title: "Source 1", blocks: [
         { p: "We tell your Honourable House that the capital of the master must no longer be deprived of its due reward; that the laws which make food dear, and those which by making money scarce, make labour cheap, must be abolished; that taxation must be made to fall on property, not on industry; that the good of the many, as it is the only legitimate end, so must it be the sole study of the Government. ..." },
         { p: "Required as we are, universally, to support and obey the laws, nature and reason entitle us to demand, that in the making of the laws, the universal voice shall be implicitly listened to. We perform the duties of freemen; we must have the privileges of freemen." },
         { p: "WE DEMAND UNIVERSAL SUFFRAGE." },
         { cite: "The National Petition of the Chartist movement, a British working-class reform movement, adopted in 1838 and presented to the House of Commons in 1839. Text from The Life and Struggles of William Lovett (New York: Knopf, 1920), as excerpted in the Internet Modern History Sourcebook, Fordham University.", url: "https://sourcebooks.web.fordham.edu/mod/1838chartism.asp", kind: "primary" },
+      ] },
+      { title: "Source 2", blocks: [
+        { p: "Many historians argue that the Chartist movement failed in the short run but succeeded in the long run. Parliament rejected the Chartists' petitions in 1839, 1842, and 1848, and the movement faded after 1848. But five of the six demands in the People's Charter later became law in Britain. The property qualification for members of Parliament ended in 1858, the secret ballot came in 1872, and votes for all men over the age of twenty-one came in 1918, along with payment for members of Parliament in 1911. Only the demand for annual elections to Parliament was never adopted. Historians also note that the large Chartist meetings taught workers to organize and helped win later reforms in working conditions." },
+        { cite: "Practice passage written for this review, summarizing an interpretation held by many historians.", kind: "practice" },
       ] },
     ],
   },
@@ -82,7 +86,7 @@ export default {
     { id: "w5a", name: "Unit 5 Assessment", group: "Unit 5: Revolutions",
       items: [
         // ---------- Set 1: Paine ----------
-        { id: "w5a-m01", skill: "u5", type: "mcq", set: "w5a-s1", topic: "5.1", reasoning: "Causation",
+        { id: "w5a-m01", skill: "u5", type: "mcq", set: "w5a-s1", topic: "5.2", reasoning: "Causation",
           question: "Which of the following best explains the historical context in which Paine wrote the excerpt?",
           choices: [
             "The French Revolution's attack on absolute monarchy in the name of rights",
@@ -182,21 +186,20 @@ export default {
           answer: 0 },
 
         // ---------- Set 3: Shares of world manufacturing (chart) ----------
-        { id: "w5a-m07", skill: "u5", type: "mcq", set: "w5a-s3", topic: "5.3", reasoning: "Continuity and change",
-          question: "Which of the following best describes the change shown in the charts and table from 1750 to 1900?",
+        { id: "w5a-m07", skill: "u5", type: "mcq", set: "w5a-s3", topic: "5.3", reasoning: "Continuity and change", difficulty: "easy",
+          question: "Each of the following is supported by the charts and table for the years 1750 to 1900 EXCEPT",
           choices: [
-            "Manufacturing shifted from Asia to Europe and the United States.",
-            "China and South Asia gained shares as their populations grew.",
-            "Britain held the largest share of world manufacturing in every year shown.",
-            "Each country's share of world manufacturing stayed about the same.",
+            "China's share of world manufacturing rose each period.",
+            "Britain's share of world manufacturing grew from 1750 to 1860.",
+            "Germany's share of world manufacturing grew in every period shown.",
+            "South Asia's share of world manufacturing fell in every period shown.",
           ],
           why: [
-            "Correct. China and South Asia together made 57.3 percent of the world's manufactured goods in 1750 but only 7.9 percent in 1900, while Britain, Germany, and the United States together rose from 4.9 percent to 55.3 percent.",
-            "The table shows the reverse: China fell from 32.8 to 6.2 percent and South Asia from 24.5 to 1.7 percent, even though both regions' populations grew.",
-            "China had the largest share in 1750 and 1800, and the United States passed Britain by 1900 (23.6 percent to 18.5 percent).",
-            "Some shares changed greatly; the United States rose from 0.1 to 23.6 percent, and South Asia fell from 24.5 to 1.7 percent.",
+            "Correct as the exception. China's share fell from 32.8 percent in 1750 to 6.2 percent in 1900, so it did not rise each period.",
+            "Britain's share rose from 1.9 percent in 1750 to 19.9 percent in 1860, so this is supported.",
+            "Germany's share rose from 2.9 percent in 1750 to 13.2 percent in 1900 with no fall between, so this is supported.",
+            "South Asia's share fell from 24.5 percent in 1750 to 1.7 percent in 1900 at every step, so this is supported.",
           ],
-          difficulty: "easy",
           answer: 0 },
         { id: "w5a-m08", skill: "u5", type: "mcq", set: "w5a-s3", topic: "5.5", reasoning: "Causation",
           question: "Which of the following most directly explains the rise in Britain's share of world manufacturing between 1750 and 1860 shown in the table?",
@@ -232,23 +235,22 @@ export default {
           answer: 0 },
 
         // ---------- Set 4: Hamilton ----------
-        { id: "w5a-m10", skill: "u5", type: "mcq", set: "w5a-s4", topic: "5.6", reasoning: "Causation",
+        { id: "w5a-m10", skill: "u5", type: "mcq", set: "w5a-s4", topic: "5.6", reasoning: "Causation", difficulty: "moderate",
           question: "Hamilton's purpose in the excerpt was most likely to",
           choices: [
-            "persuade Congress to aid new American manufacturers",
-            "argue that markets work best when governments stay out of trade",
-            "call on Congress to ban all imports of European manufactured goods",
-            "warn that factory work would harm the health of American workers",
+            "persuade Congress to aid new manufacturers, because other nations paid bounties to their own producers",
+            "argue that markets work best without government, because bounties raise prices for consumers",
+            "call on Congress to ban European imports, because European goods were poorly made",
+            "warn that factory work would harm workers, because European factories had harmed theirs",
           ],
           why: [
-            "Correct. Writing as Secretary of the Treasury to the House of Representatives, Hamilton argues that because other nations pay bounties to their own producers, \"the interference and aid of their own government are indispensible\" for new American manufacturers.",
+            "Writing as Secretary of the Treasury, Hamilton argues that because other nations pay bounties to their own producers, \"the interference and aid of their own government are indispensible\" for new American manufacturers.",
             "This is the laissez-faire position, which Hamilton's call for government \"interference and aid\" rejects.",
-            "Hamilton asks for government aid to help American producers compete; the excerpt does not call for banning all imports.",
+            "Hamilton asks for government aid to help American producers compete; the excerpt does not call for banning imports or judge their quality.",
             "The excerpt is about competition with foreign producers, not the health of workers.",
           ],
-          difficulty: "moderate",
           answer: 0 },
-        { id: "w5a-m11", skill: "u5", type: "mcq", set: "w5a-s4", topic: "5.6", reasoning: "Comparison",
+        { id: "w5a-m11", skill: "u5", type: "mcq", set: "w5a-s4", topic: "5.4", reasoning: "Comparison",
           question: "The argument in the excerpt is most similar to the reasoning behind which of the following?",
           choices: [
             "The Meiji state's funding of railways and model factories",
@@ -298,23 +300,22 @@ export default {
           ],
           difficulty: "easy",
           answer: 0 },
-        { id: "w5a-m14", skill: "u5", type: "mcq", set: "w5a-s5", topic: "5.9", reasoning: "Causation",
-          question: "The petition most directly reflects which social development of the period?",
+        { id: "w5a-m14", skill: "u5", type: "mcq", set: "w5a-s5", topic: "5.7", reasoning: "Continuity and change", difficulty: "difficult",
+          question: "Source 2 best supports which conclusion about the demands in Source 1?",
           choices: [
-            "The growth of a working class aware of its shared interests",
-            "The middle-class ideal that women belonged in the home",
-            "The emancipation of serfs in the Russian Empire in 1861",
-            "The decline of cities as workers moved back to the countryside",
+            "Most of the demands were later adopted by Parliament, though not as Chartists had asked.",
+            "None of the demands was ever adopted, because Parliament rejected every petition.",
+            "All of the demands were adopted in 1839 when Parliament accepted the petition.",
+            "The demands ended after 1848 because workers no longer wanted the vote.",
           ],
           why: [
-            "Correct. Industrialization created a large class of wage workers in British towns, and the Chartist petition shows them acting together to demand rights for \"the many.\"",
-            "The middle-class ideal of separate spheres for men and women was real, but the petition is about workers' political rights, not family roles.",
-            "Russian serfs were freed in 1861, and the British petition has no connection to that change.",
-            "British cities grew rapidly in this period; by 1851 more than half of Britain's people lived in towns and cities.",
+            "Source 2 says that five of the six demands of the People's Charter later became law, while Parliament rejected the petitions at the time.",
+            "Source 2 says five of the six demands later became law, so the claim that none was adopted is wrong.",
+            "Source 2 says Parliament rejected the petitions of 1839, 1842, and 1848.",
+            "Source 2 says the movement faded after 1848, but it says most demands later became law and does not say workers stopped wanting the vote.",
           ],
-          difficulty: "difficult",
           answer: 0 },
-        { id: "w5a-m15", skill: "u5", type: "mcq", set: "w5a-s5", topic: "5.10", reasoning: "Continuity and change",
+        { id: "w5a-m15", skill: "u5", type: "mcq", set: "w5a-s5", topic: "5.2", reasoning: "Continuity and change",
           question: "The petition's demand for universal suffrage shows continuity with which earlier development?",
           choices: [
             "Revolutionary claims that government rests on the people's will",

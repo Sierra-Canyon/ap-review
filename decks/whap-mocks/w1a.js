@@ -171,7 +171,7 @@ export default {
           answer: 0 },
 
         // ===== Set 3: Kabir (1.3) =====
-        { id: "w1a-m07", skill: "u1", type: "mcq", set: "w1a-s3", topic: "1.3", reasoning: "Contextualization", difficulty: "easy",
+        { id: "w1a-m07", skill: "u1", type: "mcq", set: "w1a-s3", topic: "1.2", reasoning: "Contextualization", difficulty: "easy",
           question: "The references to both the temple and the mosque, and to both Allah and Ram, best reflect which situation in northern India in the fifteenth century, when Kabir lived?",
           choices: [
             "Muslim sultans governed a mostly Hindu population in northern India.",
@@ -249,18 +249,18 @@ export default {
           ],
           answer: 0 },
         { id: "w1a-m12", skill: "u1", type: "mcq", set: "w1a-s4", topic: "1.7", reasoning: "Comparison", difficulty: "difficult",
-          question: "Based on the passage, which of the following best describes a difference between the Swahili city-states and the Inca Empire?",
+          question: "Based on the passage, each of the following is true of the states it describes EXCEPT",
           choices: [
-            "The Swahili cities grew through Indian Ocean trade, while the Inca built a land empire.",
-            "The Swahili cities were united under one sultan at Kilwa, while the Inca built roads and organized labor.",
-            "The Swahili rulers adopted Islam, while the Inca were divided into many independent cities.",
-            "The Swahili cities developed in isolation, while the Inca were shaped by contact with Afro-Eurasia.",
+            "The Swahili city-states were united under one sultan at Kilwa.",
+            "The Inca built a road network and organized the labor of their subjects.",
+            "The rulers of Great Zimbabwe controlled the gold trade.",
+            "The Mexica fed Tenochtitlan with raised fields built in the lake.",
           ],
           why: [
-            "Correct. The passage links Swahili wealth to Indian Ocean trade and describes the Inca as a land empire with roads and organized labor.",
-            "The second half is right, but Swahili towns such as Kilwa were separate city-states, not one state under a single sultan.",
-            "The first half is right, but the Inca ruled a single centralized empire, not independent cities.",
-            "The Swahili coast was deeply tied to Indian Ocean trade, while the Inca had no contact with Afro-Eurasia before the Spanish arrived.",
+            "Correct as the exception. The passage says that Swahili city-states such as Kilwa were separate cities that grew rich from trade, and it does not say that one sultan ruled them all.",
+            "The passage says the Inca built a road network and organized the labor of their subjects, so this is true.",
+            "The passage says the rulers of Great Zimbabwe controlled the gold trade, so this is true.",
+            "The passage says the Mexica fed Tenochtitlan with chinampas, raised fields built in the lake, so this is true.",
           ],
           answer: 0 },
 
@@ -283,13 +283,13 @@ export default {
         { id: "w1a-m14", skill: "u1", type: "mcq", set: "w1a-s5", topic: "1.6", reasoning: "Sourcing", difficulty: "moderate",
           question: "Charles IV most likely issued the rules in the first paragraph in order to",
           choices: [
-            "prevent disputed elections by making a majority vote final",
-            "give ordinary townspeople a vote in choosing the emperor",
-            "make the office of emperor hereditary in his own family",
-            "place the choice of emperor under the authority of the pope",
+            "prevent disputed elections, because a majority vote became final",
+            "give townspeople a vote, because cities paid taxes to the emperor",
+            "make the office hereditary, because his family had held it for centuries",
+            "place the choice under the pope, because the pope crowned each emperor",
           ],
           why: [
-            "Correct. Earlier elections had sometimes produced rival kings, and treating a majority vote as if it were unanimous gave a clear rule that every elector had to accept.",
+            "Earlier elections had sometimes produced rival kings, and treating a majority vote as if it were unanimous gave a clear rule that every elector had to accept.",
             "Only the seven prince electors voted, and the excerpt gives ordinary subjects no role in the choice.",
             "An elected office cannot pass automatically from father to son, so the rule worked against hereditary succession.",
             "The excerpt leaves the choice to the electors and gives the pope no role.",

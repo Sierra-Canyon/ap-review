@@ -110,20 +110,21 @@ export default {
             "The protected trade of the Mongol peace came decades after these invasions, and the excerpt shows no interest in trade.",
           ], answer: 0 },
 
-        { id: "w2b-m03", skill: "u2", type: "mcq", difficulty: "moderate", set: "w2b-s1", topic: "2.2", reasoning: "Continuity and Change",
+        { id: "w2b-m03", skill: "u2", type: "mcq", set: "w2b-s1", topic: "2.2", reasoning: "Continuity and Change", difficulty: "moderate",
           question: "Which later development most complicates Ibn al-Athir's picture of the Tatars as a force that only destroyed?",
           choices: [
-            "Later Mongol rulers protected trade, and the Ilkhan Ghazan converted to Islam in 1295.",
-            "The Mamluks of Egypt defeated a Mongol army at Ain Jalut in 1260 and stopped its advance.",
-            "Mongol armies sacked Baghdad in 1258 and killed the last Abbasid caliph and many scholars.",
-            "Mongol fleets failed to conquer Japan in 1274 and 1281 when storms wrecked their ships.",
+            "Ghazan's conversion to Islam in 1295, because a Mongol ruler adopted the faith of his subjects",
+            "The defeat at Ain Jalut in 1260, because Mamluk armies stopped the Mongol advance",
+            "The sack of Baghdad in 1258, because Mongol armies killed the last Abbasid caliph",
+            "The failed invasions of Japan in 1274 and 1281, because storms wrecked the Mongol fleets",
           ],
           why: [
             "Mongol protection of merchants and the conversion of the Ilkhans to Islam show that Mongol rule also built connections and adopted the faith of the people it ruled, which goes beyond the excerpt's picture of pure destruction.",
             "Ain Jalut shows a limit on Mongol power, not that Mongol rule did anything besides destroy.",
             "The sack of Baghdad fits Ibn al-Athir's view of the Mongols as destroyers rather than complicating it.",
             "The failed invasions of Japan show limits on Mongol reach, not a constructive side of Mongol rule.",
-          ], answer: 0 },
+          ],
+          answer: 0 },
 
         // ---------- Set 2: A Central Asian silk of the Mongol period (image) ----------
         { id: "w2b-m04", skill: "u2", type: "mcq", difficulty: "easy", set: "w2b-s2", topic: "2.1", reasoning: "Claims and evidence in sources",
@@ -233,20 +234,21 @@ export default {
             "Chinese merchants traded in the Indian Ocean, and the excerpt shows salt crossing the desert by camel.",
           ], answer: 0 },
 
-        { id: "w2b-m11", skill: "u2", type: "mcq", difficulty: "difficult", set: "w2b-s4", topic: "2.4", reasoning: "Causation",
-          question: "Which of the following most directly made possible the trade described in the excerpt?",
+        { id: "w2b-m11", skill: "u2", type: "mcq", set: "w2b-s4", topic: "2.4", reasoning: "Causation", difficulty: "difficult",
+          question: "Each of the following helped make the caravan trade described in the excerpt possible EXCEPT",
           choices: [
-            "Camels and camel saddles, which let caravans carry heavy loads across the desert",
-            "The lateen sail and the astrolabe, which helped Portuguese sailors reach West Africa",
             "Mongol relay stations that linked the cities of North Africa to Central Asia",
-            "Mali's paper money, which let caravans trade without carrying heavy coin",
+            "camels and camel saddles that let caravans carry heavy loads",
+            "oasis towns that supplied water and food along the desert routes",
+            "the shared faith of Muslim merchants in North Africa and West Africa",
           ],
           why: [
+            "Correct as the exception. Mongol relay stations served the Mongol Empire in Asia; the Mongols never ruled North Africa or the Sahara.",
             "The excerpt describes \"great trains of camels\"; camels survive long stretches without water, and saddles let them carry heavy loads such as slabs of salt.",
-            "Lateen-rigged ships and the astrolabe carried Cadamosto to West Africa, but the trade he describes moved across the desert by camel.",
-            "Mongol relay stations served the Mongol Empire in Asia; the Mongols never ruled North Africa.",
-            "Mali had no paper money. Caravans traded salt, brass, silver, and other goods directly for gold.",
-          ], answer: 0 },
+            "Oasis towns gave caravans water, food, and rest, so they helped make the trade possible.",
+            "Common faith and law among Muslim merchants made contracts and trust easier across long distances, so it helped make the trade possible.",
+          ],
+          answer: 0 },
 
         { id: "w2b-m12", skill: "u2", type: "mcq", difficulty: "moderate", set: "w2b-s4", topic: "2.4", reasoning: "Sourcing and situation",
           question: "Cadamosto's account of his voyages in the 1450s, written for European readers, best reflects which development of that time?",

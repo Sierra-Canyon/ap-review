@@ -77,6 +77,8 @@ import * as pt1 from "./precalc-tests/pt1.js";
 import * as pt2 from "./precalc-tests/pt2.js";
 import * as pt3 from "./precalc-tests/pt3.js";
 import * as pt4 from "./precalc-tests/pt4.js";
+import * as pce1 from "./precalc-exams/e1.js";
+import * as pce2 from "./precalc-exams/e2.js";
 
 const reviews = [r_u1a, r_u1b, r_u2a, r_u2b, r_u3a, r_u3b, r_u4a, r_u4b];
 const tests = [pt1, pt2, pt3, pt4];
@@ -96,6 +98,10 @@ const forms = [1, 2, 3, 4].flatMap((n) => [
   ...tests[n - 1].default.forms.map((f) => ({ ...f, group: group(n), short: "U" + n, total: points(f) })),
 ]);
 
+// Full practice exams in the AP exam's shape, after every unit's quizzes and tests.
+const exams = [pce1, pce2];
+const examForms = exams.flatMap((m) => m.default.forms).map((f, i) => ({ ...f, group: "Practice exams", short: "PE" + (i + 1), total: points(f) }));
+
 export default {
   id: "precalc",
   course: "AP Precalculus",
@@ -109,17 +115,18 @@ export default {
     { id: "exam", name: "AP exam units (1 to 3)", skills: ["u1", "u2", "u3"] },
   ],
   skills,
-  sets: Object.assign({}, ...reviews.map((u) => u.sets), ...tests.map((m) => m.sets), ...quizzes.map((m) => m.sets)),
-  forms,
+  sets: Object.assign({}, ...exams.map((m) => m.sets), ...reviews.map((u) => u.sets), ...tests.map((m) => m.sets), ...quizzes.map((m) => m.sets)),
+  forms: [...forms, ...examForms],
   mock: {
     name: "Quizzes and tests",
     title: "Topic quizzes and unit tests",
     cta: "Take a quiz or test",
-    stat: [forms.length, "quizzes and tests"],
+    stat: [forms.length + examForms.length, "quizzes, tests, and exams"],
     total: 27,
     clock: null,
     blurb: "A quiz for every topic and a test for every unit, in the shape of the AP exam. None of their questions are in review.",
     intro: [
+      ["Practice exams", "are the whole AP exam on Units 1 to 3: Section I is 40 multiple-choice questions, 28 without a calculator and 12 with one; Section II is four free-response questions of 6 points, the two calculator ones first. 64 points."],
       ["Topic quizzes", "check one topic at a time: 6 multiple-choice questions and one free-response question, about 10 points."],
       ["Unit tests", "are the AP exam in miniature: Section I is 15 multiple-choice questions, 10 without a calculator and 5 with one; Section II is two free-response questions of 6 points, the calculator one first. 27 points."],
       ["How scoring works.", "Multiple choice is scored for you. When you finish, you score each free-response part yourself against the scoring guidelines, one point at a time, before the solutions appear. Work on paper as on the exam."],

@@ -4,10 +4,10 @@ const M = (n, difficulty, question, choices, why, set) => ({ id: "t53-m0" + n, s
 
 export const sets = {
   "t53-s1": {
-    id: "t53-s1", name: "Federalist No. 10 on the latent causes of faction", intro: "Use the passage below to answer the questions that follow.",
+    id: "t53-s1", name: "Federalist No. 10 on controlling the effects of faction", intro: "Use the passage below to answer the questions that follow.",
     sources: [{ title: "Source", blocks: [
-      { p: "The latent causes of faction are thus sown in the nature of man; and we see them everywhere brought into different degrees of activity, according to the different circumstances of civil society. A zeal for different opinions concerning religion, concerning government, and many other points, as well of speculation as of practice; an attachment to different leaders ambitiously contending for pre-eminence and power; or to persons of other descriptions whose fortunes have been interesting to the human passions, have, in turn, divided mankind into parties, inflamed them with mutual animosity, and rendered them much more disposed to vex and oppress each other than to co-operate for their common good. So strong is this propensity of mankind to fall into mutual animosities, that where no substantial occasion presents itself, the most frivolous and fanciful distinctions have been sufficient to kindle their unfriendly passions and excite their most violent conflicts." },
-      { cite: "James Madison, Federalist No. 10, New York Packet, November 23, 1787. Latent means hidden or not yet active.", url: "https://avalon.law.yale.edu/18th_century/fed10.asp", kind: "primary" },
+      { p: "The inference to which we are brought is, that the CAUSES of faction cannot be removed, and that relief is only to be sought in the means of controlling its EFFECTS. If a faction consists of less than a majority, relief is supplied by the republican principle, which enables the majority to defeat its sinister views by regular vote. It may clog the administration, it may convulse the society; but it will be unable to execute and mask its violence under the forms of the Constitution." },
+      { cite: "James Madison, Federalist No. 10, November 22, 1787, as published by the Avalon Project, Yale Law School. A faction is a group united by a shared interest or passion that is opposed to the rights of others or to the good of the community.", url: "https://avalon.law.yale.edu/18th_century/fed10.asp", kind: "primary" },
     ] }],
   },
   "t53-s2": {
@@ -23,18 +23,18 @@ export default {
   forms: [
     { id: "t53", name: "Topic 5.3 Quiz: Political Parties", group: "Unit 5: Political Participation",
       items: [
-        M(1, "moderate", "According to the passage, parties and factions arise mainly from",
-          ["differing opinions and loyalties rooted in human nature", "the unequal distribution of property among citizens", "ambitious leaders in a weak national government", "the lack of a written bill of rights in the Constitution"],
-          ["Correct. Madison says the causes of faction are \"sown in the nature of man\" and lists zeal for different opinions and attachment to different leaders as what divides people into parties.",
-           "Madison does call property the most common source of faction, but in the next sentence of the essay, not in this passage.",
-           "The passage mentions leaders contending for power, but it says nothing about a weak national government. It treats faction as part of human nature in any society.",
-           "The passage does not mention a bill of rights. That argument belonged to the Anti-Federalists."], "s1"),
-        M(2, "difficult", "Which modern development would Madison's argument in the passage most likely predict?",
-          ["Voters divide into hostile camps even over issues with little practical effect.", "Two parties that agree on most issues soon merge into one stronger party.", "Parties fade away once the government protects citizens' property rights.", "Citizens join parties mainly to win government jobs for their families."],
-          ["Correct. Madison writes that even \"frivolous and fanciful distinctions\" are enough to \"kindle their unfriendly passions.\" He would expect intense partisan conflict over symbolic issues.",
-           "Madison expects people to divide and oppose each other, not to combine. The passage predicts more division, not mergers.",
-           "Madison says the causes of faction lie in human nature and cannot be removed. Protecting property would not end parties.",
-           "Patronage is not in the passage. Madison names opinions and attachment to leaders as causes of division."], "s1"),
+        M(1, "moderate", "According to the passage, how should a government deal with faction?",
+          ["Control its effects, because its causes cannot be removed", "Remove its causes, because its effects cannot be controlled", "Let the largest faction write the laws for the whole society", "Give every faction an equal share of seats in the legislature"],
+          ["Correct. Madison writes that the causes of faction cannot be removed and that relief lies in controlling its effects.",
+           "This reverses the passage. Madison says the causes cannot be removed.",
+           "Madison fears a majority faction acting against the rights of others, so he does not propose that the largest faction rule.",
+           "The passage does not propose equal seats. It relies on the republican principle of majority vote."], "s1"),
+        M(2, "difficult", "A party holding 40 percent of a legislature loses a vote on its bill to a coalition of the other seats. Which statement best applies the passage?",
+          ["Majority rule defeated a faction that held less than a majority.", "A majority faction used its power to overrule the minority's rights.", "The republican principle failed to protect the public good.", "The party's causes were removed by the vote."],
+          ["Correct. Madison says that when a faction is less than a majority, \"the republican principle\" lets the majority defeat its views by regular vote.",
+           "The party holding 40 percent is the minority, so the passage's concern about a majority faction does not apply here.",
+           "The vote shows the republican principle working as Madison describes, not failing.",
+           "Madison says the causes of faction cannot be removed. A vote only controls their effects."], "s1"),
         M(3, "easy", "Which activity is carried out by political parties rather than by state election officials?",
           ["Recruiting candidates for office", "Certifying the final vote count", "Deciding who is eligible to register", "Printing and mailing absentee ballots"],
           ["Correct. Parties find and encourage people to run for office, one of their main functions.",

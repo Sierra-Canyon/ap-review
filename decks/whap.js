@@ -117,6 +117,8 @@ import * as t96 from "./whap-topic/t96.js";
 import * as t97 from "./whap-topic/t97.js";
 import * as t98 from "./whap-topic/t98.js";
 import * as t99 from "./whap-topic/t99.js";
+import * as whe1 from "./whap-exams/e1.js";
+import * as whe2 from "./whap-exams/e2.js";
 
 const units = [u1, u2, u3, u4, u5, u6, u7, u8, u9, visual, u1x, u2x, u3x, visual2, u4x, u5x, u6x, u7x, visual3, u8x, u9x];
 const mocks = [w1a, w2a, w2b, w3a, w3b, w4a, w5a, w6a, w7a, w8a, w9a];
@@ -133,9 +135,13 @@ const forms = [1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap((n) => {
   return unit.map((f) => ({ ...f, ...(date ? { date } : {}), ...(n === 1 ? { past: true } : {}) }));
 });
 
-const SETS = Object.assign({}, ...units.map((u) => u.sets), ...mocks.map((m) => m.sets), ...topics.map((m) => m.sets));
+// Full practice exams in the AP exam's shape, after every unit's quizzes and tests.
+const exams = [whe1, whe2];
+const SETS = Object.assign({}, ...exams.map((m) => m.sets), ...units.map((u) => u.sets), ...mocks.map((m) => m.sets), ...topics.map((m) => m.sets));
 // A question on a map, chart, picture, or table: its set has a source with an svg, img, or table block.
 const isVisual = (it) => !!SETS[it.set]?.sources?.some((src) => (src.blocks || []).some((b) => b.svg || b.img || b.table));
+
+const examForms = exams.flatMap((m) => m.default.forms).map((f, i) => ({ ...f, group: "Practice exams", short: "PE" + (i + 1), total: total(f) }));
 
 export default {
   id: "whap",
@@ -166,16 +172,17 @@ export default {
     { id: "u9", name: "Unit 9: Globalization", from: "c. 1900 to the present", short: "U9" },
   ],
   sets: SETS,
-  forms,
+  forms: [...forms, ...examForms],
   mock: {
     name: "Quizzes and tests",
     title: "Topic quizzes and unit assessments",
     cta: "Take a quiz or test",
-    stat: [forms.length, "quizzes and tests"],
+    stat: [forms.length + examForms.length, "quizzes, tests, and exams"],
     total: 27,
     clock: null,
     blurb: "A quiz for each topic in Units 1 and 2, and an assessment for each unit in the shape of the AP exam. None of their sources or questions are in review.",
     intro: [
+      ["Practice exams", "are the whole AP exam: 55 multiple-choice questions on sources, three short-answer questions, a DBQ with seven documents, and an LEQ."],
       ["Topic quizzes", "(Units 1 and 2) check one topic at a time: 8 multiple-choice questions on sources and one short-answer question of three parts, 11 points."],
       ["Unit assessments", "are the AP exam in miniature: Section I, Part A is 15 multiple-choice questions on sources; Section I, Part B is two short-answer questions of three parts each; Section II is one long essay question. 27 points: 1 for each multiple-choice question, 1 for each short-answer part, and up to 6 for the essay."],
       ["How scoring works.", "Multiple choice is scored for you. When you finish, you score each short-answer part and the essay yourself, with the AP scoring guidelines and rubric, before the model answers appear."],

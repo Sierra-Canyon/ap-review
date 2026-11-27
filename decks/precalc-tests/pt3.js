@@ -27,11 +27,23 @@ function polar(f, n = 360) {
 
 // The functions the graphs draw. The verification script recomputes every key from these same rules.
 const wave = [[0, 1, 1, 3], [1, 3, 2, 3], [2, 3, 4, 1], [4, 1, 5, 3], [5, 3, 6, 3], [6, 3, 8, 1]];
-const f6 = (x) => 2 * Math.sin((PI / 3) * (x - 1)) - 1;
 const r10 = (a) => 3 + 2 * Math.cos(a);
 const pump = (t) => 2 * Math.cos((PI * t) / 5) + 4;
 
 export const sets = {
+  "pt3-s9": {
+    name: "A circle of radius 5",
+    label: "Graph",
+    intro: R`The circle $x^{2} + y^{2} = 25$ is shown. The angle $\theta$ is in standard position, and its terminal ray passes through the point $P(4, 3)$. The point $Q$ is on the circle and on the terminal ray of the angle $\theta + \dfrac{\pi}{2}$.`,
+    sources: [{ title: "", blocks: [{ svg: graph({
+      x: [-6.5, 6.5], y: [-6.5, 6.5], step: 1, labelEvery: 2, xname: "x", yname: "y", width: 320, height: 320,
+      fns: [{ f: (x) => Math.sqrt(Math.max(0, 25 - x * x)), from: -5, to: 5 }, { f: (x) => -Math.sqrt(Math.max(0, 25 - x * x)), from: -5, to: 5 }],
+      segments: [[0, 0, 4, 3], [0, 0, -3, 4]],
+      dots: [[4, 3, "closed"], [-3, 4, "closed"], [0, 0, "closed"]],
+      labels: [[4.3, 3.2, "P"], [-3.9, 4.3, "Q"]],
+      alt: "A circle of radius 5 centered at the origin. A segment from the origin to P in Quadrant I and a segment from the origin to Q in Quadrant II. Q is the point P turned a quarter of a revolution counterclockwise about the origin.",
+    }) }] }],
+  },
   "pt3-s1": {
     name: "A periodic graph",
     label: "Graph",
@@ -67,18 +79,6 @@ export const sets = {
       alt: "On the interval from 0 to 2pi, the solid sine curve starts at (0, 0), rises to 1 at pi/2, falls through 0 at pi to -1 at 3pi/2, and rises to 0 at 2pi. The dashed cosine curve starts at (0, 1), falls through 0 at pi/2 to -1 at pi, and rises through 0 at 3pi/2 to 1 at 2pi.",
     }) }] }],
   },
-  "pt3-s4": {
-    name: "A sinusoidal graph",
-    label: "Graph",
-    intro: R`The graph of the sinusoidal function $f$ is shown. The points $(1, -1)$, $(2.5, 1)$, and $(5.5, -3)$ are on the graph: $(2.5, 1)$ is a maximum, $(5.5, -3)$ is a minimum, and the graph crosses its midline $y = -1$ at $(1, -1)$ while increasing.`,
-    sources: [{ title: "", blocks: [{ svg: graph({
-      x: [-1, 9], y: [-4, 2], step: 1, xname: "x", yname: "y",
-      fns: [{ f: f6, from: -0.6, to: 8.6 }],
-      hlines: [{ y: -1, dash: true }],
-      dots: [[1, -1, "closed"], [2.5, 1, "closed"], [5.5, -3, "closed"]],
-      alt: "A sinusoidal curve with a dashed midline at y = -1. It crosses the midline going up at (1, -1), reaches a maximum at (2.5, 1), crosses the midline going down at (4, -1), reaches a minimum at (5.5, -3), and crosses the midline going up again at (7, -1).",
-    }) }] }],
-  },
   "pt3-s5": {
     name: "A polar graph",
     label: "Polar graph",
@@ -91,9 +91,9 @@ export const sets = {
     }) }] }],
   },
   "pt3-s6": {
-    name: "Water level data",
+    name: "Displacement data",
     label: "Table",
-    intro: R`The water level $y$, in feet, at a gauge on a tidal river was recorded $x$ hours after midnight. The data are shown in the table.`,
+    intro: R`A sensor on a machine part recorded the part's displacement $y$, in millimeters, $x$ milliseconds after the machine started. The data are shown in the table.`,
     sources: [{ title: "", blocks: [{ table: {
       head: ["$x$", "$0$", "$2$", "$4$", "$6$", "$8$", "$10$", "$12$", "$14$", "$16$"],
       rows: [["$y$", "$4.9$", "$7.7$", "$10.3$", "$10.2$", "$7.5$", "$4.8$", "$4.4$", "$6.8$", "$9.7$"]],
@@ -140,14 +140,19 @@ const items = [
       R`$-\dfrac{3}{4}$ is $\dfrac{y}{x}$, which is $\tan\theta$. The cosine divides by the distance $r$.`,
       R`$-\dfrac{4}{3}$ is $\dfrac{x}{y}$. The cosine is $\dfrac{x}{r}$, with $r = 10$.`,
     ], answer: 0 },
-  { id: "pt3-m03", type: "mcq", skill: "u3", topic: "3.3", calc: false, difficulty: "easy",
-    question: R`What is the value of $\cos\left(-\dfrac{\pi}{3}\right)$?`,
-    choices: [R`$\frac{1}{2}$`, R`$-\frac{1}{2}$`, R`$-\frac{\sqrt{3}}{2}$`, R`$\frac{\sqrt{3}}{2}$`],
+  { id: "pt3-m03", type: "mcq", skill: "u3", topic: "3.2", calc: false, difficulty: "moderate", set: "pt3-s9",
+    question: R`What are the values of $\cos\left(\theta + \dfrac{\pi}{2}\right)$ and $\sin\left(\theta + \dfrac{\pi}{2}\right)$?`,
+    choices: [
+      R`$\cos\left(\theta + \frac{\pi}{2}\right) = -\frac{3}{5}$ and $\sin\left(\theta + \frac{\pi}{2}\right) = \frac{4}{5}$`,
+      R`$\cos\left(\theta + \frac{\pi}{2}\right) = \frac{3}{5}$ and $\sin\left(\theta + \frac{\pi}{2}\right) = \frac{4}{5}$`,
+      R`$\cos\left(\theta + \frac{\pi}{2}\right) = -\frac{4}{5}$ and $\sin\left(\theta + \frac{\pi}{2}\right) = \frac{3}{5}$`,
+      R`$\cos\left(\theta + \frac{\pi}{2}\right) = -3$ and $\sin\left(\theta + \frac{\pi}{2}\right) = 4$`,
+    ],
     why: [
-      R`The angle $-\dfrac{\pi}{3}$ is measured clockwise into Quadrant IV, with reference angle $\dfrac{\pi}{3}$. The point on the unit circle is $\left(\dfrac{1}{2}, -\dfrac{\sqrt{3}}{2}\right)$, so the cosine is $\dfrac{1}{2}$.`,
-      R`$-\dfrac{1}{2}$ treats cosine as an odd function. Cosine is even: $\cos(-\theta) = \cos\theta$, and in Quadrant IV the $x$-coordinate is positive.`,
-      R`$-\dfrac{\sqrt{3}}{2}$ is the $y$-coordinate, $\sin\left(-\dfrac{\pi}{3}\right)$. The cosine is the $x$-coordinate.`,
-      R`$\dfrac{\sqrt{3}}{2}$ is $\sin\dfrac{\pi}{3}$, the sine of the reference angle. The cosine of $\dfrac{\pi}{3}$ is $\dfrac{1}{2}$.`,
+      R`Turning the terminal ray of $\theta$ a quarter of a revolution counterclockwise takes $P(4, 3)$ to $Q(-3, 4)$. On a circle of radius $5$, the cosine is the $x$-coordinate over the radius, $-\dfrac{3}{5}$, and the sine is the $y$-coordinate over the radius, $\dfrac{4}{5}$.`,
+      R`The $x$-coordinate of $Q$ is $-3$, not $3$. $Q$ is in Quadrant II, where cosine is negative.`,
+      R`$\left(-\dfrac{4}{5}, \dfrac{3}{5}\right)$ is the point for the angle $\pi - \theta$, the reflection of $P$ over the $y$-axis. The angle here is $\theta + \dfrac{\pi}{2}$.`,
+      R`$-3$ and $4$ are the coordinates of $Q$. On a circle of radius $5$, the cosine and sine are the coordinates divided by the radius.`,
     ], answer: 0 },
   { id: "pt3-m04", type: "mcq", skill: "u3", topic: "3.4", calc: false, difficulty: "easy", set: "pt3-s3",
     question: R`On which of the following intervals is $\sin x$ increasing and $\cos x$ decreasing?`,
@@ -167,28 +172,28 @@ const items = [
       R`$\dfrac{3\pi}{4}$ comes from solving $2x = \dfrac{3\pi}{2}$. The argument is $\dfrac{x}{2}$, so $x = 2 \cdot \dfrac{3\pi}{2} = 3\pi$.`,
       R`$3$ is the value of $g$ where the sine is greatest. Because the sine is multiplied by $-2$, that value is the minimum of $g$.`,
     ], answer: 0 },
-  { id: "pt3-m06", type: "mcq", skill: "u3", topic: "3.6", calc: false, difficulty: "difficult", set: "pt3-s4",
-    question: R`Which of the following could be an expression for $f(x)$?`,
+  { id: "pt3-m06", type: "mcq", skill: "u3", topic: "3.6", calc: false, difficulty: "difficult",
+    question: R`A weight bobs up and down on a spring. Its height above the floor, in centimeters, $t$ seconds after the motion starts is modeled by a sinusoidal function $h$. The weight is at its greatest height, $62$ centimeters, when $t = 0.5$, and the next time it is at its least height, $18$ centimeters, is when $t = 2$. Which of the following could define $h$?`,
     choices: [
-      R`$2\sin\left(\frac{\pi}{3}(x - 1)\right) - 1$`,
-      R`$2\sin\left(\frac{\pi}{3}x - 1\right) - 1$`,
-      R`$2\sin\left(\frac{\pi}{6}(x - 1)\right) - 1$`,
-      R`$2\sin\left(\frac{\pi}{3}(x + 1)\right) - 1$`,
+      R`$h(t) = 22\cos\left(\frac{2\pi}{3}(t - 0.5)\right) + 40$`,
+      R`$h(t) = 22\cos\left(\frac{4\pi}{3}(t - 0.5)\right) + 40$`,
+      R`$h(t) = 44\cos\left(\frac{2\pi}{3}(t - 0.5)\right) + 40$`,
+      R`$h(t) = 22\cos\left(\frac{2\pi}{3}(t + 0.5)\right) + 40$`,
     ],
     why: [
-      R`The amplitude is $\dfrac{1 - (-3)}{2} = 2$ and the midline is $y = -1$. From the maximum at $x = 2.5$ to the minimum at $x = 5.5$ is half a period, so the period is $6$ and $b = \dfrac{2\pi}{6} = \dfrac{\pi}{3}$. A sine crosses its midline increasing where its argument is $0$, so the argument is $\dfrac{\pi}{3}(x - 1)$.`,
-      R`Here the argument is $0$ at $x = \dfrac{3}{\pi}$, not at $x = 1$. The shift of $1$ must be inside the factored form $\dfrac{\pi}{3}(x - 1)$.`,
-      R`$\dfrac{\pi}{6}$ gives a period of $12$. That would use $3$, the time from a maximum to a minimum, as a quarter of the period instead of half.`,
-      R`This shifts the graph $1$ unit left, so it crosses the midline increasing at $x = -1$ and then at $x = 5$. The graph crosses it increasing at $x = 1$.`,
+      R`The amplitude is $\dfrac{62 - 18}{2} = 22$ and the midline is $y = \dfrac{62 + 18}{2} = 40$. From a maximum to the next minimum is half a period, so the period is $2(2 - 0.5) = 3$ and $b = \dfrac{2\pi}{3}$. A cosine has its maximum at the start of its cycle, so the maximum at $t = 0.5$ gives the shift $t - 0.5$.`,
+      R`$\dfrac{4\pi}{3}$ gives a period of $1.5$, which is the time from the maximum to the minimum. That time is half a period.`,
+      R`$44$ is the difference between the greatest and least heights. The amplitude is half of that difference, $22$.`,
+      R`$t + 0.5$ places the maximum at $t = -0.5$. The maximum is at $t = 0.5$, which needs the factor $t - 0.5$.`,
     ], answer: 0 },
   { id: "pt3-m07", type: "mcq", skill: "u3", topic: "3.8", calc: false, difficulty: "easy",
-    question: R`What is the period of $k(x) = 4\tan\left(\dfrac{2\pi x}{3}\right) + 1$?`,
-    choices: [R`$\frac{3}{2}$`, "$3$", R`$\frac{3\pi}{2}$`, R`$\frac{2\pi}{3}$`],
+    question: R`The function $k$ is given by $k(x) = 4\tan\left(\dfrac{2\pi x}{3}\right) + 1$. Which of the following statements are true? $$\begin{aligned} &\text{I. The period of } k \text{ is } \dfrac{3}{2}. \\ &\text{II. The graph of } k \text{ has a vertical asymptote at } x = \dfrac{3}{4}. \\ &\text{III. The graph of } k \text{ has an } x\text{-intercept at } x = 0. \end{aligned}$$`,
+    choices: ["I and II only", "I only", "II and III only", "I, II, and III"],
     why: [
-      R`The period of $\tan(bx)$ is $\dfrac{\pi}{b}$. Here $b = \dfrac{2\pi}{3}$, so the period is $\dfrac{\pi}{2\pi/3} = \dfrac{3}{2}$.`,
-      R`$3$ is $\dfrac{2\pi}{b}$, the period formula for sine and cosine. The tangent repeats twice as often.`,
-      R`$\dfrac{3\pi}{2}$ reads the argument as $\dfrac{2x}{3}$, so $b = \dfrac{2}{3}$. The coefficient of $x$ in $\dfrac{2\pi x}{3}$ is $\dfrac{2\pi}{3}$.`,
-      R`$\dfrac{2\pi}{3}$ is the value of $b$, not the period.`,
+      R`The period of $\tan(bx)$ is $\dfrac{\pi}{b}$, and with $b = \dfrac{2\pi}{3}$ this is $\dfrac{3}{2}$, so I is true. Vertical asymptotes occur where $\dfrac{2\pi x}{3} = \dfrac{\pi}{2}$, which gives $x = \dfrac{3}{4}$, so II is true. $k(0) = 4\tan 0 + 1 = 1$, so the graph passes through $(0, 1)$ and III is false.`,
+      R`II is also true: at $x = \dfrac{3}{4}$ the argument is $\dfrac{\pi}{2}$, where the tangent is undefined.`,
+      R`I is true as well, and III is false. The graph is shifted up $1$ unit, so $k(0) = 1$, not $0$.`,
+      R`III is false. The $+1$ shifts the graph up, so $k(0) = 1$ and $(0, 0)$ is not on the graph.`,
     ], answer: 0 },
   { id: "pt3-m08", type: "mcq", skill: "u3", topic: "3.11", calc: false, difficulty: "moderate",
     question: R`If $\csc\theta = -\dfrac{41}{9}$ and $\pi < \theta < \dfrac{3\pi}{2}$, what is the value of $\cot\theta$?`,
@@ -219,13 +224,13 @@ const items = [
     ], answer: 0 },
   // Part B: calculator
   { id: "pt3-m11", type: "mcq", skill: "u3", topic: "3.7", calc: true, difficulty: "moderate", set: "pt3-s6",
-    question: R`A sinusoidal regression is used to model $y$ as a function of $x$. To the nearest tenth of an hour, what is the period of the regression model?`,
-    choices: ["$12.6$ hours", "$6.3$ hours", "$0.5$ hours", "$3.2$ hours"],
+    question: R`A sinusoidal regression is used to model $y$ as a function of $x$. To the nearest tenth of a millisecond, what is the period of the regression model?`,
+    choices: ["$12.6$ milliseconds", "$6.3$ milliseconds", "$0.5$ milliseconds", "$3.2$ milliseconds"],
     why: [
-      R`A sinusoidal regression gives about $y = 3.219\sin(0.499x - 0.895) + 7.399$. The period is $\dfrac{2\pi}{0.499} \approx 12.6$ hours.`,
+      R`A sinusoidal regression gives about $y = 3.219\sin(0.499x - 0.895) + 7.399$. The period is $\dfrac{2\pi}{0.499} \approx 12.6$ milliseconds.`,
       R`$6.3$ is $\dfrac{\pi}{b}$, which is half the period. The period of a sine is $\dfrac{2\pi}{b}$.`,
       R`$0.5$ is about $b$, the coefficient of $x$. The period is $\dfrac{2\pi}{b}$.`,
-      R`$3.2$ is about the amplitude, a number of feet. The period is a length of time.`,
+      R`$3.2$ is about the amplitude, a number of millimeters. The period is a length of time.`,
     ], answer: 0 },
   { id: "pt3-m12", type: "mcq", skill: "u3", topic: "3.9", calc: true, difficulty: "easy",
     question: R`What is the value of $\arccos(-0.3)$?`,

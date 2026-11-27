@@ -1823,7 +1823,7 @@ function seedDemo(s, people) {
         cards[it.id] = card;
       }
       // A mock taken: the last dated form (or the last form), and in a course with topic quizzes, a quiz too.
-      const picks = d.forms ? [d.forms.find((f) => f.col && f.date), d.forms.filter((f) => f.date && !f.col).pop() || d.forms[d.forms.length - 1]].filter(Boolean) : [null];
+      const picks = d.forms ? [d.forms.find((f) => f.col && f.date), d.forms.filter((f) => f.date && !f.col).pop() || d.forms.filter((f) => f.group !== "Practice exams").pop()].filter(Boolean) : [null];
       const mocks = d.mock && rnd() < 0.7 ? picks.map((f0) => { const tot = f0?.total ?? d.mock.total; return { ts: t, score: Math.round(tot * (0.45 + skill * 0.4)), total: tot, a: 0, b: 0, minutes: 21, form: f0 ? f0.id : null, items: [] }; }) : [];
       s.progress[sid] = { firstSeen: t - DAY, lastActive: t - Math.floor(rnd() * 4) * DAY, pwSet: rnd() < 0.6, decks: { [d.id]: { cards, mocks } } };
       // Example time on the site: a few sessions on some of the last 14 days.

@@ -14,11 +14,15 @@ export const sets = {
     ],
   },
   "w2a-s2": {
-    id: "w2a-s2", name: "A Chinese traveler in Mongol Samarkand", intro: "Use the source below to answer the questions that follow.",
+    id: "w2a-s2", name: "A Chinese traveler in Mongol Samarkand", intro: "Use the two sources below to answer the questions that follow.",
     sources: [
-      { title: "Source", blocks: [
+      { title: "Source 1", blocks: [
         { p: "Samarkand is laid out on the borders of canals. As it never rains in summer and autumn, the people have conducted two rivers to the city, and distributed the water through all the streets, so that every house can make use of it. Before the dynasty of the suan-tuan (Sultan of Khorezm) was overthrown, the city of Samarkand had a population of more than a hundred thousand families, but after the occupation only the fourth part remained behind. Most of the fields and gardens belong to the Mohammedans, but they are not allowed to dispose of them. They are obliged to manage their properties in conjunction with Ti-tan (i.e., Karakhitai), Chinese, and men from Ho si [=Tanguts]. Chinese workmen are living everywhere." },
         { cite: "Li Zhichang (Li Chi Ch'ang), The Travels of Ch'ang Ch'un to the West, 1220 to 1223 (written c. 1228), translated by E. Bretschneider in Mediaeval Researches from Eastern Asiatic Sources, vol. 1 (London, 1888), pp. 77 to 79, as transcribed by Silk Road Seattle, University of Washington. Ch'ang Ch'un (Qiu Chuji) was a Daoist master from northern China whom Chinggis Khan summoned to his camp in Central Asia; his disciple Li Zhichang recorded the journey. The party reached Samarkand in December 1221. \"The occupation\" is the Mongol capture of the city.", url: "https://depts.washington.edu/silkroad/texts/changchun.html", kind: "primary" },
+      ] },
+      { title: "Source 2", blocks: [
+        { p: "Many historians argue that the Mongol conquests brought terrible destruction at first but later helped trade and cities recover. Mongol armies killed or enslaved many people when cities resisted, and cities in Central Asia and Persia lost much of their populations. But once Mongol rulers controlled the routes from China to the Black Sea, they protected merchants, set up relay stations for messengers, and moved skilled workers from one region to another. Historians sometimes call the century of relative safety on the overland routes the Pax Mongolica. Traders, missionaries, and travelers such as Marco Polo crossed Eurasia in this period, and ideas, goods, and technologies moved with them." },
+        { cite: "Practice passage written for this review, summarizing an interpretation held by many historians.", kind: "practice" },
       ] },
     ],
   },
@@ -128,20 +132,21 @@ export default {
       "The excerpt says the rivers still carried water to every house, so the canals were working.",
     ], answer: 0 },
 
-  { id: "w2a-m05", skill: "u2", type: "mcq", difficulty: "easy", set: "w2a-s2", topic: "2.2", reasoning: "Claims and Evidence in Sources",
-    question: "The last two sentences of the excerpt best support which claim about Mongol rule in conquered lands?",
-    choices: [
-      "Mongol rulers moved skilled workers and used many peoples to run conquered lands.",
-      "Mongol rulers forced the Muslims of Central Asia to give up Islam for Buddhism or Christianity.",
-      "Mongol rulers returned land and power to the families who had ruled before the conquest.",
-      "Mongol rulers closed conquered cities to merchants and craftsmen from other regions.",
-    ],
-    why: [
-      "Muslim landowners had to share control of their land with Karakhitai, Chinese, and Tangut people, and Chinese workmen lived \"everywhere,\" which reflects the Mongol practice of moving artisans and using officials from many peoples.",
-      "The excerpt says nothing about forced conversion, and Mongol rulers generally allowed many religions.",
-      "The excerpt says the Muslim owners were \"not allowed to dispose of\" their land, which shows a loss of control, not a return of power.",
-      "The Chinese workmen living in the city show that people from distant regions were brought in, not kept out.",
-    ], answer: 0 },
+        { id: "w2a-m05", skill: "u2", type: "mcq", set: "w2a-s2", topic: "2.2", reasoning: "Comparison", difficulty: "moderate",
+          question: "Which of the following best describes how Source 2 adds to the picture in Source 1?",
+          choices: [
+            "It explains that after the conquest Mongol rule later helped trade and cities recover.",
+            "It shows that Samarkand's population had grown during the Mongol conquest.",
+            "It argues that the Mongols took no part in moving skilled workers.",
+            "It states that the Mongols destroyed the overland routes between China and Europe.",
+          ],
+          why: [
+            "Source 1 describes a city that lost three fourths of its families after the Mongol occupation, and Source 2 says that destruction was followed by protected routes and recovery.",
+            "Source 1 says only a fourth of the people remained after the occupation, and Source 2 also describes losses of population.",
+            "Both sources describe skilled workers being moved; Source 1 reports Chinese workmen living everywhere.",
+            "Source 2 says Mongol rulers protected the routes from China to the Black Sea.",
+          ],
+          answer: 0 },
 
   { id: "w2a-m06", skill: "u2", type: "mcq", difficulty: "easy", set: "w2a-s2", topic: "2.1", reasoning: "Causation",
     question: "Which of the following best explains why Samarkand had a population of more than a hundred thousand families before the events described in the excerpt?",
@@ -174,20 +179,21 @@ export default {
       "Only Pera, across the harbor from Constantinople, lay beside the Byzantine capital. Tana and Kaffa were in the lands of the Golden Horde, Tabriz in the Ilkhanate, Alexandria in the Mamluk Sultanate, and Candia on Venetian Crete.",
     ], answer: 0 },
 
-  { id: "w2a-m08", skill: "u2", type: "mcq", difficulty: "moderate", set: "w2a-s3", topic: "2.1", reasoning: "Causation",
-    question: "Which of the following best explains why the Italian posts at Tana and Kaffa could prosper in the early fourteenth century?",
-    choices: [
-      "The Golden Horde ruled the steppe north of the Black Sea and kept the caravan routes open.",
-      "The Ottoman sultans held the straits at Constantinople and protected Italian ships passing through.",
-      "The Byzantine Empire had regained the Crimea and granted its ports to its Italian allies.",
-      "The Mamluk Sultanate had closed Egypt and the Red Sea route to all Italian merchants.",
-    ],
-    why: [
-      "Kaffa was granted to the Genoese by the Golden Horde, and under Mongol rule caravans crossed the steppe from Tana through Sarai toward Central Asia and China, the route the map labels on the Golden Horde's lands.",
-      "The Ottomans did not take Constantinople until 1453; the map shows Pera, beside the city, as a Genoese post.",
-      "The map places the Crimea and the steppe north of the Black Sea in the lands of the Golden Horde, which granted Kaffa to Genoa. The Byzantines did not rule them.",
-      "The map marks Venetian and Genoese merchants at Alexandria in Mamluk Egypt, so that route stayed open as well.",
-    ], answer: 0 },
+        { id: "w2a-m08", skill: "u2", type: "mcq", set: "w2a-s3", topic: "2.1", reasoning: "Causation", difficulty: "moderate",
+          question: "Which of the following best explains why the Italian posts at Tana and Kaffa could prosper in the early fourteenth century?",
+          choices: [
+            "The Golden Horde ruled the steppe, because Mongol rule kept the caravan routes open",
+            "The Ottoman sultans held the straits, because they protected Italian ships passing through",
+            "The Byzantine Empire had regained the Crimea, because it granted ports to its Italian allies",
+            "The Mamluk Sultanate had closed Egypt, because it wanted Italians to use the northern route",
+          ],
+          why: [
+            "Kaffa was granted to the Genoese by the Golden Horde, and under Mongol rule caravans crossed the steppe from Tana through Sarai toward Central Asia and China, the route the map labels on the Golden Horde's lands.",
+            "The Ottomans did not take Constantinople until 1453; the map shows Pera, beside the city, as a Genoese post.",
+            "The map places the Crimea and the steppe north of the Black Sea in the lands of the Golden Horde, which granted Kaffa to Genoa. The Byzantines did not rule them.",
+            "The map marks Venetian and Genoese merchants at Alexandria in Mamluk Egypt, so that route stayed open as well.",
+          ],
+          answer: 0 },
 
   { id: "w2a-m09", skill: "u2", type: "mcq", difficulty: "difficult", set: "w2a-s3", topic: "2.7", reasoning: "Comparison",
     question: "The Italian trading posts shown on the map were most similar to which of the following in the Indian Ocean network in the same period?",
@@ -205,20 +211,21 @@ export default {
     ], answer: 0 },
 
   // ---------- Set 4: Ibn Battuta on the plague in Damascus ----------
-  { id: "w2a-m10", skill: "u2", type: "mcq", difficulty: "easy", set: "w2a-s4", topic: "2.6", reasoning: "Causation",
-    question: "The pestilence described in the excerpt spread to Southwest Asia and North Africa mainly through",
-    choices: [
-      "land and sea trade routes linking Central Asia and the Black Sea to the eastern Mediterranean",
-      "the Columbian Exchange of plants, animals, and diseases between the Eastern and Western Hemispheres",
-      "the return of crusading armies from Europe to their castles along the coast of Syria",
-      "the voyages of Ming treasure fleets that sailed between China, Arabia, and East Africa",
-    ],
-    why: [
-      "The plague moved west along caravan routes and reached the Black Sea by the 1340s; ships then carried it to ports such as Alexandria, and it spread from there to Cairo and Syria.",
-      "The Columbian Exchange began after 1492.",
-      "The last crusader stronghold on the coast, Acre, fell in 1291, decades before the plague arrived.",
-      "Zheng He's Ming fleets sailed from 1405 to 1433, more than fifty years after the plague reached Damascus.",
-    ], answer: 0 },
+        { id: "w2a-m10", skill: "u2", type: "mcq", set: "w2a-s4", topic: "2.6", reasoning: "Causation", difficulty: "easy",
+          question: "Each of the following helped spread the pestilence described in the excerpt EXCEPT",
+          choices: [
+            "the Columbian Exchange between the Eastern and Western Hemispheres",
+            "caravans carrying goods along the Silk Roads",
+            "ships calling at ports on the Black Sea and the eastern Mediterranean",
+            "merchants and travelers moving between Egypt and Syria",
+          ],
+          why: [
+            "Correct as the exception. The Columbian Exchange began after 1492, long after the plague of the 1340s.",
+            "The plague moved west along caravan routes and reached the Black Sea by the 1340s, so caravans helped spread it.",
+            "Ships carried the plague from the Black Sea to ports such as Alexandria, so ships helped spread it.",
+            "The plague spread from Cairo and Alexandria to Syria and Damascus along routes of travel and trade, so travelers helped spread it.",
+          ],
+          answer: 0 },
 
   { id: "w2a-m11", skill: "u2", type: "mcq", difficulty: "easy", set: "w2a-s4", topic: "2.6", reasoning: "Sourcing and Situation",
     question: "Historians use the death figures at the end of the excerpt with caution most likely because",

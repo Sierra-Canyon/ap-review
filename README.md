@@ -7,7 +7,7 @@ A review site for AP courses. Students sign in with GitHub and see the courses o
 | Course | Period | Test | Review items | Mocks |
 |---|---|---|---:|---|
 | AP Computer Science Principles | D | WR7 to WR10 (11/12 to 11/18), Quiz 4: Functions and Loops (11/20), WR11 (11/23), the midterm review quizzes WR14 to WR18 (12/1 to 12/8), WR12 (12/9), the Midterm (12/15); spring Big Ideas | 107 | 6 mock quizzes; practice for WR14 to WR18 and two Midterm practice forms (11/29) |
-| AP Computer Science A | B | Unit 2 now (Progress Check 11/13, Unit 2 Test 11/17); the countdown follows every assessment to the AP exam | 147 | 36 forms: practice for all 15 assessments of the year, five for the Unit 2 Test |
+| AP Computer Science A | B | Unit 2 now (Progress Check 11/13, Unit 2 Test 11/17), the six midterm warm-ups (11/30 to 12/10), the Midterm (12/14); the countdown follows every assessment to the AP exam | 179 | 42 forms: practice for all 15 assessments of the year, five for the Unit 2 Test, and one for each midterm warm-up |
 | AP Cybersecurity | F | Unit 3 now: the daily quizzes (Quiz 23, 11/3, to Quiz 43, 1/8), the midterm 12/16, the Unit 3 Test 1/12 | 354 (opening by meeting) | 3 Unit 2 mock tests |
 | AP World History: Modern | B, C, D (Ms. Dias) | all nine units | 903 | 71 topic quizzes (1.1 to 9.9) and 11 unit assessments (2 each for Units 2 and 3) |
 | AP Calculus AB | (another teacher) | all eight AB units | 966 | 81 topic quizzes and 8 unit tests |
@@ -143,6 +143,8 @@ The **My misses** tab lists every question a student answered wrong the last tim
 
   No IDE and no compiler, as on the real assessments. None of their items is in review or copied from AP Classroom.
 - Every key, distractor claim, output, exception, and free-response solution was compiled and run with Java 21 (`tools/verify-java.mjs`; reports next to each file in `decks/csa-u2/`). Java code is highlighted, and prose uses backticks for code.
+
+- **Midterm warm-ups (11/29).** `decks/csa-u2/review-wu.js` has 32 review drills, five or six for each warm-up's topic (rebuilding a String with `substring` and index to row and column; objects, `void` methods, and keeping a value before it changes; traversing a String and neighbor checks; if and Boolean logic; a `while` loop with `Hero`, `Monster`, and `Combat.damage`; words in a String), each with a 4-row free response, on the traps the class lost points on. `decks/csa-year/wu.js` has a practice form for each warm-up in its shape (2 multiple choice and a 4-row free response, 6 points). Home has a button for each warm-up and one for the Midterm; the countdown lists all six. None of their code repeats Warm-up 1, the Midterm, or the Unit 2 Test, and every key and distractor comes from running the Java (`tools/verify-java.mjs`).
 
 ## AP Cybersecurity: Unit 3, and Unit 2 for the midterm
 

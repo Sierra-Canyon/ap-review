@@ -28,14 +28,20 @@ import u4a from "./csa-year/u4a.js";
 import u4 from "./csa-year/u4.js";
 import apa from "./csa-year/apa.js";
 import apb from "./csa-year/apb.js";
+// Midterm warm-ups (11/29): review drills for the six warm-up topics, and a practice form for each warm-up
+// (2 multiple choice and a 4-row free response, the warm-up's shape).
+import reviewWu from "./csa-u2/review-wu.js";
+import wu from "./csa-year/wu.js";
 
 const fallForms = [...mocks1.forms, ...mocks2.forms, ...mocks3.forms, ...mocks4.forms].map((f) => ({
   ...f,
   group: f.id.startsWith("q5") ? "Quiz 5: String Algorithms" : "Unit 2 Test",
   date: f.id.startsWith("q5") ? "2026-11-06" : "2026-11-17",
 }));
+// Home's warm-up buttons: the drills for that warm-up's topic (review-wu ids rwu-<n>-).
+const WU = [["1", "Warm-up 1: Strings (11/30)"], ["2", "Warm-up 2: Objects (12/2)"], ["3", "Warm-up 3: Traversing (12/3)"], ["4", "Warm-up 4: if and Boolean (12/4)"], ["5", "Warm-up 5: while (12/9)"], ["6", "Warm-up 6: Words (12/10)"]];
 const shortName = (f) => f.name.replace(/^Quiz (\d+) Practice /, "Q$1 ").replace(/^Unit (\w+) Test Practice /, "U$1 ").replace(/^Unit 4A Checkpoint Practice /, "4A ")
-  .replace(/^AP Practice Section /, "PS ").replace(/^Midterm Practice /, "Mid ").replace(/^AP Practice Exam /, "AP ");
+  .replace(/^AP Practice Section /, "PS ").replace(/^Midterm Practice /, "Mid ").replace(/^AP Practice Exam /, "AP ").replace(/^Warm-up (\d) Practice.*/, "WU$1");
 
 export default {
   id: "csa",
@@ -46,7 +52,13 @@ export default {
     { name: "Quiz 5", date: "2026-11-06" },
     { name: "The Unit 2 Progress Check", date: "2026-11-13" },
     { name: "The Unit 2 Test", date: "2026-11-17" },
+    { name: "Warm-up 1", date: "2026-11-30" },
+    { name: "Warm-up 2", date: "2026-12-02" },
+    { name: "Warm-up 3", date: "2026-12-03" },
+    { name: "Warm-up 4", date: "2026-12-04" },
     { name: "The AP Practice Section", date: "2026-12-08" },
+    { name: "Warm-up 5", date: "2026-12-09" },
+    { name: "Warm-up 6", date: "2026-12-10" },
     { name: "The midterm", date: "2026-12-14" },
     { name: "Quiz 6", date: "2027-01-12" },
     { name: "Quiz 7", date: "2027-01-19" },
@@ -61,6 +73,8 @@ export default {
   typeNames: { mcq: "Code reading", output: "Type the output", code: "Free response" },
   blurb: "Code-reading questions, type-the-output questions, and free responses scored row by row like the test's rubric.",
   focus: [
+    ...WU.map(([n, name]) => ({ id: "wu" + n, name, filter: (it) => it.id.startsWith(`rwu-${n}-`) })),
+    { id: "midterm", name: "Midterm (12/14)", skills: ["types", "arith", "objects", "design", "bool", "if", "while", "for", "algo", "string", "nested", "runtime", "frq"] },
     { id: "u2test", name: "Unit 2 Test (11/17)", skills: ["design", "bool", "if", "while", "for", "algo", "string", "nested", "runtime", "frq"] },
     { id: "quests", name: "Quests 13 to 17", filter: (it) => it.id.startsWith("u2c-") },
     { id: "read", name: "Code reading", types: ["mcq", "output"] },
@@ -89,7 +103,7 @@ export default {
     { id: "files", name: "Text files and data sets", from: "Unit 4", short: "Files" },
     { id: "recursion", name: "Recursion tracing", from: "Unit 4", short: "Recursion" },
   ],
-  forms: [...q1q2.forms, ...u1.forms, ...q3q4.forms, ...fallForms, ...ps.forms, ...mt.forms, ...u3.forms, ...u4a.forms, ...u4.forms, ...apa.forms, ...apb.forms]
+  forms: [...q1q2.forms, ...u1.forms, ...q3q4.forms, ...fallForms, ...ps.forms, ...wu.forms, ...mt.forms, ...u3.forms, ...u4a.forms, ...u4.forms, ...apa.forms, ...apb.forms]
     .map((f) => ({
       ...f,
       short: shortName(f),
@@ -110,5 +124,5 @@ export default {
     partA: { points: 1, slots: [] },
     partB: { kind: "rubric" },
   },
-  items: [...reviewA, ...reviewB, ...reviewFrq, ...reviewCrawler, ...reviewC, ...reviewD],
+  items: [...reviewA, ...reviewB, ...reviewFrq, ...reviewCrawler, ...reviewC, ...reviewD, ...reviewWu],
 };

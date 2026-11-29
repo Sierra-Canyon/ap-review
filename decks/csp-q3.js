@@ -11,6 +11,12 @@ import q4Mocks from "./csp-q4/mocks.js";
 // Milestone 2 written responses (11/11): review on sample features (review-m2) and practice for WR7 to WR12 (mocks-m2).
 import m2Review from "./csp-q4/review-m2.js";
 import m2Mocks from "./csp-q4/mocks-m2.js";
+// Midterm review (11/29): written-response review for Program design, Procedures and parameters, and 2026 2(b);
+// practice in the shape of the WR14 to WR18 quizzes (3 multiple choice and 1 written each); two Midterm practice forms.
+import midReview from "./csp-q4/review-mid.js";
+import midMocks from "./csp-q4/mocks-mid.js";
+import midP1 from "./csp-q4/midterm-p1.js";
+import midP2 from "./csp-q4/midterm-p2.js";
 // Spring 2027: the Big Ideas taught on Khan Academy. Each review item opens on the day its topic is taught.
 import bi1 from "./csp-spring/bi1.js";
 import bi2 from "./csp-spring/bi2.js";
@@ -47,6 +53,19 @@ const ASKS = {
 };
 const asks = (wr) => (it) => it.type === "wr" && ASKS[wr].includes(it.released);
 const wrForms = m2Mocks.forms.map((f) => ({ ...f, group: WR[f.id][0], date: WR[f.id][1], total: f.items.length * 4 }));
+// Midterm review: each quiz's day and kind. A multiple-choice item is 2 points, a written response 4.
+const MID = { mid14: "2026-12-01", mid15: "2026-12-02", mid16: "2026-12-03", mid17: "2026-12-07", mid18: "2026-12-08" };
+const pts = (f) => f.items.reduce((t, it) => t + (it.type === "wr" ? 4 : 2), 0);
+const midForms = [
+  ...midMocks.forms.map((f) => ({ ...f, group: "Midterm review quizzes", date: MID[f.id], total: pts(f) })),
+  ...[...midP1.forms, ...midP2.forms].map((f) => ({ ...f, group: "The Midterm (12/15)", date: "2026-12-15", total: pts(f) })),
+];
+// Home's buttons for the review quizzes: the day's written kind (by released prompt) plus the skills its multiple choice draws on.
+const KIND = {
+  algo: ["2026-2a", "2025s1-2a", "2025s2-2a"], calls: ["2024s2-2b", "2025s1-2b", "2026-2b"],
+  lists: ["2026-2c", "2025s1-2c", "2024s1-2c", "2025s2-2b"], params: ["2024s2-2c"], design: ["2024s1-q1", "2025s1-q1", "2025s2-q1", "2026-q1"],
+};
+const kindOr = (kind, skills) => (it) => (it.type === "wr" ? KIND[kind].includes(it.released) : skills.includes(it.skill));
 
 export default {
   id: "csp-q3",
@@ -60,7 +79,13 @@ export default {
     { name: "WR10", date: "2026-11-18" },
     { name: "Quiz 4", date: "2026-11-20" },
     { name: "WR11", date: "2026-11-23" },
+    { name: "WR14 (Algorithm)", date: "2026-12-01" },
+    { name: "WR15 (Calls and errors)", date: "2026-12-02" },
+    { name: "WR16 (Lists)", date: "2026-12-03" },
+    { name: "WR17 (Procedures and parameters)", date: "2026-12-07" },
+    { name: "WR18 (Program design)", date: "2026-12-08" },
     { name: "WR12", date: "2026-12-09" },
+    { name: "The Midterm", date: "2026-12-15" },
     { name: "Big Idea 1 mock quiz", date: "2027-01-27" },
     { name: "Big Idea 2 mock quiz", date: "2027-02-11" },
     { name: "The BI2 Progress Check", date: "2027-02-12" },
@@ -83,6 +108,12 @@ export default {
     { id: "wr9", name: "WR9 (11/17)", filter: asks("wr9"), size: 4 },
     { id: "wr10", name: "WR10 (11/18)", filter: asks("wr10"), size: 4 },
     { id: "wr11", name: "WR11 (11/23)", filter: asks("wr11"), size: 4 },
+    { id: "wr14", name: "WR14 Algorithm (12/1)", filter: kindOr("algo", ["forloop", "listloop", "rewrite", "byhand"]), size: 8 },
+    { id: "wr15", name: "WR15 Calls and errors (12/2)", filter: kindOr("calls", ["index", "rewrite"]), size: 8 },
+    { id: "wr16", name: "WR16 Lists (12/3)", filter: kindOr("lists", ["index", "listloop", "totals"]), size: 8 },
+    { id: "wr17", name: "WR17 Procedures and parameters (12/7)", filter: kindOr("params", ["rewrite", "byhand"]), size: 8 },
+    { id: "wr18", name: "WR18 Program design (12/8)", filter: kindOr("design", ["grid", "draw", "walk"]), size: 8 },
+    { id: "midterm", name: "The Midterm (12/15)", skills: ["index", "byhand", "forloop", "listloop", "totals", "grid", "draw", "walk", "rewrite", "wr-algo", "wr-select", "wr-calls", "wr-proc", "wr-grows", "wr-nolist", "wr-validity", "wr-params"] },
     { id: "q4", name: "Quiz 4 (11/20)", skills: ["totals", "grid", "draw", "walk", "rewrite", "wr-params", "wr-logic"] },
     { id: "bi1", name: "Big Idea 1", skills: BI["1"] },
     { id: "bi2", name: "Big Idea 2", skills: BI["2"] },
@@ -158,6 +189,7 @@ export default {
     { id: "q4m2", name: "Quiz 4 Mock 2", items: form("q4m2"), ...Q4 },
     { id: "q4m3", name: "Quiz 4 Mock 3", items: form("q4m3"), ...Q4 },
     ...wrForms,
+    ...midForms,
     sform("bi1m", "Big Idea 1 mock quiz", bi1m, "Big Idea 1: Creative Development", "2027-01-27"),
     sform("bi2m", "Big Idea 2 mock quiz", bi2m, "Big Idea 2: Data", "2027-02-11"),
     sform("bi5m", "Big Idea 5 mock quiz", bi5m, "Big Idea 5: Impact of Computing", "2027-03-17"),
@@ -1850,6 +1882,7 @@ int F(List<string> names, string wanted) { for (int i = 0; i < names.Count; i++)
     ...q4A.items,
     ...q4WR.items,
     ...m2Review.items,
+    ...midReview.items,
     ...SPRING,
   ],
 };

@@ -6,7 +6,7 @@ A review site for AP courses. Students sign in with GitHub and see the courses o
 
 | Course | Period | Test | Review items | Mocks |
 |---|---|---|---:|---|
-| AP Computer Science Principles | D | WR7 to WR10 (11/12 to 11/18), Quiz 4: Functions and Loops (11/20), WR11 (11/23), WR12 (12/9); spring Big Ideas | 107 | 6 mock quizzes |
+| AP Computer Science Principles | D | WR7 to WR10 (11/12 to 11/18), Quiz 4: Functions and Loops (11/20), WR11 (11/23), the midterm review quizzes WR14 to WR18 (12/1 to 12/8), WR12 (12/9), the Midterm (12/15); spring Big Ideas | 107 | 6 mock quizzes; practice for WR14 to WR18 and two Midterm practice forms (11/29) |
 | AP Computer Science A | B | Unit 2 now (Progress Check 11/13, Unit 2 Test 11/17); the countdown follows every assessment to the AP exam | 147 | 36 forms: practice for all 15 assessments of the year, five for the Unit 2 Test |
 | AP Cybersecurity | F | Unit 3 now: the daily quizzes (Quiz 23, 11/3, to Quiz 43, 1/8), the midterm 12/16, the Unit 3 Test 1/12 | 354 (opening by meeting) | 3 Unit 2 mock tests |
 | AP World History: Modern | B, C, D (Ms. Dias) | all nine units | 903 | 71 topic quizzes (1.1 to 9.9) and 11 unit assessments (2 each for Units 2 and 3) |
@@ -193,6 +193,8 @@ The spring is taught on Khan Academy with a sub in the room, and this deck is th
 - **243 review items** in `decks/csp-spring/` (`bi1.js` to `bi5.js`), one skill for each topic. Each item has an `opens` date, the day its Khan lesson is taught, so review never shows a topic early. The "Big Idea 1" to "Big Idea 5" buttons on Home pick a Big Idea.
 - **Seven mock forms** in `decks/csp-spring-mocks/`: a mock quiz for each Big Idea (10 or 15 multiple choice), and Practice Exam 3 in two parts of 25 (5/10 and 5/12). None of their items are in review.
 - Big Idea 3 is in AP pseudocode, text only, indexes from 1. Every pseudocode key was run through two separate Python interpreters (the writer's and a second reader's).
+
+- **Midterm review (11/29).** `decks/csp-q4/review-mid.js` adds 10 written-response review items for the kinds the bank was thin on: Program design (the four released Question 1 prompts), Procedures and parameters (2024 Set 2, 2(c), including a parameter that changes nothing), and Calls and errors (2026, 2(b)). `decks/csp-q4/mocks-mid.js` has a practice form for each of WR14 to WR18 in the quiz's shape (3 code-reading multiple choice, then 1 written response of the day's kind, 10 points), and `midterm-p1.js` and `midterm-p2.js` are two Midterm practice forms in the Midterm's shape (40 multiple choice, the same topic at each number, then four written responses on printed code: the Forge Ledger and the Trophy Wall). Home has a button for each quiz (the day's written kind plus the multiple-choice skills its quiz draws on) and one for the Midterm; the countdown lists all six. None of their code repeats a live quiz or the Midterm. Every block passes `tools/verify.mjs`.
 
 ## Learn
 

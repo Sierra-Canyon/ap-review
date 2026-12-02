@@ -647,9 +647,9 @@ export default [
     ], answer: 0 },
   { id: "bc9g-072", type: "mcq", skill: "u9", topic: "9.7", calc: false, difficulty: "moderate",
     question: String.raw`A point has rectangular coordinates $\left(-5, -5\right)$. Which polar coordinates $(r, \theta)$ with $r > 0$ and $0 \le \theta < 2\pi$ represent the point?`,
-    choices: [String.raw`$\left(5 \sqrt{2}, \frac{5 \pi}{4}\right)$`, String.raw`$\left(5 \sqrt{2}, 0.785398163397448\right)$`, String.raw`$\left(50, \frac{5 \pi}{4}\right)$`, String.raw`$\left(5 \sqrt{2}, \frac{9 \pi}{4}\right)$`],
+    choices: [String.raw`$\left(5 \sqrt{2}, \frac{5 \pi}{4}\right)$`, String.raw`$\left(5 \sqrt{2}, \frac{\pi}{4}\right)$`, String.raw`$\left(50, \frac{5 \pi}{4}\right)$`, String.raw`$\left(5 \sqrt{2}, \frac{9 \pi}{4}\right)$`],
     why: [
-      String.raw`$r = \sqrt{x^{2} + y^{2}} = 5 \sqrt{2}$. The point is in quadrant III, with reference angle $0.785398163397448$, so $\theta = \dfrac{5 \pi}{4}$.`,
+      String.raw`$r = \sqrt{x^{2} + y^{2}} = 5 \sqrt{2}$. The point is in quadrant III, with reference angle $\frac{\pi}{4}$, so $\theta = \dfrac{5 \pi}{4}$.`,
       String.raw`This is $\arctan\dfrac{y}{x}$. The arctangent only returns angles between $-\dfrac{\pi}{2}$ and $\dfrac{\pi}{2}$, which are in quadrants I and IV, and this point is in a different quadrant.`,
       String.raw`This uses $r = x^{2} + y^{2}$, leaving out the square root.`,
       String.raw`This is the angle for the point on the opposite side of the pole. It gives $(-x, -y)$.`,
@@ -737,9 +737,9 @@ export default [
     ], answer: 0 },
   { id: "bc9g-082", type: "mcq", skill: "u9", topic: "9.7", calc: false, difficulty: "moderate",
     question: String.raw`A point has rectangular coordinates $\left(-5, 5\right)$. Which polar coordinates $(r, \theta)$ with $r > 0$ and $0 \le \theta < 2\pi$ represent the point?`,
-    choices: [String.raw`$\left(5 \sqrt{2}, \frac{3 \pi}{4}\right)$`, String.raw`$\left(5 \sqrt{2}, -0.785398163397448\right)$`, String.raw`$\left(50, \frac{3 \pi}{4}\right)$`, String.raw`$\left(5 \sqrt{2}, 0.785398163397448\right)$`],
+    choices: [String.raw`$\left(5 \sqrt{2}, \frac{3 \pi}{4}\right)$`, String.raw`$\left(5 \sqrt{2}, -\frac{\pi}{4}\right)$`, String.raw`$\left(50, \frac{3 \pi}{4}\right)$`, String.raw`$\left(5 \sqrt{2}, \frac{\pi}{4}\right)$`],
     why: [
-      String.raw`$r = \sqrt{x^{2} + y^{2}} = 5 \sqrt{2}$. The point is in quadrant II, with reference angle $0.785398163397448$, so $\theta = \dfrac{3 \pi}{4}$.`,
+      String.raw`$r = \sqrt{x^{2} + y^{2}} = 5 \sqrt{2}$. The point is in quadrant II, with reference angle $\frac{\pi}{4}$, so $\theta = \dfrac{3 \pi}{4}$.`,
       String.raw`This is $\arctan\dfrac{y}{x}$. The arctangent only returns angles between $-\dfrac{\pi}{2}$ and $\dfrac{\pi}{2}$, which are in quadrants I and IV, and this point is in a different quadrant.`,
       String.raw`This uses $r = x^{2} + y^{2}$, leaving out the square root.`,
       String.raw`This is the reference angle. The point is not in quadrant I, so $\theta$ is the reference angle placed in the correct quadrant.`,
@@ -944,7 +944,7 @@ export default [
     ], answer: 0 },
   { id: "bc9g-105", type: "mcq", skill: "u9", topic: "9.9", calc: false, difficulty: "difficult",
     question: String.raw`The polar curves $r = 7\sin\theta$ and $r = 7\cos\theta$ intersect at $\theta = \dfrac{\pi}{4}$ and at the pole. What is the area of the region that lies inside both curves?`,
-    choices: [String.raw`$- \frac{49}{4} + \frac{49 \pi}{8}$`, String.raw`$- \frac{49}{8} + \frac{49 \pi}{16}$`, String.raw`$\frac{174960000 \cdot 2^{\frac{94}{95}} \cdot 3^{\frac{8}{19}} \cdot 5^{\frac{42}{95}} \cdot 7^{\frac{6}{95}}}{40353607}$`, String.raw`$\frac{49 \pi}{4}$`],
+    choices: [String.raw`$- \frac{49}{4} + \frac{49 \pi}{8}$`, String.raw`$- \frac{49}{8} + \frac{49 \pi}{16}$`, String.raw`$\frac{49}{4} + \frac{49 \pi}{8}$`, String.raw`$\frac{49 \pi}{4}$`],
     why: [
       String.raw`For $0 \le \theta \le \dfrac{\pi}{4}$ the sine curve is closer to the pole, and by symmetry the other half is the same, so the area is $2\cdot \dfrac{1}{2}\displaystyle\int_0^{\pi/4} 49\sin^{2}\theta\,d\theta = - \dfrac{49}{4} + \dfrac{49 \pi}{8}$.`,
       String.raw`This takes only one of the two symmetric halves of the region.`,

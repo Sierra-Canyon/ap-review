@@ -241,7 +241,9 @@ When JD asks to go through a course "for clarity and correctness," "Albert align
 
 ## Building out a course
 
-How a course grows after its first build: new units, topic quizzes, unit tests, second forms, and maps. AP World went from a review bank to nine units of review, 71 topic quizzes, and 11 unit assessments this way between 11/5 and 11/8. Every step follows the rules at the top and Steps 3 to 7.
+How a course grows after its first build: new units, topic quizzes, unit tests, second forms, and maps.
+
+**JD's standing rule (12/2): the Albert scan always comes first.** Before writing anything for a new course, a new unit, or new forms, read Albert's questions for it: the topic practice, the unit assessments, and the practice exams (`albert-scan.md`, `albert-assess-scan.md`), and write the notes. No writing starts until the notes exist. AP World went from a review bank to nine units of review, 71 topic quizzes, and 11 unit assessments this way between 11/5 and 11/8. Every step follows the rules at the top and Steps 3 to 7.
 
 **Order for each unit**
 

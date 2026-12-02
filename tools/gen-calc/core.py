@@ -28,7 +28,10 @@ def num(v, dp=None):
         return f"{float(v):.{dp}f}"
     if v in (oo, -oo):
         return r"\infty" if v == oo else r"-\infty"
-    return L(nsimplify(v))
+    exact = L(v)
+    tidy_v = L(nsimplify(v))
+    # nsimplify can turn an exact value with pi into a long radical approximation; keep the exact form then.
+    return exact if len(tidy_v) > 2 * len(exact) + 10 else tidy_v
 
 def m(s):
     """Wrap LaTeX in $...$."""

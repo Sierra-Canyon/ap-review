@@ -1354,7 +1354,7 @@ def t97_topolar(r):
     rr = simplify(sqrt(X0**2 + Y0**2))
     ang = simplify(sp.atan2(Y0, X0))
     if ang < 0: ang = ang + 2 * pi
-    prin = simplify(atan(Y0 / X0))
+    prin = simplify(atan(sympify(Y0) / X0))
     refa = simplify(abs(prin))
     q = rf"A point has rectangular coordinates $\left({Lt(X0)}, {Lt(Y0)}\right)$. Which polar coordinates $(r, \theta)$ with $r > 0$ and $0 \le \theta < 2\pi$ represent the point?"
     return mk("moderate", "9.7", q, (pt(rr, ang), rf"$r = \sqrt{{x^{{2}} + y^{{2}}}} = {Lt(rr)}$. The point is in quadrant {'II' if X0 < 0 and Y0 > 0 else 'III' if X0 < 0 else 'IV'}, with reference angle ${Lt(refa)}$, so $\theta = {Lt(ang)}$.", (rr, ang)),

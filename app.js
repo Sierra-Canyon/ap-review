@@ -1832,7 +1832,10 @@ function seedDemo(s, people) {
       if (c.passwords) s.accounts[email] = { password: FIRST_PASSWORD };
       if (j === n - 1) continue; // one has not signed in
       const cards = {}; let t = Date.now() - 3 * DAY;
-      for (const it of d.items) {
+      // At most about 200 review items per example student, spread over the deck, so the demo store stays under the
+      // browser's storage limit as courses grow.
+      const every = Math.max(1, Math.ceil(d.items.length / 200));
+      for (const it of d.items.filter((_, i) => i % every === 0)) {
         if (rnd() < 0.3) continue;
         let card = blankCard();
         const tries = 1 + Math.floor(rnd() * 3);

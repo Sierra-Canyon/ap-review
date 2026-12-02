@@ -7,7 +7,7 @@ A review site for AP courses. Students sign in with GitHub and see the courses o
 | Course | Period | Test | Review items | Mocks |
 |---|---|---|---:|---|
 | AP Computer Science Principles | D | WR7 to WR10 (11/12 to 11/18), Quiz 4: Functions and Loops (11/20), WR11 (11/23), the midterm review quizzes WR14 to WR18 (12/1 to 12/8), WR12 (12/9), the Midterm (12/15); spring Big Ideas | 107 | 6 mock quizzes; practice for WR14 to WR18 and two Midterm practice forms (11/29) |
-| AP Computer Science A | B | Unit 2 now (Progress Check 11/13, Unit 2 Test 11/17), the six midterm warm-ups (11/30 to 12/10), the Midterm (12/14); the countdown follows every assessment to the AP exam | 179 | 43 forms: practice for all 15 assessments of the year, five for the Unit 2 Test, one for each midterm warm-up, and the Cumulative Review (12/2) |
+| AP Computer Science A | B | Unit 2 now (Progress Check 11/13, Unit 2 Test 11/17), the six midterm warm-ups (11/30 to 12/10), the Midterm (12/14); the countdown follows every assessment to the AP exam | 295 | 43 forms: practice for all 15 assessments of the year, five for the Unit 2 Test, one for each midterm warm-up, and the Cumulative Review (12/2) |
 | AP Cybersecurity | F | Unit 3 now: the daily quizzes (Quiz 23, 11/3, to Quiz 43, 1/8), the midterm 12/16, the Unit 3 Test 1/12 | 354 (opening by meeting) | 3 Unit 2 mock tests |
 | AP World History: Modern | B, C, D (Ms. Dias) | all nine units | 903 | 71 topic quizzes (1.1 to 9.9) and 11 unit assessments (2 each for Units 2 and 3) |
 | AP Calculus AB | (another teacher) | all eight AB units | 966 | 81 topic quizzes and 8 unit tests |
@@ -127,7 +127,9 @@ The bank in `decks/whap/` (one file per unit), modeled on the AP exam's format, 
 
 The **My misses** tab lists every question a student answered wrong the last time they saw it, in review and on mocks, grouped by skill, with the skills ranked weakest first (share right, and how many of the skill's questions are missed now). **Practice my misses** makes a set of exactly those questions; a skill's **Practice** button starts with that skill's misses, then its least solid review items. A question leaves the list once it is answered right. After a mock, the score page shows **where you lost points** by skill, with a button that makes a set of the questions missed on that mock. The home page shows the count and the most-missed skills, and the Class tab has a **To redo** column per student.
 
-## AP Computer Science A: Unit 2, Selection and Iteration
+## AP Computer Science A: Units 1 and 2
+
+**Unit 1 review (12/2)** (`decks/csa-u1/review-a.js` to `review-c.js`): 116 questions on topics 1.1 to 1.15 (83 multiple choice, 31 type-the-output, 2 free responses), about 60 percent as many as Albert has per topic and modeled on its task mix; every block of Java run with Java 21, and a second reader solved the multiple choice blind and matched every key. Home has a Unit 1 button.
 
 **Cumulative Review (12/2)** (`decks/csa-year/cr.js`): 20 multiple choice on Units 1 and 2, one or two per CED topic, modeled on Albert's AP CSA questions (Unit 1 practice scanned 12/2, notes in `../private/albert-notes/csa-u1*.md` and `csa-exam-mc.md`); every key and wrong choice run with Java 21. After any CSA form, the results add **What to focus on**: each CED topic missed, how many were right, a link to that lesson in the class's CSAwesome 2 book on Runestone (`guide` in `decks/csa.js`), and a button that practices the topic on the site (review questions on the topic, then its questions on earlier practice forms).
 

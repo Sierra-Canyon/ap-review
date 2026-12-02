@@ -35,6 +35,10 @@ import wu from "./csa-year/wu.js";
 // Cumulative Review (12/2): 20 multiple choice on Units 1 and 2. After any form, the results list each CED topic missed
 // with its CSAwesome lesson (guide, below) and practice on this site.
 import cr from "./csa-year/cr.js";
+// Unit 1 review (12/2): 1.1 to 1.15, modeled on Albert's Unit 1 practice (scanned 12/2); every block of Java run by verify-java.
+import reviewU1a from "./csa-u1/review-a.js";
+import reviewU1b from "./csa-u1/review-b.js";
+import reviewU1c from "./csa-u1/review-c.js";
 
 const fallForms = [...mocks1.forms, ...mocks2.forms, ...mocks3.forms, ...mocks4.forms].map((f) => ({
   ...f,
@@ -49,7 +53,7 @@ const shortName = (f) => f.name.replace(/^Quiz (\d+) Practice /, "Q$1 ").replace
 export default {
   id: "csa",
   course: "AP Computer Science A",
-  title: "Unit 2: Selection and Iteration",
+  title: "Units 1 and 2",
   // The countdown shows the next of these.
   dates: [
     { name: "Quiz 5", date: "2026-11-06" },
@@ -107,6 +111,7 @@ export default {
   blurb: "Code-reading questions, type-the-output questions, and free responses scored row by row like the test's rubric.",
   focus: [
     ...WU.map(([n, name]) => ({ id: "wu" + n, name, filter: (it) => it.id.startsWith(`rwu-${n}-`) })),
+    { id: "unit1", name: "Unit 1: Using Objects and Methods", filter: (it) => it.id.startsWith("u1r-") },
     { id: "midterm", name: "Midterm (12/14)", skills: ["types", "arith", "objects", "design", "bool", "if", "while", "for", "algo", "string", "nested", "runtime", "frq"] },
     { id: "u2test", name: "Unit 2 Test (11/17)", skills: ["design", "bool", "if", "while", "for", "algo", "string", "nested", "runtime", "frq"] },
     { id: "quests", name: "Quests 13 to 17", filter: (it) => it.id.startsWith("u2c-") },
@@ -124,10 +129,10 @@ export default {
     { id: "nested", name: "Nested loops", from: "2.11", short: "Nested" },
     { id: "runtime", name: "Informal run-time analysis", from: "2.12", short: "Run time" },
     { id: "frq", name: "Writing the code", from: "Free response", short: "FRQ" },
-    // Skills the year's mocks use that Unit 2 review does not have yet.
-    { id: "types", name: "Types, output, and concatenation", from: "Unit 1", short: "Types" },
-    { id: "arith", name: "Arithmetic and casting", from: "Unit 1", short: "Arith." },
-    { id: "objects", name: "Objects, methods, String and Math", from: "Unit 1", short: "Objects" },
+    // Unit 1 (review in decks/csa-u1/, from 12/2).
+    { id: "types", name: "Types, output, and concatenation", from: "1.1 to 1.4", short: "Types" },
+    { id: "arith", name: "Arithmetic and casting", from: "1.5, 1.6", short: "Arith." },
+    { id: "objects", name: "Objects, methods, String and Math", from: "1.7 to 1.15", short: "Objects" },
     { id: "classes", name: "Writing classes", from: "Unit 3", short: "Classes" },
     { id: "arrays", name: "Arrays", from: "Unit 4", short: "Arrays" },
     { id: "arraylist", name: "ArrayList", from: "Unit 4", short: "ArrayList" },
@@ -157,5 +162,5 @@ export default {
     partA: { points: 1, slots: [] },
     partB: { kind: "rubric" },
   },
-  items: [...reviewA, ...reviewB, ...reviewFrq, ...reviewCrawler, ...reviewC, ...reviewD, ...reviewWu],
+  items: [...reviewU1a, ...reviewU1b, ...reviewU1c, ...reviewA, ...reviewB, ...reviewFrq, ...reviewCrawler, ...reviewC, ...reviewD, ...reviewWu],
 };

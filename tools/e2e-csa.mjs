@@ -71,7 +71,7 @@ async function answer(page, right) {
   await page.click("[data-as=student]");
   await page.waitForSelector("#coursepick");
   await page.selectOption("#coursepick", "csa");
-  await page.waitForSelector("text=Unit 2: Selection and Iteration");
+  await page.waitForSelector("text=Units 1 and 2");
   assert(/Quiz 5 is|The Unit 2 Test is/.test(await page.textContent(".hero")), "the countdown names the next assessment");
   await page.screenshot({ path: `${out}/a01-home.png`, fullPage: true });
 

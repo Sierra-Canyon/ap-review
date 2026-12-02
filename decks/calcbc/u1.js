@@ -1,0 +1,62 @@
+// AP Calculus BC review, Unit 1: free response (and multiple choice the generator does not cover), written for this course.
+export const sets = {
+  "bc1r-s1": {
+    name: "A limit with a calculator",
+    label: "Free response",
+    intro: String.raw`A calculator is allowed. Let $h(x) = \dfrac{1 - \cos(3x)}{x^{2}}$ for $x \ne 0$.`,
+    sources: [{ title: "", blocks: [] }],
+  },
+  "bc1r-s2": {
+    name: "A piecewise function with a parameter",
+    label: "Free response",
+    intro: String.raw`Let $f$ be the function defined by $f(x) = \begin{cases} \dfrac{\sqrt{x + 13} - 4}{x - 3}, & x < 3 \\ kx - 4, & x \ge 3, \end{cases}$ where $k$ is a constant.`,
+    sources: [{ title: "", blocks: [] }],
+  },
+  "bc1r-s3": {
+    name: "Discontinuities and asymptotes of a rational function",
+    label: "Free response",
+    intro: String.raw`Let $r(x) = \dfrac{6x^{2} - 5x - 4}{2x^{2} - 3x - 2}$.`,
+    sources: [{ title: "", blocks: [] }],
+  },
+};
+
+export default [
+  { id: "bc1r-f1a", type: "frq", skill: "u1", topic: "1.4", calc: true, set: "bc1r-s1", part: "(a)",
+    prompt: String.raw`Find $h(0.1)$ and $h(0.01)$. Give your answers to three decimal places.`,
+    rows: [{ name: "h(0.1)", earns: String.raw`$h(0.1) = 4.466$` }, { name: "h(0.01)", earns: String.raw`$h(0.01) = 4.500$` }],
+    solution: String.raw`$h(0.1) = \dfrac{1 - \cos(0.3)}{0.01} = 4.466$ and $h(0.01) = \dfrac{1 - \cos(0.03)}{0.0001} = 4.500$.` },
+  { id: "bc1r-f1b", type: "frq", skill: "u1", topic: "1.6", calc: true, set: "bc1r-s1", part: "(b)",
+    prompt: String.raw`Find $\displaystyle \lim_{x \to 0} h(x)$ exactly. Use the fact that $\displaystyle \lim_{x \to 0} \dfrac{\sin x}{x} = 1$ and show the work that leads to your answer.`,
+    rows: [{ name: "Algebraic setup", earns: String.raw`Multiplies by $\dfrac{1 + \cos(3x)}{1 + \cos(3x)}$ to get $h(x) = \dfrac{\sin^{2}(3x)}{x^{2}\left(1 + \cos(3x)\right)}$, or writes $h(x) = 9 \left(\dfrac{\sin(3x)}{3x}\right)^{2} \cdot \dfrac{1}{1 + \cos(3x)}$` }, { name: "Answer", earns: String.raw`$\displaystyle \lim_{x \to 0} h(x) = \dfrac{9}{2}$` }],
+    solution: String.raw`Multiply the numerator and denominator by $1 + \cos(3x)$. Since $1 - \cos^{2}(3x) = \sin^{2}(3x)$, $h(x) = \dfrac{\sin^{2}(3x)}{x^{2}\left(1 + \cos(3x)\right)} = 9 \left(\dfrac{\sin(3x)}{3x}\right)^{2} \cdot \dfrac{1}{1 + \cos(3x)}$. As $x \to 0$, $\dfrac{\sin(3x)}{3x} \to 1$ and $\cos(3x) \to 1$, so $\displaystyle \lim_{x \to 0} h(x) = 9 \cdot 1^{2} \cdot \dfrac{1}{2} = \dfrac{9}{2}$. This agrees with the values in part (a).` },
+  { id: "bc1r-f1c", type: "frq", skill: "u1", topic: "1.16", calc: true, set: "bc1r-s1", part: "(c)",
+    prompt: String.raw`Is there a value $c$ in the interval $[1, 2]$ for which $h(c) = 1$? Justify your answer.`,
+    rows: [{ name: "Values", earns: String.raw`$h(1) = 1.990$ and $h(2) = 0.010$` }, { name: "Conclusion with theorem", earns: String.raw`$h$ is continuous on $[1, 2]$ and $1$ is between $h(2)$ and $h(1)$, so by the Intermediate Value Theorem there is a $c$ in $[1, 2]$ with $h(c) = 1$` }],
+    solution: String.raw`The function $h$ is continuous on $[1, 2]$ because it is a quotient of continuous functions and $x^{2} \ne 0$ on $[1, 2]$. Also $h(1) = 1 - \cos 3 = 1.990$ and $h(2) = \dfrac{1 - \cos 6}{4} = 0.010$. Since $0.010 < 1 < 1.990$, the Intermediate Value Theorem guarantees a $c$ in $[1, 2]$ with $h(c) = 1$.` },
+
+  { id: "bc1r-f2a", type: "frq", skill: "u1", topic: "1.6", calc: false, set: "bc1r-s2", part: "(a)",
+    prompt: String.raw`Find $\displaystyle \lim_{x \to 3^-} f(x)$. Show the work that leads to your answer.`,
+    rows: [{ name: "Algebraic work", earns: String.raw`Multiplies by the conjugate: $\dfrac{(x + 13) - 16}{(x - 3)\left(\sqrt{x + 13} + 4\right)} = \dfrac{1}{\sqrt{x + 13} + 4}$` }, { name: "Answer", earns: String.raw`$\displaystyle \lim_{x \to 3^-} f(x) = \dfrac{1}{8}$` }],
+    solution: String.raw`For $x < 3$, multiply the numerator and denominator by $\sqrt{x + 13} + 4$: $f(x) = \dfrac{(x + 13) - 16}{(x - 3)\left(\sqrt{x + 13} + 4\right)} = \dfrac{1}{\sqrt{x + 13} + 4}$. Then $\displaystyle \lim_{x \to 3^-} f(x) = \dfrac{1}{4 + 4} = \dfrac{1}{8}$.` },
+  { id: "bc1r-f2b", type: "frq", skill: "u1", topic: "1.11", calc: false, set: "bc1r-s2", part: "(b)",
+    prompt: String.raw`Find the value of $k$ for which $f$ is continuous at $x = 3$. Justify your answer.`,
+    rows: [{ name: "Condition for continuity", earns: String.raw`Requires $\displaystyle \lim_{x \to 3^+} f(x) = f(3) = \lim_{x \to 3^-} f(x)$, so $3k - 4 = \dfrac{1}{8}$` }, { name: "Value of k", earns: String.raw`$k = \dfrac{11}{8}$` }],
+    solution: String.raw`For $f$ to be continuous at $x = 3$, the left limit, the right limit, and $f(3)$ must be equal. For $x \ge 3$, $f(x) = kx - 4$ is continuous, so $\displaystyle \lim_{x \to 3^+} f(x) = f(3) = 3k - 4$. This must equal $\displaystyle \lim_{x \to 3^-} f(x) = \dfrac{1}{8}$. Solving $3k - 4 = \dfrac{1}{8}$ gives $3k = \dfrac{33}{8}$, so $k = \dfrac{11}{8}$.` },
+
+  { id: "bc1r-f3a", type: "frq", skill: "u1", topic: "1.10", calc: false, set: "bc1r-s3", part: "(a)",
+    prompt: String.raw`The graph of $r$ has a removable discontinuity at $x = -\dfrac{1}{2}$. Find $\displaystyle \lim_{x \to -1/2} r(x)$ and show that the discontinuity is removable.`,
+    rows: [{ name: "Limit", earns: String.raw`$r(x) = \dfrac{(2x + 1)(3x - 4)}{(2x + 1)(x - 2)} = \dfrac{3x - 4}{x - 2}$ for $x \ne -\dfrac{1}{2}$, so $\displaystyle \lim_{x \to -1/2} r(x) = \dfrac{11}{5}$` }, { name: "Removable", earns: String.raw`The limit exists and is finite while $r\left(-\dfrac{1}{2}\right)$ is not defined, so the discontinuity is removable` }],
+    solution: String.raw`For $x \ne -\dfrac{1}{2}$ and $x \ne 2$, $r(x) = \dfrac{(2x + 1)(3x - 4)}{(2x + 1)(x - 2)} = \dfrac{3x - 4}{x - 2}$. Then $\displaystyle \lim_{x \to -1/2} r(x) = \dfrac{-\frac{3}{2} - 4}{-\frac{1}{2} - 2} = \dfrac{11}{5}$. The limit exists and is finite, but $r\left(-\dfrac{1}{2}\right)$ is not defined, so the discontinuity is removable.` },
+  { id: "bc1r-f3b", type: "frq", skill: "u1", topic: "1.14", calc: false, set: "bc1r-s3", part: "(b)",
+    prompt: String.raw`Find $\displaystyle \lim_{x \to 2^-} r(x)$ and $\displaystyle \lim_{x \to 2^+} r(x)$. Write an equation for the vertical asymptote of the graph of $r$.`,
+    rows: [{ name: "One-sided limits", earns: String.raw`$\displaystyle \lim_{x \to 2^-} r(x) = -\infty$ and $\displaystyle \lim_{x \to 2^+} r(x) = \infty$` }, { name: "Asymptote", earns: String.raw`$x = 2$` }],
+    solution: String.raw`Near $x = 2$, $r(x) = \dfrac{3x - 4}{x - 2}$ and the numerator is near $2$, which is positive. For $x < 2$, $x - 2$ is a small negative number, so $\displaystyle \lim_{x \to 2^-} r(x) = -\infty$. For $x > 2$, $x - 2$ is a small positive number, so $\displaystyle \lim_{x \to 2^+} r(x) = \infty$. The vertical asymptote is $x = 2$.` },
+  { id: "bc1r-f3c", type: "frq", skill: "u1", topic: "1.15", calc: false, set: "bc1r-s3", part: "(c)",
+    prompt: String.raw`Write an equation for the horizontal asymptote of the graph of $r$. Show the limit that gives it.`,
+    rows: [{ name: "Asymptote with limit", earns: String.raw`$\displaystyle \lim_{x \to \infty} r(x) = \lim_{x \to \infty} \dfrac{3 - 4/x}{1 - 2/x} = 3$, so $y = 3$` }],
+    solution: String.raw`$\displaystyle \lim_{x \to \infty} \dfrac{3x - 4}{x - 2} = \lim_{x \to \infty} \dfrac{3 - \frac{4}{x}}{1 - \frac{2}{x}} = 3$. The same limit holds as $x \to -\infty$. The horizontal asymptote is $y = 3$.` },
+  { id: "bc1r-f3d", type: "frq", skill: "u1", topic: "1.16", calc: false, set: "bc1r-s3", part: "(d)",
+    prompt: String.raw`Is there a value $c$ in the interval $[3, 6]$ for which $r(c) = 4$? Justify your answer.`,
+    rows: [{ name: "Values and continuity", earns: String.raw`$r(3) = 5$ and $r(6) = \dfrac{7}{2}$, and $r$ is continuous on $[3, 6]$ because it is rational and its denominator is not $0$ there` }, { name: "Conclusion with theorem", earns: String.raw`$4$ is between $\dfrac{7}{2}$ and $5$, so by the Intermediate Value Theorem there is a $c$ in $[3, 6]$ with $r(c) = 4$` }],
+    solution: String.raw`$r(3) = \dfrac{5}{1} = 5$ and $r(6) = \dfrac{14}{4} = \dfrac{7}{2}$. The function $r$ is a rational function whose denominator $(2x + 1)(x - 2)$ is not $0$ on $[3, 6]$, so $r$ is continuous on $[3, 6]$. Since $\dfrac{7}{2} < 4 < 5$, the Intermediate Value Theorem guarantees a $c$ in $[3, 6]$ with $r(c) = 4$.` },
+];

@@ -3,14 +3,17 @@
 //   review: export const sets; export default [items]
 //   test, quiz: export const sets; export default { forms: [ { id, name, group, items } ] }
 import katex from "../vendor/katex.js";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
 import { resolve } from "node:path";
 
 const [kind, ...files] = process.argv.slice(2);
 if (!["review", "test", "quiz", "exam"].includes(kind) || !files.length) { console.log("usage: node tools/check-calc.mjs <review|test|quiz|exam> <file.js> ..."); process.exit(2); }
 const range = (n) => Array.from({ length: n }, (_, k) => k + 1);
 // AB topics only (6.11 to 6.13, 7.5, 7.9 and 8.13 are BC).
-const TOPICS = { u1: range(16), u2: range(10), u3: range(6), u4: range(7), u5: range(12), u6: [...range(10), 14], u7: [1, 2, 3, 4, 6, 7, 8], u8: range(12) };
+// With BC=1 in the environment, or for files under calcbc, the BC topics and Units 9 and 10 count too.
+const BC = !!process.env.BC || files.some((f) => /calcbc|\/bc\//.test(f));
+const TOPICS = BC ? { u1: range(16), u2: range(10), u3: range(6), u4: range(7), u5: range(12), u6: range(14), u7: range(9), u8: range(13), u9: range(9), u10: range(15) }
+  : { u1: range(16), u2: range(10), u3: range(6), u4: range(7), u5: range(12), u6: [...range(10), 14], u7: [1, 2, 3, 4, 6, 7, 8], u8: range(12) };
 const problems = [];
 const bad = (where, msg) => problems.push(`${where}: ${msg}`);
 
@@ -43,7 +46,7 @@ function checkSet(id, set) {
 }
 function checkItem(it, sets, unit) {
   const w = it.id || "(no id)";
-  if (!/^u[1-8]$/.test(it.skill)) bad(w, "skill must be u1..u8");
+  if (!(it.skill in TOPICS)) bad(w, "skill must be one of " + Object.keys(TOPICS).join(", "));
   const [u, n] = String(it.topic).split(".");
   if ("u" + u !== it.skill || !(TOPICS[it.skill] || []).includes(+n)) bad(w, `topic ${it.topic} is not a topic of ${it.skill}`);
   if (unit && it.skill !== unit) bad(w, `expected ${unit}`);
@@ -67,19 +70,22 @@ for (const f of files) {
   const m = await import(resolve(f));
   const sets = m.sets || {};
   for (const [id, s] of Object.entries(sets)) checkSet(id, s);
-  const unit = (f.match(/u([1-8])\.js$|c([1-8])\.js$|q([1-8])\d\d\.js$/) || []).slice(1).find(Boolean);
+  const unit = (f.match(/u(10|[1-9])g?\.js$|c(10|[1-9])\.js$|q(10|[1-9])\d\d\.js$/) || []).slice(1).find(Boolean);
   const want = unit ? "u" + unit : null;
   let items = [];
   if (kind === "review") {
     items = m.default;
-    const mcq = items.filter((x) => x.type === "mcq");
+    // A BC unit's review is two files: u<N>.js (free response, some multiple choice) and u<N>g.js (generated multiple choice).
+    const gfile = BC && f.replace(/u(\d+)\.js$/, "u$1g.js");
+    const also = gfile && gfile !== f && existsSync(gfile) ? (await import(resolve(gfile))).default : [];
+    const mcq = [...items, ...also].filter((x) => x.type === "mcq");
     const topics = new Set(mcq.map((x) => x.topic));
-    for (const k of TOPICS[want] || []) if (mcq.filter((x) => x.topic === `${unit}.${k}`).length < 2) bad(f, `topic ${unit}.${k} has fewer than 2 multiple-choice questions`);
+    for (const k of (BC && /g\.js$/.test(f) ? [] : TOPICS[want] || [])) if (mcq.filter((x) => x.topic === `${unit}.${k}`).length < 2) bad(f, `topic ${unit}.${k} has fewer than 2 multiple-choice questions`);
     const frqSets = new Set(items.filter((x) => x.type === "frq").map((x) => x.set));
     // decks/calc/u1x.js and the like add multiple choice to a unit's review; the unit's main file holds its free response.
-    const extra = /u[1-8]x\.js$/.test(f);
+    const extra = /u(10|[1-9])[xg]\.js$/.test(f);
     if (!extra && frqSets.size < 3) bad(f, "review needs at least 3 free-response questions");
-    if (!extra && !mcq.some((x) => x.calc)) bad(f, "review has no calculator multiple choice");
+    if (!extra && !BC && !mcq.some((x) => x.calc)) bad(f, "review has no calculator multiple choice");
     console.log(`${f}: ${mcq.length} multiple choice on ${topics.size} topics, ${frqSets.size} free-response questions (${items.length - mcq.length} parts)`);
   } else {
     for (const form of m.default.forms) {
@@ -102,7 +108,7 @@ for (const f of files) {
         if (form.items.findIndex((x) => x.type === "frq") !== 15) bad(form.id, "multiple choice first, then free response");
       } else {
         if (mcq.length !== 6 || frqSets.length !== 1 || frqPts[0] < 3 || frqPts[0] > 4 || frq.length < 2 || frq.length > 3) bad(form.id, `a topic quiz has 6 multiple choice and one free-response question of 2 or 3 parts worth 3 or 4 points (got ${mcq.length} MC, ${frq.length} parts, ${frqPts} points)`);
-        const topic = form.id.replace(/^q(\d)(\d\d)$/, (_, a, b) => `${a}.${+b}`);
+        const topic = form.id.replace(/^b?q(10|\d)(\d\d)$/, (_, a, b) => `${a}.${+b}`);
         if (form.items.some((x) => x.topic !== topic)) bad(form.id, `every item should be on topic ${topic}`);
         if (form.items.findIndex((x) => x.type === "frq") !== 6) bad(form.id, "multiple choice first, then free response");
       }

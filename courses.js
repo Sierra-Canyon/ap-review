@@ -6,6 +6,7 @@ import cyberU2 from "./decks/cyber-u2.js";
 import csa from "./decks/csa.js";
 import whap from "./decks/whap.js";
 import calc from "./decks/calc.js";
+import calcbc from "./decks/calcbc.js";
 import gov from "./decks/gov.js";
 import precalc from "./decks/precalc.js";
 import phys1 from "./decks/phys1.js";
@@ -40,6 +41,9 @@ export const courses = [
   { id: "phys1", name: "AP Physics 1", short: "AP Physics 1", period: "Sections to come", book: false, passwords: true, decks: [phys1] },
   // AP U.S. History (11/28): built before its teacher and sections are set; only an admin sees it until a roster names it.
   { id: "apush", name: "AP U.S. History", short: "AP U.S. History", period: "Sections to come", book: false, passwords: true, decks: [apush] },
+  // AP Calculus BC (12/1): a course of its own, with no question shared with AB; built before its sections are set, so only
+  // an admin sees it until a roster names it. When the sections are known, give each its own line and add the ids to deckCourses.
+  { id: "calcbc", name: "AP Calculus BC", short: "AP Calc BC", period: "Sections to come", book: false, passwords: true, decks: [calcbc] },
 ];
 export const courseById = (id) => courses.find((c) => c.id === id);
 export const coursesOf = (rosterEntry) => (rosterEntry?.courses?.length ? rosterEntry.courses : ["csp"]).filter((id) => courseById(id));

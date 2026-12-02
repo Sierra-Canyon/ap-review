@@ -5,6 +5,9 @@
 //   x: [-4, 4], y: [-3, 5],          the window
 //   step: 1 or { x: 1, y: 2 },       grid lines and tick labels (labels every step; use labelEvery to thin them)
 //   fns: [{ f: (x) => x * x, from: -2, to: 2, dash: false, label: "f" }],   curves, sampled finely; breaks where f is not finite
+//   paths: [{ x: (t) => Math.cos(t), y: (t) => Math.sin(t), from: 0, to: 6.28, dash: false, label: "C", labelAt: 1 }],
+//                                    parametric curves (t from `from` to `to`); for a polar curve r = g(θ), use
+//                                    x: (t) => g(t) * Math.cos(t), y: (t) => g(t) * Math.sin(t)
 //   segments: [[x1, y1, x2, y2], ...],                                     straight pieces (piecewise graphs)
 //   dots: [[x, y, "open" | "closed"], ...],                                 open or filled endpoints
 //   vlines: [{ x: 2, dash: true }],  hlines: [{ y: 1, dash: true }],        asymptotes or reference lines
@@ -59,6 +62,17 @@ export function graph(o) {
     }
     curves.push(`<path class="g-curve${fn.dash ? " g-dash" : ""}" d="${d}"/>`);
     if (fn.label) { const lx = fn.labelAt ?? (a + (b - a) * 0.8), ly = fn.f(lx); if (Number.isFinite(ly)) out.push(`<text class="g-label" x="${p(sx(lx) + 6)}" y="${p(sy(ly) - 6)}">${escx(fn.label)}</text>`); }
+  }
+  for (const c of o.paths || []) {
+    const a = c.from ?? 0, b = c.to ?? 2 * Math.PI, n = 800;
+    let d = "", pen = false;
+    for (let k = 0; k <= n; k++) {
+      const t = a + ((b - a) * k) / n, X = c.x(t), Y = c.y(t);
+      const ok = Number.isFinite(X) && Number.isFinite(Y) && Math.abs(X) < 1e6 && Math.abs(Y) < 1e6;
+      if (ok) { d += `${pen ? "L" : "M"}${p(sx(X))},${p(sy(Y))}`; pen = true; } else pen = false;
+    }
+    curves.push(`<path class="g-curve${c.dash ? " g-dash" : ""}" d="${d}"/>`);
+    if (c.label) { const t = c.labelAt ?? (a + (b - a) * 0.8), X = c.x(t), Y = c.y(t); if (Number.isFinite(X) && Number.isFinite(Y)) out.push(`<text class="g-label" x="${p(sx(X) + 6)}" y="${p(sy(Y) - 6)}">${escx(c.label)}</text>`); }
   }
   if (o.field) {
     const st = o.field.step || 1, len = 0.32 * st;

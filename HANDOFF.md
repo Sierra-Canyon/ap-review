@@ -267,6 +267,8 @@ How a course grows after its first build: new units, topic quizzes, unit tests, 
 
 **Course notes, AP U.S. History.** Built 11/23 to 11/28 with `../private/briefs/apush-*.md` (review writer, forms writer, picture scouts, rebalance) and per-part assignments from Albert's topic counts. Two things learned: run several browser-using agents only with each in its own tab (they share the desktop app's browser pane), and give the forms writers the key-length target (key longest 20 to 28 percent) up front, since a key that is never longest is as much a tell as one that always is.
 
+**Course notes, AP Calculus BC.** Built 12/1 mostly from the AB generator: new templates only for the BC topics, a pool per unit, and a deal that gives each item one home, so only the gaps (free response, calculator multiple choice, thin topics) were written by hand. Briefs are in `../private/briefs/calcbc-*.md`. The AB templates for Units 7 and 8 have little variety (8.6, 8.11 and 7.4 gave almost nothing new), and Unit 8's volume templates are slow; `BC_TOPIC_SECONDS` caps the time per topic. Subagents could not open key files, so the second reader's comparison with the keys was scripted in the main session.
+
 ## Keeping a course current
 
 When JD says "look at the upcoming quizzes for <course> and update the site," the routine is:

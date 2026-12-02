@@ -199,3 +199,7 @@ node tools/build-cyber-vocab.mjs <path to AP_Cybersecurity_Anki_Deck.txt>
 ## Adding a course or a test
 
 The courses are listed in `courses.js`: a name, a period, whether it has the Learn book, and its decks. A new test is a new deck file in `decks/` (its own `id`, skills, `mock` shape, and items), imported in `courses.js` and put first in its course's `decks`. Progress is stored per deck, so earlier tests keep their progress.
+
+## 20. AP Calculus BC (12/1)
+
+The course is on the site with no sections yet, so only the admin sees it. Publish the rules again (`'calcbc': ['calcbc']` in `deckCourses`). When the teacher and periods are known, do as step 17 says: a `courses.js` line per section on the `calcbc` deck, their ids under `'calcbc'` in `deckCourses`, publish the rules, add the teacher on the Class tab, and paste each section's roster.

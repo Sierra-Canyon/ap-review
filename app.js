@@ -854,11 +854,42 @@ function drillSkill(skill) {
     .sort((a, b) => ((cards[a.id]?.n ? cards[a.id].b : 0.5) - (cards[b.id]?.n ? cards[b.id].b : 0.5)) || ((cards[a.id]?.ts || 0) - (cards[b.id]?.ts || 0)));
   startCustom([...missed, ...rest.filter((it) => !["wr", "fr", "code", "essay", "frq"].includes(it.type)), ...rest.filter((it) => ["wr", "fr", "code", "essay", "frq"].includes(it.type)).slice(0, 1)], skillName(skill), () => drillSkill(skill));
 }
+// One CED topic (deck.guide): missed review questions first, then the topic's other review questions, then its questions
+// on practice forms dated before today, except the form just taken. Multiple choice only.
+function drillTopic(topic, except) {
+  const cards = deckState().cards, today = new Date().toISOString().slice(0, 10);
+  const choice = (it) => !["wr", "fr", "code", "essay", "frq"].includes(it.type);
+  const review = openItems(deck).filter((it) => it.topic === topic && choice(it));
+  const missed = review.filter((it) => cards[it.id]?.n && cards[it.id].last !== null && cards[it.id].last < 1);
+  const fromForms = (deck.forms || []).filter((f) => f.id !== except && (f.date || "") < today).flatMap((f) => f.items).filter((it) => it.topic === topic && choice(it));
+  const seen = new Set(), pool = [...missed, ...review, ...fromForms].filter((it) => !seen.has(it.id) && seen.add(it.id));
+  const g = deck.guide[topic];
+  startCustom(pool.slice(0, 10), `Topic ${topic}: ${g ? g.name : ""}`, () => drillTopic(topic, except));
+}
+// After a form, for a deck with a topic guide: each topic it tested, how many were right, the CSAwesome lesson, and practice.
+function focusReport(form, A, m) {
+  if (!deck.guide) return "";
+  const by = new Map();
+  for (const it of A) { if (!it.topic || !deck.guide[it.topic]) continue; const r = by.get(it.topic) || { n: 0, ok: 0 }; r.n++; if (m.answers[it.id]?.choice === it.answer) r.ok++; by.set(it.topic, r); }
+  if (!by.size) return "";
+  const num = (t) => t.split(".").map(Number);
+  const rows = [...by.entries()].sort((a, b) => (a[1].ok / a[1].n - b[1].ok / b[1].n) || (num(a[0])[0] - num(b[0])[0]) || (num(a[0])[1] - num(b[0])[1]));
+  const weak = rows.filter(([, r]) => r.ok < r.n), strong = rows.filter(([, r]) => r.ok === r.n);
+  const today = new Date().toISOString().slice(0, 10), choice = (it) => !["wr", "fr", "code", "essay", "frq"].includes(it.type);
+  const practiceCount = (t) => openItems(deck).filter((it) => it.topic === t && choice(it)).length
+    + (deck.forms || []).filter((f) => f.id !== form && (f.date || "") < today).flatMap((f) => f.items).filter((it) => it.topic === t && choice(it)).length;
+  return `<div class="stack focusreport"><b>What to focus on</b>
+    ${weak.length ? `<p class="small muted">Topics from this quiz you missed, the weakest first. Read the CSAwesome lesson, then practice the topic here until it feels easy.</p>
+    <div class="tablewrap"><table><thead><tr><th>Topic</th><th class="num">Right</th><th>CSAwesome</th><th>On this site</th></tr></thead><tbody>${weak.map(([t, r]) => { const g = deck.guide[t], n = practiceCount(t); return `<tr><td><b>${esc(t)}</b> ${esc(g.name)}</td><td class="num">${r.ok} of ${r.n}</td><td><a href="${esc(g.url)}" target="_blank" rel="noopener">Read ${esc(t)}</a></td><td>${n ? `<button class="btn small primary" data-drill="topic:${esc(t)}|${esc(form || "")}">Practice ${esc(t)} (${Math.min(n, 10)})</button>` : `<button class="btn small" data-drill="skill:${esc(deck.items.find((x) => x.topic === t)?.skill || A.find((x) => x.topic === t).skill)}">Practice the skill</button>`}</td></tr>`; }).join("")}</tbody></table></div>` : `<p>Every topic on this quiz was right.</p>`}
+    ${strong.length ? `<p class="small"><b>Solid:</b> ${strong.map(([t]) => `${esc(t)} ${esc(deck.guide[t].name)}`).join(" · ")}</p>` : ""}
+  </div>`;
+}
 function bindDrills(root = view) {
   $$("[data-drill]", root).forEach((b) => b.addEventListener("click", () => {
     const d = b.dataset.drill;
     if (d === "misses") drillMisses();
     else if (d.startsWith("skill:")) drillSkill(d.slice(6));
+    else if (d.startsWith("topic:")) drillTopic(...d.slice(6).split("|"));
     else if (d.startsWith("mock:")) { const ids = d.slice(5).split(","); startCustom(allItems().filter((it) => ids.includes(it.id)), "Missed on the mock", null); }
   }));
 }
@@ -1148,6 +1179,7 @@ function renderMockDone() {
       ${lostRows.length ? `<div class="stack"><b>Where you lost points</b>
         <div class="tablewrap"><table><tbody>${lostRows.map(([sk, pts]) => `<tr><td>${esc(skillName(sk))}</td><td class="num">${+pts.toFixed(1)} point${pts === 1 ? "" : "s"}</td><td class="num"><button class="btn small" data-drill="skill:${esc(sk)}">Practice this skill</button></td></tr>`).join("")}</tbody></table></div>
         <div class="row"><button class="btn primary" data-drill="mock:${missedIds.join(",")}">Practice the ${missedIds.length} I missed</button></div></div>` : `<p><b>Every point earned.</b></p>`}
+      ${focusReport(m.form, A, m)}
       <div class="row"><button class="btn primary" id="again">${deck.forms ? "All mocks" : `Another ${esc(cfg.name.toLowerCase())}`}</button><a class="btn" href="#review">Review</a><a class="btn ghost" href="#home">Home</a></div>
     </section>
     ${B.length ? `<h2>${esc(cfg.sections?.mcq || "Part A")}</h2>` : ""}

@@ -32,6 +32,9 @@ import apb from "./csa-year/apb.js";
 // (2 multiple choice and a 4-row free response, the warm-up's shape).
 import reviewWu from "./csa-u2/review-wu.js";
 import wu from "./csa-year/wu.js";
+// Cumulative Review (12/2): 20 multiple choice on Units 1 and 2. After any form, the results list each CED topic missed
+// with its CSAwesome lesson (guide, below) and practice on this site.
+import cr from "./csa-year/cr.js";
 
 const fallForms = [...mocks1.forms, ...mocks2.forms, ...mocks3.forms, ...mocks4.forms].map((f) => ({
   ...f,
@@ -41,7 +44,7 @@ const fallForms = [...mocks1.forms, ...mocks2.forms, ...mocks3.forms, ...mocks4.
 // Home's warm-up buttons: the drills for that warm-up's topic (review-wu ids rwu-<n>-).
 const WU = [["1", "Warm-up 1: Strings (11/30)"], ["2", "Warm-up 2: Objects (12/2)"], ["3", "Warm-up 3: Traversing (12/3)"], ["4", "Warm-up 4: if and Boolean (12/4)"], ["5", "Warm-up 5: while (12/9)"], ["6", "Warm-up 6: Words (12/10)"]];
 const shortName = (f) => f.name.replace(/^Quiz (\d+) Practice /, "Q$1 ").replace(/^Unit (\w+) Test Practice /, "U$1 ").replace(/^Unit 4A Checkpoint Practice /, "4A ")
-  .replace(/^AP Practice Section /, "PS ").replace(/^Midterm Practice /, "Mid ").replace(/^AP Practice Exam /, "AP ").replace(/^Warm-up (\d) Practice.*/, "WU$1");
+  .replace(/^AP Practice Section /, "PS ").replace(/^Midterm Practice /, "Mid ").replace(/^AP Practice Exam /, "AP ").replace(/^Warm-up (\d) Practice.*/, "WU$1").replace(/^Cumulative Review.*/, "CR");
 
 export default {
   id: "csa",
@@ -69,6 +72,36 @@ export default {
     { name: "The AP Practice Exam", date: "2027-04-05" },
     { name: "The AP exam", date: "2027-05-12" },
   ],
+  // CED topics: the class's CSAwesome 2 book on Runestone (the after-form report links each missed topic to its lesson).
+  guide: {
+    "1.1": { name: "Algorithms, Programming, and Compilers", url: "https://runestone.academy/ns/books/published/sierracanyonschool_csawesome2_26_27/topic-1-1-intro-algorithms.html" },
+    "1.2": { name: "Variables and Data Types", url: "https://runestone.academy/ns/books/published/sierracanyonschool_csawesome2_26_27/topic-1-2-variables.html" },
+    "1.3": { name: "Expressions and Output", url: "https://runestone.academy/ns/books/published/sierracanyonschool_csawesome2_26_27/topic-1-3-expressions.html" },
+    "1.4": { name: "Assignment and Input", url: "https://runestone.academy/ns/books/published/sierracanyonschool_csawesome2_26_27/topic-1-4-assignment.html" },
+    "1.5": { name: "Casting and Ranges of Values", url: "https://runestone.academy/ns/books/published/sierracanyonschool_csawesome2_26_27/topic-1-5-casting.html" },
+    "1.6": { name: "Compound Assignment Operators", url: "https://runestone.academy/ns/books/published/sierracanyonschool_csawesome2_26_27/topic-1-6-compound-operators.html" },
+    "1.7": { name: "APIs and Libraries", url: "https://runestone.academy/ns/books/published/sierracanyonschool_csawesome2_26_27/topic-1-7-APIs-and-libraries.html" },
+    "1.8": { name: "Comments and Preconditions", url: "https://runestone.academy/ns/books/published/sierracanyonschool_csawesome2_26_27/topic-1-8-comments.html" },
+    "1.9": { name: "Method Signatures", url: "https://runestone.academy/ns/books/published/sierracanyonschool_csawesome2_26_27/topic-1-9-method-signatures.html" },
+    "1.10": { name: "Calling Class Methods", url: "https://runestone.academy/ns/books/published/sierracanyonschool_csawesome2_26_27/topic-1-10-calling-class-methods.html" },
+    "1.11": { name: "The Math Class", url: "https://runestone.academy/ns/books/published/sierracanyonschool_csawesome2_26_27/topic-1-11-Math.html" },
+    "1.12": { name: "Objects: Instances of Classes", url: "https://runestone.academy/ns/books/published/sierracanyonschool_csawesome2_26_27/topic-1-12-objects.html" },
+    "1.13": { name: "Creating Objects: Constructors", url: "https://runestone.academy/ns/books/published/sierracanyonschool_csawesome2_26_27/topic-1-13-constructors.html" },
+    "1.14": { name: "Calling Instance Methods", url: "https://runestone.academy/ns/books/published/sierracanyonschool_csawesome2_26_27/topic-1-14-calling-instance-methods.html" },
+    "1.15": { name: "Strings", url: "https://runestone.academy/ns/books/published/sierracanyonschool_csawesome2_26_27/topic-1-15-strings.html" },
+    "2.1": { name: "Algorithms with Selection and Repetition", url: "https://runestone.academy/ns/books/published/sierracanyonschool_csawesome2_26_27/topic-2-1-algorithms.html" },
+    "2.2": { name: "Boolean Expressions", url: "https://runestone.academy/ns/books/published/sierracanyonschool_csawesome2_26_27/topic-2-2-booleans.html" },
+    "2.3": { name: "if Statements", url: "https://runestone.academy/ns/books/published/sierracanyonschool_csawesome2_26_27/topic-2-3-ifs.html" },
+    "2.4": { name: "Nested if Statements", url: "https://runestone.academy/ns/books/published/sierracanyonschool_csawesome2_26_27/topic-2-4-nested-ifs.html" },
+    "2.5": { name: "Compound Boolean Expressions", url: "https://runestone.academy/ns/books/published/sierracanyonschool_csawesome2_26_27/topic-2-5-compound-ifs.html" },
+    "2.6": { name: "Comparing Boolean Expressions", url: "https://runestone.academy/ns/books/published/sierracanyonschool_csawesome2_26_27/topic-2-6-comparing-booleans.html" },
+    "2.7": { name: "while Loops", url: "https://runestone.academy/ns/books/published/sierracanyonschool_csawesome2_26_27/topic-2-7-while-loops.html" },
+    "2.8": { name: "for Loops", url: "https://runestone.academy/ns/books/published/sierracanyonschool_csawesome2_26_27/topic-2-8-for-loops.html" },
+    "2.9": { name: "Selection and Iteration Algorithms", url: "https://runestone.academy/ns/books/published/sierracanyonschool_csawesome2_26_27/topic-2-9-loop-algorithms.html" },
+    "2.10": { name: "String Algorithms", url: "https://runestone.academy/ns/books/published/sierracanyonschool_csawesome2_26_27/topic-2-10-strings-loops.html" },
+    "2.11": { name: "Nested Iteration", url: "https://runestone.academy/ns/books/published/sierracanyonschool_csawesome2_26_27/topic-2-11-nested-loops.html" },
+    "2.12": { name: "Informal Run-Time Analysis", url: "https://runestone.academy/ns/books/published/sierracanyonschool_csawesome2_26_27/topic-2-12-loop-analysis.html" },
+  },
   lang: "java",
   typeNames: { mcq: "Code reading", output: "Type the output", code: "Free response" },
   blurb: "Code-reading questions, type-the-output questions, and free responses scored row by row like the test's rubric.",
@@ -103,7 +136,7 @@ export default {
     { id: "files", name: "Text files and data sets", from: "Unit 4", short: "Files" },
     { id: "recursion", name: "Recursion tracing", from: "Unit 4", short: "Recursion" },
   ],
-  forms: [...q1q2.forms, ...u1.forms, ...q3q4.forms, ...fallForms, ...ps.forms, ...wu.forms, ...mt.forms, ...u3.forms, ...u4a.forms, ...u4.forms, ...apa.forms, ...apb.forms]
+  forms: [...q1q2.forms, ...u1.forms, ...q3q4.forms, ...fallForms, ...ps.forms, ...wu.forms, ...cr.forms, ...mt.forms, ...u3.forms, ...u4a.forms, ...u4.forms, ...apa.forms, ...apb.forms]
     .map((f) => ({
       ...f,
       short: shortName(f),

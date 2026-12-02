@@ -20,13 +20,14 @@ for (const it of all) { assert(!ids.has(it.id), "duplicate id " + it.id); ids.ad
 for (const it of all) if (it.type === "mcq") assert(it.choices.length === 4 && it.why.length === 4 && it.answer === 0, "mcq shape " + it.id);
 for (const it of all) if (it.type === "code") assert(it.rows.length >= 4 && it.solution && it.verify, "free response shape " + it.id);
 // Each form has the shape of its real assessment.
-const shape = { wu: [2, [4]], q5: [12, []], q: [6, []], u1: [20, [7]], u2p: [20, [7]], ps: [20, [7]], mt: [30, [7, 7]], u3: [18, [7]], c4: [15, null], u4: [22, [5, 6]], ap: [42, [7, 7, 5, 6]] };
+const shape = { wu: [2, [4]], q5: [12, []], q: [6, []], u1: [20, [7]], u2p: [20, [7]], ps: [20, [7]], mt: [30, [7, 7]], u3: [18, [7]], c4: [15, null], u4: [22, [5, 6]], ap: [42, [7, 7, 5, 6]], cr: [20, []] };
 for (const f of deck.forms) {
   const key = f.id.startsWith("q5") ? "q5" : f.id.startsWith("q") ? "q" : Object.keys(shape).find((k) => k !== "q" && f.id.startsWith(k));
   const [nm, rows] = shape[key];
   const mcq = f.items.filter((x) => x.type === "mcq").length, code = f.items.filter((x) => x.type === "code");
   assert(mcq === nm, `${f.name}: ${nm} multiple choice, got ${mcq}`);
   if (rows) assert(JSON.stringify(code.map((c) => c.rows.length)) === JSON.stringify(rows), `${f.name}: free-response rows ${code.map((c) => c.rows.length)}`);
+  else if (key === "cr") assert(code.length === 0, `${f.name}: multiple choice only`);
   else assert(code.length === 1 && code[0].rows.length >= 4 && code[0].rows.length <= 5, `${f.name}: one short free response`);
   assert(f.group && /^\d{4}-\d{2}-\d{2}$/.test(f.date), `${f.name}: group and date`);
   if (f.id.startsWith("q5")) assert(f.items.every((x) => x.topic === "2.10"), `${f.name}: all 2.10`);
@@ -132,7 +133,7 @@ async function answer(page, right) {
   await page.waitForSelector(".fgroup");
   const groups = await page.$$eval(".fgroup h3", (h) => h.length);
   log("assessments on the mock page:", groups);
-  assert(groups === 17, "17 assessments on the mock page (the warm-ups are one group), got " + groups);
+  assert(groups === 18, "18 assessments on the mock page (the warm-ups are one group), got " + groups);
   await page.screenshot({ path: `${out}/a04b-mock-list.png`, fullPage: true });
   await page.click("[data-form=q5a]");
   for (let i = 0; i < 12; i++) {
@@ -167,6 +168,30 @@ async function answer(page, right) {
   assert(await page.$("button[data-drill^='mock:']"), "the mock offers a set of the missed questions");
   await page.screenshot({ path: `${out}/a07-mock-done.png`, fullPage: true });
   assert((await overflow(page)) <= 0, "no horizontal scroll on desktop");
+
+  // Cumulative Review: the first four wrong, the rest right; the results list what to focus on, by CED topic,
+  // with the CSAwesome lesson and practice on the site.
+  await page.click("#again");
+  await page.click("[data-form=cr1]");
+  const crForm = deck.forms.find((f) => f.id === "cr1"), wrongTopics = new Set();
+  for (let i = 0; i < 20; i++) {
+    const x = byId[await page.getAttribute("#card", "data-item")];
+    if (i < 4) wrongTopics.add(x.topic);
+    await page.click(`#card .opt[data-k="${i < 4 ? (x.answer + 1) % 4 : x.answer}"]`);
+    await page.click(i < 19 ? "#next" : "#finish");
+  }
+  await page.waitForSelector(".scorebig");
+  assert((await page.textContent(".scorebig")).trim() === "16 / 20", "Cumulative Review should be 16 / 20");
+  assert(await page.$("text=What to focus on"), "the results say what to focus on");
+  const focusRows = await page.$$eval(".focusreport tbody tr", (r) => r.length);
+  assert(focusRows === wrongTopics.size, `one focus row per missed topic (${wrongTopics.size}), got ${focusRows}`);
+  const links = await page.$$eval(".focusreport a[href*='csawesome2']", (a) => a.length);
+  assert(links === focusRows, "each missed topic links to its CSAwesome lesson");
+  await page.screenshot({ path: `${out}/a07b-focus.png`, fullPage: true });
+  const practice = await page.$(".focusreport button[data-drill^='topic:']");
+  assert(practice, "a missed topic offers practice on the site");
+  if (practice) { await practice.click(); await page.waitForSelector("#card"); }
+  assert(crForm.items.every((x) => deck.guide[x.topic]), "every Cumulative Review item has a topic in the guide");
 }
 
 // ---------------------------------------------------------------- phone width

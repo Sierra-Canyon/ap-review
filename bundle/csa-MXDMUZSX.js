@@ -15960,7 +15960,7 @@ b.dim(2);`,"6 5 7"),o(Gt,"Lamp b = a;","Lamp b = new Lamp(10);","10 5 5"),o(Gt,`
 #.#.
 .#.#`)]}},{id:"cr1-20",skill:"runtime",type:"mcq",topic:"2.12",stem:"Consider the following code segment.",code:an,question:"How many times is the statement `count++;` executed?",choices:["63","127","1225","6"],why:["The outer loop runs with `i` equal to 1, 2, 4, 8, 16, and 32. For each value the inner loop runs `i` times, so the statement runs 1 + 2 + 4 + 8 + 16 + 32 = 63 times.","`i` doubles from 32 to 64, and `64 < 50` is false, so the loop ends before `i` is 64. A 64 pass would be needed to reach 127.","`i` doubles each time. It does not go up by 1, so it takes only the values 1, 2, 4, 8, 16, and 32. Adding 1 through 49 would give 1225.","6 is the number of passes of the outer loop. The statement is inside the inner loop, which runs `i` times on each pass."],answer:0,verify:{cases:[{run:an,out:"63"},o(an,"i < 50","i < 100","127"),o(an,"i = i * 2","i++","1225"),{run:an.replace("count++;","count += 0;").replace("int count = 0;",`int count = 0;
 int outer = 0;`).replace("for (int j",`outer++;
-    for (int j`).replace("System.out.println(count);","System.out.println(outer);"),out:"6"}]}}],md={forms:[{id:"cr1",name:"Cumulative Review (12/2)",group:Cp,date:Ip,items:Bp}]};var Pp="Cumulative review",jp="2026-12-03",Ep=`class Chairlift
+    for (int j`).replace("System.out.println(count);","System.out.println(outer);"),out:"6"}]}}],md={forms:[{id:"cr1",name:"Cumulative Review (12/2)",group:Cp,date:Ip,items:Bp}]};var Pp="Cumulative review",jp="2026-12-04",Ep=`class Chairlift
 {
     private int waiting;
     private int capacity;
@@ -16108,7 +16108,7 @@ Vowel starts: 3
 Initials: aaa`),se("dan,dana,dan,","dan",`Matches: 2
 First: dan
 Vowel starts: 0
-Initials: ddd`)]}}],fd={forms:[{id:"cfr1",name:"Cumulative Free Response (12/3)",group:Pp,date:jp,items:Lp}]};var W=e=>e.replace(/@/g,"\\");var N={a:W('System.out.println("He said @"go@" to C:@@mods");'),b:W('System.out.println("He said @"go@" to C:@mods");'),c:W('System.out.println("He said "go" to C:@@mods");'),d:W('System.out.println("He said @"go@" to C:@@@@mods");')},oi=e=>`int s1 = 90;
+Initials: ddd`)]}}],fd={forms:[{id:"cfr1",name:"Cumulative Free Response (12/4)",group:Pp,date:jp,items:Lp}]};var W=e=>e.replace(/@/g,"\\");var N={a:W('System.out.println("He said @"go@" to C:@@mods");'),b:W('System.out.println("He said @"go@" to C:@mods");'),c:W('System.out.println("He said "go" to C:@@mods");'),d:W('System.out.println("He said @"go@" to C:@@@@mods");')},oi=e=>`int s1 = 90;
 int s2 = 84;
 int s3 = 85;
 double avg = ${e};

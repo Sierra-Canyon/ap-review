@@ -35,7 +35,7 @@ import wu from "./csa-year/wu.js";
 // Cumulative Review (12/2): 20 multiple choice on Units 1 and 2. After any form, the results list each CED topic missed
 // with its CSAwesome lesson (guide, below) and practice on this site.
 import cr from "./csa-year/cr.js";
-// Cumulative Free Response (12/3): two 7-row free responses (about 40 minutes) on what the Cumulative Review showed.
+// Cumulative Free Response (12/4): two 7-row free responses (about 40 minutes) on what the Cumulative Review showed.
 import cfr from "./csa-year/cfr.js";
 // Unit 1 review (12/2): 1.1 to 1.15, modeled on Albert's Unit 1 practice (scanned 12/2); every block of Java run by verify-java.
 import reviewU1a from "./csa-u1/review-a.js";

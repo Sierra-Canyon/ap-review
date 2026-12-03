@@ -1,10 +1,10 @@
-// AP CSA Cumulative Free Response (12/3): two 7-row free responses, about 20 minutes each.
+// AP CSA Cumulative Free Response (12/4): two 7-row free responses, about 20 minutes each.
 // FRQ 1: a while-loop simulation that calls methods on an object, with a short-circuit guard and a cast to double.
 // FRQ 2: a String traversal that uses equals, compareTo, substring, and indexOf.
 // Settings: a ski hill chairlift and a sign-up sheet of names.
 
 const GROUP = "Cumulative review";
-const DATE = "2026-12-03";
+const DATE = "2026-12-04";
 
 const CHAIRLIFT = `class Chairlift
 {
@@ -163,4 +163,4 @@ const items = [
     ] } },
 ];
 
-export default { forms: [{ id: "cfr1", name: "Cumulative Free Response (12/3)", group: GROUP, date: DATE, items }] };
+export default { forms: [{ id: "cfr1", name: "Cumulative Free Response (12/4)", group: GROUP, date: DATE, items }] };

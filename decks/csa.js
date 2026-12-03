@@ -35,6 +35,8 @@ import wu from "./csa-year/wu.js";
 // Cumulative Review (12/2): 20 multiple choice on Units 1 and 2. After any form, the results list each CED topic missed
 // with its CSAwesome lesson (guide, below) and practice on this site.
 import cr from "./csa-year/cr.js";
+// Cumulative Free Response (12/3): two 7-row free responses (about 40 minutes) on what the Cumulative Review showed.
+import cfr from "./csa-year/cfr.js";
 // Unit 1 review (12/2): 1.1 to 1.15, modeled on Albert's Unit 1 practice (scanned 12/2); every block of Java run by verify-java.
 import reviewU1a from "./csa-u1/review-a.js";
 import reviewU1b from "./csa-u1/review-b.js";
@@ -48,7 +50,7 @@ const fallForms = [...mocks1.forms, ...mocks2.forms, ...mocks3.forms, ...mocks4.
 // Home's warm-up buttons: the drills for that warm-up's topic (review-wu ids rwu-<n>-).
 const WU = [["1", "Warm-up 1: Strings (11/30)"], ["2", "Warm-up 2: Objects (12/2)"], ["3", "Warm-up 3: Traversing (12/3)"], ["4", "Warm-up 4: if and Boolean (12/4)"], ["5", "Warm-up 5: while (12/9)"], ["6", "Warm-up 6: Words (12/10)"]];
 const shortName = (f) => f.name.replace(/^Quiz (\d+) Practice /, "Q$1 ").replace(/^Unit (\w+) Test Practice /, "U$1 ").replace(/^Unit 4A Checkpoint Practice /, "4A ")
-  .replace(/^AP Practice Section /, "PS ").replace(/^Midterm Practice /, "Mid ").replace(/^AP Practice Exam /, "AP ").replace(/^Warm-up (\d) Practice.*/, "WU$1").replace(/^Cumulative Review.*/, "CR");
+  .replace(/^AP Practice Section /, "PS ").replace(/^Midterm Practice /, "Mid ").replace(/^AP Practice Exam /, "AP ").replace(/^Warm-up (\d) Practice.*/, "WU$1").replace(/^Cumulative Review.*/, "CR").replace(/^Cumulative Free Response.*/, "CFR");
 
 export default {
   id: "csa",
@@ -141,7 +143,7 @@ export default {
     { id: "files", name: "Text files and data sets", from: "Unit 4", short: "Files" },
     { id: "recursion", name: "Recursion tracing", from: "Unit 4", short: "Recursion" },
   ],
-  forms: [...q1q2.forms, ...u1.forms, ...q3q4.forms, ...fallForms, ...ps.forms, ...wu.forms, ...cr.forms, ...mt.forms, ...u3.forms, ...u4a.forms, ...u4.forms, ...apa.forms, ...apb.forms]
+  forms: [...q1q2.forms, ...u1.forms, ...q3q4.forms, ...fallForms, ...ps.forms, ...wu.forms, ...cr.forms, ...cfr.forms, ...mt.forms, ...u3.forms, ...u4a.forms, ...u4.forms, ...apa.forms, ...apb.forms]
     .map((f) => ({
       ...f,
       short: shortName(f),

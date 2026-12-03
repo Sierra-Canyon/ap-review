@@ -20,7 +20,7 @@ for (const it of all) { assert(!ids.has(it.id), "duplicate id " + it.id); ids.ad
 for (const it of all) if (it.type === "mcq") assert(it.choices.length === 4 && it.why.length === 4 && it.answer === 0, "mcq shape " + it.id);
 for (const it of all) if (it.type === "code") assert(it.rows.length >= 4 && it.solution && it.verify, "free response shape " + it.id);
 // Each form has the shape of its real assessment.
-const shape = { wu: [2, [4]], q5: [12, []], q: [6, []], u1: [20, [7]], u2p: [20, [7]], ps: [20, [7]], mt: [30, [7, 7]], u3: [18, [7]], c4: [15, null], u4: [22, [5, 6]], ap: [42, [7, 7, 5, 6]], cr: [20, []] };
+const shape = { wu: [2, [4]], q5: [12, []], q: [6, []], u1: [20, [7]], u2p: [20, [7]], ps: [20, [7]], mt: [30, [7, 7]], u3: [18, [7]], c4: [15, null], u4: [22, [5, 6]], ap: [42, [7, 7, 5, 6]], cr: [20, []], cfr: [0, [7, 7]] };
 for (const f of deck.forms) {
   const key = f.id.startsWith("q5") ? "q5" : f.id.startsWith("q") ? "q" : Object.keys(shape).find((k) => k !== "q" && f.id.startsWith(k));
   const [nm, rows] = shape[key];
@@ -192,6 +192,27 @@ async function answer(page, right) {
   assert(practice, "a missed topic offers practice on the site");
   if (practice) { await practice.click(); await page.waitForSelector("#card"); }
   assert(crForm.items.every((x) => deck.guide[x.topic]), "every Cumulative Review item has a topic in the guide");
+
+  // Cumulative Free Response: earn the first 5 rows of each question; the focus report names the rows missed.
+  await page.goto(BASE + "#mock");
+  await page.waitForSelector("[data-form=cfr1]");
+  await page.click("[data-form=cfr1]");
+  const cfrForm = deck.forms.find((f) => f.id === "cfr1");
+  for (let i = 0; i < cfrForm.items.length; i++) {
+    const x = byId[await page.getAttribute("#card", "data-item")];
+    await page.fill("#card textarea", x.solution);
+    await page.click(i < cfrForm.items.length - 1 ? "#next" : "#finish");
+  }
+  for (let q = 0; q < cfrForm.items.length; q++) {
+    const fid2 = (await page.$$eval("#card input[type=radio]", (els) => els[0].name)).replace(/^r-/, "").replace(/-\d+$/, "");
+    for (let r = 0; r < 7; r++) await page.check(`#r-${fid2}-${r}-${r < 5 ? 1 : 0}`);
+    await page.click("#savewr");
+    await page.click("#nextwr");
+  }
+  await page.waitForSelector(".scorebig");
+  assert((await page.textContent(".scorebig")).trim() === "10 / 14", "Cumulative Free Response should be 10 / 14");
+  assert(await page.$(".focusreport :text('Free-response rows missed')"), "the focus report names the free-response rows missed");
+  await page.screenshot({ path: `${out}/a07c-focus-frq.png`, fullPage: true });
 }
 
 // ---------------------------------------------------------------- phone width

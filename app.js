@@ -867,10 +867,17 @@ function drillTopic(topic, except) {
   startCustom(pool.slice(0, 10), `Topic ${topic}: ${g ? g.name : ""}`, () => drillTopic(topic, except));
 }
 // After a form, for a deck with a topic guide: each topic it tested, how many were right, the CSAwesome lesson, and practice.
-function focusReport(form, A, m) {
+function focusReport(form, A, m, B = []) {
   if (!deck.guide) return "";
   const by = new Map();
-  for (const it of A) { if (!it.topic || !deck.guide[it.topic]) continue; const r = by.get(it.topic) || { n: 0, ok: 0 }; r.n++; if (m.answers[it.id]?.choice === it.answer) r.ok++; by.set(it.topic, r); }
+  for (const it of A) { if (!it.topic || !deck.guide[it.topic]) continue; const r = by.get(it.topic) || { n: 0, ok: 0, rows: [] }; r.n++; if (m.answers[it.id]?.choice === it.answer) r.ok++; by.set(it.topic, r); }
+  // A free response counts its rubric points, and the report names the rows not earned.
+  for (const it of B) {
+    if (!it.topic || !deck.guide[it.topic] || !it.rows) continue;
+    const r = by.get(it.topic) || { n: 0, ok: 0, rows: [] }, lv = m.wr[it.id]?.levels || [];
+    it.rows.forEach((row, k) => { r.n++; if (lv[k]) r.ok++; else r.rows.push(row.name); });
+    by.set(it.topic, r);
+  }
   if (!by.size) return "";
   const num = (t) => t.split(".").map(Number);
   const rows = [...by.entries()].sort((a, b) => (a[1].ok / a[1].n - b[1].ok / b[1].n) || (num(a[0])[0] - num(b[0])[0]) || (num(a[0])[1] - num(b[0])[1]));
@@ -879,8 +886,8 @@ function focusReport(form, A, m) {
   const practiceCount = (t) => openItems(deck).filter((it) => it.topic === t && choice(it)).length
     + (deck.forms || []).filter((f) => f.id !== form && (f.date || "") < today).flatMap((f) => f.items).filter((it) => it.topic === t && choice(it)).length;
   return `<div class="stack focusreport"><b>What to focus on</b>
-    ${weak.length ? `<p class="small muted">Topics from this quiz you missed, the weakest first. Read the CSAwesome lesson, then practice the topic here until it feels easy.</p>
-    <div class="tablewrap"><table><thead><tr><th>Topic</th><th class="num">Right</th><th>CSAwesome</th><th>On this site</th></tr></thead><tbody>${weak.map(([t, r]) => { const g = deck.guide[t], n = practiceCount(t); return `<tr><td><b>${esc(t)}</b> ${esc(g.name)}</td><td class="num">${r.ok} of ${r.n}</td><td><a href="${esc(g.url)}" target="_blank" rel="noopener">Read ${esc(t)}</a></td><td>${n ? `<button class="btn small primary" data-drill="topic:${esc(t)}|${esc(form || "")}">Practice ${esc(t)} (${Math.min(n, 10)})</button>` : `<button class="btn small" data-drill="skill:${esc(deck.items.find((x) => x.topic === t)?.skill || A.find((x) => x.topic === t).skill)}">Practice the skill</button>`}</td></tr>`; }).join("")}</tbody></table></div>` : `<p>Every topic on this quiz was right.</p>`}
+    ${weak.length ? `<p class="small muted">Topics from this quiz where points were lost, the weakest first (a free-response row is a point). Read the CSAwesome lesson, then practice the topic here until it feels easy.</p>
+    <div class="tablewrap"><table><thead><tr><th>Topic</th><th class="num">Earned</th><th>CSAwesome</th><th>On this site</th></tr></thead><tbody>${weak.map(([t, r]) => { const g = deck.guide[t], n = practiceCount(t); return `<tr><td><b>${esc(t)}</b> ${esc(g.name)}${r.rows.length ? `<br><span class="small muted">Free-response rows missed: ${r.rows.map(esc).join("; ")}</span>` : ""}</td><td class="num">${r.ok} of ${r.n}</td><td><a href="${esc(g.url)}" target="_blank" rel="noopener">Read ${esc(t)}</a></td><td>${n ? `<button class="btn small primary" data-drill="topic:${esc(t)}|${esc(form || "")}">Practice ${esc(t)} (${Math.min(n, 10)})</button>` : `<button class="btn small" data-drill="skill:${esc(deck.items.find((x) => x.topic === t)?.skill || A.find((x) => x.topic === t).skill)}">Practice the skill</button>`}</td></tr>`; }).join("")}</tbody></table></div>` : `<p>Every point on this quiz was earned.</p>`}
     ${strong.length ? `<p class="small"><b>Solid:</b> ${strong.map(([t]) => `${esc(t)} ${esc(deck.guide[t].name)}`).join(" · ")}</p>` : ""}
   </div>`;
 }
@@ -1175,14 +1182,14 @@ function renderMockDone() {
   view.className = "";
   view.innerHTML = `<section class="panel enter">
       <span class="eyebrow">${m.form ? esc(formOf(m.form).name) : esc(cfg.name)}</span>
-      <div class="row"><span class="scorebig">${m.score} / ${total}</span><span class="muted">${B.length ? (cfg.sections ? sectionTotals(m, A, B) : `Part A ${m.a} / ${aMax} · Part B ${m.b} / ${bMax}`) : `${A.length} multiple choice`}${set ? ` (${B.filter((it) => bScore(it, m)).length} of ${B.length} subparts × ${cfg.partB.scale})` : ""}${cfg.clock ? ` · ${m.minutes} min` : ""}</span></div>
+      <div class="row"><span class="scorebig">${m.score} / ${total}</span><span class="muted">${B.length ? (cfg.sections ? sectionTotals(m, A, B) : (A.length ? `Part A ${m.a} / ${aMax} · Part B ${m.b} / ${bMax}` : `${B.length} free response${B.length === 1 ? "" : "s"}`)) : `${A.length} multiple choice`}${set ? ` (${B.filter((it) => bScore(it, m)).length} of ${B.length} subparts × ${cfg.partB.scale})` : ""}${cfg.clock ? ` · ${m.minutes} min` : ""}</span></div>
       ${lostRows.length ? `<div class="stack"><b>Where you lost points</b>
         <div class="tablewrap"><table><tbody>${lostRows.map(([sk, pts]) => `<tr><td>${esc(skillName(sk))}</td><td class="num">${+pts.toFixed(1)} point${pts === 1 ? "" : "s"}</td><td class="num"><button class="btn small" data-drill="skill:${esc(sk)}">Practice this skill</button></td></tr>`).join("")}</tbody></table></div>
         <div class="row"><button class="btn primary" data-drill="mock:${missedIds.join(",")}">Practice the ${missedIds.length} I missed</button></div></div>` : `<p><b>Every point earned.</b></p>`}
-      ${focusReport(m.form, A, m)}
+      ${focusReport(m.form, A, m, B)}
       <div class="row"><button class="btn primary" id="again">${deck.forms ? "All mocks" : `Another ${esc(cfg.name.toLowerCase())}`}</button><a class="btn" href="#review">Review</a><a class="btn ghost" href="#home">Home</a></div>
     </section>
-    ${B.length ? `<h2>${esc(cfg.sections?.mcq || "Part A")}</h2>` : ""}
+    ${A.length && B.length ? `<h2>${esc(cfg.sections?.mcq || "Part A")}</h2>` : ""}
     ${A.map((it, k) => {
       const ch = m.answers[it.id]?.choice;
       const ok = ch === it.answer;
@@ -1191,7 +1198,7 @@ function renderMockDone() {
         ${ch !== undefined && !ok ? `<div class="feedback no"><span class="verdict">You chose: ${choiceText(it.choices[ch])}</span><p>${prose(it.why[ch])}</p></div>` : ch === undefined ? `<div class="feedback no"><span class="verdict">Left blank.</span></div>` : ""}
         <div class="feedback ok"><span class="verdict">Answer: ${choiceText(it.choices[it.answer])}</span><p>${prose(it.why[it.answer])}</p></div></div></details>`;
     }).join("")}
-    ${B.length && !cfg.sections ? `<h2>Part B${set ? `: ${esc(set.name)}` : ""}</h2>` : ""}
+    ${B.length && !cfg.sections ? `<h2>${A.length ? "Part B" : "Free response"}${set ? `: ${esc(set.name)}` : ""}</h2>` : ""}
     ${set ? sourcesHTML(set, false) : ""}
     ${B.map((it, k) => (cfg.sections && partName(it) !== partName(B[k - 1] || A[0]) ? `<h2>${esc(partName(it, true))}</h2>` : "")
       + (!set && it.set && it.set !== B[k - 1]?.set ? sourcesHTML(deck.sets[it.set], false) : "")

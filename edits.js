@@ -23,7 +23,7 @@ const state = new WeakMap(); // deck -> { items, forms: [{ form, items, total }]
 // Remember every deck as its file wrote it, once, before any edit touches it.
 export function snapshot(decks) {
   for (const d of decks) {
-    if (state.has(d)) continue;
+    if (d.lazy || state.has(d)) continue; // a deck not loaded yet is snapshotted when it loads
     const original = new Map();
     for (const it of [...d.items, ...(d.forms || []).flatMap((f) => f.items)]) original.set(it.id, clone(it));
     state.set(d, { items: [...d.items], forms: (d.forms || []).map((f) => ({ form: f, items: [...f.items], total: f.total })), original });
@@ -48,6 +48,7 @@ export function applyEdits(decks, edits) {
   const by = new Map(edits.map((e) => [e.id, e]));
   for (const d of decks) {
     const s = state.get(d);
+    if (!s) continue; // not loaded yet: ready() in app.js applies the edits when it loads
     for (const { it } of everyItem(d)) {
       const orig = s.original.get(it.id), e = by.get(editId(d, it));
       for (const [k] of EDITABLE) if (k in orig) it[k] = clone(orig[k]);

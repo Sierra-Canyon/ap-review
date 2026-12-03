@@ -1,7 +1,7 @@
 import { firebaseConfig, teacherGithubIds, teacherName, firebaseSdk } from "./firebase-config.js";
 import { firebaseBackend, demoBackend, studentId } from "./backend.js";
 import { openItems, blankCard, grade, skillMastery, buildSession, counts, buildMock, partBPoints, partBMax, rowsMax, normOut, normCell, DAY } from "./srs.js";
-import { courses, courseById, coursesOf } from "./courses.js";
+import { courses, courseById, coursesOf, loadDeck } from "./courses.js";
 import { snapshot, applyEdits, everyItem, editableFields, editId, originalOf, diffOf, pointsOf } from "./edits.js";
 import katex from "./vendor/katex.js";
 import { renderLearnHome, renderSection, bookSections, sectionsForSkill, activitiesOf } from "./book-ui.js";
@@ -1762,7 +1762,18 @@ function bookDone(u) {
 }
 
 // ------------------------------------------------------------------------------------------ routing
-function route() {
+// Load the deck on screen (once), remember it as its file wrote it, and lay the teachers' edits over it.
+async function ready(d) {
+  if (!d.lazy) return;
+  await loadDeck(d);
+  snapshot([d]);
+  applyEdits([d], edits);
+}
+async function route() {
+  if (user && deck.lazy) { view.innerHTML = `<p class="muted">Loading ${esc(course.short)}...</p>`; await ready(deck); }
+  routeNow();
+}
+function routeNow() {
   renderBar();
   if (!user) return renderSignIn();
   if (!onRosterOrTeacher()) return renderNotOnList();
@@ -1776,6 +1787,7 @@ function route() {
     const withBook = myCourses().find((c) => c.book);
     if (!withBook) { location.hash = "home"; return; }
     setCourse(withBook.id); renderBar();
+    if (deck.lazy) return route();
   }
   if (r === "misses") return renderMisses();
   if (r === "review") { if (!app.session || app.session.i >= app.session.queue.length) app.session = null; return renderReview(); }
@@ -1830,6 +1842,7 @@ function seedDemo(s, people) {
   let k = 0;
   for (const c of courses) {
     const d = c.decks[0];
+    if (d.lazy) continue; // ?lazy: only loaded decks get example students
     const n = c.id === "cyber" ? 6 : 7;
     for (let j = 0; j < n; j++, k++) {
       const name = `Example ${c.short} Student ${"ABCDEFG"[j]}`;
@@ -1895,6 +1908,9 @@ function seedDemo(s, people) {
 // ------------------------------------------------------------------------------------------ start
 (async function start() {
   try {
+    // The demo seeds example students in every course, so it loads every deck first.
+    // With ?lazy the demo leaves decks to load as on the real site (only the CSA deck is seeded), to test that path.
+    if (demo) await Promise.all((params.has("lazy") ? allDecks.filter((d) => d.id === "csa") : allDecks).map(ready));
     backend = demo ? demoBackend({ adminGithubIds: teacherGithubIds, seed: seedDemo }) : await firebaseBackend(firebaseConfig, firebaseSdk, { adminGithubIds: teacherGithubIds });
   } catch (e) {
     view.innerHTML = `<section class="panel"><h1>The site could not start</h1><p>${esc(e.message)}</p></section>`;

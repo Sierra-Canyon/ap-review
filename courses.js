@@ -1,16 +1,19 @@
 // The courses on the site. A roster entry lists the courses a student is in ({ login, name, courses: ["csp"] });
 // an entry with no courses list is in AP CSP, the site's first course. The teacher sees every course.
 // To add a test: write a deck in decks/, import it here, and put it first in its course's decks.
-import cspQ3 from "./decks/csp-q3.js";
-import cyberU2 from "./decks/cyber-u2.js";
-import csa from "./decks/csa.js";
-import whap from "./decks/whap.js";
-import calc from "./decks/calc.js";
-import calcbc from "./decks/calcbc.js";
-import gov from "./decks/gov.js";
-import precalc from "./decks/precalc.js";
-import phys1 from "./decks/phys1.js";
-import apush from "./decks/apush.js";
+
+// Each deck loads when its course is opened (app.js, ready()), so a page load fetches only the course on screen.
+// Until then a deck is a stub: its id and how to load it. Every section of a course shares the one stub.
+const cspQ3 = { id: "csp-q3", lazy: () => import("./decks/csp-q3.js") };
+const cyberU2 = { id: "cyber-u2", lazy: () => import("./decks/cyber-u2.js") };
+const csa = { id: "csa", lazy: () => import("./decks/csa.js") };
+const whap = { id: "whap", lazy: () => import("./decks/whap.js") };
+const calc = { id: "calc", lazy: () => import("./decks/calc.js") };
+const calcbc = { id: "calcbc", lazy: () => import("./decks/calcbc.js") };
+const gov = { id: "gov", lazy: () => import("./decks/gov.js") };
+const precalc = { id: "precalc", lazy: () => import("./decks/precalc.js") };
+const phys1 = { id: "phys1", lazy: () => import("./decks/phys1.js") };
+const apush = { id: "apush", lazy: () => import("./decks/apush.js") };
 
 export const courses = [
   { id: "csp", name: "AP Computer Science Principles", short: "AP CSP", period: "Period D", book: true, decks: [cspQ3] },
@@ -47,3 +50,12 @@ export const courses = [
 ];
 export const courseById = (id) => courses.find((c) => c.id === id);
 export const coursesOf = (rosterEntry) => (rosterEntry?.courses?.length ? rosterEntry.courses : ["csp"]).filter((id) => courseById(id));
+
+// Load a deck in place: the stub becomes the deck, so every course that shares it sees the loaded deck.
+export async function loadDeck(d) {
+  if (!d.lazy) return d;
+  const load = d.lazy;
+  d.loading ||= load().then((m) => { Object.assign(d, m.default); delete d.lazy; delete d.loading; });
+  await d.loading;
+  return d;
+}

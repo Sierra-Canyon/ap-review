@@ -203,7 +203,8 @@ Then serve the site (`python3 -m http.server 8765`) and run **every** end-to-end
 
 ## Step 7. Ship it
 
-1. `node tools/build-preview.mjs` rebuilds `preview.html` (not committed).
+1. **`npm run build`** rebuilds `app.bundle.js` and `bundle/` (committed; the site loads these, not the source modules), then run the e2e tests, which use the bundle. Commit with `git add -A bundle` so old chunk files go. Why: GitHub Pages limits requests per IP address and the school shares one address; on 12/3 the unbundled site (about 800 files per page load) hit that limit during class. `?dev` in the address loads the source modules instead, and `?demo&lazy` tests loading one course at a time.
+   `node tools/build-preview.mjs` rebuilds `preview.html` (not committed).
 2. Copy the changed files into JD's repo on his computer, never overwriting his `firebase-config.js`, and commit as JD. JD pushes.
 3. JD's steps, listed in the reply and in `SETUP.md`: publish the rules, add the teacher (Class tab, **Teachers > Add a teacher**, with their sections checked), paste each section's roster on the Class tab, and run any one-time script.
 

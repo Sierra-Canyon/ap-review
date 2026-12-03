@@ -203,3 +203,8 @@ The courses are listed in `courses.js`: a name, a period, whether it has the Lea
 ## 20. AP Calculus BC (12/1)
 
 The course is on the site with no sections yet, so only the admin sees it. Publish the rules again (`'calcbc': ['calcbc']` in `deckCourses`). When the teacher and periods are known, do as step 17 says: a `courses.js` line per section on the `calcbc` deck, their ids under `'calcbc'` in `deckCourses`, publish the rules, add the teacher on the Class tab, and paste each section's roster.
+
+## 21. The bundle (12/3)
+
+GitHub Pages limits how many requests one IP address may make, and the school's network sends every student through one address. The site used to load about 800 files per page load, which hit that limit during class ("Rate limit exceeded"). It now loads `app.bundle.js` and, when a course opens, that course's file in `bundle/`: about 10 requests in all. After changing `app.js`, a deck, or anything they import, run `npm run build` before committing, and commit `app.bundle.js` and `bundle/` (`git add -A bundle`). If the limit is ever hit again, wait a few minutes: it resets on its own.
+

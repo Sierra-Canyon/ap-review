@@ -7,3 +7,4 @@ Claude outputs/
 package-lock.json
 __pycache__/
 *.BACKUP-*
+.bundle-tmp/

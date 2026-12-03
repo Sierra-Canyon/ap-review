@@ -984,8 +984,11 @@ function renderReviewDone() {
 function formsHTML(cfg) {
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const groups = [];
-  for (const f of deck.forms) { let g = groups.find((x) => x.name === (f.group || cfg.title)); if (!g) groups.push(g = { name: f.group || cfg.title, date: f.date, past: f.past, forms: [] }); g.forms.push(f); }
   const when = (d) => { if (!d) return null; const [y, m, dd] = d.split("-").map(Number); return new Date(y, m - 1, dd); };
+  // A group whose forms span several days (warm-ups, the cumulative review) takes the date of its next form from today on,
+  // or its last form's date once all have gone by, so it stays under Coming up until its last day.
+  for (const f of deck.forms) { let g = groups.find((x) => x.name === (f.group || cfg.title)); if (!g) groups.push(g = { name: f.group || cfg.title, date: f.date, past: f.past, forms: [], dates: [] }); g.forms.push(f); if (f.date) g.dates.push(f.date); }
+  for (const g of groups) if (g.dates.length) { const d = [...g.dates].sort(); g.date = d.find((x) => when(x) >= today) || d[d.length - 1]; }
   const label = (d) => when(d).toLocaleDateString("en-US", { weekday: "short", month: "numeric", day: "numeric" });
   const row = (f) => {
     const taken = deckState().mocks.filter((x) => x.form === f.id);
@@ -998,7 +1001,7 @@ function formsHTML(cfg) {
   // A group is past when its date has gone by, or when the deck marks it past (a unit tested before the site had dates).
   const isPast = (g) => g.past || (g.date && when(g.date) < today);
   const dated = groups.some((g) => g.date || g.past);
-  const next = dated ? [...groups.filter((g) => g.date && !isPast(g)), ...groups.filter((g) => !g.date && !isPast(g))] : groups;
+  const next = dated ? [...groups.filter((g) => g.date && !isPast(g)).sort((a, b) => a.date.localeCompare(b.date)), ...groups.filter((g) => !g.date && !isPast(g))] : groups;
   const past = dated ? [...groups.filter((g) => g.date && isPast(g)).reverse(), ...groups.filter((g) => !g.date && g.past)] : [];
   return `${next.length ? `${dated && past.length ? "<h2>Coming up</h2>" : ""}${next.map(block).join("")}` : ""}
     ${past.length ? `<details class="pastforms"${next.length ? "" : " open"}><summary><b>Earlier this year</b> <span class="small muted">(${past.length} assessments, for review before the midterm and the AP exam)</span></summary>${past.map(block).join("")}</details>` : ""}

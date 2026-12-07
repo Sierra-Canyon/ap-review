@@ -18,7 +18,7 @@ const assert = (c, m) => { if (!c) { errors.push(m); console.log("  FAIL:", m); 
 const ids = new Set();
 for (const it of all) { assert(!ids.has(it.id), "duplicate id " + it.id); ids.add(it.id); }
 for (const it of all) if (it.type === "fr") assert(deck.sets[it.set], "missing set " + it.set);
-for (const f of deck.forms) {
+for (const f of deck.forms.filter((x) => /^m\d$/.test(x.id))) {
   assert(f.items.filter((x) => x.type === "mcq").length === 25, `${f.name}: 25 multiple choice`);
   assert(f.items.filter((x) => x.type === "fr").length === 10, `${f.name}: 10 free-response subparts`);
   const slots = deck.mock.partA.slots.map((s) => s[0]).join(",");
@@ -26,6 +26,9 @@ for (const f of deck.forms) {
 }
 const reviewIds = new Set(deck.items.map((x) => x.id));
 assert(deck.forms.every((f) => f.items.every((x) => !reviewIds.has(x.id))), "no mock item is in review");
+// The midterm practice forms (12/7): practice free responses of 13 points, practice midterms of 50 + 10 + 13 items.
+for (const f of deck.forms.filter((x) => /^pfr/.test(x.id))) assert(f.items.length === 13 && f.items.every((x) => x.type === "fr" && x.scale === 1) && f.total === 13, `${f.name}: 13 one-point subparts`);
+for (const f of deck.forms.filter((x) => /^pm[ab]$/.test(x.id))) assert(f.items.filter((x) => x.type === "mcq").length === 50 && f.items.filter((x) => x.type === "fr").length === 23 && f.total === 138, `${f.name}: 50 MC, 23 subparts, 138 points`);
 log("deck:", deck.items.length, "review items,", deck.forms.length, "mock tests");
 
 const browser = await chromium.launch();
@@ -96,6 +99,8 @@ async function answer(page, right) {
   await page.click("text=Home");
   await page.click("a.btn[href='#mock']");
   await page.screenshot({ path: `${out}/c03-mock-list.png`, fullPage: true });
+  // The Unit 2 tests are past, under Earlier this year once the midterm practice is coming up: open that list first.
+  await page.evaluate(() => document.querySelectorAll("details.pastforms").forEach((d) => (d.open = true)));
   await page.click("[data-form=m2]");
   for (let i = 0; i < 35; i++) {
     const it = byId[await page.getAttribute("#card", "data-item")];
@@ -117,7 +122,7 @@ async function answer(page, right) {
   assert(score === "67.5 / 75", "mock should be 67.5 / 75, got " + score);
   await page.screenshot({ path: `${out}/c06-mock-done.png`, fullPage: true });
   await page.click("#again");
-  assert(/Taken once · best 67\.5 \/ 75/.test(await page.textContent(".forms")), "the mock list shows Mock Test 2 taken");
+  assert(/Taken once · best 67\.5 \/ 75/.test(await page.textContent(".formrow:has([data-form=m2])")), "the mock list shows Mock Test 2 taken");
   assert((await overflow(page)) <= 0, "no horizontal scroll on desktop");
 }
 

@@ -38,7 +38,7 @@ export const originalOf = (d, it) => state.get(d)?.original.get(it.id);
 
 // Points an item is worth on its form.
 export function pointsOf(d, it) {
-  if (it.type === "fr") return d.mock?.partB?.kind === "fr" ? d.mock.partB.scale : 1;
+  if (it.type === "fr") return d.mock?.partB?.kind === "fr" ? (it.scale ?? d.mock.partB.scale) : 1;
   if (it.rows && it.type !== "trace") return rowsMax(it);
   return d.mock?.partA?.points ?? 1;
 }

@@ -21,6 +21,15 @@ import theater, { set as theaterSet } from "./cyber-u2/fr-theater.js";
 import mock1, { set as mock1Set } from "./cyber-u2-mocks/mock1.js";
 import mock2, { set as mock2Set } from "./cyber-u2-mocks/mock2.js";
 import mock3, { set as mock3Set } from "./cyber-u2-mocks/mock3.js";
+// Midterm practice (12/7): two practice free responses in the Meeting 44 format (Wed 12/9, 13 points each, scored as
+// printed: their items carry scale 1) and two practice midterms in the midterm's shape (Fri 12/11: 50 multiple choice,
+// a building free response like the Unit 2 Test's, and a log free response like Meeting 44's). None of their items is in review.
+import pfr, { sets as pfrSets } from "./cyber-u2-mocks/pfr.js";
+import pmidA, { sets as pmidASets } from "./cyber-u2-mocks/pmid-a.js";
+import pmidB, { sets as pmidBSets } from "./cyber-u2-mocks/pmid-b.js";
+const extraSets = Object.fromEntries([...pfrSets, ...pmidASets, ...pmidBSets].map((x) => [x.id, x]));
+// A form's points: 2 per multiple choice; a free-response subpart is its own scale, or 2.5 as on the Unit 2 Test.
+const formTotal = (items) => items.reduce((t, it) => t + (it.type === "fr" ? it.scale ?? 2.5 : 2), 0);
 
 const scenariosU3 = mcU3.map((it) => ({ ...it, opens: MEETINGS[it.meeting] }));
 const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
@@ -36,6 +45,8 @@ export default {
   dates: [
     { name: "Quiz 23", date: "2026-11-03" },
     ...QUIZZES.map(([name, m]) => ({ name, date: MEETINGS[m] })),
+    { name: "The practice free response", date: "2026-12-09" },
+    { name: "The practice midterm", date: "2026-12-11" },
     { name: "The midterm", date: "2026-12-16" },
     { name: "The Unit 3 Test", date: "2027-01-12" },
   ],
@@ -47,6 +58,8 @@ export default {
     { id: "nextquiz", get name() { const q = nextQuiz(); return q ? `${q.name} words (${short(q.date)})` : "Newest words"; },
       filter: (it) => { const q = nextQuiz(); return it.type === "vocab" && it.meeting === (q ? q.m : "M50"); }, size: 6 },
     { id: "u3", name: "Unit 3 so far", filter: (it) => it.id.startsWith("u3-") },
+    { id: "logs", name: "Logs and firewall rules (practice free response, 12/9)", skills: ["firewalls", "net-logs", "fr-log"] },
+    { id: "midterm", name: "The midterm: Units 1 to 3", filter: () => true },
     { id: "vocab", name: "Vocabulary", types: ["vocab"] },
     { id: "mcq", name: "Scenarios", types: ["mcq"] },
     { id: "fr", name: "Free response", types: ["fr"], size: 5 },
@@ -74,21 +87,24 @@ export default {
     { id: "fr-risk", name: "Rating a risk (Part D)", from: "Free response", short: "FR: D" },
     { id: "fr-control", name: "Classify, then what remains (Part E)", from: "Free response", short: "FR: E" },
   ],
-  sets: { library: librarySet, storage: storageSet, theater: theaterSet, [mock1Set.id]: mock1Set, [mock2Set.id]: mock2Set, [mock3Set.id]: mock3Set },
+  sets: { library: librarySet, storage: storageSet, theater: theaterSet, [mock1Set.id]: mock1Set, [mock2Set.id]: mock2Set, [mock3Set.id]: mock3Set, ...extraSets },
   forms: [
     { id: "m1", name: "Mock Test 1", items: mock1, group: "Unit 2 Test", date: "2026-11-02" },
     { id: "m2", name: "Mock Test 2", items: mock2, group: "Unit 2 Test", date: "2026-11-02" },
     { id: "m3", name: "Mock Test 3", items: mock3, group: "Unit 2 Test", date: "2026-11-02" },
+    ...[...pfr.forms, ...pmidA.forms, ...pmidB.forms].map((f) => ({ ...f, total: formTotal(f.items) })),
   ],
   mock: {
     name: "Mock test",
-    title: "Unit 2 Test practice",
+    title: "Unit 2 Test and midterm practice",
     total: 75,
     clock: null,
-    blurb: "Three Unit 2 mock tests, each twenty-five multiple choice and one free response with ten parts, the same shape as the test. Good midterm practice for Unit 2. None of their questions are in review.",
+    blurb: "Two practice free responses like Meeting 44's, two practice midterms in the midterm's shape (Units 1 to 3), and three Unit 2 mock tests. None of their questions are in review.",
     intro: [
       ["Part A.", "Twenty-five multiple-choice questions, 2 points each (50 points)."],
       ["Part B.", "One free response at a building you have never seen: four sources, five parts, ten subparts at 1 point each. Your raw score times 2.5 is your Part B score out of 25."],
+      ["Practice free response (12/9).", "One log question like Meeting 44's: a firewall rule table, a network log, an authentication log, and a policy, parts A to H, 13 points as printed."],
+      ["Practice midterm (12/11).", "The midterm's shape: 50 multiple choice on Units 1 to 3 (100 points), a building free response like the Unit 2 Test's (25 points), and a log free response like Meeting 44's (13 points as printed, so 138 in all here)."],
       ["", "No feedback until the end. You score Part B yourself, one subpart at a time, with the scoring guidelines. None of these questions are in review, so each mock test shows how you do on questions you have not practiced."],
     ],
     partA: {

@@ -147,14 +147,15 @@ export function buildMock(deck, cards, rand = Math.random, formId = null) {
 
 // Points for Part B: the rubric total for written responses; for a free response, subparts earned times the scale.
 // "rubric": each free response is scored row by row, one point a row (or a row's max), and the rows add up.
-export function partBPoints(deck, scores) {
-  const raw = scores.reduce((t, x) => t + (x || 0), 0);
-  return deck.mock.partB.kind === "fr" ? raw * deck.mock.partB.scale : raw;
+// A free-response item may set its own `scale` (a form scored as printed, such as a 13-point practice free response).
+export function partBPoints(deck, scores, items = []) {
+  if (deck.mock.partB.kind === "fr") return scores.reduce((t, x, i) => t + (x || 0) * (items[i]?.scale ?? deck.mock.partB.scale), 0);
+  return scores.reduce((t, x) => t + (x || 0), 0);
 }
 export const rowsMax = (it) => it.type === "fr" ? 1 : (it.rows || []).reduce((t, r) => t + (r.max ?? (r.levels ? r.levels.length - 1 : 1)), 0);
 export function partBMax(deck, items) {
   const k = deck.mock.partB.kind;
-  return k === "fr" ? items.length * deck.mock.partB.scale : k === "rubric" ? items.reduce((t, it) => t + rowsMax(it), 0) : items.length * deck.mock.partB.points;
+  return k === "fr" ? items.reduce((t, it) => t + (it.scale ?? deck.mock.partB.scale), 0) : k === "rubric" ? items.reduce((t, it) => t + rowsMax(it), 0) : items.length * deck.mock.partB.points;
 }
 
 export function normOut(s) {

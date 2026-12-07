@@ -474,6 +474,8 @@ function sourcesHTML(set, open = true) {
     // A picture file in images/<course>/ (a public-domain or openly licensed work), with its caption, credit, and license.
     if (b.img) return `<figure class="imgwrap"><img src="${esc(b.img)}" alt="${esc(b.alt || "")}" loading="lazy" decoding="async"${b.w && b.h ? ` width="${b.w}" height="${b.h}"` : ""}>${b.caption ? `<figcaption class="small">${tx(b.caption)}</figcaption>` : ""}<p class="credit small muted">${esc(b.credit || "")}${b.license ? ` (${esc(b.license)})` : ""}${b.url ? ` <a href="${esc(b.url)}" target="_blank" rel="noopener">(source)</a>` : ""}</p></figure>`;
     if (b.cite !== undefined) return `<p class="cite small muted">${b.kind === "practice" || b.kind === "map" ? esc(b.cite) : `Source: ${esc(b.cite)}${b.url ? ` <a href="${esc(b.url)}" target="_blank" rel="noopener">(text)</a>` : ""}`}</p>`;
+    // A log excerpt, shown line for line in a monospace box.
+    if (b.pre) return `<div class="sblock">${lead ? `<p>${lead}</p>` : ""}<pre class="log">${esc(b.pre)}</pre></div>`;
     if (b.table) return `<div class="tablewrap"><table class="srctable"><thead><tr>${b.table.head.map((h) => `<th>${tx(h)}</th>`).join("")}</tr></thead><tbody>${b.table.rows.map((r) => `<tr>${r.map((v) => `<td>${tx(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
     return `<p>${lead}${tx(b.p)}</p>`;
   };
@@ -1135,7 +1137,7 @@ async function finishMock() {
   const m = app.mock;
   const A = m.items.slice(0, m.partA), B = m.items.slice(m.partA);
   const a = A.reduce((t, it) => t + (m.answers[it.id]?.choice === it.answer ? deck.mock.partA.points : 0), 0);
-  const b = partBPoints(deck, B.map((it) => bScore(it, m)));
+  const b = partBPoints(deck, B.map((it) => bScore(it, m)), B);
   m.score = a + b; m.a = a; m.b = b;
   const st = deckState();
   const now = Date.now();
@@ -1172,20 +1174,21 @@ function renderMockDone() {
   const cfg = deck.mock;
   const A = m.items.slice(0, m.partA), B = m.items.slice(m.partA);
   const aMax = A.length * cfg.partA.points, bMax = partBMax(deck, B);
-  const set = isFR() && B[0]?.set ? deck.sets[B[0].set] : null;
+  // One shared source set heads Part B only when every free-response item uses it; otherwise each set shows before its items.
+  const set = isFR() && B[0]?.set && B.every((x) => x.set === B[0].set) ? deck.sets[B[0].set] : null;
   const total = formOf(m.form)?.total ?? (aMax + bMax);
   // Where the points went, by skill, and a set made of exactly the missed questions.
   const lost = {}, missedIds = [];
   for (const it of A) if (m.answers[it.id]?.choice !== it.answer) { lost[it.skill] = (lost[it.skill] || 0) + cfg.partA.points; missedIds.push(it.id); }
   for (const it of B) {
     const max = it.type === "wr" ? 4 : rowsMax(it), got = bScore(it, m);
-    if (got < max) { lost[it.skill] = (lost[it.skill] || 0) + (it.type === "fr" && isFR() ? cfg.partB.scale : 1) * (max - got); missedIds.push(it.id); }
+    if (got < max) { lost[it.skill] = (lost[it.skill] || 0) + (it.type === "fr" && isFR() ? (it.scale ?? cfg.partB.scale) : 1) * (max - got); missedIds.push(it.id); }
   }
   const lostRows = Object.entries(lost).sort((a, b) => b[1] - a[1]);
   view.className = "";
   view.innerHTML = `<section class="panel enter">
       <span class="eyebrow">${m.form ? esc(formOf(m.form).name) : esc(cfg.name)}</span>
-      <div class="row"><span class="scorebig">${m.score} / ${total}</span><span class="muted">${B.length ? (cfg.sections ? sectionTotals(m, A, B) : (A.length ? `Part A ${m.a} / ${aMax} · Part B ${m.b} / ${bMax}` : `${B.length} free response${B.length === 1 ? "" : "s"}`)) : `${A.length} multiple choice`}${set ? ` (${B.filter((it) => bScore(it, m)).length} of ${B.length} subparts × ${cfg.partB.scale})` : ""}${cfg.clock ? ` · ${m.minutes} min` : ""}</span></div>
+      <div class="row"><span class="scorebig">${m.score} / ${total}</span><span class="muted">${B.length ? (cfg.sections ? sectionTotals(m, A, B) : (A.length ? `Part A ${m.a} / ${aMax} · Part B ${m.b} / ${bMax}` : `${B.length} free response${B.length === 1 ? "" : "s"}`)) : `${A.length} multiple choice`}${set ? ` (${B.filter((it) => bScore(it, m)).length} of ${B.length} subparts × ${B[0].scale ?? cfg.partB.scale})` : ""}${cfg.clock ? ` · ${m.minutes} min` : ""}</span></div>
       ${lostRows.length ? `<div class="stack"><b>Where you lost points</b>
         <div class="tablewrap"><table><tbody>${lostRows.map(([sk, pts]) => `<tr><td>${esc(skillName(sk))}</td><td class="num">${+pts.toFixed(1)} point${pts === 1 ? "" : "s"}</td><td class="num"><button class="btn small" data-drill="skill:${esc(sk)}">Practice this skill</button></td></tr>`).join("")}</tbody></table></div>
         <div class="row"><button class="btn primary" data-drill="mock:${missedIds.join(",")}">Practice the ${missedIds.length} I missed</button></div></div>` : `<p><b>Every point earned.</b></p>`}

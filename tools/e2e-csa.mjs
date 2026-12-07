@@ -20,7 +20,7 @@ for (const it of all) { assert(!ids.has(it.id), "duplicate id " + it.id); ids.ad
 for (const it of all) if (it.type === "mcq") assert(it.choices.length === 4 && it.why.length === 4 && it.answer === 0, "mcq shape " + it.id);
 for (const it of all) if (it.type === "code") assert(it.rows.length >= 4 && it.solution && it.verify, "free response shape " + it.id);
 // Each form has the shape of its real assessment.
-const shape = { wu: [2, [4]], q5: [12, []], q: [6, []], u1: [20, [7]], u2p: [20, [7]], ps: [20, [7]], mt: [30, [7, 7]], u3: [18, [7]], c4: [15, null], u4: [22, [5, 6]], ap: [42, [7, 7, 5, 6]], cr: [20, []], cfr: [0, [7, 7]] };
+const shape = { wu: [2, [4]], q5: [12, []], q: [6, []], u1: [20, [7]], u2p: [20, [7]], ps: [20, [7]], mt: [30, [7, 7]], u3: [18, [7]], c4: [15, null], u4: [22, [5, 6]], ap: [42, [7, 7, 5, 6]], cr: [20, []], cfr: [0, [7, 7]], pm2: [0, [7, 7]], pm3: [10, [7, 7]] };
 for (const f of deck.forms) {
   const key = f.id.startsWith("q5") ? "q5" : f.id.startsWith("q") ? "q" : Object.keys(shape).find((k) => k !== "q" && f.id.startsWith(k));
   const [nm, rows] = shape[key];
@@ -133,7 +133,7 @@ async function answer(page, right) {
   await page.waitForSelector(".fgroup");
   const groups = await page.$$eval(".fgroup h3", (h) => h.length);
   log("assessments on the mock page:", groups);
-  assert(groups === 18, "18 assessments on the mock page (the warm-ups are one group), got " + groups);
+  assert(groups === 21, "21 assessments on the mock page (the warm-ups are one group), got " + groups);
   await page.screenshot({ path: `${out}/a04b-mock-list.png`, fullPage: true });
   await page.click("[data-form=q5a]");
   for (let i = 0; i < 12; i++) {

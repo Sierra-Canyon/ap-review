@@ -37,6 +37,12 @@ import wu from "./csa-year/wu.js";
 import cr from "./csa-year/cr.js";
 // Cumulative Free Response (12/4): two 7-row free responses (about 40 minutes) on what the Cumulative Review showed.
 import cfr from "./csa-year/cfr.js";
+// Practice midterms (12/8 to 12/10, on exam.net in class): practice forms for Practice Midterms 2 and 3 (two each), and
+// review drills on what the warm-ups showed students missing (review-pm, ids rpm-). Practice Midterm 1 is the AP Practice
+// Section (ps.js). Warm-ups 5 and 6 were replaced in class; their practice forms stay as extra midterm practice.
+import pm2 from "./csa-year/pm2.js";
+import pm3 from "./csa-year/pm3.js";
+import reviewPm from "./csa-u2/review-pm.js";
 // Unit 1 review (12/2): 1.1 to 1.15, modeled on Albert's Unit 1 practice (scanned 12/2); every block of Java run by verify-java.
 import reviewU1a from "./csa-u1/review-a.js";
 import reviewU1b from "./csa-u1/review-b.js";
@@ -48,9 +54,9 @@ const fallForms = [...mocks1.forms, ...mocks2.forms, ...mocks3.forms, ...mocks4.
   date: f.id.startsWith("q5") ? "2026-11-06" : "2026-11-17",
 }));
 // Home's warm-up buttons: the drills for that warm-up's topic (review-wu ids rwu-<n>-).
-const WU = [["1", "Warm-up 1: Strings (11/30)"], ["2", "Warm-up 2: Objects (12/2)"], ["3", "Warm-up 3: Traversing (12/3)"], ["4", "Warm-up 4: if and Boolean (12/4)"], ["5", "Warm-up 5: while (12/9)"], ["6", "Warm-up 6: Words (12/10)"]];
+const WU = [["1", "Warm-up 1: Strings (11/30)"], ["2", "Warm-up 2: Objects (12/2)"], ["3", "Warm-up 3: Traversing (12/3)"], ["4", "Warm-up 4: if and Boolean (12/4)"], ["5", "Drill: while loops with objects"], ["6", "Drill: words in a String"]];
 const shortName = (f) => f.name.replace(/^Quiz (\d+) Practice /, "Q$1 ").replace(/^Unit (\w+) Test Practice /, "U$1 ").replace(/^Unit 4A Checkpoint Practice /, "4A ")
-  .replace(/^AP Practice Section /, "PS ").replace(/^Midterm Practice /, "Mid ").replace(/^AP Practice Exam /, "AP ").replace(/^Warm-up (\d) Practice.*/, "WU$1").replace(/^Cumulative Review.*/, "CR").replace(/^Cumulative Free Response.*/, "CFR");
+  .replace(/^AP Practice Section /, "PS ").replace(/^Midterm Practice /, "Mid ").replace(/^AP Practice Exam /, "AP ").replace(/^Warm-up (\d) Practice.*/, "WU$1").replace(/^Cumulative Review.*/, "CR").replace(/^Cumulative Free Response.*/, "CFR").replace(/^Practice Midterm (\d) Practice (\w)$/, "PM$1 $2");
 
 export default {
   id: "csa",
@@ -65,9 +71,9 @@ export default {
     { name: "Warm-up 2", date: "2026-12-02" },
     { name: "Warm-up 3", date: "2026-12-03" },
     { name: "Warm-up 4", date: "2026-12-04" },
-    { name: "The AP Practice Section", date: "2026-12-08" },
-    { name: "Warm-up 5", date: "2026-12-09" },
-    { name: "Warm-up 6", date: "2026-12-10" },
+    { name: "Practice Midterm 1 (the AP Practice Section)", date: "2026-12-08" },
+    { name: "Practice Midterm 2", date: "2026-12-09" },
+    { name: "Practice Midterm 3", date: "2026-12-10" },
     { name: "The midterm", date: "2026-12-14" },
     { name: "Quiz 6", date: "2027-01-12" },
     { name: "Quiz 7", date: "2027-01-19" },
@@ -112,6 +118,7 @@ export default {
   typeNames: { mcq: "Code reading", output: "Type the output", code: "Free response" },
   blurb: "Code-reading questions, type-the-output questions, and free responses scored row by row like the test's rubric.",
   focus: [
+    { id: "pmiss", name: "Practice midterms: the warm-up misses", filter: (it) => it.id.startsWith("rpm-") },
     ...WU.map(([n, name]) => ({ id: "wu" + n, name, filter: (it) => it.id.startsWith(`rwu-${n}-`) })),
     { id: "unit1", name: "Unit 1: Using Objects and Methods", filter: (it) => it.id.startsWith("u1r-") },
     { id: "midterm", name: "Midterm (12/14)", skills: ["types", "arith", "objects", "design", "bool", "if", "while", "for", "algo", "string", "nested", "runtime", "frq"] },
@@ -143,7 +150,10 @@ export default {
     { id: "files", name: "Text files and data sets", from: "Unit 4", short: "Files" },
     { id: "recursion", name: "Recursion tracing", from: "Unit 4", short: "Recursion" },
   ],
-  forms: [...q1q2.forms, ...u1.forms, ...q3q4.forms, ...fallForms, ...ps.forms, ...wu.forms, ...cr.forms, ...cfr.forms, ...mt.forms, ...u3.forms, ...u4a.forms, ...u4.forms, ...apa.forms, ...apb.forms]
+  forms: [...q1q2.forms, ...u1.forms, ...q3q4.forms, ...fallForms, ...ps.forms.map((f) => ({ ...f, group: "Practice Midterm 1 (AP Practice Section)" })),
+    // Warm-ups 5 and 6 were replaced by the practice midterms: their forms stay, as extra practice before the midterm.
+    ...wu.forms.map((f) => (/^wu[56]/.test(f.id) ? { ...f, group: "Extra midterm practice", date: "2026-12-14" } : f)),
+    ...cr.forms, ...cfr.forms, ...pm2.forms, ...pm3.forms, ...mt.forms, ...u3.forms, ...u4a.forms, ...u4.forms, ...apa.forms, ...apb.forms]
     .map((f) => ({
       ...f,
       short: shortName(f),
@@ -164,5 +174,5 @@ export default {
     partA: { points: 1, slots: [] },
     partB: { kind: "rubric" },
   },
-  items: [...reviewU1a, ...reviewU1b, ...reviewU1c, ...reviewA, ...reviewB, ...reviewFrq, ...reviewCrawler, ...reviewC, ...reviewD, ...reviewWu],
+  items: [...reviewPm, ...reviewU1a, ...reviewU1b, ...reviewU1c, ...reviewA, ...reviewB, ...reviewFrq, ...reviewCrawler, ...reviewC, ...reviewD, ...reviewWu],
 };

@@ -53,8 +53,8 @@ const ASKS = {
 };
 const asks = (wr) => (it) => it.type === "wr" && ASKS[wr].includes(it.released);
 const wrForms = m2Mocks.forms.map((f) => ({ ...f, group: WR[f.id][0], date: WR[f.id][1], total: f.items.length * 4 }));
-// Midterm review: each quiz's day and kind. A multiple-choice item is 2 points, a written response 4.
-const MID = { mid14: "2026-12-01", mid15: "2026-12-02", mid16: "2026-12-03", mid17: "2026-12-07", mid18: "2026-12-08" };
+// Midterm review: each quiz's day and kind (dates as on Blackbaud, 12/7: WR14 12/2, WR15 12/3, WR16 and WR17 12/7, WR18 12/8). A multiple-choice item is 2 points, a written response 4.
+const MID = { mid14: "2026-12-02", mid15: "2026-12-03", mid16: "2026-12-07", mid17: "2026-12-07", mid18: "2026-12-08" };
 const pts = (f) => f.items.reduce((t, it) => t + (it.type === "wr" ? 4 : 2), 0);
 const midForms = [
   ...midMocks.forms.map((f) => ({ ...f, group: "Midterm review quizzes", date: MID[f.id], total: pts(f) })),
@@ -79,9 +79,10 @@ export default {
     { name: "WR10", date: "2026-11-18" },
     { name: "Quiz 4", date: "2026-11-20" },
     { name: "WR11", date: "2026-11-23" },
-    { name: "WR14 (Algorithm)", date: "2026-12-01" },
-    { name: "WR15 (Calls and errors)", date: "2026-12-02" },
-    { name: "WR16 (Lists)", date: "2026-12-03" },
+    { name: "WR14 (Algorithm)", date: "2026-12-02" },
+    { name: "WR15 (Calls and errors)", date: "2026-12-03" },
+    { name: "WR19 (Your own code)", date: "2026-12-03" },
+    { name: "WR16 (Lists)", date: "2026-12-07" },
     { name: "WR17 (Procedures and parameters)", date: "2026-12-07" },
     { name: "WR18 (Program design)", date: "2026-12-08" },
     { name: "WR12", date: "2026-12-09" },
@@ -108,9 +109,9 @@ export default {
     { id: "wr9", name: "WR9 (11/17)", filter: asks("wr9"), size: 4 },
     { id: "wr10", name: "WR10 (11/18)", filter: asks("wr10"), size: 4 },
     { id: "wr11", name: "WR11 (11/23)", filter: asks("wr11"), size: 4 },
-    { id: "wr14", name: "WR14 Algorithm (12/1)", filter: kindOr("algo", ["forloop", "listloop", "rewrite", "byhand"]), size: 8 },
-    { id: "wr15", name: "WR15 Calls and errors (12/2)", filter: kindOr("calls", ["index", "rewrite"]), size: 8 },
-    { id: "wr16", name: "WR16 Lists (12/3)", filter: kindOr("lists", ["index", "listloop", "totals"]), size: 8 },
+    { id: "wr14", name: "WR14 Algorithm (12/2)", filter: kindOr("algo", ["forloop", "listloop", "rewrite", "byhand"]), size: 8 },
+    { id: "wr15", name: "WR15 Calls and errors (12/3)", filter: kindOr("calls", ["index", "rewrite"]), size: 8 },
+    { id: "wr16", name: "WR16 Lists (12/7)", filter: kindOr("lists", ["index", "listloop", "totals"]), size: 8 },
     { id: "wr17", name: "WR17 Procedures and parameters (12/7)", filter: kindOr("params", ["rewrite", "byhand"]), size: 8 },
     { id: "wr18", name: "WR18 Program design (12/8)", filter: kindOr("design", ["grid", "draw", "walk"]), size: 8 },
     { id: "midterm", name: "The Midterm (12/15)", skills: ["index", "byhand", "forloop", "listloop", "totals", "grid", "draw", "walk", "rewrite", "wr-algo", "wr-select", "wr-calls", "wr-proc", "wr-grows", "wr-nolist", "wr-validity", "wr-params"] },

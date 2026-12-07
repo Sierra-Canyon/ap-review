@@ -203,8 +203,7 @@ Then serve the site (`python3 -m http.server 8765`) and run **every** end-to-end
 
 ## Step 7. Ship it
 
-1. **`npm run build`** rebuilds `app.bundle.js` and `bundle/` (committed; the site loads these, not the source modules), then run the e2e tests, which use the bundle. Commit with `git add -A bundle` so old chunk files go. Why: GitHub Pages limits requests per IP address and the school shares one address; on 12/3 the unbundled site (about 800 files per page load) hit that limit during class. `?dev` in the address loads the source modules instead, and `?demo&lazy` tests loading one course at a time.
-   `node tools/build-preview.mjs` rebuilds `preview.html` (not committed).
+1. `node tools/build-preview.mjs` rebuilds `preview.html` (not committed).
 2. Copy the changed files into JD's repo on his computer, never overwriting his `firebase-config.js`, and commit as JD. JD pushes.
 3. JD's steps, listed in the reply and in `SETUP.md`: publish the rules, add the teacher (Class tab, **Teachers > Add a teacher**, with their sections checked), paste each section's roster on the Class tab, and run any one-time script.
 
@@ -242,9 +241,7 @@ When JD asks to go through a course "for clarity and correctness," "Albert align
 
 ## Building out a course
 
-How a course grows after its first build: new units, topic quizzes, unit tests, second forms, and maps.
-
-**JD's standing rule (12/2): the Albert scan always comes first.** Before writing anything for a new course, a new unit, or new forms, read Albert's questions for it: the topic practice, the unit assessments, and the practice exams (`albert-scan.md`, `albert-assess-scan.md`), and write the notes. No writing starts until the notes exist. AP World went from a review bank to nine units of review, 71 topic quizzes, and 11 unit assessments this way between 11/5 and 11/8. Every step follows the rules at the top and Steps 3 to 7.
+How a course grows after its first build: new units, topic quizzes, unit tests, second forms, and maps. AP World went from a review bank to nine units of review, 71 topic quizzes, and 11 unit assessments this way between 11/5 and 11/8. Every step follows the rules at the top and Steps 3 to 7.
 
 **Order for each unit**
 
@@ -267,10 +264,6 @@ How a course grows after its first build: new units, topic quizzes, unit tests, 
 **Pictures.** Only The Met's Open Access (CC0) works whose object page and image the writer has looked at (Claude in Chrome, its own tab), at most one per unit. The writer reports `{ file, met, title }`; JD adds the line to `tools/fetch-images.mjs` and runs `npm run fetch:images` on his Mac (it needs the network and `sips`, which the session does not have). Until then `check-<course>.mjs` lists the picture as missing; that is expected in the session.
 
 **Working with JD's copy.** JD edits and commits too (pictures, small fixes). Before any work, copy his repo from his computer into the session fresh and compare checksums; after the work, copy back only the files changed (never `firebase-config.js`), check `git status` on his computer, and commit as JD. A stale session copy is how a merge conflict happened on 11/7.
-
-**Course notes, AP U.S. History.** Built 11/23 to 11/28 with `../private/briefs/apush-*.md` (review writer, forms writer, picture scouts, rebalance) and per-part assignments from Albert's topic counts. Two things learned: run several browser-using agents only with each in its own tab (they share the desktop app's browser pane), and give the forms writers the key-length target (key longest 20 to 28 percent) up front, since a key that is never longest is as much a tell as one that always is.
-
-**Course notes, AP Calculus BC.** Built 12/1 mostly from the AB generator: new templates only for the BC topics, a pool per unit, and a deal that gives each item one home, so only the gaps (free response, calculator multiple choice, thin topics) were written by hand. Briefs are in `../private/briefs/calcbc-*.md`. The AB templates for Units 7 and 8 have little variety (8.6, 8.11 and 7.4 gave almost nothing new), and Unit 8's volume templates are slow; `BC_TOPIC_SECONDS` caps the time per topic. Subagents could not open key files, so the second reader's comparison with the keys was scripted in the main session.
 
 ## Keeping a course current
 

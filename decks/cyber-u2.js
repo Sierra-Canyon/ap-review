@@ -21,7 +21,7 @@ import theater, { set as theaterSet } from "./cyber-u2/fr-theater.js";
 import mock1, { set as mock1Set } from "./cyber-u2-mocks/mock1.js";
 import mock2, { set as mock2Set } from "./cyber-u2-mocks/mock2.js";
 import mock3, { set as mock3Set } from "./cyber-u2-mocks/mock3.js";
-// Midterm practice (12/7): two practice free responses in the Meeting 44 format (Wed 12/9, 13 points each, scored as
+// Midterm practice (12/7): two practice free responses in the Meeting 44 format (Tue 12/8, 13 points each, scored as
 // printed: their items carry scale 1) and two practice midterms in the midterm's shape (Fri 12/11: 50 multiple choice,
 // a building free response like the Unit 2 Test's, and a log free response like Meeting 44's). None of their items is in review.
 import pfr, { sets as pfrSets } from "./cyber-u2-mocks/pfr.js";
@@ -45,7 +45,7 @@ export default {
   dates: [
     { name: "Quiz 23", date: "2026-11-03" },
     ...QUIZZES.map(([name, m]) => ({ name, date: MEETINGS[m] })),
-    { name: "The practice free response", date: "2026-12-09" },
+    { name: "The practice free response", date: "2026-12-08" },
     { name: "The practice midterm", date: "2026-12-11" },
     { name: "The midterm", date: "2026-12-16" },
     { name: "The Unit 3 Test", date: "2027-01-12" },
@@ -58,7 +58,7 @@ export default {
     { id: "nextquiz", get name() { const q = nextQuiz(); return q ? `${q.name} words (${short(q.date)})` : "Newest words"; },
       filter: (it) => { const q = nextQuiz(); return it.type === "vocab" && it.meeting === (q ? q.m : "M50"); }, size: 6 },
     { id: "u3", name: "Unit 3 so far", filter: (it) => it.id.startsWith("u3-") },
-    { id: "logs", name: "Logs and firewall rules (practice free response, 12/9)", skills: ["firewalls", "net-logs", "fr-log"] },
+    { id: "logs", name: "Logs and firewall rules (practice free response, 12/8)", skills: ["firewalls", "net-logs", "fr-log"] },
     { id: "midterm", name: "The midterm: Units 1 to 3", filter: () => true },
     { id: "vocab", name: "Vocabulary", types: ["vocab"] },
     { id: "mcq", name: "Scenarios", types: ["mcq"] },
@@ -103,7 +103,7 @@ export default {
     intro: [
       ["Part A.", "Twenty-five multiple-choice questions, 2 points each (50 points)."],
       ["Part B.", "One free response at a building you have never seen: four sources, five parts, ten subparts at 1 point each. Your raw score times 2.5 is your Part B score out of 25."],
-      ["Practice free response (12/9).", "One log question like Meeting 44's: a firewall rule table, a network log, an authentication log, and a policy, parts A to H, 13 points as printed."],
+      ["Practice free response (12/8).", "One log question like Meeting 44's: a firewall rule table, a network log, an authentication log, and a policy, parts A to H, 13 points as printed."],
       ["Practice midterm (12/11).", "The midterm's shape: 50 multiple choice on Units 1 to 3 (100 points), a building free response like the Unit 2 Test's (25 points), and a log free response like Meeting 44's (13 points as printed, so 138 in all here)."],
       ["", "No feedback until the end. You score Part B yourself, one subpart at a time, with the scoring guidelines. None of these questions are in review, so each mock test shows how you do on questions you have not practiced."],
     ],

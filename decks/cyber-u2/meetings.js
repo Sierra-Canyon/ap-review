@@ -9,6 +9,6 @@ export const MEETINGS = {
 export const QUIZZES = [
   ["Quiz 24", "M29"], ["Quiz 25", "M30"], ["Quiz 26", "M31"], ["Quiz 27", "M32"], ["Quiz 28", "M33"], ["Quiz 29", "M34"],
   ["Quiz 30", "M35"], ["Quiz 31", "M36"], ["Quiz 32", "M37"], ["Quiz 33", "M38"], ["Quiz 34", "M39"], ["Quiz 35", "M40"],
-  ["Quiz 36", "M41"], ["Quiz 37", "M42"], ["Quiz 38", "M43"], ["Quiz 39", "M44"], ["Quiz 40", "M47"], ["Quiz 41", "M48"],
+  ["Quiz 36", "M41"], ["Quiz 37", "M42"], ["Quiz 38", "M43"], ["Quiz 40", "M47"], ["Quiz 41", "M48"],
   ["Quiz 42", "M49"], ["Quiz 43", "M50"],
 ];

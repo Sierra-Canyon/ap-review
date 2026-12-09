@@ -58,7 +58,9 @@ const MID = { mid14: "2026-12-02", mid15: "2026-12-03", mid16: "2026-12-07", mid
 const pts = (f) => f.items.reduce((t, it) => t + (it.type === "wr" ? 4 : 2), 0);
 const midForms = [
   ...midMocks.forms.map((f) => ({ ...f, group: "Midterm review quizzes", date: MID[f.id], total: pts(f) })),
-  ...[...midP1.forms, ...midP2.forms].map((f) => ({ ...f, group: "The Midterm (12/15)", date: "2026-12-15", total: pts(f) })),
+  // Midterm Practice 1 is the class's printed practice on Review Day (Thu 12/10). Practice 2 stays for the days before the Midterm.
+  ...midP1.forms.map((f) => ({ ...f, group: "Midterm Practice 1 (Review Day, 12/10)", date: "2026-12-10", total: pts(f) })),
+  ...midP2.forms.map((f) => ({ ...f, group: "The Midterm (12/15)", date: "2026-12-15", total: pts(f) })),
 ];
 // Home's buttons for the review quizzes: the day's written kind (by released prompt) plus the skills its multiple choice draws on.
 const KIND = {
@@ -86,6 +88,7 @@ export default {
     { name: "WR17 (Procedures and parameters)", date: "2026-12-07" },
     { name: "WR18 (Program design)", date: "2026-12-08" },
     { name: "WR12", date: "2026-12-09" },
+    { name: "Midterm Practice 1 (Review Day)", date: "2026-12-10" },
     { name: "The Midterm", date: "2026-12-15" },
     { name: "Big Idea 1 mock quiz", date: "2027-01-27" },
     { name: "Big Idea 2 mock quiz", date: "2027-02-11" },

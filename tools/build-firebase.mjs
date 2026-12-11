@@ -9,7 +9,7 @@ export { initializeApp } from "firebase/app";
 export { getAuth, GithubAuthProvider, signInWithPopup, signOut, onAuthStateChanged, getAdditionalUserInfo,
   signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, updatePassword,
   reauthenticateWithCredential, EmailAuthProvider } from "firebase/auth";
-export { getFirestore, doc, getDoc, setDoc, deleteDoc, collection, getDocs, query, where, limit } from "firebase/firestore";
+export { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, getDocs, query, where, limit, onSnapshot, serverTimestamp, Timestamp } from "firebase/firestore";
 `);
 await build({
   entryPoints: ["tools/.tmp/firebase-entry.js"],

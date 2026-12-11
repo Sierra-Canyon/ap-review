@@ -94,6 +94,83 @@ service cloud.firestore {
       allow delete: if allMine(resource.data.courses);
     }
 
+    // Official exams (12/11, see exams.js). The exam itself (name, window, time limit, switches) is readable by everyone signed
+    // in. Its questions without keys (examItems) open to a student only after they start an attempt, and only while the exam
+    // is open (or after results are released); the keys (examKeys) only after release; the access code (examSecrets) never.
+    // An attempt (examAttempts/<exam>__<Firebase uid>) is created once, by a student on the exam's roster, inside the window,
+    // with the right code; the server stamps its start time. The student writes answers and lock records only while working
+    // and inside the time limit (plus 2 minutes of grace); only a teacher can unlock, add time, or score (examScores).
+    function examDoc(id) { return get(/databases/$(database)/documents/exams/$(id)).data; }
+    function teachesExam(id) { return exists(/databases/$(database)/documents/exams/$(id)) && allMine(examDoc(id).courses); }
+    function nowMs() { return request.time.toMillis(); }
+    function openNow(e) { return e.open == true && nowMs() >= e.opensAt && nowMs() < e.closesAt; }
+    function myAttemptPath(examId) { return /databases/$(database)/documents/examAttempts/$(examId + '__' + request.auth.uid); }
+    function hasAttempt(examId) { return signedIn() && exists(myAttemptPath(examId)); }
+    function validExam(d) {
+      return d.keys().hasOnly(['courses', 'deck', 'name', 'form', 'opensAt', 'closesAt', 'minutes', 'open', 'released', 'needCode', 'count', 'total', 'by', 'ts'])
+        && d.courses is list && d.courses.size() > 0 && d.courses.size() < 20 && d.deck is string
+        && d.name is string && d.name.size() > 0 && d.name.size() < 120
+        && d.opensAt is int && d.closesAt is int && d.closesAt > d.opensAt
+        && d.minutes is int && d.minutes > 0 && d.minutes <= 600
+        && d.open is bool && d.released is bool && d.needCode is bool && d.by is string && d.ts is int;
+    }
+    match /exams/{id} {
+      allow read: if signedIn();
+      allow create: if validExam(request.resource.data) && allMine(request.resource.data.courses);
+      allow update: if validExam(request.resource.data) && allMine(request.resource.data.courses) && allMine(resource.data.courses);
+      allow delete: if allMine(resource.data.courses);
+    }
+    match /examItems/{id} {
+      allow read: if teachesExam(id) || (hasAttempt(id) && (openNow(examDoc(id)) || examDoc(id).released == true));
+      allow write: if teachesExam(id);
+    }
+    match /examKeys/{id} {
+      allow read: if teachesExam(id) || (hasAttempt(id) && examDoc(id).released == true);
+      allow write: if teachesExam(id);
+    }
+    match /examSecrets/{id} {
+      allow read, write: if teachesExam(id);
+    }
+    function ownAttempt(aid) { return signedIn() && aid.matches('.*__' + request.auth.uid); }
+    function inTime(a) {
+      return request.time < a.started + duration.value((examDoc(a.exam).minutes + a.extra) * 60 + 120, 's')
+        && nowMs() < examDoc(a.exam).closesAt + 120000;
+    }
+    function validStart(aid, d) {
+      return d.keys().hasOnly(['exam', 'sid', 'name', 'courses', 'started', 'status', 'answers', 'exits', 'lockReason', 'screens', 'code', 'unlocks', 'extra'])
+        && aid == d.exam + '__' + request.auth.uid
+        && isStudentOf(studentRec(d.sid)) && studentRec(d.sid).courses.hasAny(examDoc(d.exam).courses)
+        && d.courses == examDoc(d.exam).courses && openNow(examDoc(d.exam))
+        && (examDoc(d.exam).needCode == false || d.code == get(/databases/$(database)/documents/examSecrets/$(d.exam)).data.code)
+        && d.started == request.time && d.status == 'in' && d.answers is map && d.exits is list
+        && d.unlocks == 0 && d.extra == 0 && d.name is string && d.name.size() < 120;
+    }
+    match /examAttempts/{aid} {
+      allow get: if ownAttempt(aid) || isTeacher();
+      allow list: if isTeacher();
+      allow create: if validStart(aid, request.resource.data);
+      allow update: if ownAttempt(aid) && inTime(resource.data) && (
+          (resource.data.status == 'in'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['answers', 'exits', 'status', 'lockReason', 'screens', 'saved', 'submittedAt'])
+            && request.resource.data.status in ['in', 'locked', 'submitted']
+            && request.resource.data.exits.size() >= resource.data.exits.size()
+            && request.resource.data.saved == request.time
+            && (request.resource.data.status != 'submitted' || request.resource.data.submittedAt == request.time))
+          || (resource.data.status == 'locked'
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lockReason', 'exits', 'saved'])
+            && request.resource.data.exits.size() >= resource.data.exits.size()));
+      allow update: if isTeacher() && allMine(resource.data.courses)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'extra', 'unlocks', 'lockReason'])
+        && request.resource.data.status in ['in', 'locked', 'submitted'] && request.resource.data.extra is int;
+      allow delete: if isTeacher() && allMine(resource.data.courses);
+    }
+    match /examScores/{aid} {
+      allow get: if isTeacher() || (ownAttempt(aid) && examDoc(resource.data.exam).released == true);
+      allow list: if isTeacher();
+      allow write: if isTeacher() && allMine(request.resource.data.courses);
+      allow delete: if isTeacher();
+    }
+
     // First passwords saved for printing (before 11/2 the site wrote them; now every student starts with goblazers).
     // Teachers may still read and write here.
     match /cards/{id} {

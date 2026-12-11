@@ -18,6 +18,10 @@
 const lower = (s) => String(s || "").trim().toLowerCase();
 export const studentId = (e) => (e.email ? lower(e.email) : e.ghId ? "gh-" + e.ghId : "");
 
+// Firestore hands back server times as Timestamps; the site works in milliseconds.
+const millis = (v) => (v && typeof v.toMillis === "function" ? v.toMillis() : v ?? null);
+const fixAttempt = (a) => (a ? { ...a, started: millis(a.started), submittedAt: millis(a.submittedAt), saved: millis(a.saved) } : null);
+
 export async function firebaseBackend(config, firebaseUrl, { adminGithubIds = [] } = {}) {
   const fb = await import(/* @vite-ignore */ firebaseUrl);
   const app = fb.initializeApp(config);
@@ -108,6 +112,48 @@ export async function firebaseBackend(config, firebaseUrl, { adminGithubIds = []
     async deleteEdit(id) { await fb.deleteDoc(fb.doc(db, "edits", id)); },
     async listOldRoster() { return all(fb.collection(db, "roster")).catch(() => []); },
     async listOldUsers() { return all(fb.collection(db, "users")).catch(() => []); },
+
+    // Official exams (see exams.js and firestore.rules). Times are milliseconds; started and submittedAt are set by the
+    // server's clock, so a student cannot buy time by changing the computer's clock.
+    uid: () => auth.currentUser?.uid || "",
+    async listExams() { return all(fb.collection(db, "exams")); },
+    async saveExam(id, data) { await fb.setDoc(fb.doc(db, "exams", id), data); },
+    async updateExam(id, patch) { await fb.updateDoc(fb.doc(db, "exams", id), patch); },
+    async deleteExam(id) {
+      for (const col of ["examItems", "examKeys", "examSecrets"]) await fb.deleteDoc(fb.doc(db, col, id)).catch(() => {});
+      await fb.deleteDoc(fb.doc(db, "exams", id));
+    },
+    async saveExamParts(id, { items, key, secret }) {
+      await fb.setDoc(fb.doc(db, "examItems", id), items);
+      await fb.setDoc(fb.doc(db, "examKeys", id), key);
+      await fb.setDoc(fb.doc(db, "examSecrets", id), secret);
+    },
+    async getExamItems(id) { return get("examItems", id); },
+    async getExamKey(id) { return get("examKeys", id); },
+    async getExamSecret(id) { return get("examSecrets", id).catch(() => null); },
+    watchExam(id, cb) { return fb.onSnapshot(fb.doc(db, "exams", id), (d) => cb(d.exists() ? { id: d.id, ...d.data() } : null), () => {}); },
+    attemptId(examId) { return examId + "__" + (auth.currentUser?.uid || ""); },
+    async startAttempt(examId, data) {
+      const id = examId + "__" + auth.currentUser.uid;
+      await fb.setDoc(fb.doc(db, "examAttempts", id), { ...data, started: fb.serverTimestamp() });
+      return fixAttempt(await get("examAttempts", id));
+    },
+    async getAttempt(id) { return fixAttempt(await get("examAttempts", id).catch(() => null)); },
+    async saveAttempt(id, patch) {
+      const p = { ...patch, saved: fb.serverTimestamp() };
+      if (patch.status === "submitted") p.submittedAt = fb.serverTimestamp();
+      await fb.updateDoc(fb.doc(db, "examAttempts", id), p);
+    },
+    async teacherUpdateAttempt(id, patch) { await fb.updateDoc(fb.doc(db, "examAttempts", id), patch); },
+    async deleteAttempt(id) { await fb.deleteDoc(fb.doc(db, "examAttempts", id)); await fb.deleteDoc(fb.doc(db, "examScores", id)).catch(() => {}); },
+    watchAttempt(id, cb) { return fb.onSnapshot(fb.doc(db, "examAttempts", id), (d) => cb(d.exists() ? fixAttempt({ id: d.id, ...d.data() }) : null), () => {}); },
+    watchAttempts(examId, cb) {
+      return fb.onSnapshot(fb.query(fb.collection(db, "examAttempts"), fb.where("exam", "==", examId)),
+        (q) => cb(q.docs.map((d) => fixAttempt({ id: d.id, ...d.data() }))), (e) => cb(null, e));
+    },
+    async listScores(examId) { return all(fb.query(fb.collection(db, "examScores"), fb.where("exam", "==", examId))); },
+    async saveScore(id, data) { await fb.setDoc(fb.doc(db, "examScores", id), data); },
+    async getScore(id) { return get("examScores", id).catch(() => null); },
   };
 }
 
@@ -123,6 +169,9 @@ function store() {
 }
 function persist() { try { localStorage.setItem(KEY, JSON.stringify(memory)); } catch (e) { /* storage blocked: keep it in memory */ } }
 const copy = (x) => (x == null ? x : JSON.parse(JSON.stringify(x)));
+const EXAMS = "ap-review-demo-exams";
+const exams = () => { try { return { exams: {}, items: {}, keys: {}, secrets: {}, attempts: {}, scores: {}, ...JSON.parse(localStorage.getItem(EXAMS) || "{}") }; } catch (e) { return { exams: {}, items: {}, keys: {}, secrets: {}, attempts: {}, scores: {} }; } };
+const saveExams = (x) => { try { localStorage.setItem(EXAMS, JSON.stringify(x)); } catch (e) { /* storage blocked */ } };
 
 export function demoBackend({ adminGithubIds, seed }) {
   const people = {
@@ -137,6 +186,11 @@ export function demoBackend({ adminGithubIds, seed }) {
     .find((x) => (u.ghId && x.ghId === String(u.ghId)) || (u.email && x.email === u.email)) || null;
   const emailUser = (email) => ({ uid: "demo-pw-" + email, provider: "password", ghId: null, email, login: "", name: "", photo: "" });
   const current = () => (s.session?.startsWith("pw:") ? emailUser(s.session.slice(3)) : people[s.session] || null);
+  const isDemoTeacher = () => s.session === "teacher";
+  const denied = () => Object.assign(new Error("Missing or insufficient permissions."), { code: "permission-denied" });
+  const openNow = (e) => { const t = Date.now(); return e.open && t >= e.opensAt && t < e.closesAt; };
+  // Calls cb now and whenever the value changes; returns the function that stops watching.
+  const poll = (read, cb) => { let last = null; const tick = () => { const v = read(), j = JSON.stringify(v); if (j !== last) { last = j; cb(copy(v)); } }; tick(); const t = setInterval(tick, 400); return () => clearInterval(t); };
 
   return {
     mode: "demo",
@@ -189,6 +243,51 @@ export function demoBackend({ adminGithubIds, seed }) {
     async deleteEdit(id) { delete (s.edits || {})[id]; persist(); },
     async listOldRoster() { return []; },
     async listOldUsers() { return []; },
+
+    // Official exams, kept under their own key and read fresh on every call, so a teacher's tab and a student's tab in
+    // the same browser see each other's changes (the demo's stand-in for Firestore's live updates). The checks mirror
+    // firestore.rules: the window, the open switch, the access code, one attempt, and the time limit.
+    uid: () => current()?.uid || "",
+    async listExams() { const x = exams(); return Object.entries(x.exams).map(([id, d]) => ({ id, ...copy(d) })); },
+    async saveExam(id, data) { const x = exams(); x.exams[id] = copy(data); saveExams(x); },
+    async updateExam(id, patch) { const x = exams(); x.exams[id] = { ...x.exams[id], ...copy(patch) }; saveExams(x); },
+    async deleteExam(id) { const x = exams(); for (const k of ["exams", "items", "keys", "secrets"]) delete x[k][id]; saveExams(x); },
+    async saveExamParts(id, { items, key, secret }) { const x = exams(); x.items[id] = copy(items); x.keys[id] = copy(key); x.secrets[id] = copy(secret); saveExams(x); },
+    async getExamItems(id) {
+      const x = exams(), e = x.exams[id], mine = x.attempts[id + "__" + current()?.uid];
+      if (!e) return null;
+      if (!isDemoTeacher() && !(mine && (openNow(e) || e.released))) throw denied();
+      return copy(x.items[id]) || null;
+    },
+    async getExamKey(id) { const x = exams(), e = x.exams[id]; if (!isDemoTeacher() && !(e?.released && x.attempts[id + "__" + current()?.uid])) throw denied(); return copy(x.keys[id]) || null; },
+    async getExamSecret(id) { return isDemoTeacher() ? copy(exams().secrets[id]) || null : null; },
+    watchExam(id, cb) { return poll(() => exams().exams[id] ? { id, ...exams().exams[id] } : null, cb); },
+    attemptId(examId) { return examId + "__" + (current()?.uid || ""); },
+    async startAttempt(examId, data) {
+      const x = exams(), e = x.exams[examId], id = examId + "__" + current().uid;
+      const stu = s.students[data.sid];
+      if (!e || !openNow(e) || x.attempts[id] || !stu || !(stu.courses || []).some((c) => e.courses.includes(c))) throw denied();
+      if (e.needCode && String(data.code || "") !== String(x.secrets[examId]?.code || "")) throw denied();
+      x.attempts[id] = { ...copy(data), started: Date.now() }; saveExams(x);
+      return { id, ...copy(x.attempts[id]) };
+    },
+    async getAttempt(id) { const a = exams().attempts[id]; return a ? { id, ...copy(a) } : null; },
+    async saveAttempt(id, patch) {
+      const x = exams(), a = x.attempts[id], e = a && x.exams[a.exam], now = Date.now();
+      if (!a || now > a.started + ((e.minutes + (a.extra || 0)) * 60 + 120) * 1000 || now > e.closesAt + 120000) throw denied();
+      const keys = Object.keys(patch);
+      const okIn = a.status === "in" && keys.every((k) => ["answers", "exits", "status", "lockReason", "screens"].includes(k));
+      const okLocked = a.status === "locked" && keys.every((k) => ["lockReason", "exits"].includes(k));
+      if (!okIn && !okLocked) throw denied();
+      Object.assign(a, copy(patch), { saved: now }, patch.status === "submitted" ? { submittedAt: now } : {}); saveExams(x);
+    },
+    async teacherUpdateAttempt(id, patch) { const x = exams(); if (!x.attempts[id]) throw denied(); Object.assign(x.attempts[id], copy(patch)); saveExams(x); },
+    async deleteAttempt(id) { const x = exams(); delete x.attempts[id]; delete x.scores[id]; saveExams(x); },
+    watchAttempt(id, cb) { return poll(() => exams().attempts[id] ? { id, ...exams().attempts[id] } : null, cb); },
+    watchAttempts(examId, cb) { return poll(() => Object.entries(exams().attempts).filter(([, a]) => a.exam === examId).map(([id, a]) => ({ id, ...a })), cb); },
+    async listScores(examId) { return Object.entries(exams().scores).filter(([, d]) => d.exam === examId).map(([id, d]) => ({ id, ...copy(d) })); },
+    async saveScore(id, data) { const x = exams(); x.scores[id] = copy(data); saveExams(x); },
+    async getScore(id) { const x = exams(), d = x.scores[id]; if (!d) return null; if (!isDemoTeacher() && !x.exams[d.exam]?.released) throw denied(); return { id, ...copy(d) }; },
     sentResets: () => copy(s.sent),
     reset() { memory = null; try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ } },
   };

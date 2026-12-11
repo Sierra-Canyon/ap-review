@@ -208,3 +208,12 @@ The course is on the site with no sections yet, so only the admin sees it. Publi
 
 GitHub Pages limits how many requests one IP address may make, and the school's network sends every student through one address. The site used to load about 800 files per page load, which hit that limit during class ("Rate limit exceeded"). It now loads `app.bundle.js` and, when a course opens, that course's file in `bundle/`: about 10 requests in all. After changing `app.js`, a deck, or anything they import, run `npm run build` before committing, and commit `app.bundle.js` and `bundle/` (`git add -A bundle`). If the limit is ever hit again, wait a few minutes: it resets on its own.
 
+
+## 22. Official exams (12/11)
+
+1. **Publish the rules.** Copy all of `firestore.rules` into Firebase console > Firestore Database > Rules, and Publish. Official exams need the new `exams`, `examItems`, `examKeys`, `examSecrets`, `examAttempts`, and `examScores` rules; without them, Make an official exam says "Not saved".
+2. **Try it once with a student account** before using it for a grade: make a short exam from a practice form, open a second browser (or a guest window) signed in as a student on the roster, start it, leave full screen, and unlock it from Monitor. A teacher account is not on a roster, so it cannot take an exam.
+3. **Before class:** students use Chrome on their own laptop with other tabs and apps closed. Tell them that pressing Esc, switching apps, or closing the lid locks the exam, and that the clock keeps running while it is locked. Give the access code out loud when it is time to start.
+4. **After:** Mark the written answers on Monitor, then Release results. Download CSV for the gradebook.
+
+For questions no one has seen, see "Official exams" in README.md: write the form in `../private/exams/`, run `node tools/export-exam.mjs`, and upload the `.json` it writes. Never commit that file: it holds the keys.

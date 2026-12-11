@@ -527,3 +527,24 @@ svg.diagram .d-plain { stroke: var(--fg); stroke-width: 1.4; }
 svg.diagram .d-ah-force { fill: var(--accent); }
 svg.diagram .d-ah-velocity { fill: var(--good); }
 svg.diagram .d-ah-plain { fill: var(--fg); }
+
+/* Official exams (exams.js): the bar and the demo band hide while a student takes one, so there is nothing to click away to. */
+body.examlock .bar, body.examlock .demo-band { display: none !important; }
+body.examlock { user-select: none; -webkit-user-select: none; }
+body.examlock textarea, body.examlock input { user-select: text; -webkit-user-select: text; }
+.xbar { position: sticky; top: 0; z-index: 6; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 10px 14px; }
+.xbar b { margin-right: auto; }
+.xclock { font: 700 1.15rem/1 var(--font-mono); font-variant-numeric: tabular-nums; }
+.xnav { display: flex; flex-wrap: wrap; gap: 6px; }
+.xq { min-width: 36px; height: 32px; border: 1.5px solid var(--line); background: var(--surface); border-radius: 7px; font-weight: 700; cursor: pointer; font-variant-numeric: tabular-nums; }
+.xq.done { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+.xq.here { outline: 2px solid var(--accent); outline-offset: 1px; }
+.xover { position: fixed; inset: 0; z-index: 30; background: rgb(0 0 0 / 45%); display: grid; place-items: center; padding: 16px; }
+.xover .panel { max-width: 480px; width: 100%; }
+.xlocked { border: 2px solid var(--bad); }
+.xlocked h1 { color: var(--bad); }
+tr.xrowlock td { background: var(--bad-soft); }
+.exams-home { gap: 10px; }
+.exams-home > .row { border-top: 1px solid var(--line); padding-top: 10px; }
+table.xmon td { vertical-align: top; }
+details.xexits ul { margin: 4px 0 0; padding-left: 1.1em; }

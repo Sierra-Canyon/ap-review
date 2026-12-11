@@ -5,6 +5,7 @@ import { courses, courseById, coursesOf, loadDeck } from "./courses.js";
 import { snapshot, applyEdits, everyItem, editableFields, editId, originalOf, diffOf, pointsOf } from "./edits.js";
 import katex from "./vendor/katex.js";
 import { renderLearnHome, renderSection, bookSections, sectionsForSkill, activitiesOf } from "./book-ui.js";
+import { examModule } from "./exams.js";
 
 // ------------------------------------------------------------------------------------------ helpers
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -138,6 +139,7 @@ snapshot(allDecks);
 let edits = [];
 // Assessments teachers put on the calendar (Class tab), for every course; loaded after sign-in.
 let assessments = [];
+let exams = null;  // official exams (exams.js), set up once the backend is ready
 const teacherCourses = () => (!teacher ? [] : teacher.admin ? courses : courses.filter((c) => (teacher.courses || []).includes(c.id)));
 const myCourses = () => { const list = [...teacherCourses(), ...(me ? coursesOf(me).map(courseById) : [])]; return list.filter((c, k) => c && list.indexOf(c) === k); };
 const onRosterOrTeacher = () => !!me || !!teacher;
@@ -420,6 +422,7 @@ function renderHome() {
     <h1>${esc(deck.title)}</h1>
     ${quizCountdown() ? `<p class="countdown">${esc(quizCountdown())}</p>` : ""}
   </section>
+  <div id="exambanner">${exams.homeHTML()}</div>
   <section class="choices-home">
     <div class="panel mode">
       <span class="eyebrow">Review</span>
@@ -455,6 +458,8 @@ function renderHome() {
     <p class="small muted">A skill is full when every item in it has been answered right three times in a row, spaced out over days.</p>
   </section>`;
   bindDrills();
+  // Exams change during the day (opened, closed, released): look again each time Home opens.
+  exams.load().then(() => { const el = $("#exambanner"); if (el && location.hash.slice(1) in { "": 1, home: 1 }) el.innerHTML = exams.homeHTML(); });
   $$("[data-startform]").forEach((b) => b.addEventListener("click", () => { app.startForm = b.dataset.startform; app.mock = null; if (location.hash === "#mock") route(); else location.hash = "mock"; }));
   $$("[data-focus]").forEach((b) => b.addEventListener("click", () => {
     app.focus = b.dataset.focus || null; app.session = null;
@@ -1684,6 +1689,7 @@ async function renderTeacher() {
       <td class="num">${r.email && course.passwords ? `<button class="btn ghost small" data-reset="${esc(r.email)}">Send reset link</button>` : ""}<button class="btn ghost small" data-remove="${esc(r.id)}">Remove</button></td></tr>`).join("")}</tbody></table></div>
       <p class="small muted">Edit a name and press Enter to save it. Type a GitHub username and press Enter, and that student signs in with GitHub from then on (their email sign-in still works).${course.passwords ? " Send reset link emails the student a link to choose a new password." : ""} Remove takes the student off ${esc(course.short)} only.</p></div></details>
   </section>
+  <section class="panel" id="exampanel"></section>
   <section class="panel" id="assesspanel"></section>
   ${isAdmin() ? `<section class="panel" id="teacherspanel"><h2>Teachers</h2><p class="muted">Loading...</p></section>` : ""}`;
 
@@ -1746,6 +1752,7 @@ async function renderTeacher() {
     toast(`Added ${made.added}.${made.logins ? ` ${made.logins} new sign-ins with first passwords.` : ""}${miss.length ? ` Not added: ${miss.join(", ")}.` : ""}`);
     if (!miss.length) renderTeacher();
   });
+  exams.renderExamPanel();
   renderAssessPanel();
   if (isAdmin()) renderTeachersPanel();
   $("#csv").addEventListener("click", () => {
@@ -1785,6 +1792,11 @@ function routeNow() {
   if (!onRosterOrTeacher()) return renderNotOnList();
   if (user.provider === "password" && me && !teacher && !profile?.pwSet) return renderChoosePassword();
   const r = location.hash.slice(1) || "home";
+  // A student taking an official exam stays on it until it is handed in.
+  if (exams.taking()) return;
+  exams.leave();
+  if (r.startsWith("exam-")) return exams.renderExam(decodeURIComponent(r.slice(5)));
+  if (r.startsWith("exammon-") && isTeacher()) return exams.renderMonitor(decodeURIComponent(r.slice(8)));
   if (r === "account") return renderAccount();
   if (r === "cards" && isTeacher()) return renderCards();
   clearInterval(app.clock);
@@ -1820,6 +1832,7 @@ async function handleUser(u) {
     if (!me && !teacher) { if (u.provider === "github") await backend.requestAccess(u); return route(); }
     edits = await backend.listEdits().catch(() => []);
     assessments = await backend.listAssessments().catch(() => []);
+    await exams.load();
     applyEdits(allDecks, edits);
     profile = await backend.loadProgress(progressId()).catch(() => null);
     // Progress saved before 11/1 sits under the GitHub account (users/<uid>): bring it over once.
@@ -1918,6 +1931,12 @@ function seedDemo(s, people) {
     // With ?lazy the demo leaves decks to load as on the real site (only the CSA deck is seeded), to test that path.
     if (demo) await Promise.all((params.has("lazy") ? allDecks.filter((d) => d.id === "csa") : allDecks).map(ready));
     backend = demo ? demoBackend({ adminGithubIds: teacherGithubIds, seed: seedDemo }) : await firebaseBackend(firebaseConfig, firebaseSdk, { adminGithubIds: teacherGithubIds });
+    // Official exams (exams.js) use the page's own question views and scoring rows.
+    exams = examModule({ backend, view, $, $$, esc, toast, isChoice, rowsMax, keyOrders, mountItem, itemHTML, skillName, prose, codeBlock, choiceText,
+      frExamplesHTML, modelHTML, solutionHTML, scoreFR, scoreWR, scoreRubric, byLastName, courseById, displayName, teacherCourses,
+      deck: () => deck, course: () => course, me: () => me, user: () => user,
+      // An exam belongs to a course: open that course (one the person is in or teaches) and its questions first.
+      async switchTo(ids) { const c = myCourses().find((x) => ids.includes(x.id)); if (c && c !== course) { setCourse(c.id); renderBar(); } await ready(deck); } });
   } catch (e) {
     view.innerHTML = `<section class="panel"><h1>The site could not start</h1><p>${esc(e.message)}</p></section>`;
     return;

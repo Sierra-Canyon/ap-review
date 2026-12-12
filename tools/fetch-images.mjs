@@ -3,8 +3,11 @@
 // the Library marks "No known restrictions on publication" (AP U.S. History; the list is in tools/images/apush.mjs).
 // HANDOFF.md, section 2e.
 // Usage: node tools/fetch-images.mjs        (skips files already there; add --force to fetch again)
+// loc.gov limits how fast one computer may ask (it answers 429, 503, or Cloudflare's 525 when pushed), so requests are
+// spaced out, retried with growing waits, and a picture that still fails is listed at the end instead of stopping the run.
+// Run it again later to pick up the ones that failed.
 // Resizing uses macOS's built-in sips. Elsewhere it uses sharp if installed (npm i -D sharp), or saves the file as is and says so.
-import { existsSync, writeFileSync, statSync, mkdirSync } from "node:fs";
+import { existsSync, writeFileSync, statSync, mkdirSync, renameSync, rmSync } from "node:fs";
 import { dirname } from "node:path";
 import { execFileSync } from "node:child_process";
 import { pictures as apush } from "./images/apush.mjs";
@@ -23,10 +26,26 @@ export const pictures = [
   { file: "images/whap/peace-talks-1895.jpg", met: 55546, title: "Fuenken Tsuneshige, \"Negotiations after the Sino-Japanese War\", March 1895" },
 ];
 
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const RETRY = new Set([408, 425, 429, 500, 502, 503, 504, 520, 521, 522, 523, 524, 525, 526]);
+// fetch with retries: waits 5, 15, 45, then 90 seconds after a busy or failed answer.
+async function get(url, opts) {
+  const waits = [5000, 15000, 45000, 90000];
+  for (let i = 0; ; i++) {
+    let res, err;
+    try { res = await fetch(url, opts); } catch (e) { err = e; }
+    if (res && (res.ok || !RETRY.has(res.status))) return res;
+    if (i >= waits.length) { if (res) return res; throw err; }
+    const after = +(res?.headers.get("retry-after") || 0) * 1000;
+    process.stdout.write(`  (${res ? res.status : err.message} from ${new URL(url).host}; waiting ${Math.round(Math.max(after, waits[i]) / 1000)} s)\n`);
+    await sleep(Math.max(after, waits[i]));
+  }
+}
+
 // The Library of Congress's JSON view of an item (https://www.loc.gov/item/<id>/?fo=json): checks the rights advisory and
 // returns the largest image URL no wider than 2000 pixels.
 async function locImage(p) {
-  const res = await fetch(`https://www.loc.gov/item/${p.loc}/?fo=json`, { headers: { "User-Agent": "ap-review image fetch (school review site)" } });
+  const res = await get(`https://www.loc.gov/item/${p.loc}/?fo=json`, { headers: { "User-Agent": "ap-review image fetch (school review site)" } });
   if (!res.ok) throw new Error(`${p.file}: ${res.status} from loc.gov item ${p.loc}`);
   const j = await res.json();
   const rights = [].concat(j.item?.rights_advisory || j.item?.rights || []).join(" ");
@@ -40,20 +59,23 @@ async function locImage(p) {
   return pick.startsWith("//") ? "https:" + pick : pick;
 }
 async function metImage(p) {
-  const obj = await (await fetch(`https://collectionapi.metmuseum.org/public/collection/v1/objects/${p.met}`)).json();
+  const obj = await (await get(`https://collectionapi.metmuseum.org/public/collection/v1/objects/${p.met}`)).json();
   if (!obj.isPublicDomain) throw new Error(`${p.file}: The Met no longer lists object ${p.met} as public domain; do not use it`);
   return obj.primaryImage;
 }
 
 const force = process.argv.includes("--force");
+const failed = [];
+let fetched = 0;
 for (const p of [...pictures, ...apush]) {
   if (existsSync(p.file) && !force) { console.log(`${p.file}: already there`); continue; }
   mkdirSync(dirname(p.file), { recursive: true });
-  const url = p.loc ? await locImage(p) : await metImage(p);
-  const obj = { primaryImage: url };
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`${p.file}: ${res.status} from ${url}`);
+  if (fetched++ && p.loc) await sleep(3000); // about one loc.gov picture every few seconds
   const tmp = p.file + ".orig";
+  try {
+  const url = p.loc ? await locImage(p) : await metImage(p);
+  const res = await get(url);
+  if (!res.ok) throw new Error(`${p.file}: ${res.status} from ${url}`);
   writeFileSync(tmp, Buffer.from(await res.arrayBuffer()));
   let how = "saved as is";
   try {
@@ -64,9 +86,16 @@ for (const p of [...pictures, ...apush]) {
       const sharp = (await import("sharp")).default;
       await sharp(tmp).resize(1200, 1200, { fit: "inside" }).jpeg({ quality: 72 }).toFile(p.file);
       how = "resized with sharp";
-    } catch { writeFileSync(p.file, Buffer.from(await (await fetch(obj.primaryImage)).arrayBuffer())); }
+    } catch { renameSync(tmp, p.file); }
   }
-  execFileSync("rm", ["-f", tmp]);
+  rmSync(tmp, { force: true });
   const kb = Math.round(statSync(p.file).size / 1024);
   console.log(`${p.file}: ${how}, ${kb} KB${kb > 300 ? "  (over 300 KB: resize it before committing)" : ""}`);
+  } catch (e) {
+    rmSync(tmp, { force: true });
+    if (/do not use it/.test(e.message)) throw e; // a rights problem stops the run: the picture must be replaced
+    failed.push(p.file); console.log(`${p.file}: FAILED (${e.message.replace(p.file + ": ", "")})`);
+  }
 }
+if (failed.length) { console.log(`\n${failed.length} picture(s) not fetched; run the script again later to try them:\n  ${failed.join("\n  ")}`); process.exitCode = 1; }
+else console.log("\nall pictures are there");

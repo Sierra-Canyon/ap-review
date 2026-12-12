@@ -18,7 +18,7 @@ import midMocks from "./csp-q4/mocks-mid.js";
 import midP1 from "./csp-q4/midterm-p1.js";
 import midP2 from "./csp-q4/midterm-p2.js";
 import midP3 from "./csp-q4/midterm-p3.js";
-// Spring 2027: the Big Ideas taught on Khan Academy. Each review item opens on the day its topic is taught.
+// Spring 2027: the Big Ideas, in the order class teaches them (12/11: pseudocode first). Each review item opens on the day its topic is taught.
 import bi1 from "./csp-spring/bi1.js";
 import bi2 from "./csp-spring/bi2.js";
 import bi3 from "./csp-spring/bi3.js";
@@ -90,17 +90,27 @@ export default {
     { name: "WR12", date: "2026-12-09" },
     { name: "Midterm Practice 1 (Review Day)", date: "2026-12-10" },
     { name: "The Midterm", date: "2026-12-15" },
-    { name: "Big Idea 1 mock quiz", date: "2027-01-27" },
-    { name: "Big Idea 2 mock quiz", date: "2027-02-11" },
-    { name: "The BI2 Progress Check", date: "2027-02-12" },
-    { name: "The BI4 Progress Check", date: "2027-02-25" },
-    { name: "The BI5 Progress Check", date: "2027-03-16" },
-    { name: "Big Idea 5 mock quiz", date: "2027-03-17" },
-    { name: "Big Idea 4 mock quiz", date: "2027-03-19" },
-    { name: "Big Idea 3 mock quiz", date: "2027-04-21" },
-    { name: "The BI3 Progress Check", date: "2027-04-22" },
+    // Spring 2027 (12/11 plan): pseudocode first, graded quizzes and tests in AP Classroom, four cumulative retake days.
+    { name: "Quiz P1 (pseudocode 3.1 to 3.10)", date: "2027-02-11" },
+    { name: "Big Idea 3 mock quiz", date: "2027-02-19" },
+    { name: "The Big Idea 3 test", date: "2027-02-22" },
+    { name: "Big Idea 1 mock quiz", date: "2027-02-24" },
+    { name: "Quiz CD (creative development)", date: "2027-02-25" },
+    { name: "Retake 1 (Big Ideas 3 and 1)", date: "2027-03-04" },
+    { name: "Data quiz", date: "2027-03-08" },
+    { name: "Big Idea 2 mock quiz", date: "2027-03-12" },
+    { name: "The Big Idea 2 test", date: "2027-03-16" },
+    { name: "Retake 2 (Big Ideas 3, 1, 2)", date: "2027-03-19" },
+    { name: "Big Idea 4 mock quiz", date: "2027-04-09" },
+    { name: "The Big Idea 4 test", date: "2027-04-12" },
+    { name: "Retake 3 (Big Ideas 3, 1, 2, 4)", date: "2027-04-15" },
+    { name: "Impact quiz", date: "2027-04-20" },
+    { name: "Big Idea 5 mock quiz", date: "2027-04-21" },
+    { name: "The Big Idea 5 test", date: "2027-04-22" },
     { name: "Practice Exam 1", date: "2027-04-26" },
+    { name: "Retake 4 (all Big Ideas)", date: "2027-04-30" },
     { name: "Practice Exam 2", date: "2027-05-03" },
+    { name: "Written responses on your PPR", date: "2027-05-07" },
     { name: "Practice Exam 3", date: "2027-05-10" },
     { name: "The AP exam", date: "2027-05-14" },
   ],
@@ -188,11 +198,11 @@ export default {
     { id: "q4m3", name: "Quiz 4 Mock 3", items: form("q4m3"), ...Q4 },
     ...wrForms,
     ...midForms,
-    sform("bi1m", "Big Idea 1 mock quiz", bi1m, "Big Idea 1: Creative Development", "2027-01-27"),
-    sform("bi2m", "Big Idea 2 mock quiz", bi2m, "Big Idea 2: Data", "2027-02-11"),
-    sform("bi5m", "Big Idea 5 mock quiz", bi5m, "Big Idea 5: Impact of Computing", "2027-03-17"),
-    sform("bi4m", "Big Idea 4 mock quiz", bi4m, "Big Idea 4: Computer Systems and Networks", "2027-03-19"),
-    sform("bi3m", "Big Idea 3 mock quiz", bi3m, "Big Idea 3: Algorithms and Programming", "2027-04-21"),
+    sform("bi1m", "Big Idea 1 mock quiz", bi1m, "Big Idea 1: Creative Development", "2027-02-24"),
+    sform("bi2m", "Big Idea 2 mock quiz", bi2m, "Big Idea 2: Data", "2027-03-12"),
+    sform("bi5m", "Big Idea 5 mock quiz", bi5m, "Big Idea 5: Impact of Computing", "2027-04-21"),
+    sform("bi4m", "Big Idea 4 mock quiz", bi4m, "Big Idea 4: Computer Systems and Networks", "2027-04-09"),
+    sform("bi3m", "Big Idea 3 mock quiz", bi3m, "Big Idea 3: Algorithms and Programming", "2027-02-19"),
     sform("pe3a", "Practice Exam 3 Part 1", pe3a, "Practice Exam 3", "2027-05-10"),
     sform("pe3b", "Practice Exam 3 Part 2", pe3b, "Practice Exam 3", "2027-05-12"),
   ],

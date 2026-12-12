@@ -6,7 +6,7 @@ export default {
   items: [
     // ================================================================ innovations
     {
-      id: "bi5-01", skill: "innovations", type: "mcq", difficulty: "easy", opens: "2027-02-26",
+      id: "bi5-01", skill: "innovations", type: "mcq", difficulty: "easy", opens: "2027-04-14",
       stem: "A fitness app awards badges for long daily step streaks. Months after launch, some users report walking alone late at night in unsafe areas so they do not lose a streak.",
       question: "This outcome is best described as which of the following?",
       choices: ["An unintended harmful effect", "A planned feature of the app's design", "An intended benefit of the badges", "A security flaw that exposes user data"],
@@ -19,7 +19,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-02", skill: "innovations", type: "mcq", difficulty: "moderate", opens: "2027-02-26",
+      id: "bi5-02", skill: "innovations", type: "mcq", difficulty: "moderate", opens: "2027-04-14",
       question: "Which of the following is true about the effects of a computing innovation?",
       choices: ["One effect can help one group and harm another", "Its effects are fixed by the purpose it was built for", "Harmful effects appear only when people misuse it on purpose", "Developers can always predict its effects before release"],
       why: [
@@ -31,7 +31,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-03", skill: "innovations", type: "mcq", difficulty: "moderate", opens: "2027-02-26",
+      id: "bi5-03", skill: "innovations", type: "mcq", difficulty: "moderate", opens: "2027-04-14",
       stem: "A student team publishes its C# dungeon crawler with a level editor, and players share their levels online. Some players start giving their levels offensive names.",
       question: "Which action best reduces this harmful effect while keeping the benefit of shared levels?",
       choices: ["Let players report and hide offensive levels", "Remove the level editor from the game entirely", "Let only the student team create any new levels", "Charge players a fee each time they share a level"],
@@ -44,7 +44,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-04", skill: "innovations", type: "mcq", difficulty: "easy", opens: "2027-02-26",
+      id: "bi5-04", skill: "innovations", type: "mcq", difficulty: "easy", opens: "2027-04-14",
       stem: "Fourteen students write one shared lab report in an online document editor that saves every change.",
       question: "Which benefit does this collaboration tool give the students?",
       choices: ["Everyone edits one copy at once from anywhere", "No one outside the class can ever see the report", "The editor checks that every fact in it is true", "Students can edit it with no Internet connection"],
@@ -57,7 +57,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-05", skill: "innovations", type: "mcq", difficulty: "moderate", opens: "2027-02-26",
+      id: "bi5-05", skill: "innovations", type: "mcq", difficulty: "moderate", opens: "2027-04-14",
       stem: "A clinic moves its patient records from paper folders to an online records system.",
       question: "Which of the following is NOT a likely effect of this change?",
       choices: ["Records can no longer be lost or exposed", "Doctors in other buildings can read a chart at once", "A network outage can delay access to records", "One data breach could expose many records at a time"],
@@ -70,7 +70,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-06", skill: "innovations", type: "mcq", difficulty: "difficult", opens: "2027-02-26",
+      id: "bi5-06", skill: "innovations", type: "mcq", difficulty: "difficult", opens: "2027-04-14",
       stem: "Engineers build a homework-planner app for teens but test it only with adult volunteers. After release, its late-night reminders keep many teens awake past midnight.",
       question: "Which statement best describes the engineers' responsibility?",
       choices: ["They should have tested how teens would use it", "They answer only for effects in their design goals", "They have no role once users choose how to use it", "They need to fix only effects that break a law"],
@@ -83,7 +83,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-07", skill: "innovations", type: "mcq", difficulty: "difficult", opens: "2027-02-26",
+      id: "bi5-07", skill: "innovations", type: "mcq", difficulty: "difficult", opens: "2027-04-14",
       stem: "A navigation app routes drivers around traffic jams. Soon, quiet residential streets near a highway fill with cut-through traffic every rush hour.",
       question: "Which statement best explains why this effect was hard to foresee?",
       choices: ["It came from many users following the same advice", "The app had a bug that sent drivers the wrong way", "Residents asked the app to send traffic down their street", "The app's map was missing the highway near the streets"],
@@ -98,7 +98,7 @@ export default {
 
     // ================================================================ crowd
     {
-      id: "bi5-08", skill: "crowd", type: "mcq", difficulty: "easy", opens: "2027-03-02",
+      id: "bi5-08", skill: "crowd", type: "mcq", difficulty: "easy", opens: "2027-04-14",
       stem: "A bird-watching group asks thousands of volunteers to log the birds they see in their yards through an app. Scientists use the logs to track migration.",
       question: "This is an example of which of the following?",
       choices: ["Citizen science", "Crowdfunding", "Pair programming", "Open access publishing"],
@@ -111,7 +111,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-09", skill: "crowd", type: "mcq", difficulty: "easy", opens: "2027-03-02",
+      id: "bi5-09", skill: "crowd", type: "mcq", difficulty: "easy", opens: "2027-04-14",
       stem: "A student team wants to bring its dungeon crawler to a game console but cannot pay for the developer kit. The team posts a video and asks many people online for small pledges.",
       question: "Which term describes this?",
       choices: ["Crowdfunding", "Citizen science", "Open source licensing", "Distributed computing"],
@@ -124,7 +124,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-10", skill: "crowd", type: "mcq", difficulty: "moderate", opens: "2027-03-02",
+      id: "bi5-10", skill: "crowd", type: "mcq", difficulty: "moderate", opens: "2027-04-14",
       stem: "A research lab lets volunteers install a program that runs protein-folding simulations on their home computers while the computers are idle.",
       question: "Which is the main benefit to the lab?",
       choices: ["Computing power it could not afford alone", "Each volunteer's computer runs the whole job faster", "Volunteers' data stays more private than on a server", "The lab no longer needs to check returned results"],
@@ -137,7 +137,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-11", skill: "crowd", type: "mcq", difficulty: "moderate", opens: "2027-03-02",
+      id: "bi5-11", skill: "crowd", type: "mcq", difficulty: "moderate", opens: "2027-04-14",
       stem: "A city places noise sensors on streetlights. Each sensor reports the sound level every minute to a public online map.",
       question: "Which of the following is a possible harmful effect of this sensor network?",
       choices: ["Residents may worry their talks are recorded", "Planners get data on the loudest corners", "Walkers can choose quieter routes at night", "Researchers can study noise and sleep"],
@@ -150,7 +150,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-12", skill: "crowd", type: "mcq", difficulty: "difficult", opens: "2027-03-02",
+      id: "bi5-12", skill: "crowd", type: "mcq", difficulty: "difficult", opens: "2027-04-14",
       stem: "A traffic app shows road hazards that drivers report while they drive.",
       question: "Which is the biggest risk in relying on these crowdsourced reports?",
       choices: ["Some reports may be false or mistaken", "There will be too few reports to use", "Drivers cannot send reports from phones", "The reports cannot be shown on a map"],
@@ -163,7 +163,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-13", skill: "crowd", type: "mcq", difficulty: "moderate", opens: "2027-03-02",
+      id: "bi5-13", skill: "crowd", type: "mcq", difficulty: "moderate", opens: "2027-04-14",
       question: "Which of the following is true about crowdsourcing?",
       choices: ["It gathers input from many people online", "It needs every contributor to be an expert", "It works only for money, not for data", "It requires contributors in one place"],
       why: [
@@ -175,7 +175,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-14", skill: "crowd", type: "mcq", difficulty: "difficult", opens: "2027-03-02",
+      id: "bi5-14", skill: "crowd", type: "mcq", difficulty: "difficult", opens: "2027-04-14",
       stem: "A science project asks students at schools across the country to measure daily rainfall and upload it for a climate study.",
       question: "Which design choice most improves the quality of the combined data?",
       choices: ["The same gauge and steps at every site", "Each student picks a tool and a time", "Data only from the school with most rain", "Weekly estimates of rainfall from memory"],
@@ -190,7 +190,7 @@ export default {
 
     // ================================================================ divide
     {
-      id: "bi5-15", skill: "divide", type: "mcq", difficulty: "easy", opens: "2027-03-03",
+      id: "bi5-15", skill: "divide", type: "mcq", difficulty: "easy", opens: "2027-04-14",
       question: "The digital divide refers to which of the following?",
       choices: ["Unequal access to computers and the Internet", "The split between hardware and software jobs", "The gap between old and new versions of an app", "The difference between analog and digital data"],
       why: [
@@ -202,7 +202,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-16", skill: "divide", type: "mcq", difficulty: "moderate", opens: "2027-03-03",
+      id: "bi5-16", skill: "divide", type: "mcq", difficulty: "moderate", opens: "2027-04-14",
       stem: "A rural county has fiber Internet only in its main town. Farms 20 miles away have no broadband provider at all, though most families there can afford service.",
       question: "Which cause of the digital divide fits this situation best?",
       choices: ["Geographic: wiring distant farms costs too much", "Socioeconomic: farm families cannot afford computers", "Demographic: older residents choose not to go online", "Technical: rural homes cannot run modern browsers"],
@@ -215,7 +215,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-17", skill: "divide", type: "mcq", difficulty: "moderate", opens: "2027-03-03",
+      id: "bi5-17", skill: "divide", type: "mcq", difficulty: "moderate", opens: "2027-04-14",
       stem: "A school district gives every student a laptop to take home. Many families still have no home Internet service.",
       question: "Which additional step would most help those students do online homework?",
       choices: ["Lend mobile hotspots to families without service", "Install a faster processor in every laptop", "Give each laptop a larger and brighter screen", "Require homework to be typed, not handwritten"],
@@ -228,7 +228,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-18", skill: "divide", type: "mcq", difficulty: "easy", opens: "2027-03-03",
+      id: "bi5-18", skill: "divide", type: "mcq", difficulty: "easy", opens: "2027-04-14",
       question: "Which of the following is NOT a factor that contributes to the digital divide?",
       choices: ["The number of bits in an IP address", "Household income", "Distance from network infrastructure", "Age and comfort with technology"],
       why: [
@@ -240,7 +240,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-19", skill: "divide", type: "mcq", difficulty: "moderate", opens: "2027-03-03",
+      id: "bi5-19", skill: "divide", type: "mcq", difficulty: "moderate", opens: "2027-04-14",
       stem: "A city moves all parking permit applications online and closes its in-person permit office.",
       question: "Which group is most likely to be harmed by this change?",
       choices: ["Residents with no home Internet or computer", "Residents who drive electric cars", "Residents who already use online banking", "Residents who live far from the old office"],
@@ -253,7 +253,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-20", skill: "divide", type: "mcq", difficulty: "difficult", opens: "2027-03-03",
+      id: "bi5-20", skill: "divide", type: "mcq", difficulty: "difficult", opens: "2027-04-14",
       stem: "Two students both have home Internet. One shares a single phone with three siblings for all schoolwork. The other has a laptop of her own.",
       question: "Which statement is best supported by this situation?",
       choices: ["Access to devices matters as well as a connection", "The divide is closed once a home has Internet service", "The divide affects only students in rural areas", "The divide depends only on Internet speed"],
@@ -266,7 +266,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-21", skill: "divide", type: "mcq", difficulty: "moderate", opens: "2027-03-03",
+      id: "bi5-21", skill: "divide", type: "mcq", difficulty: "moderate", opens: "2027-04-14",
       stem: "A university offers a free online course with video lectures to anyone in the world.",
       question: "Which barrier still keeps the course from reaching everyone equally?",
       choices: ["Some regions have slow or costly data service", "The videos play on many kinds of devices", "Anyone can sign up without paying a fee", "The course posts captions in several languages"],
@@ -281,7 +281,7 @@ export default {
 
     // ================================================================ mlbias
     {
-      id: "bi5-22", skill: "mlbias", type: "mcq", difficulty: "easy", opens: "2027-03-04",
+      id: "bi5-22", skill: "mlbias", type: "mcq", difficulty: "easy", opens: "2027-04-16",
       stem: "A company trains a hiring model on ten years of its past hiring decisions. During those years it hired mostly men. The model now scores resumes from women lower.",
       question: "Where did the bias most likely come from?",
       choices: ["The past decisions used as training data", "The speed of the computer running the model", "The programming language used to write it", "The number of resumes it reads per minute"],
@@ -294,7 +294,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-23", skill: "mlbias", type: "mcq", difficulty: "moderate", opens: "2027-03-04",
+      id: "bi5-23", skill: "mlbias", type: "mcq", difficulty: "moderate", opens: "2027-04-16",
       question: "Which of the following is true about bias in algorithms?",
       choices: ["Bias can enter even if no programmer intends it", "Bias exists only when a programmer adds it on purpose", "An algorithm run by a computer cannot be biased", "Bias disappears once the data set is large enough"],
       why: [
@@ -306,7 +306,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-24", skill: "mlbias", type: "mcq", difficulty: "moderate", opens: "2027-03-04",
+      id: "bi5-24", skill: "mlbias", type: "mcq", difficulty: "moderate", opens: "2027-04-16",
       stem: "A school's yearbook photo-tagging tool names light-skinned students correctly far more often than dark-skinned students.",
       question: "Which step would most directly reduce this bias?",
       choices: ["Retrain it on photos that represent all students", "Run it on a faster server so it has more time", "Raise the score it needs before naming anyone", "Hide the error rates from the yearbook staff"],
@@ -319,7 +319,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-25", skill: "mlbias", type: "mcq", difficulty: "difficult", opens: "2027-03-04",
+      id: "bi5-25", skill: "mlbias", type: "mcq", difficulty: "difficult", opens: "2027-04-16",
       stem: "A bank removes race from the inputs of its loan-approval model. The model still approves loans at very different rates for different races.",
       question: "Which is the most likely reason?",
       choices: ["Other inputs such as ZIP code stand in for race", "The model guesses race from random numbers", "Removing an input has no effect on any model", "Banks are required to include race in models"],
@@ -332,7 +332,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-26", skill: "mlbias", type: "mcq", difficulty: "difficult", opens: "2027-03-04",
+      id: "bi5-26", skill: "mlbias", type: "mcq", difficulty: "difficult", opens: "2027-04-16",
       stem: "A city's crime-prediction tool sends more police to neighborhoods with more past arrests. More police in a neighborhood lead to more arrests recorded there.",
       question: "Which best describes the problem with this tool?",
       choices: ["Its predictions feed back into its own data", "It is too slow to use for daily planning", "It uses too little data to predict anything", "It ignores the time of day of each arrest"],
@@ -345,7 +345,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-27", skill: "mlbias", type: "mcq", difficulty: "easy", opens: "2027-03-04",
+      id: "bi5-27", skill: "mlbias", type: "mcq", difficulty: "easy", opens: "2027-04-16",
       stem: "A voice assistant was trained mostly on recordings of people from one region of the country.",
       question: "Which group of users is most likely to see the most errors?",
       choices: ["Speakers with accents from other regions", "Speakers from the region it trained on", "Speakers who talk at a normal pace", "Speakers who use the assistant daily"],
@@ -358,7 +358,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-28", skill: "mlbias", type: "mcq", difficulty: "moderate", opens: "2027-03-04",
+      id: "bi5-28", skill: "mlbias", type: "mcq", difficulty: "moderate", opens: "2027-04-16",
       question: "Which practice best helps a team find bias in a model before release?",
       choices: ["Test its accuracy for each group of users", "Test it only on the data it was trained on", "Measure only its overall average accuracy", "Check that the code has no syntax errors"],
       why: [
@@ -372,7 +372,7 @@ export default {
 
     // ================================================================ copyright
     {
-      id: "bi5-29", skill: "copyright", type: "mcq", difficulty: "easy", opens: "2027-03-08",
+      id: "bi5-29", skill: "copyright", type: "mcq", difficulty: "easy", opens: "2027-04-16",
       stem: "A student finds a song with a Creative Commons Attribution (CC BY) license and wants to use it as background music in a dungeon crawler.",
       question: "What must the student do?",
       choices: ["Credit the creator as the license asks", "Pay the creator a fee for each download", "Keep the game private and never share it", "Nothing, since online music is free to use"],
@@ -385,7 +385,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-30", skill: "copyright", type: "mcq", difficulty: "moderate", opens: "2027-03-08",
+      id: "bi5-30", skill: "copyright", type: "mcq", difficulty: "moderate", opens: "2027-04-16",
       stem: "A photographer posts a photo under a CC BY-NC license (Attribution, NonCommercial). A café wants to use it in a paid newspaper ad.",
       question: "Which of the following is true?",
       choices: ["The café needs separate permission", "The café may use it freely with credit", "The café may use it if it edits the photo", "The café may use it since it was posted"],
@@ -398,7 +398,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-31", skill: "copyright", type: "mcq", difficulty: "moderate", opens: "2027-03-08",
+      id: "bi5-31", skill: "copyright", type: "mcq", difficulty: "moderate", opens: "2027-04-16",
       stem: "A team wants other programmers to read, fix, and improve the code of its game engine.",
       question: "Which approach fits this goal?",
       choices: ["Release the code under an open source license", "Keep the code private and share only the program", "Post the program with an all rights reserved notice", "Post screenshots of the code with no license"],
@@ -411,7 +411,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-32", skill: "copyright", type: "mcq", difficulty: "easy", opens: "2027-03-08",
+      id: "bi5-32", skill: "copyright", type: "mcq", difficulty: "easy", opens: "2027-04-16",
       stem: "A researcher wants anyone in the world to read her new study for free.",
       question: "Which approach fits this goal?",
       choices: ["Publish it in an open access journal", "Publish it in a subscription journal", "File a patent on the study's methods", "Send it only to paid conference members"],
@@ -424,7 +424,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-33", skill: "copyright", type: "mcq", difficulty: "difficult", opens: "2027-03-08",
+      id: "bi5-33", skill: "copyright", type: "mcq", difficulty: "difficult", opens: "2027-04-16",
       stem: "A student copies a paragraph from a CC BY article into a history report and gives no credit.",
       question: "Which of the following is true?",
       choices: ["It breaks the license and is plagiarism", "It is fine because the license allows copying", "It is fine because the article was free to read", "It is plagiarism but allowed by the license"],
@@ -437,7 +437,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-34", skill: "copyright", type: "mcq", difficulty: "moderate", opens: "2027-03-08",
+      id: "bi5-34", skill: "copyright", type: "mcq", difficulty: "moderate", opens: "2027-04-16",
       question: "Which use of material is NOT allowed without the owner's permission?",
       choices: ["Selling copies of a movie bought on DVD", "Using a public domain photo on a school poster", "Changing open source code as its license allows", "Reposting a CC BY song with credit to its artist"],
       why: [
@@ -449,7 +449,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-35", skill: "copyright", type: "mcq", difficulty: "moderate", opens: "2027-03-08",
+      id: "bi5-35", skill: "copyright", type: "mcq", difficulty: "moderate", opens: "2027-04-16",
       stem: "A student draws original monster art for a game and posts it online with no copyright notice and no license.",
       question: "Which of the following is true?",
       choices: ["The student holds copyright in it already", "The art enters the public domain once posted", "The student must register it to own any rights", "Anyone may reuse it because it has no license"],
@@ -464,7 +464,7 @@ export default {
 
     // ================================================================ privacy
     {
-      id: "bi5-36", skill: "privacy", type: "mcq", difficulty: "easy", opens: "2027-03-09",
+      id: "bi5-36", skill: "privacy", type: "mcq", difficulty: "easy", opens: "2027-04-20",
       stem: "A school club's sign-up form collects several pieces of information.",
       question: "Which item is personally identifiable information (PII)?",
       choices: ["A student's address", "The club's meeting room", "The total members signed up", "The name of the club's sport"],
@@ -477,7 +477,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-37", skill: "privacy", type: "mcq", difficulty: "moderate", opens: "2027-03-09",
+      id: "bi5-37", skill: "privacy", type: "mcq", difficulty: "moderate", opens: "2027-04-20",
       stem: "A running app publishes users' routes with names removed. Many routes start and end at the same house every morning.",
       question: "Which privacy risk does this create?",
       choices: ["The routes can reveal where each runner lives", "The routes take too much storage to share", "The routes show only distance, not location", "The routes cannot be linked to any one person"],
@@ -490,7 +490,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-38", skill: "privacy", type: "mcq", difficulty: "moderate", opens: "2027-03-09",
+      id: "bi5-38", skill: "privacy", type: "mcq", difficulty: "moderate", opens: "2027-04-20",
       stem: "A shopper looks at hiking boots on a store's website. Later, ads for the same boots appear on a news site the shopper visits.",
       question: "Which best explains this?",
       choices: ["Tracking cookies recorded the visit for an ad network", "The news site read files on the shopper's hard drive", "The shopper's router sent the history to the advertiser", "The store emailed the shopper's name to the news site"],
@@ -503,7 +503,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-39", skill: "privacy", type: "mcq", difficulty: "difficult", opens: "2027-03-09",
+      id: "bi5-39", skill: "privacy", type: "mcq", difficulty: "difficult", opens: "2027-04-20",
       stem: "A data broker owns a public voter list (name, address, birth date). It also buys a health data set with names removed (ZIP code, birth date, gender, diagnosis).",
       question: "Which is the main privacy risk of combining the two data sets?",
       choices: ["Matching shared fields can name the patients", "The combined file is too large to store safely", "Voter lists contain no personal information", "Health data loses accuracy when it is copied"],
@@ -516,7 +516,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-40", skill: "privacy", type: "mcq", difficulty: "easy", opens: "2027-03-09",
+      id: "bi5-40", skill: "privacy", type: "mcq", difficulty: "easy", opens: "2027-04-20",
       stem: "A student posts a photo taken at home. The photo file keeps the GPS coordinates where it was taken in its metadata.",
       question: "Which risk does this create?",
       choices: ["Viewers could find the student's home", "The photo will lose quality once posted", "The student cannot delete the post later", "Viewers could read the student's messages"],
@@ -529,7 +529,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-41", skill: "privacy", type: "mcq", difficulty: "moderate", opens: "2027-03-09",
+      id: "bi5-41", skill: "privacy", type: "mcq", difficulty: "moderate", opens: "2027-04-20",
       question: "Which of the following is true about information a person posts online?",
       choices: ["It can be hard to remove once others copy it", "It is gone for good once the poster deletes it", "Only the poster's friends can ever view it", "It cannot be used to identify the person"],
       why: [
@@ -541,7 +541,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-42", skill: "privacy", type: "mcq", difficulty: "difficult", opens: "2027-03-09",
+      id: "bi5-42", skill: "privacy", type: "mcq", difficulty: "difficult", opens: "2027-04-20",
       stem: "A city wants to use phone location data to plan new bus routes while protecting riders' privacy.",
       question: "Which approach best serves both goals?",
       choices: ["Keep only trip totals between areas", "Publish each rider's trips with names removed", "Store each rider's full path with a phone number", "Ask riders to post their routes on social media"],
@@ -556,7 +556,7 @@ export default {
 
     // ================================================================ attacks
     {
-      id: "bi5-43", skill: "attacks", type: "mcq", difficulty: "easy", opens: "2027-03-10",
+      id: "bi5-43", skill: "attacks", type: "mcq", difficulty: "easy", opens: "2027-04-20",
       stem: "An email that looks like it comes from the school's IT office says a student's account will close unless the student enters a password on a linked site.",
       question: "Which kind of attack is this?",
       choices: ["Phishing", "Keylogging", "A rogue access point", "A computer virus"],
@@ -569,7 +569,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-44", skill: "attacks", type: "mcq", difficulty: "easy", opens: "2027-03-10",
+      id: "bi5-44", skill: "attacks", type: "mcq", difficulty: "easy", opens: "2027-04-20",
       stem: "A library computer has hidden software that records every key pressed and sends the log to a stranger.",
       question: "Which risk does this create for a patron who logs in to email there?",
       choices: ["The stranger can learn the patron's password", "The computer will refuse to open any email", "The patron's emails will be deleted at once", "The library's network will slow to a stop"],
@@ -582,7 +582,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-45", skill: "attacks", type: "mcq", difficulty: "moderate", opens: "2027-03-10",
+      id: "bi5-45", skill: "attacks", type: "mcq", difficulty: "moderate", opens: "2027-04-20",
       stem: "At an airport, a student joins a free Wi-Fi network named Airport_Free_WiFi. An attacker created that network on a laptop nearby.",
       question: "What can the attacker most likely do?",
       choices: ["Watch unencrypted traffic the student sends", "Unplug the airport's real network from afar", "Read files stored only on the student's laptop", "Lock the student's phone with a new passcode"],
@@ -595,7 +595,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-46", skill: "attacks", type: "mcq", difficulty: "moderate", opens: "2027-03-10",
+      id: "bi5-46", skill: "attacks", type: "mcq", difficulty: "moderate", opens: "2027-04-20",
       stem: "A student downloads a free level pack for a dungeon crawler and runs it. Soon other programs act strangely, and the same code turns up on a USB drive the student plugs in.",
       question: "Which best describes the level pack?",
       choices: ["A virus: it copied itself into other files", "Phishing: it tricked the student by email", "A rogue access point: it faked a network", "Keylogging: it recorded the student's typing"],
@@ -608,7 +608,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-47", skill: "attacks", type: "mcq", difficulty: "difficult", opens: "2027-03-10",
+      id: "bi5-47", skill: "attacks", type: "mcq", difficulty: "difficult", opens: "2027-04-20",
       stem: "A student must sometimes log in to a school account on shared computers that might contain a keylogger.",
       question: "Which step best protects the account?",
       choices: ["Turn on multifactor authentication", "Choose a longer password for the account", "Visit only sites that use HTTPS", "Clear the browser's cookies after use"],
@@ -621,7 +621,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-48", skill: "attacks", type: "mcq", difficulty: "moderate", opens: "2027-03-10",
+      id: "bi5-48", skill: "attacks", type: "mcq", difficulty: "moderate", opens: "2027-04-20",
       question: "Which of the following is NOT a common way malware reaches a computer?",
       choices: ["Viewing a website's digital certificate", "Opening an infected email attachment", "Installing a program from an unknown site", "Plugging in a USB drive found in a parking lot"],
       why: [
@@ -633,7 +633,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-49", skill: "attacks", type: "mcq", difficulty: "easy", opens: "2027-03-10",
+      id: "bi5-49", skill: "attacks", type: "mcq", difficulty: "easy", opens: "2027-04-20",
       stem: "A company learns that attackers got into its server through a security flaw that a software update had fixed months earlier.",
       question: "Which practice would most likely have prevented the attack?",
       choices: ["Installing updates soon after release", "Backing up files to a second drive", "Compressing files before storing them", "Moving the servers to a new building"],
@@ -648,7 +648,7 @@ export default {
 
     // ================================================================ crypto
     {
-      id: "bi5-50", skill: "crypto", type: "mcq", difficulty: "moderate", opens: "2027-03-12",
+      id: "bi5-50", skill: "crypto", type: "mcq", difficulty: "moderate", opens: "2027-04-20",
       stem: "A Caesar cipher replaces each letter with the letter 3 places later in the alphabet, wrapping from Z back to A. So A becomes D, and X becomes A.",
       question: "What does LOOT become?",
       choices: ["ORRW", "ILLQ", "PSSX", "MPPU"],
@@ -661,7 +661,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-51", skill: "crypto", type: "mcq", difficulty: "difficult", opens: "2027-03-12",
+      id: "bi5-51", skill: "crypto", type: "mcq", difficulty: "difficult", opens: "2027-04-20",
       stem: "A message was encrypted with a Caesar cipher that shifts each letter 7 places later in the alphabet, wrapping from Z back to A. The ciphertext is ZDVYK.",
       question: "What was the original message?",
       choices: ["SWORD", "GKCFR", "TXPSE", "RVNQC"],
@@ -674,7 +674,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-52", skill: "crypto", type: "mcq", difficulty: "moderate", opens: "2027-03-12",
+      id: "bi5-52", skill: "crypto", type: "mcq", difficulty: "moderate", opens: "2027-04-20",
       question: "Why is a Caesar cipher easy to break without knowing the key?",
       choices: ["There are only 25 useful shifts to try", "Its key is longer than the message itself", "It changes each letter into binary numbers", "It uses a different key for every letter"],
       why: [
@@ -686,7 +686,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-53", skill: "crypto", type: "mcq", difficulty: "difficult", opens: "2027-03-12",
+      id: "bi5-53", skill: "crypto", type: "mcq", difficulty: "difficult", opens: "2027-04-20",
       stem: "A system's encryption keys grow from 40 bits to 42 bits. An attacker tries every possible key.",
       question: "How many times as many keys must the attacker try?",
       choices: ["4 times as many", "2 times as many", "42 times as many", "80 times as many"],
@@ -699,7 +699,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-54", skill: "crypto", type: "mcq", difficulty: "moderate", opens: "2027-03-12",
+      id: "bi5-54", skill: "crypto", type: "mcq", difficulty: "moderate", opens: "2027-04-20",
       stem: "Ana wants anyone to be able to send her messages that only she can read, without first meeting each sender to share a secret.",
       question: "Which approach fits?",
       choices: ["Public key: senders use her public key", "Symmetric: senders use her private key", "Symmetric: she posts one shared key online", "Public key: senders use her private key"],
@@ -712,7 +712,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-55", skill: "crypto", type: "mcq", difficulty: "moderate", opens: "2027-03-12",
+      id: "bi5-55", skill: "crypto", type: "mcq", difficulty: "moderate", opens: "2027-04-20",
       stem: "When a browser connects to a bank's site over HTTPS, it checks a digital certificate issued by a certificate authority.",
       question: "What does this check confirm?",
       choices: ["The site's public key belongs to the bank", "The bank's site holds no viruses or other malware", "The connection is fast enough for banking", "The user's password meets the bank's rules"],
@@ -725,7 +725,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi5-56", skill: "crypto", type: "mcq", difficulty: "difficult", opens: "2027-03-12",
+      id: "bi5-56", skill: "crypto", type: "mcq", difficulty: "difficult", opens: "2027-04-20",
       question: "Which login combination counts as multifactor authentication?",
       choices: ["A password and a code sent to the user's phone", "A password and a security question's answer", "Two different passwords typed one after the other", "A PIN and the user's birth date"],
       why: [

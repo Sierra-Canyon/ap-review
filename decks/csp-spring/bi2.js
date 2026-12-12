@@ -16,7 +16,7 @@ export default {
   items: [
     // ================================================================ bits
     {
-      id: "bi2-01", skill: "bits", type: "mcq", difficulty: "easy", opens: "2027-01-28",
+      id: "bi2-01", skill: "bits", type: "mcq", difficulty: "easy", opens: "2027-02-26",
       question: "What is the decimal value of the binary number 101101?",
       choices: ["45", "54", "41", "90"],
       why: [
@@ -28,7 +28,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-02", skill: "bits", type: "mcq", difficulty: "moderate", opens: "2027-01-28",
+      id: "bi2-02", skill: "bits", type: "mcq", difficulty: "moderate", opens: "2027-02-26",
       question: "Which binary number is equal to the decimal number 77?",
       choices: ["1001101", "1001011", "1100101", "1011001"],
       why: [
@@ -40,7 +40,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-03", skill: "bits", type: "mcq", difficulty: "easy", opens: "2027-01-28",
+      id: "bi2-03", skill: "bits", type: "mcq", difficulty: "easy", opens: "2027-02-26",
       question: "How many different values can be represented with 6 bits?",
       choices: ["64", "6", "12", "63"],
       why: [
@@ -52,7 +52,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-04", skill: "bits", type: "mcq", difficulty: "easy", opens: "2027-01-28",
+      id: "bi2-04", skill: "bits", type: "mcq", difficulty: "easy", opens: "2027-02-26",
       stem: "A program stores a whole number that cannot be negative in 7 bits.",
       question: "What is the largest number it can store?",
       choices: ["127", "128", "64", "255"],
@@ -65,7 +65,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-05", skill: "bits", type: "mcq", difficulty: "moderate", opens: "2027-01-28",
+      id: "bi2-05", skill: "bits", type: "mcq", difficulty: "moderate", opens: "2027-02-26",
       stem: "A school gives every one of its 300 students a different ID number stored in binary.",
       question: "What is the fewest bits that can give each student a different ID?",
       choices: ["9", "8", "300", "150"],
@@ -78,7 +78,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-06", skill: "bits", type: "mcq", difficulty: "difficult", opens: "2027-01-28",
+      id: "bi2-06", skill: "bits", type: "mcq", difficulty: "difficult", opens: "2027-02-26",
       stem: "A dungeon crawler stores each map tile's type (wall, floor, door, and so on) in 4 bits. The designers want 40 different tile types.",
       question: "What is the fewest bits they must add to each tile?",
       choices: ["2", "1", "36", "4"],
@@ -91,7 +91,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-07", skill: "bits", type: "mcq", difficulty: "moderate", opens: "2027-01-28",
+      id: "bi2-07", skill: "bits", type: "mcq", difficulty: "moderate", opens: "2027-02-26",
       stem: "A file holds the byte 01000001.",
       question: "Which statement about this byte is true?",
       choices: [
@@ -109,7 +109,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-08", skill: "bits", type: "mcq", difficulty: "difficult", opens: "2027-01-28",
+      id: "bi2-08", skill: "bits", type: "mcq", difficulty: "difficult", opens: "2027-02-26",
       question: "Which list is in order from least to greatest?",
       choices: [
         "binary 1011111, decimal 99, binary 1100100, binary 1101000",
@@ -128,7 +128,7 @@ export default {
 
     // ================================================================ limits
     {
-      id: "bi2-09", skill: "limits", type: "mcq", difficulty: "moderate", opens: "2027-02-01",
+      id: "bi2-09", skill: "limits", type: "mcq", difficulty: "moderate", opens: "2027-03-02",
       stem: "A program stores a whole number that cannot be negative in 4 bits. It holds 14, then adds 3.",
       question: "What happens?",
       choices: [
@@ -146,7 +146,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-10", skill: "limits", type: "mcq", difficulty: "difficult", opens: "2027-02-01",
+      id: "bi2-10", skill: "limits", type: "mcq", difficulty: "difficult", opens: "2027-03-02",
       stem: "A device adds whole numbers that cannot be negative and stores each sum in 8 bits.",
       question: "Which sum causes an overflow error?",
       choices: ["200 + 60", "120 + 135", "250 + 5", "100 + 99"],
@@ -159,7 +159,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-11", skill: "limits", type: "mcq", difficulty: "moderate", opens: "2027-02-01",
+      id: "bi2-11", skill: "limits", type: "mcq", difficulty: "moderate", opens: "2027-03-02",
       stem: "In many programming languages, adding 0.1 and 0.2 gives 0.30000000000000004 instead of 0.3.",
       question: "What best explains this result?",
       choices: [
@@ -177,7 +177,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-12", skill: "limits", type: "mcq", difficulty: "easy", opens: "2027-02-01",
+      id: "bi2-12", skill: "limits", type: "mcq", difficulty: "easy", opens: "2027-03-02",
       stem: "A game stores a player's score as a whole number that cannot be negative, in 16 bits.",
       question: "What is the highest score the game can store?",
       choices: ["65,535", "65,536", "32,768", "16"],
@@ -190,7 +190,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-13", skill: "limits", type: "mcq", difficulty: "difficult", opens: "2027-02-01",
+      id: "bi2-13", skill: "limits", type: "mcq", difficulty: "difficult", opens: "2027-03-02",
       question: "Which statement about the language on the AP CSP Exam Reference Sheet is true?",
       choices: [
         "Its integers are limited only by the computer's memory, not by a fixed bit count.",
@@ -207,7 +207,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-14", skill: "limits", type: "mcq", difficulty: "difficult", opens: "2027-02-01",
+      id: "bi2-14", skill: "limits", type: "mcq", difficulty: "difficult", opens: "2027-03-02",
       stem: "A program finds total by adding several decimal prices, then checks IF (total = 4.35). The prices really do add to 4.35, but the check comes out false.",
       question: "Which change is the most reliable fix?",
       choices: [
@@ -225,7 +225,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-15", skill: "limits", type: "mcq", difficulty: "easy", opens: "2027-02-01",
+      id: "bi2-15", skill: "limits", type: "mcq", difficulty: "easy", opens: "2027-03-02",
       stem: "A sensor stores each temperature reading as a whole number that cannot be negative, in 5 bits.",
       question: "Which reading can the sensor NOT store?",
       choices: ["32", "31", "16", "0"],
@@ -238,7 +238,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-16", skill: "limits", type: "mcq", difficulty: "easy", opens: "2027-02-01",
+      id: "bi2-16", skill: "limits", type: "mcq", difficulty: "easy", opens: "2027-03-02",
       question: "Why does a computer store the value 1/3 as an approximation?",
       choices: [
         "Its digits never end, and the bits are limited.",
@@ -257,7 +257,7 @@ export default {
 
     // ================================================================ text-analog
     {
-      id: "bi2-17", skill: "text-analog", type: "mcq", difficulty: "easy", opens: "2027-02-02",
+      id: "bi2-17", skill: "text-analog", type: "mcq", difficulty: "easy", opens: "2027-03-03",
       stem: "In ASCII, the capital letters A to Z have the codes 65 to 90 in alphabet order.",
       question: "What is the ASCII code for E?",
       choices: ["69", "70", "68", "5"],
@@ -270,7 +270,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-18", skill: "text-analog", type: "mcq", difficulty: "moderate", opens: "2027-02-02",
+      id: "bi2-18", skill: "text-analog", type: "mcq", difficulty: "moderate", opens: "2027-03-03",
       stem: "In ASCII, the lowercase letters a to z have the codes 97 to 122 in alphabet order. A word is stored as the codes 98 97 100.",
       question: "What is the word?",
       choices: ["bad", "cab", "dab", "bed"],
@@ -283,7 +283,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-19", skill: "text-analog", type: "mcq", difficulty: "easy", opens: "2027-02-02",
+      id: "bi2-19", skill: "text-analog", type: "mcq", difficulty: "easy", opens: "2027-03-03",
       question: "Why do most programs today use Unicode instead of ASCII to store text?",
       choices: [
         "Unicode covers characters from many languages, plus emoji.",
@@ -300,7 +300,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-20", skill: "text-analog", type: "mcq", difficulty: "difficult", opens: "2027-02-02",
+      id: "bi2-20", skill: "text-analog", type: "mcq", difficulty: "difficult", opens: "2027-03-03",
       stem: "A voice recorder takes 8,000 samples per second and stores each sample in 16 bits. It records for 5 seconds. Assume no compression and 8 bits in a byte.",
       question: "How many bytes does the recording use?",
       choices: ["80,000", "640,000", "40,000", "128,000"],
@@ -313,7 +313,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-21", skill: "text-analog", type: "mcq", difficulty: "easy", opens: "2027-02-02",
+      id: "bi2-21", skill: "text-analog", type: "mcq", difficulty: "easy", opens: "2027-03-03",
       question: "What does sampling do when an analog sound is turned into digital data?",
       choices: [
         "It measures the sound at regular, separate moments.",
@@ -330,7 +330,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-22", skill: "text-analog", type: "mcq", difficulty: "moderate", opens: "2027-02-02",
+      id: "bi2-22", skill: "text-analog", type: "mcq", difficulty: "moderate", opens: "2027-03-03",
       stem: "A music app raises the sampling rate it uses to record songs.",
       question: "What is the most likely result?",
       choices: [
@@ -348,7 +348,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-23", skill: "text-analog", type: "mcq", difficulty: "moderate", opens: "2027-02-02",
+      id: "bi2-23", skill: "text-analog", type: "mcq", difficulty: "moderate", opens: "2027-03-03",
       question: "Which of the following is analog data before it is measured?",
       choices: [
         "The air temperature in a room through one afternoon",
@@ -365,7 +365,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-24", skill: "text-analog", type: "mcq", difficulty: "moderate", opens: "2027-02-02",
+      id: "bi2-24", skill: "text-analog", type: "mcq", difficulty: "moderate", opens: "2027-03-03",
       stem: "Standard ASCII stores each character in 7 bits.",
       question: "How many different characters can standard ASCII represent?",
       choices: ["128", "127", "256", "7"],
@@ -380,7 +380,7 @@ export default {
 
     // ================================================================ compression
     {
-      id: "bi2-25", skill: "compression", type: "mcq", difficulty: "moderate", opens: "2027-02-03",
+      id: "bi2-25", skill: "compression", type: "mcq", difficulty: "moderate", opens: "2027-03-03",
       stem: "A run-length encoding writes each run as a count followed by the character, so WWWB becomes 3W1B.",
       question: "How many characters long is the encoding of AAAABBBCCDAA?",
       choices: ["10", "12", "8", "5"],
@@ -393,7 +393,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-26", skill: "compression", type: "mcq", difficulty: "difficult", opens: "2027-02-03",
+      id: "bi2-26", skill: "compression", type: "mcq", difficulty: "difficult", opens: "2027-03-03",
       stem: "A run-length encoding writes each run as a count followed by the character, so WWWB becomes 3W1B.",
       question: "For which string is the encoding LONGER than the original?",
       choices: ["ABCD", "AAAAAAAA", "AAAABBBB", "AABBAABB"],
@@ -406,7 +406,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-27", skill: "compression", type: "mcq", difficulty: "easy", opens: "2027-02-03",
+      id: "bi2-27", skill: "compression", type: "mcq", difficulty: "easy", opens: "2027-03-03",
       stem: "A bank compresses its customer account records before storing them.",
       question: "Which kind of compression should it use?",
       choices: [
@@ -424,7 +424,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-28", skill: "compression", type: "mcq", difficulty: "moderate", opens: "2027-02-03",
+      id: "bi2-28", skill: "compression", type: "mcq", difficulty: "moderate", opens: "2027-03-03",
       stem: "A video site compresses its videos with lossy compression before streaming them.",
       question: "What does the site gain, and what does it give up?",
       choices: [
@@ -442,7 +442,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-29", skill: "compression", type: "mcq", difficulty: "moderate", opens: "2027-02-03",
+      id: "bi2-29", skill: "compression", type: "mcq", difficulty: "moderate", opens: "2027-03-03",
       question: "Which statement about lossless and lossy compression is true?",
       choices: [
         "Lossy compression usually makes a file smaller than lossless compression does.",
@@ -459,7 +459,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-30", skill: "compression", type: "mcq", difficulty: "difficult", opens: "2027-02-03",
+      id: "bi2-30", skill: "compression", type: "mcq", difficulty: "difficult", opens: "2027-03-03",
       stem: "A story file uses the 7-letter word dungeon 50 times. A compression scheme replaces each dungeon with the single symbol # and adds an 8-character dictionary entry that says what # means.",
       question: "How many characters does this save?",
       choices: ["292", "300", "342", "350"],
@@ -472,7 +472,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-31", skill: "compression", type: "mcq", difficulty: "moderate", opens: "2027-02-03",
+      id: "bi2-31", skill: "compression", type: "mcq", difficulty: "moderate", opens: "2027-03-03",
       stem: "A photographer saves a photo with lossy compression, then deletes the original. Later the photographer wants the full original detail back.",
       question: "Which statement is true?",
       choices: [
@@ -490,7 +490,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-32", skill: "compression", type: "mcq", difficulty: "easy", opens: "2027-02-03",
+      id: "bi2-32", skill: "compression", type: "mcq", difficulty: "easy", opens: "2027-03-03",
       stem: "One row of a black and white image is stored with run-length encoding as 3W2B4W, where each count is followed by a color.",
       question: "What is the original row?",
       choices: ["WWWBBWWWW", "WWWBBBBWW", "WWBBBWWWW", "WBWBWWWWW"],
@@ -505,7 +505,7 @@ export default {
 
     // ================================================================ data-use
     {
-      id: "bi2-33", skill: "data-use", type: "mcq", difficulty: "moderate", opens: "2027-02-08",
+      id: "bi2-33", skill: "data-use", type: "mcq", difficulty: "moderate", opens: "2027-03-09",
       stem: "The table shows data from one week of a dungeon crawler game.",
       code: PLAYERS,
       question: "How many rows have Class equal to Rogue AND Minutes greater than 30?",
@@ -519,7 +519,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-34", skill: "data-use", type: "mcq", difficulty: "moderate", opens: "2027-02-08",
+      id: "bi2-34", skill: "data-use", type: "mcq", difficulty: "moderate", opens: "2027-03-09",
       stem: "The table shows data from one week of a dungeon crawler game.",
       code: PLAYERS,
       question: "Which question can be answered using only this table?",
@@ -538,7 +538,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-35", skill: "data-use", type: "mcq", difficulty: "moderate", opens: "2027-02-08",
+      id: "bi2-35", skill: "data-use", type: "mcq", difficulty: "moderate", opens: "2027-03-09",
       stem: "The table shows data from one week of a dungeon crawler game.",
       code: PLAYERS,
       question: "What is the average Level of the players whose Class is Mage?",
@@ -552,7 +552,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-36", skill: "data-use", type: "mcq", difficulty: "difficult", opens: "2027-02-08",
+      id: "bi2-36", skill: "data-use", type: "mcq", difficulty: "difficult", opens: "2027-03-09",
       stem: "The table shows data from one week of a dungeon crawler game.",
       code: PLAYERS,
       question: "Which steps find the name of the Rogue with the most wins?",
@@ -571,7 +571,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-37", skill: "data-use", type: "mcq", difficulty: "easy", opens: "2027-02-08",
+      id: "bi2-37", skill: "data-use", type: "mcq", difficulty: "easy", opens: "2027-03-09",
       stem: "A phone saves a photo of a sunset.",
       question: "Which of the following is metadata about the photo?",
       choices: [
@@ -589,7 +589,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-38", skill: "data-use", type: "mcq", difficulty: "easy", opens: "2027-02-08",
+      id: "bi2-38", skill: "data-use", type: "mcq", difficulty: "easy", opens: "2027-03-09",
       stem: "A survey lets students type their grade level. The answers include 10, 10th, tenth, and Grade 10.",
       question: "What should happen before the data is counted by grade?",
       choices: [
@@ -607,7 +607,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-39", skill: "data-use", type: "mcq", difficulty: "moderate", opens: "2027-02-08",
+      id: "bi2-39", skill: "data-use", type: "mcq", difficulty: "moderate", opens: "2027-03-09",
       stem: "A study finds that students who sleep more hours tend to have higher grades.",
       question: "Which conclusion is supported by this finding alone?",
       choices: [
@@ -625,7 +625,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-40", skill: "data-use", type: "mcq", difficulty: "moderate", opens: "2027-02-08",
+      id: "bi2-40", skill: "data-use", type: "mcq", difficulty: "moderate", opens: "2027-03-09",
       stem: "A library has one table of books (book ID, title, author) and another of checkouts (book ID, student ID, date). The librarian wants a list of titles that were checked out in March.",
       question: "Why can these two tables be combined to make that list?",
       choices: [
@@ -645,7 +645,7 @@ export default {
 
     // ================================================================ bigdata
     {
-      id: "bi2-41", skill: "bigdata", type: "mcq", difficulty: "moderate", opens: "2027-02-09",
+      id: "bi2-41", skill: "bigdata", type: "mcq", difficulty: "moderate", opens: "2027-03-10",
       stem: "A weather service collects billions of readings each day from sensors around the world.",
       question: "Why does it most likely process the data on many computers at once?",
       choices: [
@@ -663,7 +663,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-42", skill: "bigdata", type: "mcq", difficulty: "easy", opens: "2027-02-09",
+      id: "bi2-42", skill: "bigdata", type: "mcq", difficulty: "easy", opens: "2027-03-10",
       question: "Which data set is most likely to be considered big data?",
       choices: [
         "Every tap of every transit card in a large city for one year",
@@ -680,7 +680,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-43", skill: "bigdata", type: "mcq", difficulty: "moderate", opens: "2027-02-09",
+      id: "bi2-43", skill: "bigdata", type: "mcq", difficulty: "moderate", opens: "2027-03-10",
       stem: "A city asks residents to report broken streetlights using a smartphone app, then plans repairs from those reports.",
       question: "Which is the most likely source of bias in the collected data?",
       choices: [
@@ -698,7 +698,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-44", skill: "bigdata", type: "mcq", difficulty: "difficult", opens: "2027-02-09",
+      id: "bi2-44", skill: "bigdata", type: "mcq", difficulty: "difficult", opens: "2027-03-10",
       stem: "An online survey about school lunches was answered only by students who use the school app. The school then collects ten times more answers the same way.",
       question: "What effect does the larger data set have on the bias?",
       choices: [
@@ -716,7 +716,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-45", skill: "bigdata", type: "mcq", difficulty: "difficult", opens: "2027-02-09",
+      id: "bi2-45", skill: "bigdata", type: "mcq", difficulty: "difficult", opens: "2027-03-10",
       stem: "An online store records 2,000 purchases every minute, and each record takes 500 bytes. It runs for a full day (1,440 minutes).",
       question: "About how much data does it record in one day?",
       choices: ["1.44 billion bytes", "1 million bytes", "2.88 million bytes", "720 million bytes"],
@@ -729,7 +729,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-46", skill: "bigdata", type: "mcq", difficulty: "moderate", opens: "2027-02-09",
+      id: "bi2-46", skill: "bigdata", type: "mcq", difficulty: "moderate", opens: "2027-03-10",
       stem: "A researcher combines hospital records from twelve hospitals. Each hospital wrote dates in its own format.",
       question: "Which challenge must be handled before the data can be analyzed?",
       choices: [
@@ -747,7 +747,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-47", skill: "bigdata", type: "mcq", difficulty: "easy", opens: "2027-02-09",
+      id: "bi2-47", skill: "bigdata", type: "mcq", difficulty: "easy", opens: "2027-03-10",
       stem: "A navigation app collects location data from millions of phones.",
       question: "What can the app most likely learn from this large data set?",
       choices: [
@@ -765,7 +765,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi2-48", skill: "bigdata", type: "mcq", difficulty: "moderate", opens: "2027-02-09",
+      id: "bi2-48", skill: "bigdata", type: "mcq", difficulty: "moderate", opens: "2027-03-10",
       question: "Which statement about big data is NOT true?",
       choices: [
         "A data set large enough will contain no bias.",

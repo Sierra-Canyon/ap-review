@@ -26,7 +26,9 @@ service cloud.firestore {
     function isStudentOf(s) { return (ghId() != '' && s.ghId == ghId()) || (myEmail() != '' && s.email == myEmail()); }
     function studentRec(id) { return get(/databases/$(database)/documents/students/$(id)).data; }
     function validStudent(d) {
-      return d.keys().hasOnly(['name', 'email', 'ghId', 'login', 'courses'])
+      // unlocks (optional): { <courseId>: "YYYY-MM-DD" }, the day a teacher opened a course for the student (AP CSP: the Course tab).
+      return d.keys().hasOnly(['name', 'email', 'ghId', 'login', 'courses', 'unlocks'])
+        && (!('unlocks' in d) || (d.unlocks is map && d.unlocks.size() < 10))
         && d.name is string && d.name.size() < 120
         && d.email is string && d.email.size() < 200 && d.email == d.email.lower()
         && d.ghId is string && d.login is string && d.courses is list;

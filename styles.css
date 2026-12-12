@@ -528,6 +528,53 @@ svg.diagram .d-ah-force { fill: var(--accent); }
 svg.diagram .d-ah-velocity { fill: var(--good); }
 svg.diagram .d-ah-plain { fill: var(--fg); }
 
+/* ------------------------------------------------------------------ the Course tab (course-ui.js) */
+.mbar { height: 14px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 3px; overflow: hidden; display: flex; min-width: 80px; }
+.mbar i, .mlegend i { display: block; height: 100%; }
+.l4 { --lv: #6a3fb5; } .l3 { --lv: #1f7a4d; } .l2 { --lv: #5aa877; } .l1 { --lv: #e0a34a; } .l0 { --lv: transparent; }
+.mbar i { background: var(--lv); }
+.mlegend { display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--muted); }
+.mlegend span { display: inline-flex; align-items: center; gap: 6px; }
+.mlegend i { width: 12px; height: 12px; border-radius: 2px; background: var(--lv); border: 1px solid var(--line); }
+.lvl { display: inline-block; font-size: .76rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); color: var(--fg); white-space: nowrap; }
+.lvl.l1 { background: #fbecd6; color: #7a4a06; border-color: transparent; }
+.lvl.l2 { background: #e1f3e9; color: #1f6a43; border-color: transparent; }
+.lvl.l3 { background: #1f7a4d; color: #fff; border-color: transparent; }
+.lvl.l4 { background: #6a3fb5; color: #fff; border-color: transparent; }
+.topicgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.topicgrid .topic { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; }
+.unitcard { color: inherit; text-decoration: none; }
+.unitcard:hover { border-color: var(--accent); }
+.unitcard.late { border-color: var(--bad); }
+.unitcard h2 { margin: 0; }
+.good-t { color: var(--good); font-weight: 700; } .bad-t { color: var(--bad); font-weight: 700; }
+ol.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
+ol.steps a { display: grid; grid-template-columns: 52px 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; color: inherit; text-decoration: none; }
+ol.steps a:hover { border-color: var(--accent); }
+ol.steps .quizstep a { background: var(--accent-soft); grid-template-columns: 90px 1fr auto; }
+.video { position: relative; aspect-ratio: 16 / 9; border-radius: var(--r); overflow: hidden; background: #000; margin: 8px 0 16px; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.video.soon { aspect-ratio: auto; background: var(--surface-2); border: 1px dashed var(--line); display: flex; gap: 14px; align-items: center; padding: 16px; }
+.video.soon .play { font-size: 1.4rem; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 1px solid var(--line); color: var(--muted); flex: none; }
+.video.soon p { margin: 4px 0 0; }
+table.ctable { border-collapse: collapse; }
+table.ctable th, table.ctable td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; }
+pre.code.ap { white-space: pre; }
+.opt.mono .txt { white-space: pre-wrap; }
+.sessq, .sessdone { display: grid; gap: 12px; }
+.dots { display: flex; gap: 4px; }
+.dots span { width: 12px; height: 12px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--line); }
+.dots span.cur { border-color: var(--accent); background: var(--accent-soft); }
+.dots span.ok { background: var(--good); border-color: var(--good); }
+.dots span.no { background: var(--bad); border-color: var(--bad); }
+#ans { flex: 1; min-width: 0; padding: 8px 10px; font-size: 1rem; }
+ul.changes { list-style: none; padding: 0; display: grid; gap: 6px; }
+table.mgrid td, table.mgrid th { text-align: center; }
+table.mgrid td:first-child, table.mgrid th:first-child { text-align: left; }
+.lockpanel { text-align: left; }
+.tryit .run-out .term { margin-top: 8px; }
+details.vars { margin-top: 6px; }
+
 /* Official exams (exams.js): the bar and the demo band hide while a student takes one, so there is nothing to click away to. */
 body.examlock .bar, body.examlock .demo-band { display: none !important; }
 body.examlock { user-select: none; -webkit-user-select: none; }

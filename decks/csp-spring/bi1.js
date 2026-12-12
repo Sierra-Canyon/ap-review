@@ -6,7 +6,7 @@ export default {
   items: [
     // ---------------------------------------------------------------- crd-collab
     {
-      id: "bi1-01", skill: "crd-collab", type: "mcq", difficulty: "easy", opens: "2027-01-26",
+      id: "bi1-01", skill: "crd-collab", type: "mcq", difficulty: "easy", opens: "2027-02-24",
       stem: "Two students use pair programming to write the combat code for their dungeon crawler.",
       question: "What is the navigator's job while the driver types?",
       choices: [
@@ -24,7 +24,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi1-02", skill: "crd-collab", type: "mcq", difficulty: "moderate", opens: "2027-01-26",
+      id: "bi1-02", skill: "crd-collab", type: "mcq", difficulty: "moderate", opens: "2027-02-24",
       stem: "A team is building a bus schedule app for a city where many riders are over 70.",
       question: "Which action best brings in a perspective the team is missing?",
       choices: [
@@ -42,7 +42,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi1-03", skill: "crd-collab", type: "mcq", difficulty: "moderate", opens: "2027-01-26",
+      id: "bi1-03", skill: "crd-collab", type: "mcq", difficulty: "moderate", opens: "2027-02-24",
       question: "Which of the following is NOT a benefit of developing a program in a team?",
       choices: [
         "The program is sure to be free of errors",
@@ -59,7 +59,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi1-04", skill: "crd-collab", type: "mcq", difficulty: "moderate", opens: "2027-01-26",
+      id: "bi1-04", skill: "crd-collab", type: "mcq", difficulty: "moderate", opens: "2027-02-24",
       stem: "Three students split their dungeon crawler: one writes the map, one writes the monsters, and one writes the inventory. Before anyone codes, they agree on each procedure's name, its parameters, and what it returns.",
       question: "What is the main reason for agreeing on these first?",
       choices: [
@@ -77,7 +77,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi1-05", skill: "crd-collab", type: "mcq", difficulty: "difficult", opens: "2027-01-26",
+      id: "bi1-05", skill: "crd-collab", type: "mcq", difficulty: "difficult", opens: "2027-02-24",
       stem: "A developer builds a recipe app and tests it only with five close friends who all cook the same kinds of food and use the same type of phone.",
       question: "What is the most likely problem with this testing plan?",
       choices: [
@@ -95,7 +95,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi1-06", skill: "crd-collab", type: "mcq", difficulty: "easy", opens: "2027-01-26",
+      id: "bi1-06", skill: "crd-collab", type: "mcq", difficulty: "easy", opens: "2027-02-24",
       question: "Which skill is most needed when two team members disagree about how a feature should work?",
       choices: [
         "Negotiating a solution",
@@ -113,7 +113,7 @@ export default {
     },
     // ---------------------------------------------------------------- crd-purpose
     {
-      id: "bi1-07", skill: "crd-purpose", type: "mcq", difficulty: "easy", opens: "2027-01-26",
+      id: "bi1-07", skill: "crd-purpose", type: "mcq", difficulty: "easy", opens: "2027-02-24",
       stem: "A student writes a program that reminds people when their library books are due.",
       question: "Which statement describes the program's purpose?",
       choices: [
@@ -131,7 +131,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi1-08", skill: "crd-purpose", type: "mcq", difficulty: "moderate", opens: "2027-01-26",
+      id: "bi1-08", skill: "crd-purpose", type: "mcq", difficulty: "moderate", opens: "2027-02-24",
       stem: "In a dungeon crawler, nothing happens until the player presses a key. Pressing an arrow key moves the hero, and pressing the space bar swings the sword.",
       question: "Which statement best describes how this program runs?",
       choices: [
@@ -149,7 +149,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi1-09", skill: "crd-purpose", type: "mcq", difficulty: "easy", opens: "2027-01-26",
+      id: "bi1-09", skill: "crd-purpose", type: "mcq", difficulty: "easy", opens: "2027-02-24",
       question: "A smart watch program tracks a runner's workouts. Which of the following is an input to the program?",
       choices: [
         "The heart rate read by a sensor",
@@ -166,7 +166,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi1-10", skill: "crd-purpose", type: "mcq", difficulty: "moderate", opens: "2027-01-26",
+      id: "bi1-10", skill: "crd-purpose", type: "mcq", difficulty: "moderate", opens: "2027-02-24",
       stem: "A weather app shows the current temperature. It gets that number by asking a weather service's program over the Internet.",
       question: "Which of the following is true about the temperature the app receives?",
       choices: [
@@ -184,7 +184,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi1-11", skill: "crd-purpose", type: "mcq", difficulty: "moderate", opens: "2027-01-26",
+      id: "bi1-11", skill: "crd-purpose", type: "mcq", difficulty: "moderate", opens: "2027-02-24",
       question: "Which of the following is NOT an output of a program?",
       choices: [
         "A user tapping a button on the screen",
@@ -201,7 +201,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi1-12", skill: "crd-purpose", type: "mcq", difficulty: "difficult", opens: "2027-01-26",
+      id: "bi1-12", skill: "crd-purpose", type: "mcq", difficulty: "difficult", opens: "2027-02-24",
       stem: "A parking app is described in four ways.",
       question: "Which description is about the program's behavior while it runs rather than its purpose?",
       choices: [
@@ -220,7 +220,7 @@ export default {
     },
     // ---------------------------------------------------------------- crd-design
     {
-      id: "bi1-13", skill: "crd-design", type: "mcq", difficulty: "easy", opens: "2027-01-26",
+      id: "bi1-13", skill: "crd-design", type: "mcq", difficulty: "easy", opens: "2027-02-24",
       stem: "A student first writes and tests the code that moves the hero. Once it works, the student adds and tests the code for picking up items, and after that the code for combat.",
       question: "Which development process is this?",
       choices: [
@@ -238,7 +238,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi1-14", skill: "crd-design", type: "mcq", difficulty: "moderate", opens: "2027-01-26",
+      id: "bi1-14", skill: "crd-design", type: "mcq", difficulty: "moderate", opens: "2027-02-24",
       stem: "A team releases a first version of a study app. Users say the flash cards are hard to read, so the team changes the layout, tests again with users, and makes more changes from the new feedback.",
       question: "Which statement best describes this process?",
       choices: [
@@ -256,7 +256,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi1-15", skill: "crd-design", type: "mcq", difficulty: "easy", opens: "2027-01-26",
+      id: "bi1-15", skill: "crd-design", type: "mcq", difficulty: "easy", opens: "2027-02-24",
       question: "Which of the following is true about comments in a program?",
       choices: [
         "They explain the code but do not change how it runs",
@@ -273,7 +273,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi1-16", skill: "crd-design", type: "mcq", difficulty: "moderate", opens: "2027-01-26",
+      id: "bi1-16", skill: "crd-design", type: "mcq", difficulty: "moderate", opens: "2027-02-24",
       stem: "For a class project, a student uses a sorting procedure written by a classmate and a sound effect from a free website.",
       question: "What should the student do?",
       choices: [
@@ -291,7 +291,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi1-17", skill: "crd-design", type: "mcq", difficulty: "difficult", opens: "2027-01-26",
+      id: "bi1-17", skill: "crd-design", type: "mcq", difficulty: "difficult", opens: "2027-02-24",
       stem: "A team is about to design an app that lets students sign up for tutoring.",
       question: "Which of the following is NOT a way to investigate the program's requirements?",
       choices: [
@@ -309,7 +309,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi1-18", skill: "crd-design", type: "mcq", difficulty: "moderate", opens: "2027-01-26",
+      id: "bi1-18", skill: "crd-design", type: "mcq", difficulty: "moderate", opens: "2027-02-24",
       question: "When is program documentation most useful to write?",
       choices: [
         "Throughout development, as the code is written",
@@ -327,7 +327,7 @@ export default {
     },
     // ---------------------------------------------------------------- crd-errors
     {
-      id: "bi1-19", skill: "crd-errors", type: "mcq", difficulty: "easy", opens: "2027-01-26",
+      id: "bi1-19", skill: "crd-errors", type: "mcq", difficulty: "easy", opens: "2027-02-24",
       stem: "A program that should find the average of five quiz scores runs without stopping, but it divides the total by 4 instead of 5.",
       question: "What kind of error is this?",
       choices: [
@@ -345,7 +345,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi1-20", skill: "crd-errors", type: "mcq", difficulty: "moderate", opens: "2027-01-26",
+      id: "bi1-20", skill: "crd-errors", type: "mcq", difficulty: "moderate", opens: "2027-02-24",
       stem: "Consider the following code segment.",
       code: `scores ← [8, 6, 9, 7]
 i ← 1
@@ -370,7 +370,7 @@ REPEAT LENGTH(scores) TIMES
       answer: 0,
     },
     {
-      id: "bi1-21", skill: "crd-errors", type: "mcq", difficulty: "difficult", opens: "2027-01-26",
+      id: "bi1-21", skill: "crd-errors", type: "mcq", difficulty: "difficult", opens: "2027-02-24",
       stem: "The procedure countInRange is meant to return how many values in nums are from low to high, including low and high themselves.",
       code: `PROCEDURE countInRange(nums, low, high)
 {
@@ -400,7 +400,7 @@ REPEAT LENGTH(scores) TIMES
       answer: 0,
     },
     {
-      id: "bi1-22", skill: "crd-errors", type: "mcq", difficulty: "difficult", opens: "2027-01-26",
+      id: "bi1-22", skill: "crd-errors", type: "mcq", difficulty: "difficult", opens: "2027-02-24",
       stem: "The procedure totalGold is meant to return the sum of the gold in every chest. The call totalGold([5, 12, 3]) returns 3 instead of 20.",
       code: `PROCEDURE totalGold(chests)
 {
@@ -427,7 +427,7 @@ REPEAT LENGTH(scores) TIMES
       answer: 0,
     },
     {
-      id: "bi1-23", skill: "crd-errors", type: "mcq", difficulty: "moderate", opens: "2027-01-26",
+      id: "bi1-23", skill: "crd-errors", type: "mcq", difficulty: "moderate", opens: "2027-02-24",
       stem: "A loop that should add up prices gives the wrong total, and the programmer cannot tell which pass goes wrong.",
       question: "Which debugging step shows the value of the total after each pass?",
       choices: [
@@ -445,7 +445,7 @@ REPEAT LENGTH(scores) TIMES
       answer: 0,
     },
     {
-      id: "bi1-24", skill: "crd-errors", type: "mcq", difficulty: "moderate", opens: "2027-01-26",
+      id: "bi1-24", skill: "crd-errors", type: "mcq", difficulty: "moderate", opens: "2027-02-24",
       stem: "A procedure is meant to return \"pass\" for any score of 60 or more and \"fail\" otherwise.",
       question: "Which set of test scores best checks the procedure?",
       choices: [

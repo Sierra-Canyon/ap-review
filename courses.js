@@ -16,7 +16,8 @@ const phys1 = { id: "phys1", lazy: () => import("./decks/phys1.js") };
 const apush = { id: "apush", lazy: () => import("./decks/apush.js") };
 
 export const courses = [
-  { id: "csp", name: "AP Computer Science Principles", short: "AP CSP", period: "Period D", book: true, decks: [cspQ3] },
+  // course: the spring Course tab (course-ui.js), which opens per student after the Create Task.
+  { id: "csp", name: "AP Computer Science Principles", short: "AP CSP", period: "Period D", book: true, course: true, decks: [cspQ3] },
   { id: "csa", name: "AP Computer Science A", short: "AP CSA", period: "Period B", book: false, decks: [csa] },
   { id: "cyber", name: "AP Cybersecurity", short: "AP Cyber", period: "Period F", book: false, decks: [cyberU2] },
   // passwords: students sign in with a school email and a password (a teacher makes their first one), not GitHub.

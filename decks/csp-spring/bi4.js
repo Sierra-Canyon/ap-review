@@ -6,7 +6,7 @@ export default {
   items: [
     // ---------------------------------------------------------------- internet
     {
-      id: "bi4-01", skill: "internet", type: "mcq", difficulty: "easy", opens: "2027-02-16",
+      id: "bi4-01", skill: "internet", type: "mcq", difficulty: "easy", opens: "2027-04-05",
       question: "Which statement best describes the relationship between the Internet and the World Wide Web?",
       choices: [
         "The web is a service that uses the Internet",
@@ -23,7 +23,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi4-02", skill: "internet", type: "mcq", difficulty: "easy", opens: "2027-02-16",
+      id: "bi4-02", skill: "internet", type: "mcq", difficulty: "easy", opens: "2027-04-05",
       question: "Which of the following best describes a computer network?",
       choices: [
         "Linked devices that can send and receive data",
@@ -40,7 +40,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi4-03", skill: "internet", type: "mcq", difficulty: "moderate", opens: "2027-02-16",
+      id: "bi4-03", skill: "internet", type: "mcq", difficulty: "moderate", opens: "2027-04-05",
       question: "Which of the following is true about bandwidth?",
       choices: [
         "It is the most data that can be sent in a fixed amount of time",
@@ -57,7 +57,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi4-04", skill: "internet", type: "mcq", difficulty: "easy", opens: "2027-02-16",
+      id: "bi4-04", skill: "internet", type: "mcq", difficulty: "easy", opens: "2027-04-05",
       stem: "A student uploads a 600 megabit video over a connection with a bit rate of 40 megabits per second.",
       question: "About how long does the upload take?",
       choices: [
@@ -75,7 +75,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi4-05", skill: "internet", type: "mcq", difficulty: "difficult", opens: "2027-02-16",
+      id: "bi4-05", skill: "internet", type: "mcq", difficulty: "difficult", opens: "2027-04-05",
       stem: "A game update is 2 gigabytes. A player's connection has a bit rate of 100 megabits per second. Use 1 gigabyte = 1,000 megabytes and 1 byte = 8 bits.",
       question: "About how long does the download take?",
       choices: [
@@ -93,7 +93,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi4-06", skill: "internet", type: "mcq", difficulty: "moderate", opens: "2027-02-16",
+      id: "bi4-06", skill: "internet", type: "mcq", difficulty: "moderate", opens: "2027-04-05",
       stem: "During a video call, each sentence a friend says reaches a student about two seconds after it is spoken, but the picture and sound are clear.",
       question: "Which measure of the connection best explains the delay?",
       choices: [
@@ -111,7 +111,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi4-07", skill: "internet", type: "mcq", difficulty: "difficult", opens: "2027-02-16",
+      id: "bi4-07", skill: "internet", type: "mcq", difficulty: "difficult", opens: "2027-04-05",
       stem: "A 300 megabyte file is sent over two connections. Connection A has a bit rate of 50 megabits per second, and connection B has a bit rate of 20 megabits per second. Use 1 byte = 8 bits.",
       question: "How many more seconds does the transfer take on connection B than on connection A?",
       choices: [
@@ -130,7 +130,7 @@ export default {
     },
     // ---------------------------------------------------------------- ip-routing
     {
-      id: "bi4-08", skill: "ip-routing", type: "mcq", difficulty: "easy", opens: "2027-02-18",
+      id: "bi4-08", skill: "ip-routing", type: "mcq", difficulty: "easy", opens: "2027-04-06",
       question: "What is the main purpose of an IP address?",
       choices: [
         "To identify a device so data can be routed to it",
@@ -147,7 +147,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi4-09", skill: "ip-routing", type: "mcq", difficulty: "moderate", opens: "2027-02-18",
+      id: "bi4-09", skill: "ip-routing", type: "mcq", difficulty: "moderate", opens: "2027-04-06",
       question: "Why is the Internet moving from IPv4 to IPv6?",
       choices: [
         "IPv6 has enough addresses for many more devices",
@@ -164,7 +164,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi4-10", skill: "ip-routing", type: "mcq", difficulty: "difficult", opens: "2027-02-18",
+      id: "bi4-10", skill: "ip-routing", type: "mcq", difficulty: "difficult", opens: "2027-04-06",
       stem: "An IPv4 address is 32 bits long, and an IPv6 address is 128 bits long.",
       question: "How many times as many addresses does IPv6 allow as IPv4?",
       choices: [
@@ -182,7 +182,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi4-11", skill: "ip-routing", type: "mcq", difficulty: "moderate", opens: "2027-02-18",
+      id: "bi4-11", skill: "ip-routing", type: "mcq", difficulty: "moderate", opens: "2027-04-06",
       question: "Which of the following is true about routing on the Internet?",
       choices: [
         "Packets of one message may travel different paths",
@@ -199,7 +199,7 @@ export default {
       answer: 0,
     },
     {
-      id: "bi4-12", skill: "ip-routing", type: "mcq", difficulty: "difficult", opens: "2027-02-18",
+      id: "bi4-12", skill: "ip-routing", type: "mcq", difficulty: "difficult", opens: "2027-04-06",
       stem: "A small network has these direct connections between devices A through F.",
       code: `A-B   A-C   A-D
 B-E   C-E   C-F
@@ -220,7 +220,7 @@ D-F   E-F`,
       answer: 0,
     },
     {
-      id: "bi4-13", skill: "ip-routing", type: "mcq", difficulty: "moderate", opens: "2027-02-18",
+      id: "bi4-13", skill: "ip-routing", type: "mcq", difficulty: "moderate", opens: "2027-04-06",
       stem: "A network has these direct connections between devices P through U.",
       code: `P-Q   P-R   Q-R
 R-S   S-T   S-U
@@ -241,7 +241,7 @@ T-U`,
       answer: 0,
     },
     {
-      id: "bi4-14", skill: "ip-routing", type: "mcq", difficulty: "moderate", opens: "2027-02-18",
+      id: "bi4-14", skill: "ip-routing", type: "mcq", difficulty: "moderate", opens: "2027-04-06",
       question: "A school adds extra connections between its routers. Which statement about this change is true?",
       choices: [
         "It costs more but lets the network keep working if one link fails",
@@ -259,7 +259,7 @@ T-U`,
     },
     // ---------------------------------------------------------------- packets-web
     {
-      id: "bi4-15", skill: "packets-web", type: "mcq", difficulty: "easy", opens: "2027-02-19",
+      id: "bi4-15", skill: "packets-web", type: "mcq", difficulty: "easy", opens: "2027-04-06",
       question: "Besides part of the data, what does a packet carry?",
       choices: [
         "Metadata, such as where it is going",
@@ -276,7 +276,7 @@ T-U`,
       answer: 0,
     },
     {
-      id: "bi4-16", skill: "packets-web", type: "mcq", difficulty: "moderate", opens: "2027-02-19",
+      id: "bi4-16", skill: "packets-web", type: "mcq", difficulty: "moderate", opens: "2027-04-06",
       stem: "The packets of an email arrive at the receiver in the order 3, 1, 4, 2.",
       question: "Which of the following is true?",
       choices: [
@@ -294,7 +294,7 @@ T-U`,
       answer: 0,
     },
     {
-      id: "bi4-17", skill: "packets-web", type: "mcq", difficulty: "moderate", opens: "2027-02-19",
+      id: "bi4-17", skill: "packets-web", type: "mcq", difficulty: "moderate", opens: "2027-04-06",
       stem: "An online version of the dungeon crawler sends each player's position many times a second. A late position is useless because a newer one arrives right after it.",
       question: "Which protocol fits this data best, and why?",
       choices: [
@@ -312,7 +312,7 @@ T-U`,
       answer: 0,
     },
     {
-      id: "bi4-18", skill: "packets-web", type: "mcq", difficulty: "easy", opens: "2027-02-19",
+      id: "bi4-18", skill: "packets-web", type: "mcq", difficulty: "easy", opens: "2027-04-06",
       question: "What does the Domain Name System (DNS) do?",
       choices: [
         "It finds the IP address for a name like example.com",
@@ -329,7 +329,7 @@ T-U`,
       answer: 0,
     },
     {
-      id: "bi4-19", skill: "packets-web", type: "mcq", difficulty: "moderate", opens: "2027-02-19",
+      id: "bi4-19", skill: "packets-web", type: "mcq", difficulty: "moderate", opens: "2027-04-06",
       question: "Which of the following is true about HTTP?",
       choices: [
         "Browsers use it to request and receive web pages",
@@ -346,7 +346,7 @@ T-U`,
       answer: 0,
     },
     {
-      id: "bi4-20", skill: "packets-web", type: "mcq", difficulty: "difficult", opens: "2027-02-19",
+      id: "bi4-20", skill: "packets-web", type: "mcq", difficulty: "difficult", opens: "2027-04-06",
       stem: "A photo is sent as 8 packets, and packet 5 is lost along the way.",
       question: "What happens if the photo is sent with TCP rather than UDP?",
       choices: [
@@ -364,7 +364,7 @@ T-U`,
       answer: 0,
     },
     {
-      id: "bi4-21", skill: "packets-web", type: "mcq", difficulty: "difficult", opens: "2027-02-19",
+      id: "bi4-21", skill: "packets-web", type: "mcq", difficulty: "difficult", opens: "2027-04-06",
       stem: "A student types a web address into a browser that has never visited that site.",
       question: "Which order of steps is correct?",
       choices: [
@@ -383,7 +383,7 @@ T-U`,
     },
     // ---------------------------------------------------------------- protocols
     {
-      id: "bi4-22", skill: "protocols", type: "mcq", difficulty: "easy", opens: "2027-02-22",
+      id: "bi4-22", skill: "protocols", type: "mcq", difficulty: "easy", opens: "2027-04-06",
       question: "What is a protocol?",
       choices: [
         "An agreed set of rules for how devices communicate",
@@ -400,7 +400,7 @@ T-U`,
       answer: 0,
     },
     {
-      id: "bi4-23", skill: "protocols", type: "mcq", difficulty: "moderate", opens: "2027-02-22",
+      id: "bi4-23", skill: "protocols", type: "mcq", difficulty: "moderate", opens: "2027-04-06",
       question: "Why does the Internet use open protocols?",
       choices: [
         "Any maker can build devices that work with all others",
@@ -417,7 +417,7 @@ T-U`,
       answer: 0,
     },
     {
-      id: "bi4-24", skill: "protocols", type: "mcq", difficulty: "moderate", opens: "2027-02-22",
+      id: "bi4-24", skill: "protocols", type: "mcq", difficulty: "moderate", opens: "2027-04-06",
       question: "Which statement about how Internet protocols work together is true?",
       choices: [
         "HTTP relies on TCP and IP to carry its messages",
@@ -434,7 +434,7 @@ T-U`,
       answer: 0,
     },
     {
-      id: "bi4-25", skill: "protocols", type: "mcq", difficulty: "difficult", opens: "2027-02-22",
+      id: "bi4-25", skill: "protocols", type: "mcq", difficulty: "difficult", opens: "2027-04-06",
       question: "The Internet was designed to be scalable. Which feature of its design best supports this?",
       choices: [
         "New networks join by following the same open protocols",
@@ -451,7 +451,7 @@ T-U`,
       answer: 0,
     },
     {
-      id: "bi4-26", skill: "protocols", type: "mcq", difficulty: "moderate", opens: "2027-02-22",
+      id: "bi4-26", skill: "protocols", type: "mcq", difficulty: "moderate", opens: "2027-04-06",
       question: "Which of the following is NOT true about the Internet?",
       choices: [
         "One company owns and controls it",
@@ -468,7 +468,7 @@ T-U`,
       answer: 0,
     },
     {
-      id: "bi4-27", skill: "protocols", type: "mcq", difficulty: "difficult", opens: "2027-02-22",
+      id: "bi4-27", skill: "protocols", type: "mcq", difficulty: "difficult", opens: "2027-04-06",
       stem: "A company sells smart lights that talk to their app using a secret protocol that only the company knows.",
       question: "What is the most likely result?",
       choices: [
@@ -486,7 +486,7 @@ T-U`,
       answer: 0,
     },
     {
-      id: "bi4-28", skill: "protocols", type: "mcq", difficulty: "moderate", opens: "2027-02-22",
+      id: "bi4-28", skill: "protocols", type: "mcq", difficulty: "moderate", opens: "2027-04-06",
       question: "Which protocol is responsible for addressing packets and sending them toward their destination?",
       choices: [
         "IP",
@@ -504,7 +504,7 @@ T-U`,
     },
     // ---------------------------------------------------------------- parallel
     {
-      id: "bi4-29", skill: "parallel", type: "mcq", difficulty: "easy", opens: "2027-02-24",
+      id: "bi4-29", skill: "parallel", type: "mcq", difficulty: "easy", opens: "2027-04-08",
       question: "Which statement describes parallel computing?",
       choices: [
         "A program is split into parts that run at the same time",
@@ -521,7 +521,7 @@ T-U`,
       answer: 0,
     },
     {
-      id: "bi4-30", skill: "parallel", type: "mcq", difficulty: "moderate", opens: "2027-02-24",
+      id: "bi4-30", skill: "parallel", type: "mcq", difficulty: "moderate", opens: "2027-04-08",
       stem: "Four independent tasks take 30, 40, 50, and 20 seconds. Two processors run them, and each task runs on one processor from start to finish.",
       question: "What is the shortest time in which all four tasks can finish?",
       choices: [
@@ -539,7 +539,7 @@ T-U`,
       answer: 0,
     },
     {
-      id: "bi4-31", skill: "parallel", type: "mcq", difficulty: "difficult", opens: "2027-02-24",
+      id: "bi4-31", skill: "parallel", type: "mcq", difficulty: "difficult", opens: "2027-04-08",
       stem: "Five independent tasks are split between two processors. Processor 1 runs tasks of 45 and 25 seconds. Processor 2 runs tasks of 30, 20, and 10 seconds.",
       question: "What is the speedup compared with running all five tasks on one processor?",
       choices: [
@@ -557,7 +557,7 @@ T-U`,
       answer: 0,
     },
     {
-      id: "bi4-32", skill: "parallel", type: "mcq", difficulty: "moderate", opens: "2027-02-24",
+      id: "bi4-32", skill: "parallel", type: "mcq", difficulty: "moderate", opens: "2027-04-08",
       question: "Which of the following is true about adding processors to a parallel solution?",
       choices: [
         "The speedup is limited by any part that must run in order",
@@ -574,7 +574,7 @@ T-U`,
       answer: 0,
     },
     {
-      id: "bi4-33", skill: "parallel", type: "mcq", difficulty: "moderate", opens: "2027-02-24",
+      id: "bi4-33", skill: "parallel", type: "mcq", difficulty: "moderate", opens: "2027-04-08",
       stem: "A research project needs to analyze more data than any one computer can store, so it splits the data across thousands of volunteers' computers.",
       question: "Which kind of computing is this?",
       choices: [
@@ -592,7 +592,7 @@ T-U`,
       answer: 0,
     },
     {
-      id: "bi4-34", skill: "parallel", type: "mcq", difficulty: "difficult", opens: "2027-02-24",
+      id: "bi4-34", skill: "parallel", type: "mcq", difficulty: "difficult", opens: "2027-04-08",
       stem: "A program first runs a 20 second setup step that must finish before anything else starts. It then runs three independent tasks of 30, 40, and 25 seconds, each on its own processor.",
       question: "How long does the parallel solution take?",
       choices: [
@@ -610,7 +610,7 @@ T-U`,
       answer: 0,
     },
     {
-      id: "bi4-35", skill: "parallel", type: "mcq", difficulty: "easy", opens: "2027-02-24",
+      id: "bi4-35", skill: "parallel", type: "mcq", difficulty: "easy", opens: "2027-04-08",
       stem: "A photo filter takes 120 seconds on one processor and 48 seconds with a parallel solution.",
       question: "What is the speedup?",
       choices: [

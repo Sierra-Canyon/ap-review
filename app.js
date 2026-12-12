@@ -6,6 +6,8 @@ import { snapshot, applyEdits, everyItem, editableFields, editId, originalOf, di
 import katex from "./vendor/katex.js";
 import { renderLearnHome, renderSection, bookSections, sectionsForSkill, activitiesOf } from "./book-ui.js";
 import { examModule } from "./exams.js";
+// The spring course (AP CSP): Khan Academy style units, lessons, and mastery, on the Course tab.
+import { renderCourseHome, renderUnit, renderLesson, renderUnitQuiz, coursePanelHTML, wireCoursePanel, courseUnits, masteryShare, onTrack } from "./course-ui.js";
 
 // ------------------------------------------------------------------------------------------ helpers
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -222,6 +224,8 @@ function fmtTime(secs) {
   return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")} min`;
 }
 const bookApi = { book: () => (profile.book ||= {}), saveSoon };
+// The Course tab opens for a student when a teacher ticks their Create Task checklist (their record's unlocks.csp). Teachers always see it.
+const courseApi = { course: () => (profile.course ||= {}), saveSoon, unlocked: () => !!teacher || !!me?.unlocks?.csp };
 function record(item, result, extra = {}) {
   const st = deckState();
   st.cards[item.id] = grade(st.cards[item.id] || blankCard(), result, Date.now(), extra);
@@ -250,14 +254,14 @@ function coursePickers(mine) {
 }
 function renderBar() {
   const r = location.hash.slice(1) || "home";
-  const links = [["home", "Home"], ...(course.book ? [["learn", "Learn"]] : []), ["review", "Review"], ["misses", "My misses"], ...(deck.mock ? [["mock", deck.mock.name]] : [])];
+  const links = [["home", "Home"], ...(course.course ? [["course", "Course"]] : []), ...(course.book ? [["learn", "Learn"]] : []), ["review", "Review"], ["misses", "My misses"], ...(deck.mock ? [["mock", deck.mock.name]] : [])];
   if (isTeacher()) links.push(["teacher", "Class"]);
   if (canEdit()) links.push(["questions", "Questions"]);
   const mine = user && onRosterOrTeacher() ? myCourses() : [];
   $("#bar").innerHTML = `<div class="bar-in">
     <a class="mark" href="#home"><span class="tile" aria-hidden="true"></span>AP Review</a>
     ${coursePickers(mine)}
-    ${user && onRosterOrTeacher() ? `<nav aria-label="Sections">${links.map(([h, t]) => `<a href="#${h}" ${r === h || (h === "learn" && r.startsWith("learn-")) ? 'aria-current="page"' : ""}>${t}</a>`).join("")}</nav>` : ""}
+    ${user && onRosterOrTeacher() ? `<nav aria-label="Sections">${links.map(([h, t]) => `<a href="#${h}" ${r === h || (h === "learn" && r.startsWith("learn-")) || (h === "course" && r.startsWith("course-")) ? 'aria-current="page"' : ""}>${t}</a>`).join("")}</nav>` : ""}
     ${user ? `<div class="who">${user.photo ? `<img src="${esc(user.photo)}" alt="">` : ""}<a href="#account" title="Your account">${esc(displayName())}</a><button class="btn ghost small" id="signout">Sign out</button></div>` : ""}
   </div>`;
   $("#signout")?.addEventListener("click", async () => { await backend.signOut(); location.hash = ""; });
@@ -435,6 +439,12 @@ function renderHome() {
       ${upcoming().slice(0, 3).map((a) => `<div class="assess"><div><b>${esc(a.name)}</b> <span class="small muted">· ${esc(dayLabel(a.date))} · ${deck.items.filter(covers(a)).length} questions on ${esc(coversText(a))}</span></div>
         <div class="row small"><button class="btn small" data-focus="a:${esc(a.id)}">Review for it</button>${(deck.forms || []).filter((f) => f.items.length && f.items.every(covers(a))).map((f) => `<button class="btn ghost small" data-startform="${esc(f.id)}" title="${esc(f.name)}">${esc(f.short || f.name)} quiz</button>`).join("")}</div></div>`).join("")}
     </div>
+    ${course.course && courseApi.unlocked() ? `<div class="panel mode">
+      <span class="eyebrow">Course</span>
+      <div class="row"><span class="num">${courseUnits.filter((u) => u.lessons.length && onTrack(profile.course, u)).length}</span><span class="muted">of ${courseUnits.filter((u) => u.lessons.length).length} open units on track</span></div>
+      <p class="small muted">Lessons with video, code you can run in AP pseudocode, and practice that tracks your mastery of every AP topic.</p>
+      <a class="btn big primary" href="#course">Open the course</a>
+    </div>` : ""}
     ${course.book ? `<div class="panel mode">
       <span class="eyebrow">Learn</span>
       <div class="row"><span class="num">${bookSections.filter((x) => { const a = activitiesOf(x), pr = (profile.book || {})[x.id]; return a.length && pr && a.every((id) => pr.a && pr.a[id]); }).length}</span><span class="muted">of ${bookSections.length} sections done</span></div>
@@ -1358,7 +1368,7 @@ function parseRosterLine(line) {
   return { name: name || login, email, ghId, login };
 }
 // Only the fields the rules allow, in their types.
-const recordOf = (r) => ({ name: r.name || "", email: (r.email || "").toLowerCase(), ghId: r.ghId ? String(r.ghId) : "", login: r.login || "", courses: r.courses || [] });
+const recordOf = (r) => ({ name: r.name || "", email: (r.email || "").toLowerCase(), ghId: r.ghId ? String(r.ghId) : "", login: r.login || "", courses: r.courses || [], ...(r.unlocks && Object.keys(r.unlocks).length ? { unlocks: r.unlocks } : {}) });
 // The first password of every student sign-in made from a roster. Nothing stores it per student; the site makes each
 // student choose their own at first sign-in and will not accept this one.
 const FIRST_PASSWORD = "goblazers";
@@ -1373,7 +1383,7 @@ async function addStudents(list, c, say = () => {}) {
     const had = await backend.findStudent({ email: e.email, ghId: e.ghId });
     const rec = recordOf({
       name: e.name || had?.name, email: e.email || had?.email, ghId: e.ghId || had?.ghId, login: e.login || had?.login,
-      courses: [...new Set([...(had?.courses || []), c.id])],
+      courses: [...new Set([...(had?.courses || []), c.id])], unlocks: had?.unlocks,
     });
     const id = studentId(rec);
     await backend.saveStudent(id, rec);
@@ -1654,6 +1664,7 @@ async function renderTeacher() {
       </tr>`).join("")}</tbody></table></div>
     <p class="small muted">Skill cells are mastery: 100% means every item in the skill was answered right three times in a row, spaced over days. A dash means the student has not tried that skill.</p>
   </section>
+  ${course.course ? coursePanelHTML(rows) : ""}
   ${course.book ? `<section class="panel">
     <h2>Book</h2>
     <p class="small muted">For each section: students who opened it, and students who finished every activity in it.</p>
@@ -1695,6 +1706,13 @@ async function renderTeacher() {
   <section class="panel" id="assesspanel"></section>
   ${isAdmin() ? `<section class="panel" id="teacherspanel"><h2>Teachers</h2><p class="muted">Loading...</p></section>` : ""}`;
 
+  // The Course tab: ticking a student's Create Task checklist opens their course (saved on their record as unlocks.csp).
+  if (course.course) wireCoursePanel(view, rows, async (r, on) => {
+    const unlocks = { ...(r.unlocks || {}) };
+    if (on) unlocks.csp = isoDay(); else delete unlocks.csp;
+    try { await backend.saveStudent(r.id, recordOf({ ...r, unlocks })); r.unlocks = unlocks; toast(on ? `${r.name || r.login}: the course is open.` : `${r.name || r.login}: the course is closed again.`); }
+    catch (err) { toast("Not saved: " + (err.code || err.message) + ". Publish the latest firestore.rules first."); }
+  });
   $$("[data-name]").forEach((inp) => inp.addEventListener("keydown", async (e) => {
     if (e.key !== "Enter") return;
     const r = roster.find((x) => x.id === inp.dataset.name), name = inp.value.trim();
@@ -1816,6 +1834,17 @@ function routeNow() {
   if (r === "teacher" && isTeacher()) return renderTeacher();
   if (r.startsWith("student-") && isTeacher()) return renderStudent(decodeURIComponent(r.slice(8)));
   if (r === "questions" && canEdit()) return renderQuestions();
+  if ((r === "course" || r.startsWith("course-")) && !course.course) {
+    const withCourse = myCourses().find((c) => c.course);
+    if (!withCourse) { location.hash = "home"; return; }
+    setCourse(withCourse.id); renderBar();
+    if (deck.lazy) return route();
+  }
+  if (r === "course") return renderCourseHome(view, courseApi);
+  if (/^course-u\d+$/.test(r)) return renderUnit(view, +r.slice(8), courseApi);
+  if (/^course-quiz-\d+-\d+$/.test(r)) { const [, n, k] = r.match(/^course-quiz-(\d+)-(\d+)$/); return renderUnitQuiz(view, +n, +k, courseApi); }
+  if (/^course-test-\d+$/.test(r)) return renderUnitQuiz(view, +r.slice(12), "test", courseApi);
+  if (r.startsWith("course-")) return renderLesson(view, r.slice(7), courseApi);
   if (r === "learn") return renderLearnHome(view, bookApi);
   if (r.startsWith("learn-")) return renderSection(view, r.slice(6), bookApi);
   return renderHome();

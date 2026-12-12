@@ -8,7 +8,7 @@ export default {
   items: [
     // ================================================================ pc-vars
     {
-      id: "bi3-01", skill: "pc-vars", type: "mcq", difficulty: "easy", opens: "2027-04-05",
+      id: "bi3-01", skill: "pc-vars", type: "mcq", difficulty: "easy", opens: "2027-01-26",
       stem: "Consider the following code segment.",
       code: `a ← 4
 b ← a + 3
@@ -27,7 +27,7 @@ DISPLAY(b)`,
       answer: 0,
     },
     {
-      id: "bi3-02", skill: "pc-vars", type: "mcq", difficulty: "easy", opens: "2027-04-05",
+      id: "bi3-02", skill: "pc-vars", type: "mcq", difficulty: "easy", opens: "2027-01-26",
       stem: "In the dungeon crawler, every 6 coins buy one potion, and the coins left over stay in the player's purse. A player has 47 coins.",
       code: `coins ← 47
 left ← coins MOD 6`,
@@ -42,7 +42,7 @@ left ← coins MOD 6`,
       answer: 0,
     },
     {
-      id: "bi3-03", skill: "pc-vars", type: "mcq", difficulty: "moderate", opens: "2027-04-05",
+      id: "bi3-03", skill: "pc-vars", type: "mcq", difficulty: "moderate", opens: "2027-01-26",
       stem: "A programmer tries to swap the values of two variables.",
       code: `first ← "ruby"
 second ← "dagger"
@@ -61,7 +61,7 @@ DISPLAY(second)`,
       answer: 0,
     },
     {
-      id: "bi3-04", skill: "pc-vars", type: "mcq", difficulty: "difficult", opens: "2027-04-05",
+      id: "bi3-04", skill: "pc-vars", type: "mcq", difficulty: "difficult", opens: "2027-01-26",
       stem: "x and y hold numbers. Each segment below is meant to swap the values of x and y.",
       code: `Segment I
 temp ← x
@@ -87,7 +87,7 @@ x ← x - y`,
       answer: 0,
     },
     {
-      id: "bi3-05", skill: "pc-vars", type: "mcq", difficulty: "moderate", opens: "2027-04-05",
+      id: "bi3-05", skill: "pc-vars", type: "mcq", difficulty: "moderate", opens: "2027-01-26",
       stem: "Consider the following code segment.",
       code: `n ← 2753
 ones ← n MOD 10
@@ -105,7 +105,7 @@ DISPLAY(tens + ones)`,
       answer: 0,
     },
     {
-      id: "bi3-06", skill: "pc-vars", type: "mcq", difficulty: "difficult", opens: "2027-04-05",
+      id: "bi3-06", skill: "pc-vars", type: "mcq", difficulty: "difficult", opens: "2027-01-26",
       stem: "In AP pseudocode, MOD has the same precedence as * and /, and these are evaluated before + and from left to right.",
       code: `result ← 17 + 9 MOD 3 * 4
 DISPLAY(result)`,
@@ -120,7 +120,7 @@ DISPLAY(result)`,
       answer: 0,
     },
     {
-      id: "bi3-07", skill: "pc-vars", type: "mcq", difficulty: "moderate", opens: "2027-04-05",
+      id: "bi3-07", skill: "pc-vars", type: "mcq", difficulty: "moderate", opens: "2027-01-26",
       stem: "In the dungeon crawler, a hero takes damage and then gains armor bonus health.",
       code: `health ← 30
 health ← health - 12
@@ -138,7 +138,7 @@ DISPLAY(health)`,
       answer: 0,
     },
     {
-      id: "bi3-08", skill: "pc-vars", type: "mcq", difficulty: "easy", opens: "2027-04-05",
+      id: "bi3-08", skill: "pc-vars", type: "mcq", difficulty: "easy", opens: "2027-01-26",
       stem: "Consider the following code segment.",
       code: `x ← 5
 y ← x
@@ -155,7 +155,7 @@ x ← x + 1`,
     },
     // ================================================================ pc-cond
     {
-      id: "bi3-09", skill: "pc-cond", type: "mcq", difficulty: "easy", opens: "2027-04-06",
+      id: "bi3-09", skill: "pc-cond", type: "mcq", difficulty: "easy", opens: "2027-02-01",
       stem: "The variable a holds 7 and the variable b holds 12.",
       question: "Which expression evaluates to true?",
       choices: ["(a < b) AND (b MOD 2 = 0)", "(a > b) OR (a = 12)", "NOT (a < b) OR (b = 7)", "(a + b > 20) AND (b < 15)"],
@@ -168,7 +168,7 @@ x ← x + 1`,
       answer: 0,
     },
     {
-      id: "bi3-10", skill: "pc-cond", type: "mcq", difficulty: "moderate", opens: "2027-04-06",
+      id: "bi3-10", skill: "pc-cond", type: "mcq", difficulty: "moderate", opens: "2027-02-01",
       stem: "Consider the following code segment.",
       code: `x ← 14
 IF (x > 10)
@@ -191,7 +191,7 @@ DISPLAY(x)`,
       answer: 0,
     },
     {
-      id: "bi3-11", skill: "pc-cond", type: "mcq", difficulty: "moderate", opens: "2027-04-06",
+      id: "bi3-11", skill: "pc-cond", type: "mcq", difficulty: "moderate", opens: "2027-02-01",
       stem: "a and b hold numbers.",
       code: `NOT (a > 5 AND b < 3)`,
       question: "Which expression always has the same value as the one shown?",
@@ -205,7 +205,7 @@ DISPLAY(x)`,
       answer: 0,
     },
     {
-      id: "bi3-12", skill: "pc-cond", type: "mcq", difficulty: "moderate", opens: "2027-04-06",
+      id: "bi3-12", skill: "pc-cond", type: "mcq", difficulty: "moderate", opens: "2027-02-01",
       stem: "In the dungeon crawler, the boss door opens when the player has the key or at least 50 coins, but never when the player's health is 0. The variable hasKey holds true or false.",
       question: "Which expression is true exactly when the door opens?",
       choices: ["(hasKey OR coins ≥ 50) AND health > 0", "hasKey OR (coins ≥ 50 AND health > 0)", "(hasKey AND coins ≥ 50) AND health > 0", "(hasKey OR coins ≥ 50) OR health > 0"],
@@ -218,7 +218,7 @@ DISPLAY(x)`,
       answer: 0,
     },
     {
-      id: "bi3-13", skill: "pc-cond", type: "mcq", difficulty: "difficult", opens: "2027-04-06",
+      id: "bi3-13", skill: "pc-cond", type: "mcq", difficulty: "difficult", opens: "2027-02-01",
       stem: "This code is meant to display the largest of the three numbers a, b, and c.",
       code: `max ← a
 IF (b > a)
@@ -241,7 +241,7 @@ DISPLAY(max)`,
       answer: 0,
     },
     {
-      id: "bi3-14", skill: "pc-cond", type: "mcq", difficulty: "moderate", opens: "2027-04-06",
+      id: "bi3-14", skill: "pc-cond", type: "mcq", difficulty: "moderate", opens: "2027-02-01",
       stem: "A shop in the dungeon crawler picks a sword for the player.",
       code: `IF (gold > 100)
 {
@@ -269,7 +269,7 @@ ELSE
       answer: 0,
     },
     {
-      id: "bi3-15", skill: "pc-cond", type: "mcq", difficulty: "easy", opens: "2027-04-06",
+      id: "bi3-15", skill: "pc-cond", type: "mcq", difficulty: "easy", opens: "2027-02-01",
       stem: "Consider the following code segment.",
       code: `x ← 8
 DISPLAY(x MOD 2 = 0)`,
@@ -284,7 +284,7 @@ DISPLAY(x MOD 2 = 0)`,
       answer: 0,
     },
     {
-      id: "bi3-16", skill: "pc-cond", type: "mcq", difficulty: "difficult", opens: "2027-04-06",
+      id: "bi3-16", skill: "pc-cond", type: "mcq", difficulty: "difficult", opens: "2027-02-01",
       stem: "Consider the original code and three other segments.",
       code: `Original
 IF (temp > 80) { DISPLAY("hot") }
@@ -322,7 +322,7 @@ ELSE
     },
     // ================================================================ pc-proc
     {
-      id: "bi3-17", skill: "pc-proc", type: "mcq", difficulty: "easy", opens: "2027-04-08",
+      id: "bi3-17", skill: "pc-proc", type: "mcq", difficulty: "easy", opens: "2027-02-12",
       stem: "Consider the following code segment.",
       code: `PROCEDURE triple(n)
 {
@@ -342,7 +342,7 @@ DISPLAY(b)`,
       answer: 0,
     },
     {
-      id: "bi3-18", skill: "pc-proc", type: "mcq", difficulty: "moderate", opens: "2027-04-08",
+      id: "bi3-18", skill: "pc-proc", type: "mcq", difficulty: "moderate", opens: "2027-02-12",
       stem: "Consider the following code segment.",
       code: `PROCEDURE bonus(x)
 {
@@ -362,7 +362,7 @@ DISPLAY(bonus(y))`,
       answer: 0,
     },
     {
-      id: "bi3-19", skill: "pc-proc", type: "mcq", difficulty: "moderate", opens: "2027-04-08",
+      id: "bi3-19", skill: "pc-proc", type: "mcq", difficulty: "moderate", opens: "2027-02-12",
       stem: "The dungeon crawler calls a procedure attack(hero, monster) in twelve places. The team rewrites the body of attack to use a new damage formula. Its name, parameters, and the kind of value it returns stay the same.",
       question: "Which is true?",
       choices: ["None of the twelve calls has to change.", "Each of the twelve calls must be rewritten.", "The procedure now needs a new name.", "Each call must now pass in the formula."],
@@ -375,7 +375,7 @@ DISPLAY(bonus(y))`,
       answer: 0,
     },
     {
-      id: "bi3-20", skill: "pc-proc", type: "mcq", difficulty: "easy", opens: "2027-04-08",
+      id: "bi3-20", skill: "pc-proc", type: "mcq", difficulty: "easy", opens: "2027-02-12",
       stem: "The procedure larger is meant to return the larger of its two numbers.",
       code: `PROCEDURE larger(a, b)
 {
@@ -396,7 +396,7 @@ DISPLAY(bonus(y))`,
       answer: 0,
     },
     {
-      id: "bi3-21", skill: "pc-proc", type: "mcq", difficulty: "difficult", opens: "2027-04-08",
+      id: "bi3-21", skill: "pc-proc", type: "mcq", difficulty: "difficult", opens: "2027-02-12",
       stem: "Consider the following code segment.",
       code: `PROCEDURE countAbove(nums, limit)
 {
@@ -422,7 +422,7 @@ DISPLAY(countAbove([4, 9, 2, 9, 3], countAbove([1, 8, 6], 2)))`,
       answer: 0,
     },
     {
-      id: "bi3-22", skill: "pc-proc", type: "mcq", difficulty: "moderate", opens: "2027-04-08",
+      id: "bi3-22", skill: "pc-proc", type: "mcq", difficulty: "moderate", opens: "2027-02-12",
       stem: "Consider the following code segment.",
       code: `PROCEDURE square(x)
 {
@@ -444,7 +444,7 @@ DISPLAY(sumSquares(2, 3) - square(2))`,
       answer: 0,
     },
     {
-      id: "bi3-23", skill: "pc-proc", type: "mcq", difficulty: "moderate", opens: "2027-04-08",
+      id: "bi3-23", skill: "pc-proc", type: "mcq", difficulty: "moderate", opens: "2027-02-12",
       stem: "Consider the following procedure.",
       code: `PROCEDURE lastMinusFirst(aList)
 {
@@ -461,7 +461,7 @@ DISPLAY(sumSquares(2, 3) - square(2))`,
       answer: 0,
     },
     {
-      id: "bi3-24", skill: "pc-proc", type: "mcq", difficulty: "difficult", opens: "2027-04-08",
+      id: "bi3-24", skill: "pc-proc", type: "mcq", difficulty: "difficult", opens: "2027-02-12",
       stem: "Consider the following code segment.",
       code: `PROCEDURE firstOver(nums, target)
 {
@@ -488,7 +488,7 @@ DISPLAY(firstOver([3, 8, 5, 12], 12))`,
     },
     // ================================================================ pc-loops
     {
-      id: "bi3-25", skill: "pc-loops", type: "mcq", difficulty: "easy", opens: "2027-04-09",
+      id: "bi3-25", skill: "pc-loops", type: "mcq", difficulty: "easy", opens: "2027-02-02",
       stem: "Consider the following code segment.",
       code: `x ← 1
 REPEAT 4 TIMES
@@ -507,7 +507,7 @@ DISPLAY(x)`,
       answer: 0,
     },
     {
-      id: "bi3-26", skill: "pc-loops", type: "mcq", difficulty: "moderate", opens: "2027-04-09",
+      id: "bi3-26", skill: "pc-loops", type: "mcq", difficulty: "moderate", opens: "2027-02-02",
       stem: "Consider the following code segment.",
       code: `n ← 80
 steps ← 0
@@ -529,7 +529,7 @@ DISPLAY(n)`,
       answer: 0,
     },
     {
-      id: "bi3-27", skill: "pc-loops", type: "mcq", difficulty: "moderate", opens: "2027-04-09",
+      id: "bi3-27", skill: "pc-loops", type: "mcq", difficulty: "moderate", opens: "2027-02-02",
       stem: "Consider the following code segment, where start is set before the loop.",
       code: `k ← start
 REPEAT UNTIL (k = 10)
@@ -547,7 +547,7 @@ REPEAT UNTIL (k = 10)
       answer: 0,
     },
     {
-      id: "bi3-28", skill: "pc-loops", type: "mcq", difficulty: "moderate", opens: "2027-04-09",
+      id: "bi3-28", skill: "pc-loops", type: "mcq", difficulty: "moderate", opens: "2027-02-02",
       stem: "Consider the following code segment.",
       code: `count ← 0
 n ← 1
@@ -571,7 +571,7 @@ DISPLAY(count)`,
       answer: 0,
     },
     {
-      id: "bi3-29", skill: "pc-loops", type: "mcq", difficulty: "moderate", opens: "2027-04-09",
+      id: "bi3-29", skill: "pc-loops", type: "mcq", difficulty: "moderate", opens: "2027-02-02",
       stem: "The code should display 1 2 3 4 5.",
       code: `i ← 0
 REPEAT UNTIL (<MISSING CONDITION>)
@@ -590,7 +590,7 @@ REPEAT UNTIL (<MISSING CONDITION>)
       answer: 0,
     },
     {
-      id: "bi3-30", skill: "pc-loops", type: "mcq", difficulty: "difficult", opens: "2027-04-09",
+      id: "bi3-30", skill: "pc-loops", type: "mcq", difficulty: "difficult", opens: "2027-02-02",
       stem: "Consider the following code segment.",
       code: `count ← 0
 REPEAT 3 TIMES
@@ -613,7 +613,7 @@ DISPLAY(count)`,
       answer: 0,
     },
     {
-      id: "bi3-31", skill: "pc-loops", type: "mcq", difficulty: "difficult", opens: "2027-04-09",
+      id: "bi3-31", skill: "pc-loops", type: "mcq", difficulty: "difficult", opens: "2027-02-02",
       stem: "Consider the following code segment.",
       code: `n ← 4096
 digits ← 0
@@ -634,7 +634,7 @@ DISPLAY(digits)`,
       answer: 0,
     },
     {
-      id: "bi3-32", skill: "pc-loops", type: "mcq", difficulty: "easy", opens: "2027-04-09",
+      id: "bi3-32", skill: "pc-loops", type: "mcq", difficulty: "easy", opens: "2027-02-02",
       stem: "Consider the following code segment.",
       code: `x ← 10
 REPEAT UNTIL (x ≤ 0)
@@ -654,7 +654,7 @@ REPEAT UNTIL (x ≤ 0)
     },
     // ================================================================ pc-lists
     {
-      id: "bi3-33", skill: "pc-lists", type: "mcq", difficulty: "easy", opens: "2027-04-12",
+      id: "bi3-33", skill: "pc-lists", type: "mcq", difficulty: "easy", opens: "2027-02-03",
       stem: "Consider the following code segment.",
       code: `items ← ["torch", "rope", "map", "key"]
 DISPLAY(items[2])
@@ -670,7 +670,7 @@ DISPLAY(LENGTH(items))`,
       answer: 0,
     },
     {
-      id: "bi3-34", skill: "pc-lists", type: "mcq", difficulty: "moderate", opens: "2027-04-12",
+      id: "bi3-34", skill: "pc-lists", type: "mcq", difficulty: "moderate", opens: "2027-02-03",
       stem: "Consider the following code segment.",
       code: `nums ← [5, 8, 2]
 APPEND(nums, 7)
@@ -687,7 +687,7 @@ REMOVE(nums, 4)`,
       answer: 0,
     },
     {
-      id: "bi3-35", skill: "pc-lists", type: "mcq", difficulty: "moderate", opens: "2027-04-12",
+      id: "bi3-35", skill: "pc-lists", type: "mcq", difficulty: "moderate", opens: "2027-02-03",
       stem: "Consider the following code segment.",
       code: `scores ← [12, 7, 19, 4, 19]
 best ← scores[1]
@@ -714,7 +714,7 @@ DISPLAY(where)`,
       answer: 0,
     },
     {
-      id: "bi3-36", skill: "pc-lists", type: "mcq", difficulty: "difficult", opens: "2027-04-12",
+      id: "bi3-36", skill: "pc-lists", type: "mcq", difficulty: "difficult", opens: "2027-02-03",
       stem: "Consider the following code segment.",
       code: `vals ← [3, 6, 9, 12]
 i ← LENGTH(vals)
@@ -734,7 +734,7 @@ REPEAT 4 TIMES
       answer: 0,
     },
     {
-      id: "bi3-37", skill: "pc-lists", type: "mcq", difficulty: "easy", opens: "2027-04-12",
+      id: "bi3-37", skill: "pc-lists", type: "mcq", difficulty: "easy", opens: "2027-02-03",
       stem: "The code should add up only the even numbers in the list nums.",
       code: `total ← 0
 FOR EACH n IN nums
@@ -755,7 +755,7 @@ FOR EACH n IN nums
       answer: 0,
     },
     {
-      id: "bi3-38", skill: "pc-lists", type: "mcq", difficulty: "difficult", opens: "2027-04-12",
+      id: "bi3-38", skill: "pc-lists", type: "mcq", difficulty: "difficult", opens: "2027-02-03",
       stem: "The code is meant to remove every 4 from the list.",
       code: `nums ← [4, 4, 7, 4, 9]
 i ← 1
@@ -779,7 +779,7 @@ DISPLAY(nums)`,
       answer: 0,
     },
     {
-      id: "bi3-39", skill: "pc-lists", type: "mcq", difficulty: "easy", opens: "2027-04-12",
+      id: "bi3-39", skill: "pc-lists", type: "mcq", difficulty: "easy", opens: "2027-02-03",
       stem: "A game stores the names of its 30 monsters in one list, monsters, instead of in 30 separate variables.",
       question: "Which is a benefit of using the list?",
       choices: ["One loop can process all the monsters, however many there are.", "The names no longer take up any memory on the computer.", "Each monster's name can be changed only once.", "The program no longer needs any variables at all."],
@@ -792,7 +792,7 @@ DISPLAY(nums)`,
       answer: 0,
     },
     {
-      id: "bi3-40", skill: "pc-lists", type: "mcq", difficulty: "moderate", opens: "2027-04-12",
+      id: "bi3-40", skill: "pc-lists", type: "mcq", difficulty: "moderate", opens: "2027-02-03",
       stem: "Consider the following code segment.",
       code: `temps ← [72, 65, 80, 91, 68]
 hot ← []
@@ -817,7 +817,7 @@ DISPLAY(hot[1])`,
     },
     // ================================================================ robot
     {
-      id: "bi3-41", skill: "robot", type: "mcq", difficulty: "easy", opens: "2027-04-14",
+      id: "bi3-41", skill: "robot", type: "mcq", difficulty: "easy", opens: "2027-02-16",
       stem: ROBOT,
       code: `. . . G
 . # . .
@@ -839,7 +839,7 @@ MOVE_FORWARD()`,
       answer: 0,
     },
     {
-      id: "bi3-42", skill: "robot", type: "mcq", difficulty: "moderate", opens: "2027-04-14",
+      id: "bi3-42", skill: "robot", type: "mcq", difficulty: "moderate", opens: "2027-02-16",
       stem: ROBOT + " The grid is shown first, then three code segments.",
       code: `G . . . .
 # # # # .
@@ -877,7 +877,7 @@ REPEAT 4 TIMES { MOVE_FORWARD() }`,
       answer: 0,
     },
     {
-      id: "bi3-43", skill: "robot", type: "mcq", difficulty: "moderate", opens: "2027-04-14",
+      id: "bi3-43", skill: "robot", type: "mcq", difficulty: "moderate", opens: "2027-02-16",
       stem: ROBOT,
       code: `. . . # G
 . # . . .
@@ -903,7 +903,7 @@ REPEAT UNTIL (NOT CAN_MOVE(forward))
       answer: 0,
     },
     {
-      id: "bi3-44", skill: "robot", type: "mcq", difficulty: "difficult", opens: "2027-04-14",
+      id: "bi3-44", skill: "robot", type: "mcq", difficulty: "difficult", opens: "2027-02-16",
       stem: ROBOT,
       code: `# # # . G
 # # . . #
@@ -928,7 +928,7 @@ REPEAT 3 TIMES
       answer: 0,
     },
     {
-      id: "bi3-45", skill: "robot", type: "mcq", difficulty: "easy", opens: "2027-04-14",
+      id: "bi3-45", skill: "robot", type: "mcq", difficulty: "easy", opens: "2027-02-16",
       stem: ROBOT,
       code: `. G .
 . > .
@@ -950,7 +950,7 @@ MOVE_FORWARD()`,
       answer: 0,
     },
     {
-      id: "bi3-46", skill: "robot", type: "mcq", difficulty: "moderate", opens: "2027-04-14",
+      id: "bi3-46", skill: "robot", type: "mcq", difficulty: "moderate", opens: "2027-02-16",
       stem: ROBOT,
       code: `. # .
 . ^ #
@@ -966,7 +966,7 @@ MOVE_FORWARD()`,
       answer: 0,
     },
     {
-      id: "bi3-47", skill: "robot", type: "mcq", difficulty: "moderate", opens: "2027-04-14",
+      id: "bi3-47", skill: "robot", type: "mcq", difficulty: "moderate", opens: "2027-02-16",
       stem: ROBOT,
       code: `. . . . .
 . # # # .
@@ -987,7 +987,7 @@ REPEAT UNTIL (<MISSING CONDITION>)
       answer: 0,
     },
     {
-      id: "bi3-48", skill: "robot", type: "mcq", difficulty: "difficult", opens: "2027-04-14",
+      id: "bi3-48", skill: "robot", type: "mcq", difficulty: "difficult", opens: "2027-02-16",
       stem: ROBOT,
       code: `. . # . .
 . # . . .
@@ -1016,7 +1016,7 @@ DISPLAY(steps)`,
     },
     // ================================================================ algo-build
     {
-      id: "bi3-49", skill: "algo-build", type: "mcq", difficulty: "easy", opens: "2027-04-14",
+      id: "bi3-49", skill: "algo-build", type: "mcq", difficulty: "easy", opens: "2027-02-08",
       stem: "A recipe app lists steps for a cook to follow.",
       question: "Which step is an example of selection?",
       choices: ["If it sticks, add flour.", "Knead the dough, then let it rest.", "Stir until no lumps are left.", "Set the oven timer to 25 minutes."],
@@ -1029,7 +1029,7 @@ DISPLAY(steps)`,
       answer: 0,
     },
     {
-      id: "bi3-50", skill: "algo-build", type: "mcq", difficulty: "difficult", opens: "2027-04-14",
+      id: "bi3-50", skill: "algo-build", type: "mcq", difficulty: "difficult", opens: "2027-02-08",
       stem: "n is a positive whole number. Consider the original code and three other segments.",
       code: `Original
 total ← 0
@@ -1074,7 +1074,7 @@ DISPLAY(total)`,
       answer: 0,
     },
     {
-      id: "bi3-51", skill: "algo-build", type: "mcq", difficulty: "moderate", opens: "2027-04-14",
+      id: "bi3-51", skill: "algo-build", type: "mcq", difficulty: "moderate", opens: "2027-02-08",
       stem: "The procedure inRange should return true when n is from 10 to 20, including both 10 and 20.",
       code: `PROCEDURE inRange(n)
 {
@@ -1091,7 +1091,7 @@ DISPLAY(total)`,
       answer: 0,
     },
     {
-      id: "bi3-52", skill: "algo-build", type: "mcq", difficulty: "moderate", opens: "2027-04-14",
+      id: "bi3-52", skill: "algo-build", type: "mcq", difficulty: "moderate", opens: "2027-02-08",
       stem: "A procedure sortUp(aList) returns a copy of aList in increasing order. A programmer combines it with indexing to find the second largest number in a list of different numbers.",
       code: `sorted ← sortUp(nums)
 DISPLAY(sorted[<MISSING INDEX>])`,
@@ -1106,7 +1106,7 @@ DISPLAY(sorted[<MISSING INDEX>])`,
       answer: 0,
     },
     {
-      id: "bi3-53", skill: "algo-build", type: "mcq", difficulty: "moderate", opens: "2027-04-14",
+      id: "bi3-53", skill: "algo-build", type: "mcq", difficulty: "moderate", opens: "2027-02-08",
       stem: "The code is meant to display the largest number in the list nums.",
       code: `result ← 0
 FOR EACH n IN nums
@@ -1128,7 +1128,7 @@ DISPLAY(result)`,
       answer: 0,
     },
     {
-      id: "bi3-54", skill: "algo-build", type: "mcq", difficulty: "easy", opens: "2027-04-14",
+      id: "bi3-54", skill: "algo-build", type: "mcq", difficulty: "easy", opens: "2027-02-08",
       stem: "Consider the following code segment.",
       code: `x ← 3
 x ← x * 4
@@ -1144,7 +1144,7 @@ x ← x + 2`,
       answer: 0,
     },
     {
-      id: "bi3-55", skill: "algo-build", type: "mcq", difficulty: "difficult", opens: "2027-04-14",
+      id: "bi3-55", skill: "algo-build", type: "mcq", difficulty: "difficult", opens: "2027-02-08",
       stem: "The code is meant to display the index of the first negative number in nums.",
       code: `i ← 1
 REPEAT UNTIL (nums[i] < 0)
@@ -1163,7 +1163,7 @@ DISPLAY(i)`,
       answer: 0,
     },
     {
-      id: "bi3-56", skill: "algo-build", type: "mcq", difficulty: "moderate", opens: "2027-04-14",
+      id: "bi3-56", skill: "algo-build", type: "mcq", difficulty: "moderate", opens: "2027-02-08",
       stem: "nums is a list of positive whole numbers.",
       code: `count ← 0
 FOR EACH n IN nums
@@ -1186,7 +1186,7 @@ DISPLAY(LENGTH(nums) - count)`,
     },
     // ================================================================ algo-search
     {
-      id: "bi3-57", skill: "algo-search", type: "mcq", difficulty: "easy", opens: "2027-04-15",
+      id: "bi3-57", skill: "algo-search", type: "mcq", difficulty: "easy", opens: "2027-02-12",
       question: "Binary search can be used on which list?",
       choices: ["[3, 8, 11, 15, 22]", "[3, 11, 8, 15, 22]", "[22, 3, 15, 8, 11]", "[8, 3, 11, 22, 15]"],
       why: [
@@ -1198,7 +1198,7 @@ DISPLAY(LENGTH(nums) - count)`,
       answer: 0,
     },
     {
-      id: "bi3-58", skill: "algo-search", type: "mcq", difficulty: "moderate", opens: "2027-04-15",
+      id: "bi3-58", skill: "algo-search", type: "mcq", difficulty: "moderate", opens: "2027-02-12",
       stem: "A sorted list holds 1,000 player names.",
       question: "At most how many names does a binary search look at to find a name or decide it is missing?",
       choices: ["10", "500", "1,000", "100"],
@@ -1211,7 +1211,7 @@ DISPLAY(LENGTH(nums) - count)`,
       answer: 0,
     },
     {
-      id: "bi3-59", skill: "algo-search", type: "mcq", difficulty: "moderate", opens: "2027-04-15",
+      id: "bi3-59", skill: "algo-search", type: "mcq", difficulty: "moderate", opens: "2027-02-12",
       stem: "The procedure below does a linear search.",
       code: `PROCEDURE find(aList, target)
 {
@@ -1240,7 +1240,7 @@ b ← find(L, 6)`,
       answer: 0,
     },
     {
-      id: "bi3-60", skill: "algo-search", type: "mcq", difficulty: "moderate", opens: "2027-04-15",
+      id: "bi3-60", skill: "algo-search", type: "mcq", difficulty: "moderate", opens: "2027-02-12",
       stem: "A binary search looks for 24 in the list below. Each step looks at the middle item of the part still being searched, using index (low + high) / 2 rounded down.",
       code: `[3, 6, 9, 12, 15, 18, 21, 24, 27]`,
       question: "Which items does it look at, in order?",
@@ -1254,7 +1254,7 @@ b ← find(L, 6)`,
       answer: 0,
     },
     {
-      id: "bi3-61", skill: "algo-search", type: "mcq", difficulty: "easy", opens: "2027-04-15",
+      id: "bi3-61", skill: "algo-search", type: "mcq", difficulty: "easy", opens: "2027-02-12",
       stem: "Four algorithms each take the number of steps shown for an input of size n.",
       question: "Which one runs in unreasonable time?",
       choices: ["2ⁿ steps", "n² steps", "n³ steps", "100n steps"],
@@ -1267,7 +1267,7 @@ b ← find(L, 6)`,
       answer: 0,
     },
     {
-      id: "bi3-62", skill: "algo-search", type: "mcq", difficulty: "difficult", opens: "2027-04-15",
+      id: "bi3-62", skill: "algo-search", type: "mcq", difficulty: "difficult", opens: "2027-02-12",
       stem: "A binary search on a sorted list of 4,000 names looks at no more than 12 names.",
       question: "If the list grows to 8,000 names, at most how many does it look at?",
       choices: ["13", "24", "12", "16"],
@@ -1280,7 +1280,7 @@ b ← find(L, 6)`,
       answer: 0,
     },
     {
-      id: "bi3-63", skill: "algo-search", type: "mcq", difficulty: "moderate", opens: "2027-04-15",
+      id: "bi3-63", skill: "algo-search", type: "mcq", difficulty: "moderate", opens: "2027-02-12",
       question: "Which statement about searching is NOT true?",
       choices: ["Binary search always checks fewer items.", "Linear search works on a list that is not sorted.", "Binary search only works on a sorted list.", "Doubling a sorted list adds about one binary search step."],
       why: [
@@ -1292,7 +1292,7 @@ b ← find(L, 6)`,
       answer: 0,
     },
     {
-      id: "bi3-64", skill: "algo-search", type: "mcq", difficulty: "difficult", opens: "2027-04-15",
+      id: "bi3-64", skill: "algo-search", type: "mcq", difficulty: "difficult", opens: "2027-02-12",
       stem: "Consider the following code segment, where n is a positive whole number.",
       code: `count ← 0
 REPEAT n TIMES
@@ -1314,7 +1314,7 @@ REPEAT n TIMES
     },
     // ================================================================ algo-hard
     {
-      id: "bi3-65", skill: "algo-hard", type: "mcq", difficulty: "easy", opens: "2027-04-16",
+      id: "bi3-65", skill: "algo-hard", type: "mcq", difficulty: "easy", opens: "2027-02-18",
       stem: "A delivery app picks the nearest stop it has not visited yet, again and again, instead of comparing every possible route.",
       question: "This approach is an example of",
       choices: ["a heuristic", "an undecidable problem", "a binary search", "a decision problem"],
@@ -1327,7 +1327,7 @@ REPEAT n TIMES
       answer: 0,
     },
     {
-      id: "bi3-66", skill: "algo-hard", type: "mcq", difficulty: "moderate", opens: "2027-04-16",
+      id: "bi3-66", skill: "algo-hard", type: "mcq", difficulty: "moderate", opens: "2027-02-18",
       question: "Which of the following is a decision problem?",
       choices: ["Can all 8 towns be toured in under 300 miles?", "What is the shortest route through all 8 towns?", "Which 3 items give the most value under 10 pounds?", "What is the fewest number of coins that makes 87 cents?"],
       why: [
@@ -1339,7 +1339,7 @@ REPEAT n TIMES
       answer: 0,
     },
     {
-      id: "bi3-67", skill: "algo-hard", type: "mcq", difficulty: "moderate", opens: "2027-04-16",
+      id: "bi3-67", skill: "algo-hard", type: "mcq", difficulty: "moderate", opens: "2027-02-18",
       question: "Which is true of an undecidable problem?",
       choices: ["No algorithm is correct on every input.", "It takes a computer more than a year to solve.", "It can be solved only by using a heuristic.", "No input of the problem can ever be answered."],
       why: [
@@ -1351,7 +1351,7 @@ REPEAT n TIMES
       answer: 0,
     },
     {
-      id: "bi3-68", skill: "algo-hard", type: "mcq", difficulty: "moderate", opens: "2027-04-16",
+      id: "bi3-68", skill: "algo-hard", type: "mcq", difficulty: "moderate", opens: "2027-02-18",
       stem: "A brute-force algorithm finds the best route by checking every order in which a van can visit 10 shops after leaving the warehouse.",
       question: "How many orders does it check?",
       choices: ["3,628,800", "100", "1,024", "55"],
@@ -1364,7 +1364,7 @@ REPEAT n TIMES
       answer: 0,
     },
     {
-      id: "bi3-69", skill: "algo-hard", type: "mcq", difficulty: "easy", opens: "2027-04-16",
+      id: "bi3-69", skill: "algo-hard", type: "mcq", difficulty: "easy", opens: "2027-02-18",
       question: "In which situation is a heuristic the best choice?",
       choices: ["Finding the best schedule exactly would take years, and one is needed by morning.", "A list of 20 names must be searched once for one name.", "A program must add up 500 test scores exactly.", "A sorted list of prices must be checked for one price."],
       why: [
@@ -1376,7 +1376,7 @@ REPEAT n TIMES
       answer: 0,
     },
     {
-      id: "bi3-70", skill: "algo-hard", type: "mcq", difficulty: "difficult", opens: "2027-04-16",
+      id: "bi3-70", skill: "algo-hard", type: "mcq", difficulty: "difficult", opens: "2027-02-18",
       stem: "A student plans a program that reads any program and its input and reports whether that program will eventually stop.",
       question: "Which is true?",
       choices: ["No program can do this correctly for every program and input.", "It can be written, but it needs a very fast computer.", "It works for every program as long as the input is small.", "A heuristic version would be correct for every program."],
@@ -1389,7 +1389,7 @@ REPEAT n TIMES
       answer: 0,
     },
     {
-      id: "bi3-71", skill: "algo-hard", type: "mcq", difficulty: "difficult", opens: "2027-04-16",
+      id: "bi3-71", skill: "algo-hard", type: "mcq", difficulty: "difficult", opens: "2027-02-18",
       stem: "The dungeon shop gives change in coins worth 1, 3, and 4 gold. Its algorithm always takes the largest coin that still fits.",
       question: "For 6 gold, how many coins does it give, and what is the fewest possible?",
       choices: ["3 coins, and the fewest is 2", "2 coins, and the fewest is 2", "3 coins, and the fewest is 3", "4 coins, and the fewest is 2"],
@@ -1402,7 +1402,7 @@ REPEAT n TIMES
       answer: 0,
     },
     {
-      id: "bi3-72", skill: "algo-hard", type: "mcq", difficulty: "moderate", opens: "2027-04-16",
+      id: "bi3-72", skill: "algo-hard", type: "mcq", difficulty: "moderate", opens: "2027-02-18",
       stem: "A school is making a seating chart. Problem A asks: can all 30 students be seated so that no two friends sit together? Problem B asks: which seating chart puts the fewest pairs of friends together?",
       question: "Which is true?",
       choices: ["A is a decision problem and B is an optimization problem.", "A is an optimization problem and B is a decision problem.", "A and B are both decision problems.", "A and B are both optimization problems."],
@@ -1416,7 +1416,7 @@ REPEAT n TIMES
     },
     // ================================================================ sim
     {
-      id: "bi3-73", skill: "sim", type: "mcq", difficulty: "easy", opens: "2027-04-20",
+      id: "bi3-73", skill: "sim", type: "mcq", difficulty: "easy", opens: "2027-02-18",
       code: `x ← RANDOM(3, 8)`,
       question: "Which values can x hold?",
       choices: ["3, 4, 5, 6, 7, or 8", "4, 5, 6, or 7", "3, 4, 5, 6, or 7", "Any number from 3 to 8, decimals too"],
@@ -1429,7 +1429,7 @@ REPEAT n TIMES
       answer: 0,
     },
     {
-      id: "bi3-74", skill: "sim", type: "mcq", difficulty: "difficult", opens: "2027-04-20",
+      id: "bi3-74", skill: "sim", type: "mcq", difficulty: "difficult", opens: "2027-02-18",
       stem: "A board game rolls two six-sided dice and adds them.",
       question: "Which expression simulates the total?",
       choices: ["RANDOM(1, 6) + RANDOM(1, 6)", "RANDOM(2, 12)", "2 * RANDOM(1, 6)", "RANDOM(1, 12)"],
@@ -1442,7 +1442,7 @@ REPEAT n TIMES
       answer: 0,
     },
     {
-      id: "bi3-75", skill: "sim", type: "mcq", difficulty: "easy", opens: "2027-04-20",
+      id: "bi3-75", skill: "sim", type: "mcq", difficulty: "easy", opens: "2027-02-18",
       stem: "In the dungeon crawler, a defeated monster drops a gem when the code below displays true.",
       code: `DISPLAY(RANDOM(1, 10) ≤ 3)`,
       question: "What is the chance that a monster drops a gem?",
@@ -1456,7 +1456,7 @@ REPEAT n TIMES
       answer: 0,
     },
     {
-      id: "bi3-76", skill: "sim", type: "mcq", difficulty: "moderate", opens: "2027-04-20",
+      id: "bi3-76", skill: "sim", type: "mcq", difficulty: "moderate", opens: "2027-02-18",
       stem: "A city simulates traffic at one intersection. The model uses the average number of cars that arrive each minute and the timing of the light.",
       question: "Which is a reason the results might differ from real life?",
       choices: ["The model leaves out events like crashes and road work.", "A simulation can be run as many times as needed.", "The model can change the light timing for free.", "Computers can run the model faster than real time."],
@@ -1469,7 +1469,7 @@ REPEAT n TIMES
       answer: 0,
     },
     {
-      id: "bi3-77", skill: "sim", type: "mcq", difficulty: "difficult", opens: "2027-04-20",
+      id: "bi3-77", skill: "sim", type: "mcq", difficulty: "difficult", opens: "2027-02-18",
       stem: "Consider the following code segment.",
       code: `a ← RANDOM(1, 3)
 b ← RANDOM(1, 3)
@@ -1492,7 +1492,7 @@ ELSE
       answer: 0,
     },
     {
-      id: "bi3-78", skill: "sim", type: "mcq", difficulty: "easy", opens: "2027-04-20",
+      id: "bi3-78", skill: "sim", type: "mcq", difficulty: "easy", opens: "2027-02-18",
       stem: "Engineers want to know how a new bridge design holds up in a strong earthquake.",
       question: "Why would they use a computer simulation first?",
       choices: ["It tests dangerous events safely.", "It always gives the exact real-world result.", "It removes the need for any real data.", "It shows every detail of the real bridge."],
@@ -1505,7 +1505,7 @@ ELSE
       answer: 0,
     },
     {
-      id: "bi3-79", skill: "sim", type: "mcq", difficulty: "moderate", opens: "2027-04-20",
+      id: "bi3-79", skill: "sim", type: "mcq", difficulty: "moderate", opens: "2027-02-18",
       stem: "A programmer finds a library procedure shuffle(aList). Its documentation says it returns a new list with the same items in a random order.",
       question: "Which is true?",
       choices: ["The programmer can use it from the documentation alone.", "The programmer must read its code before calling it.", "The programmer must rewrite it to use it.", "The library can only be used for simulations."],
@@ -1518,7 +1518,7 @@ ELSE
       answer: 0,
     },
     {
-      id: "bi3-80", skill: "sim", type: "mcq", difficulty: "moderate", opens: "2027-04-20",
+      id: "bi3-80", skill: "sim", type: "mcq", difficulty: "moderate", opens: "2027-02-18",
       stem: "The code simulates 100 coin flips.",
       code: `heads ← 0
 REPEAT 100 TIMES

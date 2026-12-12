@@ -216,6 +216,14 @@ The spring is taught on Khan Academy with a sub in the room, and this deck is th
 
 - **Midterm review (11/29).** `decks/csp-q4/review-mid.js` adds 10 written-response review items for the kinds the bank was thin on: Program design (the four released Question 1 prompts), Procedures and parameters (2024 Set 2, 2(c), including a parameter that changes nothing), and Calls and errors (2026, 2(b)). `decks/csp-q4/mocks-mid.js` has a practice form for each of WR14 to WR18 in the quiz's shape (3 code-reading multiple choice, then 1 written response of the day's kind, 10 points), and `midterm-p1.js` and `midterm-p2.js` are two Midterm practice forms in the Midterm's shape (40 multiple choice, the same topic at each number, then four written responses on printed code: the Forge Ledger and the Trophy Wall). Home has a button for each quiz (the day's written kind plus the multiple-choice skills its quiz draws on) and one for the Midterm; the countdown lists all six. None of their code repeats a live quiz or the Midterm. Every block passes `tools/verify.mjs`.
 
+## The Course tab (AP CSP, spring 2027)
+
+A Khan Academy style course on the AP CSP course's **Course** tab (`course-ui.js`, content in `course/csp/`). Six units in the order class teaches them, pseudocode first. Each lesson has a slot for J.D.'s YouTube video (`video: "<YouTube id>"` in the lesson file), an article with **Try it** boxes that run AP pseudocode (`runner/apcsp.js`, the exam reference sheet's language), and a practice set of 7 drawn from 10. Each unit has practice quizzes and a unit test. Mastery is per CED topic (Not started, Attempted, Familiar, Proficient, Mastered), with no points. Nothing on this tab is graded: graded quizzes and tests are in AP Classroom.
+
+- **Opening it:** the tab is locked for a student until a teacher ticks their Create Task checklist on the Class tab (Course panel). That saves `unlocks.csp` on the student record, so the **firestore.rules change of 12/11 must be published** before ticking works.
+- **Checks:** `node tools/verify-course.mjs` runs every Try it block and checks every practice key against the interpreter; `node tools/e2e-course.mjs` runs the tab in the demo site (serve the repo on :8765 first).
+- **Built so far (12/11):** Unit 1 (11 lessons, 110 practice items, 2 quizzes, unit test). Units 2 to 6 are listed with dates and show "Lessons coming."
+
 ## Learn
 
 | Chapter | Sections | From |
@@ -333,6 +341,7 @@ The written-response prompts use the wording in `09 AP Classroom/fall_quizzes/KE
 | `tools/build-preview.mjs` | Builds `preview.html`, the demo as one file. |
 | `book/` | The book: `index.js` (the order), `FORMAT.md` (how a section file is written), one file per section in `ch1` to `ch5`. |
 | `book-ui.js`, `editor.js` | The Learn tab and its code editor. |
+| `course-ui.js`, `course/csp/`, `runner/apcsp.js` | The Course tab (AP CSP, spring): units, lessons, practice, and mastery; the course content; the AP pseudocode interpreter. `tools/verify-course.mjs` and `tools/e2e-course.mjs` check it. |
 | `runner/` | The C# runner: lexer, parser, checker (types and compiler errors), and exec (running and stepping). |
 | `tools/verify-book.mjs`, `tools/runner-diff.mjs`, `tools/runner-vs-dotnet.mjs`, `tools/e2e-book.mjs` | The checks listed in `SETUP.md`. |
 

@@ -107,20 +107,23 @@ async function answer(page, right) {
   log("misses after practicing them:", after);
   assert(after < before, "practicing misses right takes them off the list");
 
-  // Unit 2 Test review only (Unit 2 skills, including 2.1 items that show numbered steps instead of code)
+  // The review buttons are the units, then multiple choice and free response (12/12). Unit 2 only:
   const u2 = ["design", "bool", "if", "while", "for", "algo", "string", "nested", "runtime", "frq"];
   await page.click("text=Home");
-  await page.click("button[data-focus='u2test']");
+  await page.waitForSelector("button[data-focus='unit2']");
+  const btns = await page.$$eval("[data-focus]", (b) => b.map((x) => x.dataset.focus).filter(Boolean));
+  assert(btns.join() === "unit1,unit2,mc,fr", "review buttons: units 1 and 2, multiple choice, free response: " + btns.join());
+  await page.click("button[data-focus='unit2']");
   for (let k = 0; k < 10; k++) {
     await page.waitForSelector("#card");
-    const it = await answer(page, true); assert(u2.includes(it.skill), "Unit 2 Test focus gave " + it.skill);
+    const it = await answer(page, true); assert(u2.includes(it.skill), "Unit 2 focus gave " + it.skill);
     await page.click("#next");
     if (await page.$("text=Set done")) break;
   }
 
   // Free response only
   await page.click("text=Home");
-  await page.click("button[data-focus='code']");
+  await page.click("button[data-focus='fr']");
   await page.waitForSelector("#card textarea.code-in");
   await page.screenshot({ path: `${out}/a03-code.png`, fullPage: true });
   const it = await answer(page, true);
@@ -221,7 +224,7 @@ async function answer(page, right) {
   await page.goto(BASE + "&course=csa");
   await page.click("[data-as=student]").catch(() => {});
   await page.waitForSelector(".choices-home");
-  await page.click("button[data-focus='code']");
+  await page.click("button[data-focus='fr']");
   await page.waitForSelector("#card textarea.code-in");
   assert((await overflow(page)) <= 0, "no horizontal scroll at phone width (free response)");
   await page.screenshot({ path: `${out}/a08-phone.png`, fullPage: true });

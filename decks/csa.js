@@ -23,6 +23,7 @@ import u1 from "./csa-year/u1.js";
 import q3q4 from "./csa-year/q3-q4.js";
 import ps from "./csa-year/ps.js";
 import mt from "./csa-year/mt.js";
+import mtc from "./csa-year/mtc.js";
 import u3 from "./csa-year/u3.js";
 import u4a from "./csa-year/u4a.js";
 import u4 from "./csa-year/u4.js";
@@ -117,15 +118,14 @@ export default {
   lang: "java",
   typeNames: { mcq: "Code reading", output: "Type the output", code: "Free response" },
   blurb: "Code-reading questions, type-the-output questions, and free responses scored row by row like the test's rubric.",
+  // Review (12/12): one button per unit, then multiple choice and free response. A unit with no review items yet is not shown.
   focus: [
-    { id: "pmiss", name: "Practice midterms: the warm-up misses", filter: (it) => it.id.startsWith("rpm-") },
-    ...WU.map(([n, name]) => ({ id: "wu" + n, name, filter: (it) => it.id.startsWith(`rwu-${n}-`) })),
-    { id: "unit1", name: "Unit 1: Using Objects and Methods", filter: (it) => it.id.startsWith("u1r-") },
-    { id: "midterm", name: "Midterm (12/14)", skills: ["types", "arith", "objects", "design", "bool", "if", "while", "for", "algo", "string", "nested", "runtime", "frq"] },
-    { id: "u2test", name: "Unit 2 Test (11/17)", skills: ["design", "bool", "if", "while", "for", "algo", "string", "nested", "runtime", "frq"] },
-    { id: "quests", name: "Quests 13 to 17", filter: (it) => it.id.startsWith("u2c-") },
-    { id: "read", name: "Code reading", types: ["mcq", "output"] },
-    { id: "code", name: "Free response", types: ["code"], size: 3 },
+    { id: "unit1", name: "Unit 1: Using Objects and Methods", skills: ["types", "arith", "objects"] },
+    { id: "unit2", name: "Unit 2: Selection and Iteration", skills: ["design", "bool", "if", "while", "for", "algo", "string", "nested", "runtime", "frq"] },
+    { id: "unit3", name: "Unit 3: Class Creation", skills: ["classes"] },
+    { id: "unit4", name: "Unit 4: Data Collections", skills: ["arrays", "arraylist", "search", "twod", "files", "recursion"] },
+    { id: "mc", name: "Multiple choice", types: ["mcq"] },
+    { id: "fr", name: "Free response", types: ["code"], size: 3 },
   ],
   skills: [
     { id: "design", name: "Algorithms with selection and repetition", from: "2.1", short: "Design" },
@@ -153,7 +153,7 @@ export default {
   forms: [...q1q2.forms, ...u1.forms, ...q3q4.forms, ...fallForms, ...ps.forms.map((f) => ({ ...f, group: "Practice Midterm 1 (AP Practice Section)" })),
     // Warm-ups 5 and 6 were replaced by the practice midterms: their forms stay, as extra practice before the midterm.
     ...wu.forms.map((f) => (/^wu[56]/.test(f.id) ? { ...f, group: "Extra midterm practice", date: "2026-12-14" } : f)),
-    ...cr.forms, ...cfr.forms, ...pm2.forms, ...pm3.forms, ...mt.forms, ...u3.forms, ...u4a.forms, ...u4.forms, ...apa.forms, ...apb.forms]
+    ...cr.forms, ...cfr.forms, ...pm2.forms, ...pm3.forms, ...[...mt.forms, ...mtc.forms].map((f) => ({ ...f, group: "Practice midterms (the midterm is 12/14)" })), ...u3.forms, ...u4a.forms, ...u4.forms, ...apa.forms, ...apb.forms]
     .map((f) => ({
       ...f,
       short: shortName(f),

@@ -406,6 +406,8 @@ function timeHTML(u, cid) {
     <p class="small muted">Active time only: the site counts time while it is open and the student has clicked, typed, or scrolled in the last 2 minutes. A session ends after 10 minutes without activity.</p></section>`;
 }
 
+// A review button shows only when it has questions open today (a unit not taught yet, or a Big Idea whose items open in the spring, stays hidden).
+const hasItems = (f) => openItems(deck).some((it) => (!f.types || f.types.includes(it.type)) && (!f.skills || f.skills.includes(it.skill)) && (!f.filter || f.filter(it)));
 function renderHome() {
   view.className = "";
   const st = deckState();
@@ -429,7 +431,7 @@ function renderHome() {
       <div class="row"><span class="num">${c.due}</span><span class="muted">due now</span><span class="num">${c.fresh}</span><span class="muted">new</span></div>
       <p class="small muted">${c.due + c.fresh ? "Ten at a time. Anything you miss comes back in the same set." : `All caught up. The next card is due in ${esc(nextTxt)}. Keep going to practice the ones you know least.`}</p>
       <button class="btn primary big" data-focus="">${c.due + c.fresh ? "Start review" : "Keep going"}</button>
-      ${deck.focus ? `<div class="row small"><span class="muted">Only:</span>${deck.focus.map((f) => `<button class="btn ghost small" data-focus="${f.id}">${esc(f.name)}</button>`).join("")}</div>` : ""}
+      ${deck.focus ? `<div class="row small"><span class="muted">Only:</span>${deck.focus.filter(hasItems).map((f) => `<button class="btn ghost small" data-focus="${f.id}">${esc(f.name)}</button>`).join("")}</div>` : ""}
       ${upcoming().slice(0, 3).map((a) => `<div class="assess"><div><b>${esc(a.name)}</b> <span class="small muted">· ${esc(dayLabel(a.date))} · ${deck.items.filter(covers(a)).length} questions on ${esc(coversText(a))}</span></div>
         <div class="row small"><button class="btn small" data-focus="a:${esc(a.id)}">Review for it</button>${(deck.forms || []).filter((f) => f.items.length && f.items.every(covers(a))).map((f) => `<button class="btn ghost small" data-startform="${esc(f.id)}" title="${esc(f.name)}">${esc(f.short || f.name)} quiz</button>`).join("")}</div></div>`).join("")}
     </div>

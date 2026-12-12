@@ -17,6 +17,7 @@ import midReview from "./csp-q4/review-mid.js";
 import midMocks from "./csp-q4/mocks-mid.js";
 import midP1 from "./csp-q4/midterm-p1.js";
 import midP2 from "./csp-q4/midterm-p2.js";
+import midP3 from "./csp-q4/midterm-p3.js";
 // Spring 2027: the Big Ideas taught on Khan Academy. Each review item opens on the day its topic is taught.
 import bi1 from "./csp-spring/bi1.js";
 import bi2 from "./csp-spring/bi2.js";
@@ -58,9 +59,8 @@ const MID = { mid14: "2026-12-02", mid15: "2026-12-03", mid16: "2026-12-07", mid
 const pts = (f) => f.items.reduce((t, it) => t + (it.type === "wr" ? 4 : 2), 0);
 const midForms = [
   ...midMocks.forms.map((f) => ({ ...f, group: "Midterm review quizzes", date: MID[f.id], total: pts(f) })),
-  // Midterm Practice 1 is the class's printed practice on Review Day (Thu 12/10). Practice 2 stays for the days before the Midterm.
-  ...midP1.forms.map((f) => ({ ...f, group: "Midterm Practice 1 (Review Day, 12/10)", date: "2026-12-10", total: pts(f) })),
-  ...midP2.forms.map((f) => ({ ...f, group: "The Midterm (12/15)", date: "2026-12-15", total: pts(f) })),
+  // Three practice midterms in the Midterm's shape (12/12). Practice 1 was also the class's printed practice on Review Day (12/10).
+  ...[...midP1.forms, ...midP2.forms, ...midP3.forms].map((f) => ({ ...f, group: "Practice midterms (the Midterm is 12/15)", date: "2026-12-15", total: pts(f) })),
 ];
 // Home's buttons for the review quizzes: the day's written kind (by released prompt) plus the skills its multiple choice draws on.
 const KIND = {
@@ -106,25 +106,19 @@ export default {
   ],
   lang: "csharp",
   blurb: "Code-reading questions, output and trace tables, and written responses scored with the quiz's own rubric rows.",
+  // Review (12/12): one button per unit (the fall's Lists, Loops, and Functions, then each Big Idea as its items open),
+  // then multiple choice and free response. A unit with no open items is not shown.
   focus: [
-    { id: "wr7", name: "WR7 (11/12)", filter: asks("wr7"), size: 4 },
-    { id: "wr8", name: "WR8 (11/16)", filter: asks("wr8"), size: 4 },
-    { id: "wr9", name: "WR9 (11/17)", filter: asks("wr9"), size: 4 },
-    { id: "wr10", name: "WR10 (11/18)", filter: asks("wr10"), size: 4 },
-    { id: "wr11", name: "WR11 (11/23)", filter: asks("wr11"), size: 4 },
-    { id: "wr14", name: "WR14 Algorithm (12/2)", filter: kindOr("algo", ["forloop", "listloop", "rewrite", "byhand"]), size: 8 },
-    { id: "wr15", name: "WR15 Calls and errors (12/3)", filter: kindOr("calls", ["index", "rewrite"]), size: 8 },
-    { id: "wr16", name: "WR16 Lists (12/7)", filter: kindOr("lists", ["index", "listloop", "totals"]), size: 8 },
-    { id: "wr17", name: "WR17 Procedures and parameters (12/7)", filter: kindOr("params", ["rewrite", "byhand"]), size: 8 },
-    { id: "wr18", name: "WR18 Program design (12/8)", filter: kindOr("design", ["grid", "draw", "walk"]), size: 8 },
-    { id: "midterm", name: "The Midterm (12/15)", skills: ["index", "byhand", "forloop", "listloop", "totals", "grid", "draw", "walk", "rewrite", "wr-algo", "wr-select", "wr-calls", "wr-proc", "wr-grows", "wr-nolist", "wr-validity", "wr-params"] },
-    { id: "q4", name: "Quiz 4 (11/20)", skills: ["totals", "grid", "draw", "walk", "rewrite", "wr-params", "wr-logic"] },
-    { id: "bi1", name: "Big Idea 1", skills: BI["1"] },
-    { id: "bi2", name: "Big Idea 2", skills: BI["2"] },
-    { id: "bi4", name: "Big Idea 4", skills: BI["4"] },
-    { id: "bi5", name: "Big Idea 5", skills: BI["5"] },
-    { id: "bi1245", name: "Big Ideas 1, 2, 4, 5", skills: [...BI["1"], ...BI["2"], ...BI["4"], ...BI["5"]] },
-    { id: "bi3", name: "Big Idea 3", skills: BI["3"] },
+    { id: "lists", name: "Lists", filter: (it) => ["index", "parallel", "byhand"].includes(it.skill) && !it.opens },
+    { id: "loops", name: "Loops", skills: ["forloop", "listloop", "totals", "grid", "draw", "walk"] },
+    { id: "functions", name: "Functions (Milestone 2)", skills: ["rewrite"] },
+    { id: "bi1", name: "Big Idea 1: Creative Development", skills: BI["1"] },
+    { id: "bi2", name: "Big Idea 2: Data", skills: BI["2"] },
+    { id: "bi3", name: "Big Idea 3: Algorithms and Programming", skills: BI["3"] },
+    { id: "bi4", name: "Big Idea 4: Computer Systems and Networks", filter: (it) => BI["4"].includes(it.skill) && (it.skill !== "parallel" || !!it.opens) },
+    { id: "bi5", name: "Big Idea 5: Impact of Computing", skills: BI["5"] },
+    { id: "mc", name: "Multiple choice", types: ["mcq"] },
+    { id: "fr", name: "Free response", types: ["wr"], size: 4 },
   ],
   skills: [
     { id: "index", name: "Index and Count", from: "Lists 1", short: "Lists 1" },

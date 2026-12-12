@@ -393,7 +393,7 @@ export default [
     question: "The passage requires \"a majority of the whole number of Electors appointed.\" With 538 electors, how many electoral votes does a candidate need?",
     choices: ["270", "269", "218", "435"],
     why: [
-      "Correct. A majority of 538 is 270, the number set by the 2020 Census allocation for the 2024 and 2028 elections.",
+      "Correct. A majority means more than half, and more than half of 538 is 270.",
       "269 is exactly half of 538, a tie, not a majority.",
       "218 is a majority of the 435 House seats, not of the electors.",
       "435 is the number of voting House members, not electoral votes.",

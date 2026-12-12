@@ -68,7 +68,7 @@ export default {
         M(8, "difficult", "Party leaders strongly prefer Candidate A, a longtime governor, for their presidential nomination. Candidate B, a businessman who has never held office, wins most of the primaries and a majority of pledged delegates. Under current nominating rules, which outcome is most likely?",
           ["B wins the nomination because delegates are bound by primary results.", "Party leaders give the nomination to A on the first convention ballot.", "The House of Representatives chooses between the two candidates.", "The national committee overturns the results and names a nominee."],
           ["Correct. Since the reforms that followed 1968, most delegates are chosen in primaries and pledged to candidates. Party leaders can no longer pick the nominee over the voters, which is one reason campaigns center on candidates.",
-           "Party leaders no longer control the nomination. Democratic superdelegates may not vote on the first ballot unless the result is already settled, and Republicans have no comparable group.",
+           "Party leaders no longer control the nomination. Democratic superdelegates may not vote on the first ballot unless the result is already settled, and Republican National Committee members who serve as delegates are bound by their states' primary results.",
            "The House chooses a president only when no candidate wins a majority of electoral votes in the general election. It has no role in nominations.",
            "The national committee writes rules and runs the convention, but it does not overturn primary results to name a nominee."]),
         { id: "t53-ca1a", skill: "u5", type: "fr", set: "t53-s2", part: "Concept application", sub: "A", topic: "5.3",

@@ -12,7 +12,7 @@ export const sets = {
       { title: "Chart", blocks: [
         { svg: bars({ labels: demo.labels, values: demo.vals, y: [0, 70], step: 10, yname: "Percent (median of 16 publics)", width: 560,
           alt: "Bar chart of views of democracy in the United States, median of 16 publics outside the United States, spring 2021: is a good example for others to follow, 17 percent; used to be a good example but has not been in recent years, 57 percent; has never been a good example, 23 percent." }),
-          caption: "Views of democracy in the United States as an example for other countries, median percent across 16 publics in Europe, Asia, and the Pacific, surveyed March 12 to May 26, 2021" },
+          caption: "Views of democracy in the United States as an example for other countries, median percent across 16 publics in North America, Europe, Asia, and the Pacific, surveyed March 12 to May 26, 2021" },
         { table: { head: ["Survey finding (median of 16 publics)", "Percent"], rows: [
           ["U.S. democracy is a good example for others to follow", "17"],
           ["U.S. democracy used to be a good example but has not been in recent years", "57"],

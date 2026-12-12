@@ -17,7 +17,7 @@ const vetoes = {
 };
 const pacts = { periods: ["1789 to 1839", "1839 to 1889", "1889 to 1939", "1939 to 1989"], treaties: [60, 215, 524, 702], agreements: [27, 238, 917, 11698] };
 const press = { names: ["Reagan", "G.H.W. Bush", "Clinton", "G.W. Bush", "Obama", "Trump (1st)", "Biden"], conf: [5.8, 35.5, 24.1, 26.3, 20.4, 22, 9.25], exch: [50, 88, 132, 59, 25, 178, 123] };
-const orders = { years: ["1981", "1989", "1993", "2001", "2009", "2017", "2021", "2025"], who: ["Ronald Reagan", "George H. W. Bush", "Bill Clinton", "George W. Bush", "Barack Obama", "Donald Trump", "Joe Biden", "Donald Trump"], n: [50, 31, 57, 54, 40, 55, 77, 225] };
+const orders = { years: ["1981", "1989", "1993", "2001", "2009", "2017", "2021", "2025"], who: ["Ronald Reagan", "George H. W. Bush", "Bill Clinton", "George W. Bush", "Barack Obama", "Donald Trump", "Joe Biden", "Donald Trump"], n: [50, 31, 57, 54, 39, 55, 77, 225] };
 
 export const sets = {
   "g2a-s01": {
@@ -179,7 +179,7 @@ export const sets = {
     id: "g2a-s19", name: "Executive orders in a president's first year", intro: "Use the chart and table below to answer the questions that follow.", label: "Chart",
     sources: [{ title: "Chart", blocks: [
       { svg: bars({ labels: orders.years, values: orders.n, y: [0, 250], step: 50, yname: "Executive orders signed", xname: "First year in office", width: 600,
-        alt: "Bar chart of executive orders each president signed in the calendar year he took office: Reagan 1981, 50; George H. W. Bush 1989, 31; Clinton 1993, 57; George W. Bush 2001, 54; Obama 2009, 40; Trump 2017, 55; Biden 2021, 77; Trump 2025, 225." }),
+        alt: "Bar chart of executive orders each president signed in the calendar year he took office: Reagan 1981, 50; George H. W. Bush 1989, 31; Clinton 1993, 57; George W. Bush 2001, 54; Obama 2009, 39; Trump 2017, 55; Biden 2021, 77; Trump 2025, 225." }),
         caption: "Executive orders signed by each president in the calendar year he took office, from inauguration day through December 31." },
       { table: { head: ["Year", "President", "Executive orders"], rows: orders.years.map((y, i) => [y, orders.who[i], String(orders.n[i])]) } },
       { cite: "Federal Register (National Archives), \"Executive Orders,\" counts by president and year.", url: "https://www.federalregister.gov/presidential-documents/executive-orders", kind: "data" },
@@ -465,7 +465,7 @@ export default [
       "The Speaker is the longest-serving member of the majority party, chosen by seniority alone.",
     ],
     why: [
-      "Correct. In every election shown, the winner was the majority party's candidate, and the votes for the two main candidates track the size of each party, as Article I, Section 2 lets the House choose its Speaker.",
+      "Correct. In every election shown, the full House voted and the majority party's candidate won, with votes for the two main candidates tracking the size of each party. Article I, Section 2 lets the House choose its Speaker.",
       "Party caucuses pick nominees, but the table shows the full House voting, sometimes over many ballots.",
       "The president plays no formal role; the House chooses its own Speaker.",
       "Seniority does not decide the office; Mike Johnson was elected in 2023 in his fourth term.",
@@ -699,7 +699,7 @@ export default [
       "Strict scrutiny of race-based districts comes from Shaw v. Reno (1993), not Baker.",
     ], answer: 0 },
   { id: "g2a-m041", skill: "u2", type: "mcq", set: "g2a-s07", topic: "2.3", difficulty: "difficult",
-    question: "Which principle did the Court establish in cases that followed this ruling?",
+    question: "Which principle did the Court establish within two years of this ruling?",
     choices: [
       "One person, one vote",
       "Separate but equal",
@@ -709,7 +709,7 @@ export default [
     why: [
       "Correct. Once Baker v. Carr opened the courts to these claims, the Court required districts of roughly equal population, the one person, one vote rule of Wesberry v. Sanders and Reynolds v. Sims (1964).",
       "Separate but equal came from Plessy v. Ferguson (1896) and was rejected in Brown v. Board of Education (1954).",
-      "Strict scrutiny of race-based districts came later, in Shaw v. Reno (1993), and concerns race, not unequal population.",
+      "Strict scrutiny of race-based districts came three decades later, in Shaw v. Reno (1993), and concerns race, not unequal population.",
       "Clear and present danger is a free speech test from Schenck v. United States (1919).",
     ], answer: 0 },
   { id: "g2a-m042", skill: "u2", type: "mcq", set: "g2a-s08", topic: "2.3", difficulty: "easy",
@@ -1500,7 +1500,7 @@ export default [
     choices: ["George H. W. Bush", "Bill Clinton", "George W. Bush", "Donald Trump (first term)"],
     why: [
       "Correct. George H. W. Bush averaged 35.5 news conferences per year, the most in the chart.",
-      "Clinton averaged 24.1 news conferences per year, though he led in exchanges among the earlier presidents.",
+      "Clinton averaged 24.1 news conferences per year, though he held more exchanges than any president before Trump.",
       "George W. Bush averaged 26.3, second to his father.",
       "Trump's first term averaged 22 news conferences per year but led in exchanges, at 178.",
     ], answer: 0 },
@@ -1673,10 +1673,10 @@ export default [
   { id: "g2a-qa1a", skill: "u2", type: "fr", set: "g2a-s19", part: "Quantitative analysis", sub: "A", topic: "2.6",
     lead: "Use the chart and table to answer parts A, B, C, and D.",
     prompt: "Identify the number of executive orders signed in 2009, the first year of Barack Obama's presidency.",
-    earns: "Identifies 40.",
-    yes: ["40", "Obama signed 40 executive orders in 2009."],
+    earns: "Identifies 39.",
+    yes: ["39", "Obama signed 39 executive orders in 2009."],
     no: ["31 (the 1989 figure)", "About 50 (not the value shown)"],
-    example: "Barack Obama signed 40 executive orders in 2009.",
+    example: "Barack Obama signed 39 executive orders in 2009.",
     notExample: "Obama signed the fewest orders of any president shown." },
   { id: "g2a-qa1b", skill: "u2", type: "fr", set: "g2a-s19", part: "Quantitative analysis", sub: "B", topic: "2.6",
     lead: "Use the chart and table to answer parts A, B, C, and D.",

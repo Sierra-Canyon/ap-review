@@ -484,7 +484,7 @@ export default [
       "Presidents now nominate justices only after the House approves their choices.",
     ],
     why: [
-      "Correct. Since 2017 every justice has been confirmed by fewer than ten votes, mostly along party lines, which reflects confirmation fights over how a nominee will rule on divisive issues.",
+      "Correct. Since 2017 every justice has been confirmed by a margin of fewer than ten votes, mostly along party lines, which reflects confirmation fights over how a nominee will rule on divisive issues.",
       "Confirmation takes a simple majority; Kavanaugh was confirmed 50 to 48, short of two-thirds.",
       "The committee holds hearings and votes on a recommendation, but every justice in the table was confirmed by the full Senate.",
       "The House has no role in confirming judges; Article II gives advice and consent to the Senate alone.",
@@ -785,7 +785,7 @@ export default [
     ],
     answer: 0 },
   { id: "g2b-m047", skill: "u2", type: "mcq", topic: "2.12", difficulty: "moderate",
-    question: "The Securities and Exchange Commission is led by a board of commissioners from both major parties, serves fixed terms, and sits outside any cabinet department. It is best classified as",
+    question: "The Securities and Exchange Commission is led by five commissioners, no more than three from one party, who serve fixed terms, and it sits outside any cabinet department. It is best classified as",
     choices: ["an independent regulatory commission", "an executive department in the cabinet", "a government corporation that sells services", "a congressional support agency like the GAO"],
     why: [
       "Correct. Independent regulatory commissions such as the SEC and the Federal Communications Commission are run by multimember boards outside the cabinet departments and regulate one sector of the economy.",

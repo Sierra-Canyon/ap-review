@@ -2118,7 +2118,7 @@ export default [
     ],
     why: [
       "Correct. Majorities in many states adopted marriage bans by ballot measure, and the Court held such bans unconstitutional in Obergefell v. Hodges.",
-      "Heart of Atlanta upheld the Civil Rights Act; and the act protected minorities rather than restricting them.",
+      "Heart of Atlanta upheld the Civil Rights Act, and the act protected minorities rather than restricting them.",
       "Brown came eleven years before the Voting Rights Act.",
       "The Court cannot strike down an amendment, and Plessy did not try to.",
     ],
@@ -2313,7 +2313,6 @@ export default [
     yes: [
       "The legislature could restore or increase funding for public defenders so each lawyer carries fewer cases, giving defendants like Reyes lawyers who have time to investigate and call witnesses.",
       "The legislature could pass a law capping the number of felony cases each public defender may take, which would force the state to hire more lawyers and give each defendant more attention.",
-      "The legislature could refuse to add money and argue the current system meets Gideon, leaving defendants like Reyes with overloaded lawyers unless a court orders a change.",
     ],
     no: [
       "\"The legislature could overrule Gideon.\" A state legislature cannot overrule a Supreme Court interpretation of the Constitution.",

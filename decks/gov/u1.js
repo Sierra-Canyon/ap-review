@@ -1403,7 +1403,7 @@ export default [
     earns: "One point for explaining that if two-thirds of the state legislatures (34 of 50) apply, Congress must call a convention that can propose amendments, which three-fourths of the states would still have to ratify.",
     yes: ["If two-thirds of the state legislatures, 34 states, apply, Article V says Congress shall call a convention for proposing amendments, so the states can bypass the two-thirds vote in Congress.",
       "Applications from 34 states would require Congress to call a convention, and an amendment it proposed would go to the states for ratification by three-fourths.",
-      "The state route lets state legislatures start the process themselves, which is useful when Congress will not act on limits to its own members' terms."],
+      "Once two-thirds of the state legislatures apply, Congress must call a convention, so the states can start the process themselves when Congress will not act on limits to its own members' terms."],
     no: ["\"The states can ratify it without Congress\" does not earn the point, because it skips the proposal stage.",
       "\"The governors can approve it\" does not earn the point, because governors have no role in Article V.",
       "\"A national vote can approve it\" does not earn the point, because the Constitution has no national referendum."],

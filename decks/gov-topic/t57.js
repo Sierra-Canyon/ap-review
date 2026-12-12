@@ -68,7 +68,7 @@ export default {
           ["Congress passed the Americans with Disabilities Act.", "News cameras recorded activists climbing the steps of the U.S. Capitol.", "Protesters stayed in a federal office building for nearly a month.", "Activists with many different disabilities organized together."],
           ["Correct. A law passed by Congress and signed by the president is a change in public policy, the goal the movement sought.",
            "Media coverage helped the movement, but coverage is not itself a policy change.",
-           "The sit-in was a tactic. The policy outcome was the rules the government issued afterward.",
+           "The sit-in was a tactic. The policy outcome was the rules the government issued during it.",
            "Organizing across disabilities built the movement. It is not a change in policy."], "s2"),
         M(6, "easy", "An organization whose members are companies in one industry, such as automakers, and that lobbies for policies that help that industry is best called",
           ["a trade association", "a public interest group", "a labor union", "a political party"],

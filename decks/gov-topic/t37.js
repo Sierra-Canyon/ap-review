@@ -60,7 +60,7 @@ export default {
           ],
           why: [
             "Correct. Timbs applied one more Bill of Rights protection, the Excessive Fines Clause, to the states through the Fourteenth Amendment's Due Process Clause, which is selective incorporation.",
-            "Judicial restraint means deferring to elected branches; Timbs overruled a state's position and expanded a right.",
+            "Judicial restraint means deferring to elected branches; Timbs ruled against Indiana and expanded a right.",
             "No amendment was added; the Court interpreted the Fourteenth Amendment.",
             "Executive privilege is the president's claim to keep some communications confidential.",
           ],
@@ -134,7 +134,7 @@ export default {
             "Presidents have issued executive orders telling states to honor each right",
           ],
           why: [
-            "Correct. Starting with Gitlow v. New York (1925), the Court has decided, right by right, which Bill of Rights protections the Fourteenth Amendment's Due Process Clause applies to the states.",
+            "Correct. In cases such as Gitlow v. New York (1925), the Court has decided, right by right, which Bill of Rights protections the Fourteenth Amendment's Due Process Clause applies to the states.",
             "Congress can protect some rights by statute, but incorporation of the Bill of Rights came from Court rulings.",
             "The Fourteenth Amendment (1868) is the basis, but it did not list the rights; the Court applied them selectively over decades.",
             "Executive orders direct the executive branch and cannot apply the Bill of Rights to the states.",

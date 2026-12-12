@@ -31,7 +31,7 @@ export default {
           why: [
             "Correct. Madison warns that \"If a majority be united by a common interest, the rights of the minority will be insecure.\"",
             "Madison worries about majorities acting unjustly, not minorities blocking them.",
-            "Hereditary authority appears only as one way some governments guard against majorities, which Madison calls precarious; he does not discuss elections being refused.",
+            "The passage does not discuss hereditary rulers or refused elections; its danger is an unjust majority.",
             "The passage does not compare state and national power.",
           ],
           answer: 0 },

@@ -397,9 +397,9 @@ export default [
   // 4.3 Changes in Ideology
   { id: "g4-m020", skill: "u4", type: "mcq", set: "g4-s04", topic: "4.3", difficulty: "easy",
     question: "Which trend is shown in the graph?",
-    choices: ["The share of Democrats calling themselves liberal more than doubled from 1994 to 2024.", "The share of Republicans calling themselves conservative fell after 2009.", "Moderates were the largest group among Democrats in 2024.", "Democrats and Republicans grew more alike in ideology over time."],
+    choices: ["The share of Democrats calling themselves liberal more than doubled from 1994 to 2024.", "The share of Republicans calling themselves conservative fell from 1994 to 2024.", "Moderates were the largest group among Democrats in 2024.", "Democrats and Republicans grew more alike in ideology over time."],
     why: ["Correct. Liberal identification among Democrats rose from 25 percent in 1994 to 55 percent in 2024.",
-      "Conservative identification among Republicans dipped by one point from 2009 to 2014, then rose to 77 percent in 2024.",
+      "Conservative identification among Republicans rose from 58 percent in 1994 to 77 percent in 2024.",
       "In 2024, 55 percent of Democrats called themselves liberal and 34 percent moderate.",
       "The parties grew further apart: Republicans became more conservative and Democrats more liberal."],
     answer: 0 },

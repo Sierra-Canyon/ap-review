@@ -122,7 +122,7 @@ export default {
             "Correct. Gideon (1963) applied the Sixth Amendment right to counsel, and McDonald (2010) applied the Second Amendment right to bear arms, to the states through the Fourteenth Amendment's Due Process Clause.",
             "Both cases involved state or city actions, not federal laws; striking a law for exceeding Article I describes United States v. Lopez (1995).",
             "Both cases found the right fundamental and ruled against the state or city.",
-            "Both majorities relied on the Due Process Clause, the route of selective incorporation.",
+            "Both rulings incorporated the right through the Due Process Clause, the route of selective incorporation, not the Equal Protection Clause.",
           ],
           answer: 0 },
         { id: "t35-m08", skill: "u3", type: "mcq", topic: "3.5", difficulty: "difficult",

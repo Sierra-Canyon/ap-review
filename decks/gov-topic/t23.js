@@ -4,7 +4,7 @@ export const sets = {
     id: "t23-s1", name: "Federalist No. 10 on chosen representatives", intro: "Use the passage below to answer the questions that follow.",
     sources: [{ title: "Source", blocks: [
       { p: "The effect of the first difference is, on the one hand, to refine and enlarge the public views, by passing them through the medium of a chosen body of citizens, whose wisdom may best discern the true interest of their country, and whose patriotism and love of justice will be least likely to sacrifice it to temporary or partial considerations. Under such a regulation, it may well happen that the public voice, pronounced by the representatives of the people, will be more consonant to the public good than if pronounced by the people themselves, convened for the purpose. On the other hand, the effect may be inverted. Men of factious tempers, of local prejudices, or of sinister designs, may, by intrigue, by corruption, or by other means, first obtain the suffrages, and then betray the interests, of the people." },
-      { p: "Note: \"The first difference\" is Madison's term for the main difference between a republic and a democracy: in a republic, the people govern through elected representatives." },
+      { p: "Note: \"The first difference\" is the first of two differences Madison names between a republic and a democracy: in a republic, the people govern through a small number of elected representatives." },
       { cite: "James Madison, Federalist No. 10, 1787.", url: "https://avalon.law.yale.edu/18th_century/fed10.asp", kind: "primary" },
     ] }],
   },

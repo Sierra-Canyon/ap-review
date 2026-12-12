@@ -118,7 +118,7 @@ export default {
             "A president's approval rises steadily during a term as he uses the bully pulpit.",
           ],
           why: [
-            "Correct. Several highs and lows came close together (George H.W. Bush fell from 89 percent in 1991 to 29 percent in 1992), so public support that strengthens persuasion can fade quickly.",
+            "Correct. A high and a low can come close together (George H.W. Bush fell from 89 percent in 1991 to 29 percent in 1992), so public support that strengthens persuasion can fade quickly.",
             "The table gives no information about press conferences.",
             "Clinton's low came in June 1993 and Reagan's in January 1983, early in their terms.",
             "Several presidents had their highs early and their lows later, the opposite of a steady rise.",

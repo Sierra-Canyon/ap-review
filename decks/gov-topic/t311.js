@@ -74,7 +74,7 @@ export default {
             "The Americans with Disabilities Act",
           ],
           why: [
-            "Correct. The Fair Housing Act, part of the Civil Rights Act of 1968, was signed on April 11, 1968, and banned discrimination in housing based on race, religion, and national origin.",
+            "Correct. The Fair Housing Act, part of the Civil Rights Act of 1968, was signed on April 11, 1968, and banned discrimination in housing based on race, color, religion, and national origin.",
             "The Civil Rights Act of 1957 created the Civil Rights Commission and focused on voting.",
             "The Equal Pay Act of 1963 requires equal pay for men and women doing equal work.",
             "The Americans with Disabilities Act was passed in 1990 and covers disability.",
@@ -145,14 +145,14 @@ export default {
           prompt: "Describe one way the national government responded to racial discrimination in voting in the 1960s.",
           earns: "The answer describes a specific national response (the Voting Rights Act of 1965 and a provision, or the Twenty-fourth Amendment) and what it did.",
           yes: [
-            "Congress passed the Voting Rights Act of 1965, which banned literacy tests and sent federal examiners to register voters in places with a history of discrimination.",
+            "Congress passed the Voting Rights Act of 1965, which suspended literacy tests and sent federal examiners to register voters in places with a history of discrimination.",
             "The Twenty-fourth Amendment, ratified in 1964, banned poll taxes in federal elections, which had kept many poor and Black citizens from voting.",
           ],
           no: [
             "\"The government passed laws.\" This names no specific response.",
             "\"The Civil Rights Act of 1964 banned literacy tests.\" Literacy tests were suspended by the Voting Rights Act of 1965.",
           ],
-          example: "In response to the civil rights movement, Congress passed the Voting Rights Act of 1965, using its power to enforce the Fifteenth Amendment. The law banned literacy tests and let federal officials register voters in areas where discrimination had kept Black citizens from voting.",
+          example: "In response to the civil rights movement, Congress passed the Voting Rights Act of 1965, using its power to enforce the Fifteenth Amendment. The law suspended literacy tests and let federal officials register voters in areas where discrimination had kept Black citizens from voting.",
           notExample: "The government helped people vote." },
         { id: "t311-ca1b", skill: "u3", type: "fr", set: "t311-s2", part: "Concept application", sub: "B", topic: "3.11",
           lead: "Use the scenario to answer parts A, B, and C.",

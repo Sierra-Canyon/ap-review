@@ -88,7 +88,7 @@ export default {
           why: [
             "Correct. In 2026, 36 percent said too much and 36 percent said too little.",
             "The highest \"too much\" figure is 50 percent in 2011, which is half, not a majority.",
-            "The \"too little\" share rose in several periods, such as from 22 percent in 2014 to 36 percent in 2026.",
+            "The \"too little\" share rose in several periods, such as from 25 percent in 2023 to 36 percent in 2026.",
             "The \"right amount\" share was lowest in 2011, at 23 percent; it was highest in 2005, at 40 percent.",
           ],
           answer: 0 },

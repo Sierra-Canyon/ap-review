@@ -61,7 +61,7 @@ export default {
           ],
           answer: 0 },
         { id: "t14-m03", skill: S, type: "mcq", set: "t14-s1", topic: T, difficulty: "difficult",
-          question: "The rule requiring nine states for major decisions and the rule requiring every state for amendments both reflect the framers of the Articles' wish to",
+          question: "The rule requiring nine states for major decisions and the rule requiring every state for amendments both reflect the wish of the Articles' authors to",
           choices: [
             "protect each state's sovereignty from a central government acting against its will",
             "keep the national executive from using military force without the states' consent",

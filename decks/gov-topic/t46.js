@@ -33,7 +33,7 @@ export const sets = {
       { title: "Chart", blocks: [
         { svg: bars({ labels: power.years, values: power.vals, y: [0, 80], step: 20, yname: "Percent saying too much power", width: 640,
           alt: "Bar chart of the percent of U.S. adults saying the federal government has too much power, Gallup September polls: 2002, 39; 2004, 42; 2006, 52; 2008, 52; 2010, 59; 2012, 51; 2014, 59; 2016, 59; 2018, 53; 2022, 54; 2024, 51; 2025, 62; 2026, 63." }),
-          caption: "Percent of U.S. adults saying the federal government today has too much power, Gallup September polls, 2002 to 2026 (no poll is shown for 2020)" },
+          caption: "Percent of U.S. adults saying the federal government today has too much power, Gallup September polls in selected years, 2002 to 2026 (Gallup did not ask the question in 2020)" },
         { table: { head: ["Year", "Too much power (%)"], rows: power.years.map((y, i) => [y, String(power.vals[i])]) } },
         { cite: "Gallup, \"Government,\" Gallup Historical Trends, amount of government power table (too much, about the right amount, too little), September polls, accessed November 2026.", url: "https://news.gallup.com/poll/27286/government.aspx", kind: "data" },
       ] },

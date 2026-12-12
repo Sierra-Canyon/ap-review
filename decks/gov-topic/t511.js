@@ -68,7 +68,7 @@ export default {
         M(3, "difficult", "Which change after 2010 most directly followed from the majority's reasoning in Source 1?",
           ["Courts allowed groups to raise unlimited sums if they spent independently.", "Congress banned corporations from contributing money to party committees.", "The FEC stopped requiring reports on independent campaign spending.", "Corporations won the right to give directly to candidates' campaigns."],
           ["Correct. Relying on the majority's view that independent spending does not corrupt, a federal appeals court in SpeechNow.org v. FEC (2010) struck limits on contributions to groups that only spend independently, creating super PACs.",
-           "Corporate contributions to national parties were already barred, and the 2002 law banned soft money before Citizens United.",
+           "Corporations were already barred from giving to national party committees, because the 2002 law had banned soft money years before Citizens United.",
            "The Court upheld disclosure requirements in Citizens United, and independent spending is still reported.",
            "Direct corporate contributions to federal candidates are still banned."], "s1"),
         M(4, "easy", "Which statement is supported by the graph and table?",

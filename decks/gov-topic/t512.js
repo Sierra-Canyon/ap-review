@@ -87,7 +87,7 @@ export default {
            "The First Amendment protects the press's choice of coverage. Nothing bans this coverage.",
            "Horse-race coverage gives few issue details, so this is not the criticism."]),
         M(8, "easy", "The news media act as a linkage institution mainly by",
-          ["linking citizens and officials", "nominating candidates for public office", "enforcing federal and state election laws", "deciding which bills reach the House floor"],
+          ["informing citizens and voicing their views", "nominating candidates for public office", "enforcing federal and state election laws", "deciding which bills reach the House floor"],
           ["Correct. The media tell citizens what government is doing and tell officials what citizens think, linking the two.",
            "Parties nominate candidates.",
            "Election laws are enforced by election officials and courts.",

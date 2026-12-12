@@ -14,7 +14,7 @@ const gaps = {
     ["September 30, 2013", "16", "October 17, 2013", "Not described"],
     ["January 19, 2018", "2", "January 22, 2018", "Not described"],
     ["December 21, 2018", "34", "January 25, 2019", "Agencies funded in 7 of the 12 regular bills"],
-    ["September 30, 2025", "42", "November 12, 2025", "Not described"],
+    ["September 30, 2025", "42", "November 12, 2025", "Agencies funded in all 12 regular bills"],
     ["January 30, 2026", "3", "February 3, 2026", "Activities funded in 6 regular bills"],
     ["February 13, 2026", "75", "April 30, 2026", "Department of Homeland Security only"],
   ],

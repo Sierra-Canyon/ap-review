@@ -1,6 +1,6 @@
 // Unit 1 Test: Foundations of American Democracy (20 multiple choice, one concept application, one argument essay).
 // Sources: Federalist No. 51 (Avalon Project); United States v. Lopez (1995) (Cornell LII); impeachments by the House
-// and their Senate outcomes, 1799 to 2024 (Senate.gov), drawn as a bar chart; a practice passage on unfunded mandates;
+// and their Senate outcomes, 1797 to 2024 (Senate.gov), drawn as a bar chart; a practice passage on unfunded mandates;
 // a scenario about a federal order to state police.
 import { bars } from "../../plot.js";
 
@@ -36,18 +36,18 @@ export const sets = {
     ],
   },
   "g1a-s3": {
-    id: "g1a-s3", name: "Impeachments by the House and how they ended, 1799 to 2024", intro: "Use the chart and table below to answer the questions that follow.", label: "Chart",
+    id: "g1a-s3", name: "Impeachments by the House and how they ended, 1797 to 2024", intro: "Use the chart and table below to answer the questions that follow.", label: "Chart",
     sources: [
       { title: "Chart", blocks: [
         { svg: bars({ labels: imp.office, series: [{ name: "Convicted and removed", values: imp.convicted }, { name: "Acquitted", values: imp.acquitted }, { name: "No verdict", values: imp.noVerdict }],
           y: [0, 10], step: 2, yname: "Impeachments", width: 600, height: 300,
-          alt: "Grouped bar chart of the 22 impeachments by the House from 1799 to 2024, by office and Senate outcome. Judges and justices: 8 convicted and removed, 4 acquitted, 3 with no verdict. Presidents: 0 convicted, 4 acquitted, 0 with no verdict. Cabinet secretaries: 0 convicted, 1 acquitted, 1 with no verdict. Senator: 0 convicted, 0 acquitted, 1 with no verdict." }),
-          caption: "Impeachments by the House of Representatives, 1799 to 2024, by the office held and the outcome in the Senate. \"No verdict\" means the official resigned or the Senate dismissed the charges." },
+          alt: "Grouped bar chart of the 22 impeachments by the House from 1797 to 2024, by office and Senate outcome. Judges and justices: 8 convicted and removed, 4 acquitted, 3 with no verdict. Presidents: 0 convicted, 4 acquitted, 0 with no verdict. Cabinet secretaries: 0 convicted, 1 acquitted, 1 with no verdict. Senator: 0 convicted, 0 acquitted, 1 with no verdict." }),
+          caption: "Impeachments by the House of Representatives, 1797 to 2024, by the office held and the outcome in the Senate. \"No verdict\" means the official resigned or the Senate dismissed the charges." },
         { table: { head: ["Office", "Impeachments", "Convicted and removed", "Acquitted", "No verdict"], rows: [
           ...imp.office.map((o, i) => [o, String(imp.convicted[i] + imp.acquitted[i] + imp.noVerdict[i]), String(imp.convicted[i]), String(imp.acquitted[i]), String(imp.noVerdict[i])]),
           ["Total", "22", "8", "9", "5"],
         ] } },
-        { cite: "U.S. Senate, \"About Impeachment: Impeachment Cases,\" Senate.gov (accessed November 2026), which lists 22 impeachments from William Blount (1799) to Alejandro Mayorkas (2024). Counts by office and outcome were made for this review. Donald Trump was impeached twice and is counted twice.", url: "https://www.senate.gov/about/powers-procedures/impeachment/impeachment-list.htm", kind: "data" },
+        { cite: "U.S. Senate, \"About Impeachment: Impeachment Cases,\" Senate.gov (accessed November 2026), which lists 22 impeachments from William Blount (impeached 1797, Senate action 1799) to Alejandro Mayorkas (2024). Counts by office and outcome were made for this review. Donald Trump was impeached twice and is counted twice.", url: "https://www.senate.gov/about/powers-procedures/impeachment/impeachment-list.htm", kind: "data" },
       ] },
     ],
   },
@@ -286,7 +286,7 @@ export default {
           question: "Which is NOT a way Madison says, in Federalist No. 10, that a republic can control the effects of faction?",
           choices: ["Giving all citizens the same opinions and interests", "Choosing representatives to refine and enlarge the public's views", "Extending the republic over a large number of citizens and interests", "Letting the majority defeat a minority faction by a regular vote"],
           why: [
-            "Correct. Madison rejects this as impractical, because people's opinions and interests differ by their nature, and removing the causes of faction would require destroying liberty.",
+            "Correct. This is a way to remove the causes of faction, not to control its effects, and Madison calls it impracticable because people's opinions and interests differ by their nature.",
             "Madison supports this. Representatives can refine and enlarge the public's views.",
             "Madison supports this. A larger republic contains more interests, so it is harder for one faction to become a majority.",
             "Madison supports this. A faction smaller than a majority is defeated by the republican principle of majority vote.",

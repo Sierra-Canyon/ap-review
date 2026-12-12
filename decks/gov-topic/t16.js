@@ -195,7 +195,7 @@ export default {
           earns: "Explains a specific congressional power (the power of the purse, adding the funding to a must-pass appropriations bill, passing a revised bill, or oversight) and how it could get money to farmers or pressure the president.",
           yes: [
             "Congress controls spending, so it could put the drought money into an appropriations bill the president needs to sign to keep the government funded.",
-            "Congress could pass a cheaper bill with limits on payments to large companies, answering the president's objections so he signs it.",
+            "Congress could pass a cheaper bill with limits on payments to large companies, answering the president's objections so the president signs it.",
           ],
           no: [
             "\"Congress could impeach the president for vetoing.\" (A veto is a lawful power, not grounds for removal.)",

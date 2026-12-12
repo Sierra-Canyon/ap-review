@@ -1,7 +1,7 @@
 // Topic 2.14 Quiz: Holding the Bureaucracy Accountable
 import { bars } from "../../plot.js";
 
-// U.S. Government Accountability Office, "Performance," annual measures, fiscal years 2020 to 2025 (actual results).
+// U.S. Government Accountability Office, Performance and Accountability Report, Fiscal Year 2025 (GAO-26-900644), Table 3: actual results for fiscal years 2020 to 2025 and the 2025 targets.
 const gao = {
   years: ["2020", "2021", "2022", "2023", "2024", "2025"],
   testimonies: [59, 67, 72, 57, 60, 46],
@@ -18,7 +18,7 @@ export const sets = {
         caption: "Number of times Government Accountability Office (GAO) officials testified before congressional committees, fiscal years 2020 to 2025. GAO's target for 2025 was 90." },
       { table: { head: ["Fiscal year", "Testimonies", "Financial benefits (billions of dollars)", "Past recommendations implemented (%)"], rows: gao.years.map((y, i) => [y, String(gao.testimonies[i]), gao.benefits[i], gao.implemented[i]]) } },
       { p: "Financial benefits are GAO's estimates of money saved or gained because agencies or Congress acted on its work. Starting in 2025, the implementation rate is measured over five years instead of four." },
-      { cite: "U.S. Government Accountability Office, \"Performance,\" table of annual performance measures, fiscal years 2020 to 2025 (accessed November 2026).", url: "https://www.gao.gov/about/what-gao-does/performance", kind: "data" },
+      { cite: "U.S. Government Accountability Office, Performance and Accountability Report, Fiscal Year 2025 (GAO-26-900644, January 2026), Table 3, agencywide performance measures, fiscal years 2020 to 2025, with the fiscal year 2025 targets.", url: "https://www.gao.gov/assets/gao-26-900644.pdf", kind: "data" },
     ] }],
   },
   "t214-s2": {
@@ -37,18 +37,18 @@ export default {
     { id: "t214", name: "Topic 2.14 Quiz: Holding the Bureaucracy Accountable", group: "Unit 2: Interactions Among Branches of Government",
       items: [
         { id: "t214-m01", skill: "u2", type: "mcq", set: "t214-s1", topic: "2.14", difficulty: "easy",
-          question: "The Government Accountability Office, the source of these data, is",
+          question: "In which fiscal year did GAO testify most often, and what kind of agency is GAO?",
           choices: [
-            "an agency of Congress that audits and investigates federal programs",
-            "an office in the White House that prepares the president's budget",
-            "a federal court that decides disputes over government contracts",
-            "an independent agency that enforces federal campaign finance laws",
+            "2022, and GAO is an agency of Congress",
+            "2022, and GAO is an office in the White House",
+            "2021, and GAO is an agency of Congress",
+            "2025, and GAO is an office in the White House",
           ],
           why: [
-            "Correct. GAO works for Congress, auditing agencies and reporting on how federal money is spent, which is why its officials testify before committees.",
-            "The Office of Management and Budget prepares the president's budget.",
-            "GAO is not a court, though it reviews some contract protests.",
-            "The Federal Election Commission enforces campaign finance laws.",
+            "Correct. GAO officials testified 72 times in 2022, the most shown. GAO is a legislative branch agency that audits federal programs for Congress, which is why its officials testify before committees.",
+            "The year is right, at 72 testimonies, but GAO works for Congress. The Office of Management and Budget is the White House office that prepares the budget.",
+            "GAO testified 67 times in 2021, fewer than the 72 in 2022.",
+            "GAO testified only 46 times in 2025, the fewest shown, and GAO works for Congress, not the White House.",
           ],
           answer: 0 },
         { id: "t214-m02", skill: "u2", type: "mcq", set: "t214-s1", topic: "2.14", difficulty: "moderate",
@@ -67,18 +67,18 @@ export default {
           ],
           answer: 0 },
         { id: "t214-m03", skill: "u2", type: "mcq", set: "t214-s1", topic: "2.14", difficulty: "difficult",
-          question: "Which is a limitation of using these data to judge how well Congress oversees the bureaucracy?",
+          question: "A student claims the data show agencies followed GAO's advice more closely in 2025 than in 2024. Which is the strongest reason for caution?",
           choices: [
-            "They measure GAO's work and leave out hearings and inquiries Congress holds without GAO.",
-            "They do not report how many times GAO officials testified before Congress each year.",
-            "They cover only years in which one party controlled both the House and the Senate.",
-            "They report financial benefits in thousands of dollars rather than billions of dollars.",
+            "The 2025 rate covers five years of recommendations, not four as before.",
+            "The implementation rate fell from 2024 to 2025, so the claim reverses the data.",
+            "The table gives no implementation rate for 2024, so no comparison is possible.",
+            "GAO testified more often in 2025 than in 2024, which inflated the 2025 rate.",
           ],
           why: [
-            "Correct. Congress oversees agencies through many hearings, investigations, and inspector general reports that do not involve GAO testimony, so these figures show only part of oversight.",
-            "Testimonies are reported for every year in the chart and table.",
-            "Control was split in several of these years; for example, in fiscal year 2020 Democrats held the House and Republicans the Senate.",
-            "The table states benefits in billions of dollars.",
+            "Correct. The note says the implementation rate is measured over five years starting in 2025, so the rise from 70 to 77 percent may partly reflect the longer window rather than more responsive agencies.",
+            "The rate rose, from 70 percent in 2024 to 77 percent in 2025.",
+            "The table reports a 70 percent rate for 2024.",
+            "GAO testified 46 times in 2025, fewer than the 60 times in 2024.",
           ],
           answer: 0 },
         { id: "t214-m04", skill: "u2", type: "mcq", topic: "2.14", difficulty: "easy",

@@ -21,7 +21,7 @@ const items = [
     choices: [String.raw`$y^{2} = 3x^{2} + C$`, String.raw`$y = \frac{3}{2}x^{2} + C$`, String.raw`$\ln|y| = \frac{3}{2}x^{2} + C$`, String.raw`$y^{2} = \frac{3}{2}x^{2} + C$`],
     why: [
       String.raw`Separate: $y\,dy = 3x\,dx$, so $\dfrac{y^{2}}{2} = \frac{3}{2}x^{2} + C_1$. Multiplying by $2$ gives $y^{2} = 3x^{2} + C$.`,
-      String.raw`This integrates only the numerator and leaves $y$ on the right. Multiply by $y$ first: $y\,dy = 3x\,dx$.`,
+      String.raw`This integrates $3x$ and ignores the $y$ in the denominator. Multiply both sides by $y$ first: $y\,dy = 3x\,dx$.`,
       String.raw`This separates as $\dfrac{dy}{y}$. Since $y$ is in the denominator on the right, it moves to the left as $y\,dy$.`,
       String.raw`The left side $\dfrac{y^{2}}{2}$ was multiplied by $2$, but the right side was not.`,
     ], answer: 0 },

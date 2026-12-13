@@ -27,12 +27,12 @@ const items = [
     question: String.raw`What is the least number of solutions that the equation $f(x) = 3$ must have on the interval $[0, 6]$?`,
     choices: [String.raw`$1$`, String.raw`$2$`, String.raw`$3$`, String.raw`$0$`],
     why: [
-      String.raw`Compare each value with $3$. The value $3$ is strictly between consecutive values of $f$ on $[3, 4]$, so by the Intermediate Value Theorem there is a solution in each, at least $1$.`,
+      String.raw`Compare each value with $3$. Only $f(3) = -2$ and $f(4) = 5$ are consecutive values on opposite sides of $3$, so by the Intermediate Value Theorem there is at least $1$ solution, in $(3, 4)$.`,
       String.raw`$2$ counts the sign changes of $f$, which locate solutions of $f(x) = 0$. The equation is $f(x) = 3$, so compare the values with $3$.`,
       String.raw`This counts an interval where both values are on the same side of the target, which does not guarantee a solution.`,
       String.raw`This misses an interval where the values cross the target, either rising or falling.`,
     ], answer: 0 },
-  { id: "bq116-003", type: "mcq", skill: "u1", topic: "1.16", calc: false, difficulty: "easy", set: "bq116-g1",
+  { id: "bq116-003", type: "mcq", skill: "u1", topic: "1.16", calc: false, difficulty: "easy",
     question: String.raw`The function $g$ is continuous on $[0, 5]$ with $g(0) = -1$ and $g(5) = 8$. Which of the following must be true?`,
     choices: [String.raw`$g(c) = 7$ for at least one $c$ in $(0, 5)$.`, String.raw`$g(c) = 10$ for at least one $c$ in $(0, 5)$.`, String.raw`$g$ is increasing on all of $[0, 5]$.`, String.raw`$g(c) = -3$ for at least one $c$ in $(0, 5)$.`],
     why: [
@@ -41,7 +41,7 @@ const items = [
       String.raw`Continuity with $g(b) > g(a)$ does not mean $g$ increases everywhere. It may rise and fall.`,
       String.raw`$-3$ is less than both $-1$ and $8$, so the theorem does not guarantee it.`,
     ], answer: 0 },
-  { id: "bq116-004", type: "mcq", skill: "u1", topic: "1.16", calc: false, difficulty: "easy", set: "bq116-g1",
+  { id: "bq116-004", type: "mcq", skill: "u1", topic: "1.16", calc: false, difficulty: "easy",
     question: String.raw`The function $g$ is continuous on $[-1, 3]$ with $g(-1) = -1$ and $g(3) = 10$. Which of the following must be true?`,
     choices: [String.raw`$g(c) = 1$ for at least one $c$ in $(-1, 3)$.`, String.raw`$g(c) = 12$ for at least one $c$ in $(-1, 3)$.`, String.raw`$g$ is increasing on all of $[-1, 3]$.`, String.raw`$g(c) = -3$ for at least one $c$ in $(-1, 3)$.`],
     why: [
@@ -50,7 +50,7 @@ const items = [
       String.raw`Continuity with $g(b) > g(a)$ does not mean $g$ increases everywhere. It may rise and fall.`,
       String.raw`$-3$ is less than both $-1$ and $10$, so the theorem does not guarantee it.`,
     ], answer: 0 },
-  { id: "bq116-005", type: "mcq", skill: "u1", topic: "1.16", calc: false, difficulty: "difficult", set: "bq116-g1",
+  { id: "bq116-005", type: "mcq", skill: "u1", topic: "1.16", calc: false, difficulty: "difficult",
     question: String.raw`The function $h$ is continuous on $[-2, 2]$ with $h(-2) = -1$ and $h(2) = 6$. Which of the following values must $h(c)$ equal for at least one $c$ in the open interval $(-2, 2)$?`,
     choices: [String.raw`$1$`, String.raw`$6$`, String.raw`$-2$`, String.raw`$7$`],
     why: [
@@ -59,7 +59,7 @@ const items = [
       String.raw`$-2$ is less than both endpoint values, so the theorem does not guarantee it.`,
       String.raw`$7$ is greater than both endpoint values, so the theorem does not guarantee it.`,
     ], answer: 0 },
-  { id: "bq116-006", type: "mcq", skill: "u1", topic: "1.16", calc: false, difficulty: "difficult", set: "bq116-g1",
+  { id: "bq116-006", type: "mcq", skill: "u1", topic: "1.16", calc: false, difficulty: "difficult",
     question: String.raw`For which of the following functions does the Intermediate Value Theorem guarantee a solution of $f(x) = 0$ on the interval $[0, 2]$?`,
     choices: [String.raw`$f(x) = x^{2} - 3$`, String.raw`$f(x) = \frac{1}{x - 1}$`, String.raw`$f(x) = x^{2} + 2$`, String.raw`$f(x) = \frac{x - 1}{|x - 1|}$`],
     why: [

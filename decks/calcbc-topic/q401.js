@@ -26,7 +26,7 @@ const items = [
       String.raw`The values fall from $t = 5$ to $t = 9$, so the estimate is negative and the volume is decreasing.`,
       String.raw`This reads a rate at one instant as a total change over the first $7$ days.`,
     ], answer: 0 },
-  { id: "bq401-003", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "easy", set: "bq401-g1",
+  { id: "bq401-003", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "easy",
     question: String.raw`Let $W(t)$ be the amount of water in a rain barrel, in gallons, where $t$ is measured in minutes. Which statement best explains $W'(8) = -6$?`,
     choices: [String.raw`When $t = 8$, $W$ is decreasing at a rate of $6$ gallons per minute.`, String.raw`When $t = 8$, the value of $W$ is $6$ gallons.`, String.raw`Over the first $8$ minutes, $W$ changes by $-6$ gallons in total.`, String.raw`When $t = 8$, $W$ is increasing at a rate of $6$ gallons per minute.`],
     why: [
@@ -35,7 +35,7 @@ const items = [
       String.raw`This reads $W'(8)$ as the total change $W(8) - W(0)$. A derivative is a rate at one input.`,
       String.raw`The sign is read backward: $W'(8) = -6$ means $W$ is decreasing.`,
     ], answer: 0 },
-  { id: "bq401-004", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "easy", set: "bq401-g1",
+  { id: "bq401-004", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "easy",
     question: String.raw`Let $H(t)$ be the height of a sunflower, in centimeters, where $t$ is measured in days. What are the units of $H'(t)$?`,
     choices: [String.raw`centimeters per day`, String.raw`centimeters`, String.raw`days per centimeter`, String.raw`centimeters per day per day`],
     why: [
@@ -44,16 +44,16 @@ const items = [
       String.raw`The ratio is upside down. The units of a derivative are output per input.`,
       String.raw`Those are the units of the second derivative, the rate of change of the rate.`,
     ], answer: 0 },
-  { id: "bq401-005", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "easy", set: "bq401-g1",
+  { id: "bq401-005", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "easy",
     question: String.raw`Let $P(t)$ be the number of people in a stadium, where $t$ is measured in minutes. At $t = 4$, $P'(4) > 0$ and $P''(4) < 0$. Which statement is true at $t = 4$?`,
     choices: [String.raw`$P$ is increasing, and its rate of change is decreasing.`, String.raw`$P$ is increasing, and its rate of increase is increasing.`, String.raw`$P$ is decreasing, and its rate of decrease is decreasing.`, String.raw`$P$ is decreasing, and its rate of decrease is increasing.`],
     why: [
       String.raw`$P'(4) > 0$ means $P$ is increasing. $P''(4) < 0$ means the rate $P'$ is decreasing: $P$ still grows, but more slowly.`,
       String.raw`$P''(4) < 0$ means the rate of increase, $P'$, is getting smaller, not larger.`,
       String.raw`$P'(4) > 0$ means $P$ is increasing. The sign of $P''$ does not give the direction of $P$.`,
-      String.raw`Both signs are read backward here.`,
+      String.raw`$P'(4) > 0$ means $P$ is increasing, not decreasing.`,
     ], answer: 0 },
-  { id: "bq401-006", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "easy", set: "bq401-g1",
+  { id: "bq401-006", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "easy",
     question: String.raw`Let $W(t)$ be the amount of water, in gallons, in a tank $t$ minutes after a drain is opened. At $t = 9$ minutes, water is draining from the tank at a rate of $6$ gallons per minute. Which of the following is true?`,
     choices: [String.raw`$W'(9) = -6$`, String.raw`$W'(9) = 6$`, String.raw`$W(9) = -6$`, String.raw`$W'(6) = -9$`],
     why: [

@@ -32,7 +32,7 @@ const items = [
       String.raw`$f(1) = -1$ is defined, but the left-hand limit at $1$ is $3$, so the limit does not exist.`,
       String.raw`$f(3)$ is undefined, so $f$ is not continuous at the endpoint $3$, and not on $[3, 5]$.`,
     ], answer: 0 },
-  { id: "bq112-003", type: "mcq", skill: "u1", topic: "1.12", calc: false, difficulty: "moderate", set: "bq112-g1",
+  { id: "bq112-003", type: "mcq", skill: "u1", topic: "1.12", calc: false, difficulty: "moderate",
     question: String.raw`On which of the following is the function $f(x) = \dfrac{\ln x}{x - 3}$ continuous?`,
     choices: [String.raw`$(0, 3) \cup (3, \infty)$`, String.raw`$(0, \infty)$`, String.raw`$(-\infty, 3) \cup (3, \infty)$`, String.raw`$[0, 3) \cup (3, \infty)$`],
     why: [
@@ -41,7 +41,7 @@ const items = [
       String.raw`This ignores the logarithm, which is defined only for $x > 0$.`,
       String.raw`$\ln 0$ is undefined, so $x = 0$ is not in the domain.`,
     ], answer: 0 },
-  { id: "bq112-004", type: "mcq", skill: "u1", topic: "1.12", calc: false, difficulty: "moderate", set: "bq112-g1",
+  { id: "bq112-004", type: "mcq", skill: "u1", topic: "1.12", calc: false, difficulty: "moderate",
     question: String.raw`On which of the following is the function $f(x) = \dfrac{\ln(x - 2)}{x - 4}$ continuous?`,
     choices: [String.raw`$(2, 4) \cup (4, \infty)$`, String.raw`$(2, \infty)$`, String.raw`$(-\infty, 4) \cup (4, \infty)$`, String.raw`$[2, 4) \cup (4, \infty)$`],
     why: [
@@ -50,7 +50,7 @@ const items = [
       String.raw`This ignores the logarithm, which is defined only for $x > 2$.`,
       String.raw`$\ln 0$ is undefined, so $x = 2$ is not in the domain.`,
     ], answer: 0 },
-  { id: "bq112-005", type: "mcq", skill: "u1", topic: "1.12", calc: false, difficulty: "easy", set: "bq112-g1",
+  { id: "bq112-005", type: "mcq", skill: "u1", topic: "1.12", calc: false, difficulty: "easy",
     question: String.raw`Which function is continuous at every real number?`,
     choices: [String.raw`$\frac{x}{x^{2} + 1}$`, String.raw`$\frac{x}{x^{2} - 9}$`, String.raw`$\sqrt{x^{2} - 1}$`, String.raw`$\ln\left(x^{2}\right)$`],
     why: [
@@ -59,7 +59,7 @@ const items = [
       String.raw`The square root is undefined where $x^{2} < 1$.`,
       String.raw`$\ln\left(x^{2}\right)$ is undefined at $x = 0$.`,
     ], answer: 0 },
-  { id: "bq112-006", type: "mcq", skill: "u1", topic: "1.12", calc: false, difficulty: "easy", set: "bq112-g1",
+  { id: "bq112-006", type: "mcq", skill: "u1", topic: "1.12", calc: false, difficulty: "easy",
     question: String.raw`Which function is continuous at every real number?`,
     choices: [String.raw`$\frac{x}{x^{2} + 9}$`, String.raw`$\frac{x}{x^{2} - 4}$`, String.raw`$\sqrt{x^{2} - 9}$`, String.raw`$\ln\left(x^{2}\right)$`],
     why: [
@@ -77,7 +77,7 @@ const items = [
     rows: [{ name: "Explanation", earns: String.raw`$f(4)$ is not defined, and $4$ is in $[1, 6]$, so $f$ is not continuous at $x = 4$` }],
     solution: String.raw`A function is continuous on a closed interval only if it is continuous at every point of the interval. The number $4$ is in $[1, 6]$, but $f(4)$ is not defined because the denominator is $0$. So $f$ is not continuous on $[1, 6]$.` },
   { id: "bq112-f1c", type: "frq", skill: "u1", topic: "1.12", calc: false, set: "bq112-s1", part: "(c)",
-    prompt: String.raw`Show that $h$ is continuous on the closed interval $[1, 6]$ by checking its left end.`,
+    prompt: String.raw`Show that $h$ is continuous on the closed interval $[1, 6]$, including at each endpoint.`,
     rows: [{ name: "Endpoint check", earns: String.raw`$\displaystyle \lim_{x \to 1^+} \sqrt{x - 1} = 0 = h(1)$, and $h$ is continuous at every point of $(1, 6)$ and $\displaystyle \lim_{x \to 6^-} h(x) = h(6)$` }],
     solution: String.raw`The function $h$ is continuous at every point of $(1, 6)$ because it is a square root of a polynomial that is positive there. At the left end, $\displaystyle \lim_{x \to 1^+} \sqrt{x - 1} = 0 = h(1)$. At the right end, $\displaystyle \lim_{x \to 6^-} \sqrt{x - 1} = \sqrt{5} = h(6)$. So $h$ is continuous on $[1, 6]$.` },
 ];

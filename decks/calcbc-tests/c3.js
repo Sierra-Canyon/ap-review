@@ -112,7 +112,7 @@ const items = [
     question: String.raw`If $f(x) = \sqrt{x^{2} + e^{x}}$, what is $f'(1.2)$?`,
     choices: [String.raw`$1.311$`, String.raw`$2.622$`, String.raw`$0.229$`, String.raw`$5.720$`],
     why: [
-      String.raw`By the chain rule, $f'(x) = \dfrac{2x + e^{x}}{2\sqrt{x^{2} + e^{x}}}$, so $f'(1.2) = \dfrac{5.720}{2(2.181)} = 1.311$.`,
+      String.raw`By the chain rule, $f'(x) = \dfrac{2x + e^{x}}{2\sqrt{x^{2} + e^{x}}}$, so $f'(1.2) = \dfrac{5.720}{2(2.182)} = 1.311$.`,
       String.raw`This leaves out the factor $\dfrac{1}{2}$ from the derivative of the square root, which gives $\dfrac{2x + e^{x}}{\sqrt{x^{2} + e^{x}}}$.`,
       String.raw`This leaves out the derivative of the inside function $x^{2} + e^{x}$, which gives only $\dfrac{1}{2\sqrt{x^{2} + e^{x}}}$.`,
       String.raw`This is the derivative of the inside function, $2x + e^{x}$, at $x = 1.2$. It leaves out the derivative of the square root.`,

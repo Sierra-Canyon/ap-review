@@ -13,7 +13,7 @@ const items = [
     choices: [String.raw`$(3, -9)$ and $(-3, 9)$`, String.raw`$(3, 9)$ and $(-3, -9)$`, String.raw`$(-9, 3)$ and $(9, -3)$`, String.raw`$(3 \sqrt{3}, -3 \sqrt{3})$ and $(-3 \sqrt{3}, 3 \sqrt{3})$`],
     why: [
       String.raw`Horizontal means $3x + y = 0$ with $x + y \ne 0$, so $y = -3x$. Then $3x^{2} - 6x^{2} + 9x^{2} = 6x^{2} = 54$, so $x = \pm 3$, and $x + y = -2x \ne 0$ there.`,
-      String.raw`This uses $y = 3x$, a sign error. These points are not on the curve: $3(3)^{2} + 2(3)(9) + 9^{2} = 270$.`,
+      String.raw`This uses $y = 3x$, a sign error. These points are not on the curve: $3(3)^{2} + 2(3)(9) + 9^{2} = 162$.`,
       String.raw`The coordinates are swapped. On these points $3x + y \ne 0$.`,
       String.raw`These make the denominator $x + y$ equal to $0$, where the tangent line is vertical.`,
     ], answer: 0 },
@@ -40,7 +40,7 @@ const items = [
     choices: [String.raw`$(2, -6)$ and $(-2, 6)$`, String.raw`$(2, 6)$ and $(-2, -6)$`, String.raw`$(-6, 2)$ and $(6, -2)$`, String.raw`$(2 \sqrt{3}, -2 \sqrt{3})$ and $(-2 \sqrt{3}, 2 \sqrt{3})$`],
     why: [
       String.raw`Horizontal means $3x + y = 0$ with $x + y \ne 0$, so $y = -3x$. Then $3x^{2} - 6x^{2} + 9x^{2} = 6x^{2} = 24$, so $x = \pm 2$, and $x + y = -2x \ne 0$ there.`,
-      String.raw`This uses $y = 3x$, a sign error. These points are not on the curve: $3(2)^{2} + 2(2)(6) + 6^{2} = 120$.`,
+      String.raw`This uses $y = 3x$, a sign error. These points are not on the curve: $3(2)^{2} + 2(2)(6) + 6^{2} = 72$.`,
       String.raw`The coordinates are swapped. On these points $3x + y \ne 0$.`,
       String.raw`These make the denominator $x + y$ equal to $0$, where the tangent line is vertical.`,
     ], answer: 0 },

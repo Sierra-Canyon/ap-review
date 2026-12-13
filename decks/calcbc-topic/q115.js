@@ -64,7 +64,7 @@ const items = [
       String.raw`An exponential function with base greater than $1$ eventually grows faster than any power of $x$, so $2^{x}$ outgrows $x^{5}$ and the quotient approaches $0$.`,
       String.raw`For moderate $x$ the power is larger, but for large enough $x$ the exponential $2^{x}$ is far larger than $x^{5}$.`,
       String.raw`Both grow without bound, but $\dfrac{\infty}{\infty}$ is indeterminate, not $1$.`,
-      String.raw`This treats the quotient like a ratio of leading coefficients. Growth rates decide this limit, and $2^{x}$ dominates.`,
+      String.raw`This divides the coefficient $1$ of $x^{5}$ by the base $2$, as if this were a ratio of leading coefficients. Growth rates decide this limit, and $2^{x}$ dominates.`,
     ], answer: 0 },
   { id: "bq115-f1a", type: "frq", skill: "u1", topic: "1.15", calc: false, set: "bq115-s1", part: "(a)",
     prompt: String.raw`Find $\displaystyle \lim_{x \to \infty} f(x)$. Show the work that leads to your answer.`,

@@ -3,6 +3,7 @@
 import { graph } from "../../plot.js";
 
 export const sets = {
+  "bq507-006-s": { name: "Values of f' and f''", label: "Table", intro: String.raw`The function $f$ has a continuous second derivative. Selected values of $f'$ and $f''$ are given in the table below.`, sources: [{ title: "", blocks: [{ table: { head: [String.raw`$x$`, String.raw`$-3$`, String.raw`$-1$`, String.raw`$0$`, String.raw`$2$`, String.raw`$3$`], rows: [[String.raw`$f'(x)$`, String.raw`$0$`, String.raw`$1$`, String.raw`$0$`, String.raw`$0$`, String.raw`$2$`], [String.raw`$f''(x)$`, String.raw`$0$`, String.raw`$-3$`, String.raw`$7$`, String.raw`$-5$`, String.raw`$0$`]] } }] }] },
   "bq507-s1": { name: "A quartic function", label: "Free response", intro: String.raw`Let $f$ be the function defined by $f(x) = x^4 - 4x^3 + 10$ for all real numbers $x$.`,
     sources: [{ title: "", blocks: [{ p: String.raw`Answer each part without a calculator. Show the work that leads to each answer.` }] }] },
 };
@@ -53,7 +54,7 @@ const items = [
       String.raw`A point of inflection needs $f''$ to change sign. $f'(c) = 0$ marks a horizontal tangent.`,
       String.raw`The test needs $f'(c) = 0$ and fails only when $f''(c) = 0$.`,
     ], answer: 0 },
-  { id: "bq507-006", type: "mcq", skill: "u5", topic: "5.7", calc: false, difficulty: "moderate",
+  { id: "bq507-006", set: "bq507-006-s", type: "mcq", skill: "u5", topic: "5.7", calc: false, difficulty: "moderate",
     question: String.raw`At which value of $x$ in the table must $f$ have a relative maximum?`,
     choices: [String.raw`$x = 2$`, String.raw`$x = 0$`, String.raw`$x = -3$`, String.raw`$x = 3$`],
     why: [

@@ -3,6 +3,8 @@
 import { graph } from "../../plot.js";
 
 export const sets = {
+  "bc6t-007-s": { name: "Table of values", label: "Table", intro: String.raw`Sand is delivered to a construction site at a rate of $S(t)$ tons per hour, where $S$ is continuous and $t$ is measured in hours. Selected values of $S(t)$ are shown in the table below.`, sources: [{ title: "", blocks: [{ table: { head: [String.raw`$t$ (hours)`, String.raw`$0$`, String.raw`$1$`, String.raw`$2$`, String.raw`$5$`, String.raw`$10$`], rows: [[String.raw`$S(t)$ (tons per hour)`, String.raw`$1$`, String.raw`$7$`, String.raw`$18$`, String.raw`$3$`, String.raw`$18$`]] } }] }] },
+  "bc6t-006-s": { name: "The graph of f", label: "Graph", intro: String.raw`The graph of the continuous function $f$ on the interval $0 \le x \le 8$ is shown below. It consists of line segments and a quarter circle. Let $g$ be the function defined by $g(x) = \displaystyle\int_{2}^{x} f(t)\,dt$.`, sources: [{ title: "", blocks: [{ svg: graph({ x: [0, 9], y: [-3, 3], step: 1, xname: "x", yname: "y", fns: [{ f: (x) => 1 * Math.sqrt(Math.max(0, 4 - (x - (2)) ** 2)), from: 2, to: 4 }], segments: [[0, -2, 2, 2], [4, 0, 6, -2], [6, -2, 8, 0]], dots: [[0, -2, "closed"], [8, 0, "closed"]], alt: "Graph of f for x from 0 to 8, made of a line segment from (0, -2) to (2, 2); then the upper quarter of the circle of radius 2 centered at (2, 0), from (2, 2) to (4, 0); then a line segment from (4, 0) to (6, -2); then a line segment from (6, -2) to (8, 0)." }) }] }] },
   "bc6t-s1": { name: "Meltwater into a basin", label: "Free response", intro: String.raw`Meltwater flows into a storage basin at a rate of $m(t) = 3te^{-t/5}$ cubic meters per hour, where $t$ is the number of hours after the melt begins. Let $A(x) = \displaystyle\int_0^x m(t)\,dt$.`, sources: [{ title: "", blocks: [{ p: String.raw`A calculator is allowed on this question.` }] }] },
   "bc6t-s2": { name: "A function defined by an integral", label: "Free response", intro: String.raw`The continuous function $f$ is defined on $0 \le x \le 8$. The graph of $f$, shown, consists of three line segments with endpoints $(0, -2)$, $(3, 4)$, $(7, 0)$, and $(8, -2)$. Let $g(x) = \displaystyle\int_0^x f(t)\,dt$ for $0 \le x \le 8$.`,
     sources: [{ title: "", blocks: [{ svg: graph({ x: [0, 8], y: [-3, 5], step: 1, width: 360, height: 270, xname: "x", yname: "y", segments: [[0, -2, 3, 4], [3, 4, 7, 0], [7, 0, 8, -2]], dots: [[0, -2, "closed"], [3, 4, "closed"], [7, 0, "closed"], [8, -2, "closed"]], labels: [[5.2, 2.7, "y = f(x)"]],
@@ -55,7 +57,7 @@ const items = [
       String.raw`This is $\displaystyle\int_{2}^{4} (2 + x)^{4}\,dx$. It uses the starting value $2$ twice, once in the limits and again in the integrand.`,
       String.raw`This keeps the $2$ from $\dfrac{2}{n}$ as an extra factor. All of $\dfrac{2}{n}$ is $\Delta x$, which becomes $dx$.`,
     ], answer: 0 },
-  { id: "bc6t-006", type: "mcq", skill: "u6", topic: "6.5", calc: false, difficulty: "difficult",
+  { id: "bc6t-006", set: "bc6t-006-s", type: "mcq", skill: "u6", topic: "6.5", calc: false, difficulty: "difficult",
     question: String.raw`At which values of $x$ does the graph of $g$ have a point of inflection?`,
     choices: [String.raw`$x = 2$ and $x = 6$`, String.raw`$x = 1$ and $x = 4$`, String.raw`$x = 2$ only`, String.raw`$x = 1$, $x = 2$, $x = 4$, and $x = 6$`],
     why: [
@@ -64,7 +66,7 @@ const items = [
       String.raw`This misses a point where $f$ changes direction.`,
       String.raw`This adds the relative extrema of $g$, where $f$ changes sign. Concavity changes only where $f$ changes direction.`,
     ], answer: 0 },
-  { id: "bc6t-007", type: "mcq", skill: "u6", topic: "6.2", calc: false, difficulty: "moderate",
+  { id: "bc6t-007", set: "bc6t-007-s", type: "mcq", skill: "u6", topic: "6.2", calc: false, difficulty: "moderate",
     question: String.raw`Using a trapezoidal sum with the four subintervals indicated by the table, what is the approximation of $\displaystyle\int_{0}^{10} S(t)\,dt$?`,
     choices: [String.raw`$100.5$`, String.raw`$77$`, String.raw`$124$`, String.raw`$93.75$`],
     why: [
@@ -104,10 +106,10 @@ const items = [
     question: String.raw`What is the value of $\displaystyle\int_{3}^{\infty} \dfrac{dx}{x^{2} + 1}$?`,
     choices: [String.raw`$0.322$`, String.raw`$1.893$`, String.raw`$2.820$`, String.raw`$1.249$`],
     why: [
-      String.raw`An antiderivative is $\dfrac{1}{1}\arctan\dfrac{x}{1}$, so the integral is $\dfrac{1}{1}\left(\dfrac{\pi}{2} - \arctan\dfrac{3}{1}\right) = 0.322$.`,
+      String.raw`An antiderivative is $\arctan x$, so the integral is $\displaystyle\lim_{b \to \infty} \arctan b - \arctan 3 = \dfrac{\pi}{2} - \arctan 3 = 0.322$.`,
       String.raw`This takes $\arctan x \to \pi$ as $x \to \infty$. It tends to $\dfrac{\pi}{2}$.`,
       String.raw`This adds the value at the lower limit instead of subtracting it.`,
-      String.raw`This evaluates the lower limit only and does not subtract it from the limit at infinity.`,
+      String.raw`This is $\arctan 3$, the antiderivative's value at the lower limit alone. It must be subtracted from the limit at infinity, $\dfrac{\pi}{2}$.`,
     ], answer: 0 },
   { id: "bc6t-012", type: "mcq", skill: "u6", topic: "6.11", calc: true, difficulty: "moderate",
     question: String.raw`What is the value of $\displaystyle\int_0^{1} x\sin(3x)\,dx$?`,
@@ -119,10 +121,10 @@ const items = [
       String.raw`This takes $v$ without the factor $\dfrac{1}{3}$ from integrating the trigonometric factor.`,
     ], answer: 0 },
   { id: "bc6t-013", type: "mcq", skill: "u6", topic: "6.11", calc: true, difficulty: "moderate",
-    question: String.raw`What is the value of $\displaystyle\int_0^{2} x\sin(3x)\,dx$?`,
-    choices: [String.raw`$-0.671$`, String.raw`$-0.733$`, String.raw`$-2.013$`, String.raw`$-0.609$`],
+    question: String.raw`What is the value of $\displaystyle\int_0^{2} x\cos(3x)\,dx$?`,
+    choices: [String.raw`$-0.191$`, String.raw`$-0.200$`, String.raw`$-0.572$`, String.raw`$-0.182$`],
     why: [
-      String.raw`With $u = x$ and $dv = \sin(3x)\,dx$, the antiderivative is $- \dfrac{x \cos\left(3 x\right)}{3} + \dfrac{\sin\left(3 x\right)}{9}$. Evaluating from $0$ to $2$ gives $-0.671$.`,
+      String.raw`With $u = x$ and $dv = \cos(3x)\,dx$, the antiderivative is $\dfrac{x \sin\left(3 x\right)}{3} + \dfrac{\cos\left(3 x\right)}{9}$. Evaluating from $0$ to $2$ gives $-0.191$.`,
       String.raw`The second term is missing a factor of $\dfrac{1}{3}$ from the second integration.`,
       String.raw`This takes $v$ without the factor $\dfrac{1}{3}$ from integrating the trigonometric factor.`,
       String.raw`This adds $\int v\,du$ instead of subtracting it.`,

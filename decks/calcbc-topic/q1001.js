@@ -3,7 +3,7 @@
 import { graph } from "../../plot.js";
 
 export const sets = {
-  "bq1001-s1": { name: "Partial sums of a telescoping series", label: "Free response", intro: String.raw`The series $\displaystyle \sum_{n=1}^{\infty} a_n$ has terms $a_n = \dfrac{1}{(2n-1)(2n+1)}$.`, sources: [] },
+  "bq1001-s1": { name: "Partial sums of a telescoping series", label: "Free response", intro: String.raw`The series $\displaystyle \sum_{n=1}^{\infty} a_n$ has terms $a_n = \dfrac{1}{(3n-2)(3n+1)}$.`, sources: [] },
 };
 
 const items = [
@@ -63,16 +63,16 @@ const items = [
     ], answer: 0 },
   { id: "bq1001-f1a", type: "frq", skill: "u10", topic: "10.1", calc: false, set: "bq1001-s1", part: "(a)",
     prompt: String.raw`Find $S_3$, the sum of the first three terms of the series.`,
-    rows: [{ name: "Answer", earns: String.raw`$\dfrac{1}{3} + \dfrac{1}{15} + \dfrac{1}{35} = \dfrac{3}{7}$` }],
-    solution: String.raw`$S_3 = \dfrac{1}{1\cdot 3} + \dfrac{1}{3\cdot 5} + \dfrac{1}{5\cdot 7} = \dfrac{35 + 7 + 3}{105} = \dfrac{45}{105} = \dfrac{3}{7}$.` },
+    rows: [{ name: "Answer", earns: String.raw`$\dfrac{1}{4} + \dfrac{1}{28} + \dfrac{1}{70} = \dfrac{3}{10}$` }],
+    solution: String.raw`$S_3 = \dfrac{1}{1\cdot 4} + \dfrac{1}{4\cdot 7} + \dfrac{1}{7\cdot 10} = \dfrac{35 + 5 + 2}{140} = \dfrac{42}{140} = \dfrac{3}{10}$.` },
   { id: "bq1001-f1b", type: "frq", skill: "u10", topic: "10.1", calc: false, set: "bq1001-s1", part: "(b)",
-    prompt: String.raw`Write $a_n$ as a difference of two fractions, and use it to show that $S_n = \dfrac{n}{2n+1}$.`,
-    rows: [{ name: "Partial fractions", earns: String.raw`$a_n = \dfrac{1}{2}\left(\dfrac{1}{2n-1} - \dfrac{1}{2n+1}\right)$` }, { name: "Telescoping", earns: String.raw`$S_n = \dfrac{1}{2}\left(1 - \dfrac{1}{2n+1}\right) = \dfrac{n}{2n+1}$` }],
-    solution: String.raw`Partial fractions give $\dfrac{1}{(2n-1)(2n+1)} = \dfrac{1}{2}\left(\dfrac{1}{2n-1} - \dfrac{1}{2n+1}\right)$. In $S_n$ each term $-\dfrac{1}{2k+1}$ cancels the next term $\dfrac{1}{2(k+1)-1}$, so $S_n = \dfrac{1}{2}\left(1 - \dfrac{1}{2n+1}\right) = \dfrac{1}{2}\cdot\dfrac{2n}{2n+1} = \dfrac{n}{2n+1}$.` },
+    prompt: String.raw`Write $a_n$ as a difference of two fractions, and use it to show that $S_n = \dfrac{n}{3n+1}$.`,
+    rows: [{ name: "Partial fractions", earns: String.raw`$a_n = \dfrac{1}{3}\left(\dfrac{1}{3n-2} - \dfrac{1}{3n+1}\right)$` }, { name: "Telescoping", earns: String.raw`$S_n = \dfrac{1}{3}\left(1 - \dfrac{1}{3n+1}\right) = \dfrac{n}{3n+1}$` }],
+    solution: String.raw`Partial fractions give $\dfrac{1}{(3n-2)(3n+1)} = \dfrac{1}{3}\left(\dfrac{1}{3n-2} - \dfrac{1}{3n+1}\right)$. In $S_n$ each term $-\dfrac{1}{3k+1}$ cancels the next term $\dfrac{1}{3(k+1)-2}$, so $S_n = \dfrac{1}{3}\left(1 - \dfrac{1}{3n+1}\right) = \dfrac{1}{3}\cdot\dfrac{3n}{3n+1} = \dfrac{n}{3n+1}$.` },
   { id: "bq1001-f1c", type: "frq", skill: "u10", topic: "10.1", calc: false, set: "bq1001-s1", part: "(c)",
     prompt: String.raw`Determine whether the series converges. If it does, find its sum.`,
-    rows: [{ name: "Answer with justification", earns: String.raw`$\displaystyle \lim_{n\to\infty} S_n = \lim_{n\to\infty} \dfrac{n}{2n+1} = \dfrac{1}{2}$, so the series converges to $\dfrac{1}{2}$` }],
-    solution: String.raw`A series converges when its sequence of partial sums has a limit. $\displaystyle \lim_{n\to\infty} \dfrac{n}{2n+1} = \dfrac{1}{2}$, so the series converges and its sum is $\dfrac{1}{2}$.` },
+    rows: [{ name: "Answer with justification", earns: String.raw`$\displaystyle \lim_{n\to\infty} S_n = \lim_{n\to\infty} \dfrac{n}{3n+1} = \dfrac{1}{3}$, so the series converges to $\dfrac{1}{3}$` }],
+    solution: String.raw`A series converges when its sequence of partial sums has a limit. $\displaystyle \lim_{n\to\infty} \dfrac{n}{3n+1} = \dfrac{1}{3}$, so the series converges and its sum is $\dfrac{1}{3}$.` },
 ];
 
 const rank = (it) => (it.type === "frq" ? (it.calc ? 2 : 3) : it.calc ? 1 : 0);

@@ -3,6 +3,7 @@
 import { graph } from "../../plot.js";
 
 export const sets = {
+  "bq509-006-s": { name: "The graph of f'", label: "Graph", intro: String.raw`The function $f$ is differentiable on the closed interval $[-4, 3]$. The graph of its derivative $f'$, which consists of line segments, is shown below.`, sources: [{ title: "", blocks: [{ svg: graph({ x: [-4, 3], y: [-4, 4], xname: "x", yname: "y", segments: [[-4, -3, -3, -1], [-3, -1, -1, 1], [-1, 1, 0, 0], [0, 0, 2, 2], [2, 2, 3, 1]], dots: [[-4, -3, "closed"], [3, 1, "closed"]], alt: "Graph of the derivative f prime for x from -4 to 3, made of line segments joining the points (-4, -3), (-3, -1), (-1, 1), (0, 0), (2, 2), (3, 1). It crosses the x-axis at x = -2. It touches the x-axis without crossing at x = 0." }) }] }] },
   "bq509-s1": { name: "A function defined by its derivative", label: "Free response", intro: String.raw`The function $f$ is twice differentiable for all real numbers $x$, and its derivative is $f'(x) = x^2(x - 4)$.`,
     sources: [{ title: "", blocks: [{ p: String.raw`Answer each part without a calculator. Show the work that leads to each answer.` }] }] },
 };
@@ -53,7 +54,7 @@ const items = [
       String.raw`$f''$ is a quadratic. Its two zeros lie between the zeros of $f'$, and $f''$ changes sign at both.`,
       String.raw`$f''$ is a quadratic with two real zeros, so it changes sign twice.`,
     ], answer: 0 },
-  { id: "bq509-006", type: "mcq", skill: "u5", topic: "5.9", calc: false, difficulty: "difficult",
+  { id: "bq509-006", set: "bq509-006-s", type: "mcq", skill: "u5", topic: "5.9", calc: false, difficulty: "difficult",
     question: String.raw`Which of the following statements must be true? I. $f$ has a relative maximum at $x = -2$. II. The graph of $f$ is concave up on $(0, 2)$. III. $f(-2) > f(-4)$.`,
     choices: [String.raw`II only`, String.raw`I and II only`, String.raw`I, II, and III`, String.raw`II and III only`],
     why: [

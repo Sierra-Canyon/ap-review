@@ -3,12 +3,15 @@
 import { graph } from "../../plot.js";
 
 export const sets = {
+  "bq605-002-s": { name: "The graph of f", label: "Graph", intro: String.raw`The graph of the continuous function $f$ on the interval $0 \le x \le 8$ is shown below. It consists of line segments and a quarter circle. Let $g$ be the function defined by $g(x) = \displaystyle\int_{2}^{x} f(t)\,dt$.`, sources: [{ title: "", blocks: [{ svg: graph({ x: [0, 9], y: [-3, 3], step: 1, xname: "x", yname: "y", fns: [{ f: (x) => 1 * Math.sqrt(Math.max(0, 4 - (x - (2)) ** 2)), from: 2, to: 4 }], segments: [[0, -2, 2, 2], [4, 0, 6, -2], [6, -2, 8, 0]], dots: [[0, -2, "closed"], [8, 0, "closed"]], alt: "Graph of f for x from 0 to 8, made of a line segment from (0, -2) to (2, 2); then the upper quarter of the circle of radius 2 centered at (2, 0), from (2, 2) to (4, 0); then a line segment from (4, 0) to (6, -2); then a line segment from (6, -2) to (8, 0)." }) }] }] },
+  "bq605-001-s": { name: "The graph of f", label: "Graph", intro: String.raw`The graph of the continuous function $f$ on the interval $0 \le x \le 8$ is shown below. It consists of 3 line segments. Let $g$ be the function defined by $g(x) = \displaystyle\int_{3}^{x} f(t)\,dt$.`, sources: [{ title: "", blocks: [{ svg: graph({ x: [0, 8], y: [-5, 4], step: 1, xname: "x", yname: "y", segments: [[0, 2, 3, -4], [3, -4, 5, 0], [5, 0, 8, 3]], dots: [[0, 2, "closed"], [8, 3, "closed"]], alt: "Graph of f for x from 0 to 8, made of a line segment from (0, 2) to (3, -4); then a line segment from (3, -4) to (5, 0); then a line segment from (5, 0) to (8, 3)." }) }] }] },
+  "bq605-003-s": { name: "The graph of f", label: "Graph", intro: String.raw`The graph of the continuous function $f$ on the interval $-4 \le x \le 4$ is shown below. It consists of 3 line segments. Let $g$ be the function defined by $g(x) = \displaystyle\int_{0}^{x} f(t)\,dt$.`, sources: [{ title: "", blocks: [{ svg: graph({ x: [-4, 4], y: [-3, 3], step: 1, xname: "x", yname: "y", segments: [[-4, -2, -2, 2], [-2, 2, 2, -2], [2, -2, 4, 2]], dots: [[-4, -2, "closed"], [4, 2, "closed"]], alt: "Graph of f for x from -4 to 4, made of a line segment from (-4, -2) to (-2, 2); then a line segment from (-2, 2) to (2, -2); then a line segment from (2, -2) to (4, 2)." }) }] }] },
   "bq605-s1": { name: "The graph of f", label: "Free response", intro: String.raw`The graph of the continuous function $f$, shown below, consists of three line segments on the interval $0 \le x \le 8$. Let $g(x) = \displaystyle\int_{0}^{x} f(t)\,dt$.`,
     sources: [{ title: "", blocks: [{ svg: graph({ x: [0, 8], y: [-5, 3], xname: "x", yname: "f(x)", segments: [[0, -2, 2, 2], [2, 2, 5, -4], [5, -4, 8, -1]], dots: [[0, -2, "closed"], [2, 2, "closed"], [5, -4, "closed"], [8, -1, "closed"]], alt: "Graph of f on [0, 8]. A line rises from (0, -2) through (1, 0) to (2, 2), then falls through (3, 0) to (5, -4), then rises to (8, -1)." }) }] }] },
 };
 
 const items = [
-  { id: "bq605-001", type: "mcq", skill: "u6", topic: "6.5", calc: false, difficulty: "moderate",
+  { id: "bq605-001", set: "bq605-001-s", type: "mcq", skill: "u6", topic: "6.5", calc: false, difficulty: "moderate",
     question: String.raw`On which of the following intervals is $g$ increasing?`,
     choices: [String.raw`$0 < x < 1$ and $5 < x < 8$`, String.raw`$3 < x < 8$`, String.raw`$1 < x < 5$`, String.raw`$0 < x < 1$`],
     why: [
@@ -17,7 +20,7 @@ const items = [
       String.raw`This is where $f(x) < 0$, so $g' < 0$ and $g$ is decreasing there.`,
       String.raw`This is only one of the intervals where $f(x) > 0$. The graph of $f$ is above the axis on another interval as well.`,
     ], answer: 0 },
-  { id: "bq605-002", type: "mcq", skill: "u6", topic: "6.5", calc: false, difficulty: "moderate",
+  { id: "bq605-002", set: "bq605-002-s", type: "mcq", skill: "u6", topic: "6.5", calc: false, difficulty: "moderate",
     question: String.raw`At what value of $x$ does $g$ have a relative minimum?`,
     choices: [String.raw`$1$`, String.raw`$4$`, String.raw`$6$`, String.raw`$2$`],
     why: [
@@ -26,7 +29,7 @@ const items = [
       String.raw`$x = 6$ is where $f$ itself has a relative minimum. $g' = f$ does not change sign there.`,
       String.raw`$g(2) = 0$ because the integral starts at $x = 2$, but that does not make it an extremum of $g$.`,
     ], answer: 0 },
-  { id: "bq605-003", type: "mcq", skill: "u6", topic: "6.5", calc: false, difficulty: "difficult",
+  { id: "bq605-003", set: "bq605-003-s", type: "mcq", skill: "u6", topic: "6.5", calc: false, difficulty: "difficult",
     question: String.raw`At which values of $x$ does the graph of $g$ have a point of inflection?`,
     choices: [String.raw`$x = -2$ and $x = 2$`, String.raw`$x = -3$, $x = 0$, and $x = 3$`, String.raw`$x = -2$ only`, String.raw`$x = -3$, $x = -2$, $x = 0$, $x = 2$, and $x = 3$`],
     why: [
@@ -35,7 +38,7 @@ const items = [
       String.raw`This misses a point where $f$ changes direction.`,
       String.raw`This adds the relative extrema of $g$, where $f$ changes sign. Concavity changes only where $f$ changes direction.`,
     ], answer: 0 },
-  { id: "bq605-004", type: "mcq", skill: "u6", topic: "6.5", calc: false, difficulty: "moderate",
+  { id: "bq605-004", set: "bq605-001-s", type: "mcq", skill: "u6", topic: "6.5", calc: false, difficulty: "moderate",
     question: String.raw`On which of the following intervals is the graph of $g$ concave up?`,
     choices: [String.raw`$3 < x < 8$`, String.raw`$0 < x < 3$`, String.raw`$0 < x < 1$ and $5 < x < 8$`, String.raw`$1 < x < 5$`],
     why: [

@@ -5,7 +5,7 @@ import { graph } from "../../plot.js";
 export const sets = {
   "bq601-g1": { name: "Flow into a tank", label: "Graph", intro: String.raw`Water flows into and out of a tank. The graph shows $r(t)$, the net rate of flow in liters per minute, for $0 \le t \le 6$, where $t$ is measured in minutes. A positive value means the tank is filling. The graph consists of line segments. The tank holds $12$ liters at $t = 0$.`,
     sources: [{ title: "", blocks: [{ svg: graph({ x: [0, 6], y: [-4, 5], xname: "t", yname: "r(t)", segments: [[0, 0, 2, 4], [2, 4, 4, 0], [4, 0, 6, -3]], dots: [[0, 0, "closed"], [2, 4, "closed"], [4, 0, "closed"], [6, -3, "closed"]], alt: "Graph of r on [0, 6]. A line rises from (0, 0) to (2, 4), falls to (4, 0), and continues falling to (6, -3)." }) }] }] },
-  "bq601-g2": { name: "Flow out of a basin", label: "Graph", intro: String.raw`Water flows into a basin. The graph shows $q(t)$, the net rate of change of the amount of water in the basin in cubic meters per hour, for $0 \le t \le 8$. The graph consists of line segments.`,
+  "bq601-g2": { name: "Flow out of a basin", label: "Graph", intro: String.raw`Water flows into and out of a basin. The graph shows $q(t)$, the net rate of change of the amount of water in the basin in cubic meters per hour, for $0 \le t \le 8$. The graph consists of line segments.`,
     sources: [{ title: "", blocks: [{ svg: graph({ x: [0, 8], y: [-3, 7], xname: "t", yname: "q(t)", segments: [[0, 2, 2, 6], [2, 6, 6, -2], [6, -2, 8, -2]], dots: [[0, 2, "closed"], [2, 6, "closed"], [6, -2, "closed"], [8, -2, "closed"]], alt: "Graph of q on [0, 8]. A line rises from (0, 2) to (2, 6), falls through the t-axis at t = 5 to (6, -2), and then runs horizontally to (8, -2)." }) }] }] },
   "bq601-s1": { name: "A cooling pond", label: "Free response", intro: String.raw`A cooling pond holds $500$ thousand gallons of water at time $t = 0$, where $t$ is measured in hours. For $0 \le t \le 4$, water flows into the pond at the rate $I(t) = 18 - 2t$ thousand gallons per hour and flows out at the rate $O(t) = 2t + 7$ thousand gallons per hour.`, sources: [{ title: "", blocks: [{ p: String.raw`Water flows through the pond for the first four hours.` }] }] },
 };
@@ -22,7 +22,7 @@ const items = [
     ], answer: 0 },
   { id: "bq601-002", type: "mcq", skill: "u6", topic: "6.1", calc: false, difficulty: "easy",
     question: String.raw`A bakery sells bread at a rate of $B(t)$ loaves per day, where $t$ is measured in days. What are the units of $\displaystyle\int_{0}^{7} B(t)\,dt$?`,
-    choices: [String.raw`Loaves`, String.raw`Loaves per day`, String.raw`Loaves per day per day`, String.raw`Days per loave`],
+    choices: [String.raw`Loaves`, String.raw`Loaves per day`, String.raw`Loaves per day per day`, String.raw`Days per loaf`],
     why: [
       String.raw`The integral adds up (rate)(time): (loaves per day)(days) gives loaves, the amount that accumulates.`,
       String.raw`Those are the units of $B(t)$ itself. Integrating multiplies by the units of $t$.`,

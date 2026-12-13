@@ -21,7 +21,7 @@ const items = [
     choices: [String.raw`$\langle 3, 25\rangle$`, String.raw`$\langle 3, 5\rangle$`, String.raw`$\langle 3, 0\rangle$`, String.raw`$\langle 25, 3\rangle$`],
     why: [
       String.raw`$\mathbf{v}(t) = \langle 3 - 6 \sin\left(2 t\right), \dfrac{25}{5 t + 1}\rangle$, so $\mathbf{v}(0) = \langle 3, 25\rangle$.`,
-      String.raw`This leaves out the chain rule factor in at least one component. The derivative of a function of $kt$ carries the factor $k$.`,
+      String.raw`This leaves out the chain rule factor $5$ in the $y$-component. The derivative of $5\ln(5t + 1)$ is $\dfrac{25}{5t + 1}$, which is $25$ at $t = 0$.`,
       String.raw`This is the position $\mathbf{r}(0)$. The velocity is the derivative of the position.`,
       String.raw`This swaps the components of the velocity.`,
     ], answer: 0 },
@@ -57,9 +57,9 @@ const items = [
     choices: [String.raw`$\langle \frac{9}{2}, 7\rangle$`, String.raw`$\langle \frac{3}{2}, 7\rangle$`, String.raw`$\langle 9, 7\rangle$`, String.raw`$\langle \frac{9}{2}, 1\rangle$`],
     why: [
       String.raw`Applying L'Hospital's Rule twice gives $\displaystyle\lim_{t \to 0} \dfrac{1 - \cos(3t)}{t^{2}} = \dfrac{9}{2}$, and once gives $\displaystyle\lim_{t \to 0} \dfrac{\ln(1 + 7t)}{t} = 7$.`,
-      String.raw`This has $\dfrac{3}{2}$ for the first limit. Two applications of L'Hospital's Rule produce $3^{2} = 9$ in the numerator, because the chain rule factor $3$ appears twice.`,
+      String.raw`This uses the chain rule factor $3$ only once in the first limit. After one application of L'Hospital's Rule the limit is $\displaystyle\lim_{t \to 0} \dfrac{3\sin(3t)}{2t}$, and differentiating again brings in a second factor $3$, so the limit is $\dfrac{9}{2}$.`,
       String.raw`This leaves out the $2$ in the denominator. The second derivative of $t^{2}$ is $2$, so the limit is half of what this choice shows.`,
-      String.raw`The first component is correct, but the limit of $\dfrac{\ln(1 + 7t)}{t}$ is $7$, not $1$.`,
+      String.raw`The first component is correct, but the second leaves out the chain rule factor $7$. The derivative of $\ln(1 + 7t)$ is $\dfrac{7}{1 + 7t}$, so the limit is $7$, not $1$.`,
     ], answer: 0 },
   { id: "bq904-f1a", type: "frq", skill: "u9", topic: "9.4", calc: false, set: "bq904-s1", part: "(a)",
     prompt: String.raw`Find the velocity vector and the acceleration vector of the particle at time $t = 1$.`,

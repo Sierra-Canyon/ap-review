@@ -17,7 +17,7 @@ const items = [
     choices: [String.raw`$-6$`, String.raw`$6$`, String.raw`$-5$`, String.raw`$5$`],
     why: [
       String.raw`For $x \ne -1$, $f(x) = x - 5$, so $\displaystyle \lim_{x \to -1} f(x) = -6$. Defining $f(-1) = -6$ removes the discontinuity.`,
-      String.raw`This cancels the factor $x - 5$ instead of $x + 1$, or subtracts in the wrong order: the remaining factor $x - 5$ at $x = -1$ is $-6$.`,
+      String.raw`This evaluates the remaining factor as $5 - x$ instead of $x - 5$, which flips the sign. At $x = -1$, $x - 5 = -6$.`,
       String.raw`This divides the constant terms, $-5$ over $1$, as if the other terms canceled. Only the common factor $x + 1$ cancels.`,
       String.raw`$5$ is the other zero of the numerator, the $x$-value where $f(x) = 0$, not the limit at $-1$.`,
     ], answer: 0 },
@@ -27,7 +27,7 @@ const items = [
     why: [
       String.raw`Multiply by $\dfrac{\sqrt{x + 5} + 4}{\sqrt{x + 5} + 4}$: the denominator becomes $(x + 5) - 16 = x - 11$, which cancels, leaving $\sqrt{x + 5} + 4 \to 4 + 4 = 8$.`,
       String.raw`This is the reciprocal of the limit. After rationalizing, the conjugate is in the numerator.`,
-      String.raw`This keeps only $\sqrt{x + 5}$ from the conjugate $\sqrt{x + 5} + 4$, which approaches $8$.`,
+      String.raw`This keeps only $\sqrt{x + 5}$, which approaches $4$. The full factor $\sqrt{x + 5} + 4$ approaches $8$.`,
       String.raw`Substitution gives $\dfrac{0}{0}$, which is not $0$. The value must match the limit.`,
     ], answer: 0 },
   { id: "bq113-003", type: "mcq", skill: "u1", topic: "1.13", calc: false, difficulty: "moderate",
@@ -37,14 +37,14 @@ const items = [
       String.raw`For $x < 3$, $f(x) = x + 4$ after canceling, so the left-hand limit is $7$. Continuity needs $k(3)^{2} = 7$, so $k = \dfrac{7}{9}$.`,
       String.raw`This uses $k(3)$ instead of $k(3)^{2}$.`,
       String.raw`This treats the $\dfrac{0}{0}$ form of the left piece as $0$.`,
-      String.raw`This substitutes $x = 3$ into $x + 1$ only, leaving out one $3$ of the factor $x + 4$.`,
+      String.raw`This uses only the constant $4$ from the factor $x + 4$ as the left-hand limit, leaving out $x = 3$, so $9k = 4$.`,
     ], answer: 0 },
   { id: "bq113-004", type: "mcq", skill: "u1", topic: "1.13", calc: false, difficulty: "easy",
     question: String.raw`Let $f(x) = \dfrac{x^{2} - 3 x + 2}{x - 1}$ for $x \ne 1$. What value should $f(1)$ be given so that $f$ is continuous at $x = 1$?`,
     choices: [String.raw`$-1$`, String.raw`$1$`, String.raw`$-2$`, String.raw`$2$`],
     why: [
       String.raw`For $x \ne 1$, $f(x) = x - 2$, so $\displaystyle \lim_{x \to 1} f(x) = -1$. Defining $f(1) = -1$ removes the discontinuity.`,
-      String.raw`This cancels the factor $x - 2$ instead of $x - 1$, or subtracts in the wrong order: the remaining factor $x - 2$ at $x = 1$ is $-1$.`,
+      String.raw`This evaluates the remaining factor as $2 - x$ instead of $x - 2$, which flips the sign. At $x = 1$, $x - 2 = -1$.`,
       String.raw`This divides the constant terms, $2$ over $-1$, as if the other terms canceled. Only the common factor $x - 1$ cancels.`,
       String.raw`$2$ is the other zero of the numerator, the $x$-value where $f(x) = 0$, not the limit at $1$.`,
     ], answer: 0 },
@@ -63,7 +63,7 @@ const items = [
     why: [
       String.raw`Multiply by $\dfrac{\sqrt{x - 3} + 4}{\sqrt{x - 3} + 4}$: the denominator becomes $(x - 3) - 16 = x - 19$, which cancels, leaving $\sqrt{x - 3} + 4 \to 4 + 4 = 8$.`,
       String.raw`This is the reciprocal of the limit. After rationalizing, the conjugate is in the numerator.`,
-      String.raw`This keeps only $\sqrt{x - 3}$ from the conjugate $\sqrt{x - 3} + 4$, which approaches $8$.`,
+      String.raw`This keeps only $\sqrt{x - 3}$, which approaches $4$. The full factor $\sqrt{x - 3} + 4$ approaches $8$.`,
       String.raw`Substitution gives $\dfrac{0}{0}$, which is not $0$. The value must match the limit.`,
     ], answer: 0 },
   { id: "bq113-f1a", type: "frq", skill: "u1", topic: "1.13", calc: false, set: "bq113-s1", part: "(a)",

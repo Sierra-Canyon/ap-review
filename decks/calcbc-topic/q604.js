@@ -3,6 +3,8 @@
 import { graph } from "../../plot.js";
 
 export const sets = {
+  "bq604-006-s": { name: "The graph of f", label: "Graph", intro: String.raw`The graph of the continuous function $f$ on the interval $-4 \le x \le 4$ is shown below. It consists of 3 line segments. Let $g$ be the function defined by $g(x) = \displaystyle\int_{0}^{x} f(t)\,dt$.`, sources: [{ title: "", blocks: [{ svg: graph({ x: [-4, 4], y: [-3, 3], step: 1, xname: "x", yname: "y", segments: [[-4, -2, -2, 2], [-2, 2, 2, -2], [2, -2, 4, 2]], dots: [[-4, -2, "closed"], [4, 2, "closed"]], alt: "Graph of f for x from -4 to 4, made of a line segment from (-4, -2) to (-2, 2); then a line segment from (-2, 2) to (2, -2); then a line segment from (2, -2) to (4, 2)." }) }] }] },
+  "bq604-005-s": { name: "The graph of f", label: "Graph", intro: String.raw`The graph of the continuous function $f$ on the interval $-4 \le x \le 4$ is shown below. It consists of 3 line segments. Let $g$ be the function defined by $g(x) = \displaystyle\int_{2}^{x} f(t)\,dt$.`, sources: [{ title: "", blocks: [{ svg: graph({ x: [-4, 4], y: [-3, 3], step: 1, xname: "x", yname: "y", segments: [[-4, -2, -2, 2], [-2, 2, 2, -2], [2, -2, 4, 2]], dots: [[-4, -2, "closed"], [4, 2, "closed"]], alt: "Graph of f for x from -4 to 4, made of a line segment from (-4, -2) to (-2, 2); then a line segment from (-2, 2) to (2, -2); then a line segment from (2, -2) to (4, 2)." }) }] }] },
   "bq604-s1": { name: "An accumulation function", label: "Free response", intro: String.raw`Let $G(x) = \displaystyle\int_{4}^{x^{2}} \sqrt{t^{2} + 9}\,dt$ for $x > 0$.`, sources: [{ title: "", blocks: [{ p: String.raw`The integrand $\sqrt{t^{2} + 9}$ is continuous for all $t$.` }] }] },
 };
 
@@ -43,16 +45,16 @@ const items = [
       String.raw`This differentiates the integrand. By the Fundamental Theorem, $G'(x)$ is the integrand itself.`,
       String.raw`This subtracts the integrand's value at $1$. The constant lower limit adds nothing to $G'(x)$.`,
     ], answer: 0 },
-  { id: "bq604-005", type: "mcq", skill: "u6", topic: "6.4", calc: false, difficulty: "moderate",
+  { id: "bq604-005", set: "bq604-005-s", type: "mcq", skill: "u6", topic: "6.4", calc: false, difficulty: "moderate",
     question: String.raw`What is the value of $g''(-3)$?`,
     choices: [String.raw`$2$`, String.raw`$0$`, String.raw`$-1$`, String.raw`$\frac{1}{2}$`],
     why: [
       String.raw`$g'(x) = f(x)$, so $g''(x) = f'(x)$. At $x = -3$ the graph of $f$ is the segment from $(-4, -2)$ to $(-2, 2)$, with slope $\dfrac{2 + 2}{-2 + 4} = 2$.`,
       String.raw`This is $f(-3) = g'(-3)$, the first derivative of $g$.`,
-      String.raw`This is $g(-3)$, the signed area from $-4$ to $-3$.`,
+      String.raw`This is $g(-3) = \displaystyle\int_{2}^{-3} f(t)\,dt = -1$, the value of $g$, not of $g''$.`,
       String.raw`This divides the run by the rise. The slope of a segment is the rise over the run.`,
     ], answer: 0 },
-  { id: "bq604-006", type: "mcq", skill: "u6", topic: "6.4", calc: false, difficulty: "difficult",
+  { id: "bq604-006", set: "bq604-006-s", type: "mcq", skill: "u6", topic: "6.4", calc: false, difficulty: "difficult",
     question: String.raw`Which of the following is an equation of the line tangent to the graph of $g$ at $x = -1$?`,
     choices: [String.raw`$y = -\frac{1}{2} + (x + 1)$`, String.raw`$y = -\frac{1}{2} - (x + 1)$`, String.raw`$y = 1 - \frac{1}{2}(x + 1)$`, String.raw`$y = \frac{1}{2} + (x + 1)$`],
     why: [

@@ -32,7 +32,7 @@ export default [
       { name: "Equation", earns: String.raw`$M'(t) = 4\ln 4$ (the average rate of change from part (a))` },
       { name: "Answer", earns: String.raw`$t = 2.336$` },
     ],
-    solution: String.raw`The average rate of change is $4\ln 4$, so solve $3\ln t + 3 = 4\ln 4$. Then $\ln t = \dfrac{4\ln 4}{3} - 1 \approx 0.8459$, and $t = e^{(4\ln 4)/3 - 1} \approx 2.336$ hours. This value is in the interval $1 < t < 4$.` },
+    solution: String.raw`The average rate of change is $4\ln 4$, so solve $3\ln t + 3 = 4\ln 4$. Then $\ln t = \dfrac{4\ln 4}{3} - 1 \approx 0.8484$, and $t = e^{(4\ln 4)/3 - 1} \approx 2.336$ hours. This value is in the interval $1 < t < 4$.` },
 
   { id: "bc2r-f2a", type: "frq", skill: "u2", topic: "2.8", calc: false, set: "bc2r-s2", part: "(a)",
     prompt: String.raw`Let $P(x) = f(x)g(x)$. Find $P'(2)$.`,

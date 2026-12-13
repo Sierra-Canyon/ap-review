@@ -23,7 +23,7 @@ const items = [
       String.raw`$\dfrac{1}{x} - \dfrac{1}{6} = \dfrac{6 - x}{6x} = -\dfrac{x - 6}{6x}$. Dividing by $x - 6$ leaves $-\dfrac{1}{6x} \to -\dfrac{1}{36}$.`,
       String.raw`The sign is lost: $6 - x = -(x - 6)$.`,
       String.raw`$\dfrac{0}{0}$ is indeterminate. Combine the fractions first.`,
-      String.raw`After canceling, the expression is $-\dfrac{1}{6x}$, which approaches $-\dfrac{1}{36}$, not $-\dfrac{1}{6}$.`,
+      String.raw`This drops the factor $x$ from the denominator $6x$ after canceling, leaving $-\dfrac{1}{6}$. The expression is $-\dfrac{1}{6x}$, which approaches $-\dfrac{1}{36}$.`,
     ], answer: 0 },
   { id: "bq106-003", type: "mcq", skill: "u1", topic: "1.6", calc: false, difficulty: "easy",
     question: String.raw`What is $\displaystyle \lim_{x \to 0} \dfrac{\sin(2x)}{3x}$?`,

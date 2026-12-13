@@ -27,7 +27,7 @@ const items = [
       String.raw`This is the change in $f$, $2 - 1.53$, not divided by the change in $x$, $0.1$.`,
       String.raw`This subtracts the values in one order and the inputs in the other, which flips the sign.`,
     ], answer: 0 },
-  { id: "bq101-003", type: "mcq", skill: "u1", topic: "1.1", calc: false, difficulty: "easy", set: "bq101-g1",
+  { id: "bq101-003", type: "mcq", skill: "u1", topic: "1.1", calc: false, difficulty: "easy",
     question: String.raw`Let $f(x) = x^{3} - 3 x$. What is the average rate of change of $f$ over the interval $[-1, 3]$?`,
     choices: [String.raw`$4$`, String.raw`$16$`, String.raw`$12$`, String.raw`$\frac{1}{4}$`],
     why: [
@@ -36,7 +36,7 @@ const items = [
       String.raw`$12$ averages the slopes $f'(-1)$ and $f'(3)$. The average rate of change uses values of $f$ at the endpoints, not slopes.`,
       String.raw`This is $\dfrac{3 + 1}{f(3) - f(-1)}$, the change in $x$ over the change in $f$, which is upside down.`,
     ], answer: 0 },
-  { id: "bq101-004", type: "mcq", skill: "u1", topic: "1.1", calc: false, difficulty: "easy", set: "bq101-g1",
+  { id: "bq101-004", type: "mcq", skill: "u1", topic: "1.1", calc: false, difficulty: "easy",
     question: String.raw`Let $f(x) = x^{3} + 5 x$. What is the average rate of change of $f$ over the interval $[-2, 1]$?`,
     choices: [String.raw`$8$`, String.raw`$24$`, String.raw`$\frac{25}{2}$`, String.raw`$\frac{1}{8}$`],
     why: [
@@ -45,7 +45,7 @@ const items = [
       String.raw`$\dfrac{25}{2}$ averages the slopes $f'(-2)$ and $f'(1)$. The average rate of change uses values of $f$ at the endpoints, not slopes.`,
       String.raw`This is $\dfrac{1 + 2}{f(1) - f(-2)}$, the change in $x$ over the change in $f$, which is upside down.`,
     ], answer: 0 },
-  { id: "bq101-005", type: "mcq", skill: "u1", topic: "1.1", calc: false, difficulty: "moderate", set: "bq101-g1",
+  { id: "bq101-005", type: "mcq", skill: "u1", topic: "1.1", calc: false, difficulty: "moderate",
     question: String.raw`Let $f(x) = x^{2} + 3x$. Which of the following expressions gives the instantaneous rate of change of $f$ at $x = 3$?`,
     choices: [String.raw`$\lim_{h \to 0} \frac{(3 + h)^{2} + 3(3 + h) - 18}{h}$`, String.raw`$\frac{(3 + h)^{2} + 3(3 + h) - 18}{h}$`, String.raw`$\lim_{h \to 0} \left((3 + h)^{2} + 3(3 + h) - 18\right)$`, String.raw`$\lim_{h \to 0} \frac{(3 + h)^{2} + 3(3 + h)}{h}$`],
     why: [
@@ -54,7 +54,7 @@ const items = [
       String.raw`This limit is the change in $f$ as the interval shrinks, which is $0$. It is missing the division by $h$.`,
       String.raw`This divides $f(3 + h)$ by $h$ without subtracting $f(3) = 18$, so it is not a rate of change.`,
     ], answer: 0 },
-  { id: "bq101-006", type: "mcq", skill: "u1", topic: "1.1", calc: false, difficulty: "moderate", set: "bq101-g1",
+  { id: "bq101-006", type: "mcq", skill: "u1", topic: "1.1", calc: false, difficulty: "moderate",
     question: String.raw`Let $f(x) = 2 x^{2} - 3 x$. What is $\displaystyle \lim_{h \to 0} \dfrac{f(1 + h) - f(1)}{h}$?`,
     choices: [String.raw`$1$`, String.raw`$-1$`, String.raw`$0$`, String.raw`$3$`],
     why: [

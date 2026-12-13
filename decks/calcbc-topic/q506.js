@@ -3,6 +3,7 @@
 import { graph } from "../../plot.js";
 
 export const sets = {
+  "bq506-004-s": { name: "The graph of f'", label: "Graph", intro: String.raw`The function $f$ is differentiable on the closed interval $[-1, 5]$. The graph of its derivative $f'$, which consists of line segments, is shown below.`, sources: [{ title: "", blocks: [{ svg: graph({ x: [-1, 5], y: [-4, 4], xname: "x", yname: "y", segments: [[-1, -2, 1, 2], [1, 2, 3, -2], [3, -2, 4, 0], [4, 0, 5, -2]], dots: [[-1, -2, "closed"], [5, -2, "closed"]], alt: "Graph of the derivative f prime for x from -1 to 5, made of line segments joining the points (-1, -2), (1, 2), (3, -2), (4, 0), (5, -2). It crosses the x-axis at x = 0 and x = 2. It touches the x-axis without crossing at x = 4." }) }] }] },
   "bq506-s1": { name: "Concavity of a bell shaped curve", label: "Free response", intro: String.raw`Let $f(x) = e^{-x^2}$.`, sources: [{ title: "", blocks: [{ p: String.raw`Let $f(x) = e^{-x^2}$.` }] }] },
 };
 
@@ -34,7 +35,7 @@ const items = [
       String.raw`$f''(x) = 0$ at $x = -1$ is not enough; the sign of $f''$ must change.`,
       String.raw`This is a sign error: the zero of $x - 4$ is $x = 4$.`,
     ], answer: 0 },
-  { id: "bq506-004", type: "mcq", skill: "u5", topic: "5.6", calc: false, difficulty: "moderate",
+  { id: "bq506-004", set: "bq506-004-s", type: "mcq", skill: "u5", topic: "5.6", calc: false, difficulty: "moderate",
     question: String.raw`On which of the following open intervals is the graph of $f$ concave down?`,
     choices: [String.raw`$(1, 3)$ and $(4, 5)$`, String.raw`$(-1, 0)$ and $(2, 5)$`, String.raw`$(-1, 1)$ and $(3, 4)$`, String.raw`$(0, 2)$`],
     why: [

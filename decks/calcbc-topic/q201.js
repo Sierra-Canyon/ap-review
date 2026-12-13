@@ -27,7 +27,7 @@ const items = [
     ], answer: 0 },
   { id: "bq201-003", type: "mcq", skill: "u2", topic: "2.1", calc: false, difficulty: "moderate",
     question: String.raw`Let $f(x) = x^{2} + 5$. For $a \ne 2$, which of the following expressions gives the average rate of change of $f$ over the interval between $x = a$ and $x = 2$?`,
-    choices: [String.raw`$\frac{a^{2} - 4}{a - 2}$`, String.raw`$\frac{a^{2} - 4}{2 - a}$`, String.raw`$\frac{a^{2} - -1}{a - 2}$`, String.raw`$\frac{2a - 4}{a - 2}$`],
+    choices: [String.raw`$\frac{a^{2} - 4}{a - 2}$`, String.raw`$\frac{a^{2} - 4}{2 - a}$`, String.raw`$\frac{a^{2} + 1}{a - 2}$`, String.raw`$\frac{2a - 4}{a - 2}$`],
     why: [
       String.raw`The average rate of change is $\dfrac{f(a) - f(2)}{a - 2} = \dfrac{(a^{2} + 5) - (4 + 5)}{a - 2} = \dfrac{a^{2} - 4}{a - 2}$. The constant $5$ cancels.`,
       String.raw`This reverses the order of subtraction in the denominator only. The numerator and denominator must both be (value at $a$) minus (value at $2$), or both the reverse.`,

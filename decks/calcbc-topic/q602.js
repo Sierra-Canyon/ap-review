@@ -3,12 +3,17 @@
 import { graph } from "../../plot.js";
 
 export const sets = {
+  "bq602-001-s": { name: "Oil pumped into a tanker", label: "Table", intro: String.raw`Oil is pumped into a tanker at a rate of $P(t)$ barrels per hour, where $P$ is continuous and $t$ is measured in hours. Selected values of $P(t)$ are shown in the table below.`, sources: [{ title: "", blocks: [{ table: { head: [String.raw`$t$ (hours)`, String.raw`$0$`, String.raw`$3$`, String.raw`$5$`, String.raw`$8$`, String.raw`$12$`], rows: [[String.raw`$P(t)$ (barrels per hour)`, String.raw`$7$`, String.raw`$22$`, String.raw`$5$`, String.raw`$29$`, String.raw`$12$`]] } }] }] },
+  "bq602-002-s": { name: "Sand delivered to a site", label: "Table", intro: String.raw`Sand is delivered to a construction site at a rate of $S(t)$ tons per hour, where $S$ is continuous and $t$ is measured in hours. Selected values of $S(t)$ are shown in the table below.`, sources: [{ title: "", blocks: [{ table: { head: [String.raw`$t$ (hours)`, String.raw`$0$`, String.raw`$3$`, String.raw`$7$`, String.raw`$9$`, String.raw`$10$`], rows: [[String.raw`$S(t)$ (tons per hour)`, String.raw`$16$`, String.raw`$5$`, String.raw`$5$`, String.raw`$17$`, String.raw`$4$`]] } }] }] },
+  "bq602-003-s": { name: "Values of f", label: "Table", intro: String.raw`The function $f$ is continuous. Selected values of $f(x)$ are shown in the table below.`, sources: [{ title: "", blocks: [{ table: { head: [String.raw`$x$`, String.raw`$0$`, String.raw`$2$`, String.raw`$4$`, String.raw`$6$`, String.raw`$8$`], rows: [[String.raw`$f(x)$`, String.raw`$13$`, String.raw`$9$`, String.raw`$4$`, String.raw`$3$`, String.raw`$6$`]] } }] }] },
+  "bq602-004-s": { name: "Values of h", label: "Table", intro: String.raw`The function $h$ is continuous. Selected values of $h(x)$ are shown in the table below.`, sources: [{ title: "", blocks: [{ table: { head: [String.raw`$x$`, String.raw`$0$`, String.raw`$1$`, String.raw`$2$`, String.raw`$3$`, String.raw`$4$`, String.raw`$5$`, String.raw`$6$`, String.raw`$7$`, String.raw`$8$`], rows: [[String.raw`$h(x)$`, String.raw`$6$`, String.raw`$10$`, String.raw`$4$`, String.raw`$1$`, String.raw`$3$`, String.raw`$5$`, String.raw`$6$`, String.raw`$9$`, String.raw`$7$`]] } }] }] },
+  "bq602-006-s": { name: "Electricity use", label: "Table", intro: String.raw`A building uses electricity at a rate of $E(t)$ kilowatts, where $E$ is continuous and $t$ is measured in hours. Selected values of $E(t)$ are shown in the table below.`, sources: [{ title: "", blocks: [{ table: { head: [String.raw`$t$ (hours)`, String.raw`$0$`, String.raw`$3$`, String.raw`$8$`, String.raw`$10$`, String.raw`$12$`], rows: [[String.raw`$E(t)$ (kilowatts)`, String.raw`$6$`, String.raw`$14$`, String.raw`$28$`, String.raw`$21$`, String.raw`$8$`]] } }] }] },
   "bq602-s1": { name: "Water use at a campground", label: "Free response", intro: String.raw`The rate at which a campground uses water is modeled by a differentiable function $W$, where $W(t)$ is measured in gallons per hour and $t$ is the number of hours after $6$ A.M. The function $W$ is increasing. Selected values of $W(t)$ are shown in the table.`,
     sources: [{ title: "", blocks: [{ table: { head: [String.raw`$t$ (hours)`, "0", "3", "5", "8", "12"], rows: [[String.raw`$W(t)$ (gallons per hour)`, "4", "7", "9", "10", "14"]] } }] }] },
 };
 
 const items = [
-  { id: "bq602-001", type: "mcq", skill: "u6", topic: "6.2", calc: false, difficulty: "moderate",
+  { id: "bq602-001", set: "bq602-001-s", type: "mcq", skill: "u6", topic: "6.2", calc: false, difficulty: "moderate",
     question: String.raw`Using a left Riemann sum with the four subintervals indicated by the table, what is the approximation of $\displaystyle\int_{0}^{12} P(t)\,dt$?`,
     choices: [String.raw`$196$`, String.raw`$211$`, String.raw`$189$`, String.raw`$63$`],
     why: [
@@ -17,7 +22,7 @@ const items = [
       String.raw`This treats the four subintervals as if each had width $3$. The table values are not equally spaced, so each height is multiplied by its own width.`,
       String.raw`This adds the heights without multiplying each by the width of its subinterval.`,
     ], answer: 0 },
-  { id: "bq602-002", type: "mcq", skill: "u6", topic: "6.2", calc: false, difficulty: "moderate",
+  { id: "bq602-002", set: "bq602-002-s", type: "mcq", skill: "u6", topic: "6.2", calc: false, difficulty: "moderate",
     question: String.raw`Using a trapezoidal sum with the four subintervals indicated by the table, what is the approximation of $\displaystyle\int_{0}^{10} S(t)\,dt$?`,
     choices: [String.raw`$84$`, String.raw`$95$`, String.raw`$73$`, String.raw`$92.5$`],
     why: [
@@ -26,7 +31,7 @@ const items = [
       String.raw`This is the right Riemann sum. A trapezoidal sum averages the two endpoint values on each subinterval.`,
       String.raw`This uses the equal-width trapezoidal rule with width $2.5$. The subintervals in the table have different widths.`,
     ], answer: 0 },
-  { id: "bq602-003", type: "mcq", skill: "u6", topic: "6.2", calc: false, difficulty: "easy",
+  { id: "bq602-003", set: "bq602-003-s", type: "mcq", skill: "u6", topic: "6.2", calc: false, difficulty: "easy",
     question: String.raw`Using a right Riemann sum with the four subintervals of equal length indicated by the table, what is the approximation of $\displaystyle\int_{0}^{8} f(x)\,dx$?`,
     choices: [String.raw`$44$`, String.raw`$58$`, String.raw`$22$`, String.raw`$70$`],
     why: [
@@ -35,7 +40,7 @@ const items = [
       String.raw`This adds the four heights but leaves out the width $2$ of each subinterval.`,
       String.raw`This uses all five table values. Four subintervals use only four heights.`,
     ], answer: 0 },
-  { id: "bq602-004", type: "mcq", skill: "u6", topic: "6.2", calc: false, difficulty: "difficult",
+  { id: "bq602-004", set: "bq602-004-s", type: "mcq", skill: "u6", topic: "6.2", calc: false, difficulty: "difficult",
     question: String.raw`Using a midpoint Riemann sum with four subintervals of equal length, what is the approximation of $\displaystyle\int_{0}^{8} h(x)\,dx$?`,
     choices: [String.raw`$50$`, String.raw`$38$`, String.raw`$44$`, String.raw`$25$`],
     why: [
@@ -53,7 +58,7 @@ const items = [
       String.raw`The order of $L$ and $R$ is right, but it puts $T$ on the wrong side of $I$. On a graph that is concave down, the trapezoids' tops lie below the curve.`,
       String.raw`This has both comparisons backward: the order of the endpoint sums and the side of $I$ on which $T$ lies.`,
     ], answer: 0 },
-  { id: "bq602-006", type: "mcq", skill: "u6", topic: "6.2", calc: false, difficulty: "moderate",
+  { id: "bq602-006", set: "bq602-006-s", type: "mcq", skill: "u6", topic: "6.2", calc: false, difficulty: "moderate",
     question: String.raw`Using a right Riemann sum with the four subintervals indicated by the table, what is the approximation of $\displaystyle\int_{0}^{12} E(t)\,dt$?`,
     choices: [String.raw`$240$`, String.raw`$186$`, String.raw`$213$`, String.raw`$71$`],
     why: [

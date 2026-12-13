@@ -3,6 +3,8 @@
 import { graph } from "../../plot.js";
 
 export const sets = {
+  "bq505-002-s": { name: "The graph of f'", label: "Graph", intro: String.raw`The function $f$ is differentiable on the closed interval $[-3, 3]$. The graph of its derivative $f'$, which consists of line segments, is shown below.`, sources: [{ title: "", blocks: [{ svg: graph({ x: [-3, 3], y: [-4, 4], xname: "x", yname: "y", segments: [[-3, 3, 0, 0], [0, 0, 1, 2], [1, 2, 3, -2]], dots: [[-3, 3, "closed"], [3, -2, "closed"]], alt: "Graph of the derivative f prime for x from -3 to 3, made of line segments joining the points (-3, 3), (0, 0), (1, 2), (3, -2). It crosses the x-axis at x = 2. It touches the x-axis without crossing at x = 0." }) }] }] },
+  "bq505-006-s": { name: "The graph of f'", label: "Graph", intro: String.raw`The function $f$ is differentiable on the closed interval $[-4, 2]$. The graph of its derivative $f'$, which consists of line segments, is shown below.`, sources: [{ title: "", blocks: [{ svg: graph({ x: [-4, 2], y: [-4, 4], xname: "x", yname: "y", segments: [[-4, -1, -3, 0], [-3, 0, -2, -2], [-2, -2, 0, 2], [0, 2, 1, 0], [1, 0, 2, 1]], dots: [[-4, -1, "closed"], [2, 1, "closed"]], alt: "Graph of the derivative f prime for x from -4 to 2, made of line segments joining the points (-4, -1), (-3, 0), (-2, -2), (0, 2), (1, 0), (2, 1). It crosses the x-axis at x = -1. It touches the x-axis without crossing at x = -3 and x = 1." }) }] }] },
   "bq505-s1": { name: "Candidates Test with a logarithm", label: "Free response", intro: String.raw`Let $f(x) = x - 2\ln x$ for $x > 0$.`, sources: [{ title: "", blocks: [{ p: String.raw`Let $f(x) = x - 2\ln x$ for $x > 0$.` }] }] },
 };
 
@@ -13,10 +15,10 @@ const items = [
     why: [
       String.raw`$f'(x) = 3x^{2} - 3 = 0$ at $x = \pm 1$. Candidates: $f(-1) = 2$, $f(1) = -2$, $f(3) = 18$. The largest value is at $x = 3$.`,
       String.raw`$f(-1) = 2$ is smaller than $f(3) = 18$. A relative maximum is not always the absolute maximum on a closed interval.`,
-      String.raw`$f(1) = -2$ is smaller than $f(3) = 18$. A relative maximum is not always the absolute maximum on a closed interval.`,
+      String.raw`$x = 1$ is a relative minimum, where $f'$ changes from negative to positive. There $f(1) = -2$ is the least value, not the greatest.`,
       String.raw`$x = 0$ is not a candidate: it is not a critical point in the interval or an endpoint.`,
     ], answer: 0 },
-  { id: "bq505-002", type: "mcq", skill: "u5", topic: "5.5", calc: false, difficulty: "moderate",
+  { id: "bq505-002", set: "bq505-002-s", type: "mcq", skill: "u5", topic: "5.5", calc: false, difficulty: "moderate",
     question: String.raw`At what value of $x$ does $f$ attain its absolute maximum on the closed interval $[-3, 3]$?`,
     choices: [String.raw`$x = 2$`, String.raw`$x = 0$`, String.raw`$x = 1$`, String.raw`$x = 3$`],
     why: [
@@ -52,7 +54,7 @@ const items = [
       String.raw`This uses $f'(3) = 0$ as the $y$-coordinate. The point is $(3, f(3))$.`,
       String.raw`$x = -1$ is a relative maximum, where $f'$ changes from positive to negative.`,
     ], answer: 0 },
-  { id: "bq505-006", type: "mcq", skill: "u5", topic: "5.5", calc: false, difficulty: "moderate",
+  { id: "bq505-006", set: "bq505-006-s", type: "mcq", skill: "u5", topic: "5.5", calc: false, difficulty: "moderate",
     question: String.raw`At what value of $x$ does $f$ attain its absolute minimum on the closed interval $[-4, 2]$?`,
     choices: [String.raw`$x = -1$`, String.raw`$x = -3$`, String.raw`$x = -2$`, String.raw`$x = 2$`],
     why: [

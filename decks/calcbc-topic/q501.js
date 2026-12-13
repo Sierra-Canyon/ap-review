@@ -3,6 +3,7 @@
 import { graph } from "../../plot.js";
 
 export const sets = {
+  "bq501-002-s": { name: "Fuel in a tank", label: "Table", intro: String.raw`The amount of fuel in a generator's tank, $F(t)$ liters, is a differentiable function of time $t$ hours. Selected values are given in the table below.`, sources: [{ title: "", blocks: [{ table: { head: [String.raw`$t$ (hours)`, String.raw`$0$`, String.raw`$3$`, String.raw`$4$`, String.raw`$8$`, String.raw`$10$`], rows: [[String.raw`$F(t)$`, String.raw`$20$`, String.raw`$16$`, String.raw`$28$`, String.raw`$29$`, String.raw`$21$`]] } }] }] },
   "bq501-s1": { name: "The Mean Value Theorem for a cube root curve", label: "Free response", intro: String.raw`Let $f(x) = x^{2/3}$.`, sources: [{ title: "", blocks: [{ p: String.raw`Let $f(x) = x^{2/3}$.` }] }] },
 };
 
@@ -16,7 +17,7 @@ const items = [
       String.raw`$5$ is the right endpoint. The value of $c$ must be strictly between $-1$ and $5$, and here $f'(5) \ne -12$.`,
       String.raw`This uses $- 2 x - 4$ as $f'(x)$, differentiating $- 2 x^{2}$ as $- 2 x$ instead of $- 4 x$.`,
     ], answer: 0 },
-  { id: "bq501-002", type: "mcq", skill: "u5", topic: "5.1", calc: false, difficulty: "moderate",
+  { id: "bq501-002", set: "bq501-002-s", type: "mcq", skill: "u5", topic: "5.1", calc: false, difficulty: "moderate",
     question: String.raw`For which interval does the Mean Value Theorem guarantee a time $t$ at which $F'(t) = -4$ liters per hour?`,
     choices: [String.raw`$(8, 10)$`, String.raw`$(0, 3)$`, String.raw`$(3, 4)$`, String.raw`$(4, 8)$`],
     why: [

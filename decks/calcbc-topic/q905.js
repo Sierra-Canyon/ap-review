@@ -41,7 +41,7 @@ const items = [
       String.raw`Integrating gives $\mathbf{r}(t) = \langle 2 t^{2} - 4 t, 2 e^{t}\rangle + \mathbf{C}$. The condition $\mathbf{r}(0) = \langle -4, 4 \rangle$ fixes the constant vector, so $\mathbf{r}(t) = \langle 2 t^{2} - 4 t - 4, 2 e^{t} + 2\rangle$.`,
       String.raw`This is $\displaystyle\int_0^{t} \mathbf{v}(s)\,ds$ and leaves out the initial position.`,
       String.raw`This drops the constant of integration. The initial position determines it.`,
-      String.raw`This adds the initial $x$-coordinate to the $y$-component and the initial $y$-coordinate to the $x$-component.`,
+      String.raw`This finds the constants from the starting point with its coordinates swapped, $(4, -4)$.`,
     ], answer: 0 },
   { id: "bq905-005", type: "mcq", skill: "u9", topic: "9.5", calc: false, difficulty: "difficult",
     question: String.raw`A particle moves in the plane with acceleration $\mathbf{a}(t) = \langle 1 - 2 t, 2 t\rangle$. At $t = 0$, its velocity is $\langle 1, -4 \rangle$ and its position is $(5, 1)$. What is the position of the particle at $t = 1$?`,

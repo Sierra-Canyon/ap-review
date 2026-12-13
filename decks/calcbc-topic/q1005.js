@@ -11,7 +11,7 @@ const items = [
     question: String.raw`For which values of $p$ does the series $\displaystyle\sum_{n=1}^{\infty} \dfrac{1}{n^{p - 3}}$ converge?`,
     choices: [String.raw`$p > 4$`, String.raw`$p \ge 4$`, String.raw`$p > -2$`, String.raw`$p > 2$`],
     why: [
-      String.raw`This is a $p$-series with exponent $p - 3$, which converges when $p - 3 > 1$. That gives $p > 4$, so $p > 4$.`,
+      String.raw`This is a $p$-series with exponent $p - 3$, which converges when $p - 3 > 1$. That gives $p > 4$.`,
       String.raw`This includes $p = 4$, where the exponent is $1$ and the series is the harmonic series, which diverges.`,
       String.raw`This adds $3$ to the exponent instead of subtracting it.`,
       String.raw`This solves $p - 3 > -1$ instead of $p - 3 > 1$.`,
@@ -29,7 +29,7 @@ const items = [
     question: String.raw`Which statement about the series $\displaystyle\sum_{n=1}^{\infty} \dfrac{1}{n^{3}}$ is true?`,
     choices: [String.raw`The series converges, because it is a $p$-series with $p = 3 > 1$.`, String.raw`The series diverges, because it is a $p$-series with $p = 3$.`, String.raw`The test is inconclusive, because $\lim_{n \to \infty} a_n = 0$.`, String.raw`The series converges to $0$, because $\lim_{n \to \infty} a_n = 0$.`],
     why: [
-      String.raw`A $p$-series converges when $p > 1$. Here $p = 3$. Changing the starting index does not change convergence.`,
+      String.raw`A $p$-series converges when $p > 1$. Here $p = 3$.`,
       String.raw`A $p$-series diverges only when $p \le 1$.`,
       String.raw`The $p$-series test is conclusive for every $p$. The $n$th term test is the one that is inconclusive here.`,
       String.raw`The limit of the terms is not the sum of the series.`,
@@ -57,7 +57,7 @@ const items = [
     choices: [String.raw`$11$`, String.raw`$16$`, String.raw`$12$`, String.raw`$21$`],
     why: [
       String.raw`On a calculator, $H_{10} \approx 2.929$ and $H_{11} \approx 3.020$. The first partial sum greater than $3$ is $H_{11}$.`,
-      String.raw`This uses the bound $H_{2^{k}} \ge 1 + \dfrac{k}{2}$, which guarantees $H_N > 3$ for $N = 16$ but does not give the least such $N$.`,
+      String.raw`This uses the bound $H_{2^{k}} > 1 + \dfrac{k}{2}$ for $k \ge 2$, which guarantees $H_N > 3$ for $N = 16$ but does not give the least such $N$.`,
       String.raw`$H_{11}$ already exceeds $3$, so $12$ terms are more than needed.`,
       String.raw`This solves $\ln N = 3$, which ignores the constant $\gamma \approx 0.577$ in $H_N \approx \ln N + \gamma$.`,
     ], answer: 0 },

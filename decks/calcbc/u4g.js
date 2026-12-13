@@ -8,7 +8,7 @@ export const sets = {
 };
 
 export default [
-  { id: "bc4g-001", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "easy", set: "bc4g-g1",
+  { id: "bc4g-001", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "easy",
     question: String.raw`Let $P(t)$ be the number of people in a stadium, where $t$ is measured in minutes. Which statement best explains $P'(8) = -6$?`,
     choices: [String.raw`When $t = 8$, $P$ is decreasing at a rate of $6$ people per minute.`, String.raw`When $t = 8$, the value of $P$ is $6$ people.`, String.raw`Over the first $8$ minutes, $P$ changes by $-6$ people in total.`, String.raw`When $t = 8$, $P$ is increasing at a rate of $6$ people per minute.`],
     why: [
@@ -17,7 +17,7 @@ export default [
       String.raw`This reads $P'(8)$ as the total change $P(8) - P(0)$. A derivative is a rate at one input.`,
       String.raw`The sign is read backward: $P'(8) = -6$ means $P$ is decreasing.`,
     ], answer: 0 },
-  { id: "bc4g-002", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "easy", set: "bc4g-g1",
+  { id: "bc4g-002", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "easy",
     question: String.raw`Let $C(x)$ be the cost, in dollars, of printing $x$ posters. What are the units of $C'(x)$?`,
     choices: [String.raw`dollars per poster`, String.raw`dollars`, String.raw`posters per dollar`, String.raw`dollars per poster per poster`],
     why: [
@@ -26,7 +26,7 @@ export default [
       String.raw`The ratio is upside down. The units of a derivative are output per input.`,
       String.raw`Those are the units of the second derivative, the rate of change of the rate.`,
     ], answer: 0 },
-  { id: "bc4g-003", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "easy", set: "bc4g-g1",
+  { id: "bc4g-003", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "easy",
     question: String.raw`Let $H(t)$ be the height of a sunflower, in centimeters, where $t$ is measured in days. At $t = 4$, $H'(4) > 0$ and $H''(4) < 0$. Which statement is true at $t = 4$?`,
     choices: [String.raw`$H$ is increasing, and its rate of change is decreasing.`, String.raw`$H$ is increasing, and its rate of increase is increasing.`, String.raw`$H$ is decreasing, and its rate of decrease is decreasing.`, String.raw`$H$ is decreasing, and its rate of decrease is increasing.`],
     why: [
@@ -35,7 +35,7 @@ export default [
       String.raw`$H'(4) > 0$ means $H$ is increasing. The sign of $H''$ does not give the direction of $H$.`,
       String.raw`Both signs are read backward here.`,
     ], answer: 0 },
-  { id: "bc4g-004", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "easy", set: "bc4g-g1",
+  { id: "bc4g-004", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "easy",
     question: String.raw`Let $W(t)$ be the amount of water, in gallons, in a tank $t$ minutes after a drain is opened. At $t = 5$ minutes, water is draining from the tank at a rate of $3$ gallons per minute. Which of the following is true?`,
     choices: [String.raw`$W'(5) = -3$`, String.raw`$W'(5) = 3$`, String.raw`$W(5) = -3$`, String.raw`$W'(3) = -5$`],
     why: [
@@ -44,7 +44,7 @@ export default [
       String.raw`$W(5)$ is the amount of water at $t = 5$, not the rate.`,
       String.raw`The input and the output are switched. The input of $W'$ is the time, $5$.`,
     ], answer: 0 },
-  { id: "bc4g-005", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "difficult", set: "bc4g-g1",
+  { id: "bc4g-005", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "difficult",
     question: String.raw`During a storm, the amount of water in a holding pond, in hundreds of cubic meters, is modeled by $W(t) = 2 + \dfrac{t(6 - t)^{2}}{10}$, where $t$ is the number of hours after 9:00 A.M. and $0 \le t \le 6$. Which of the following is the best interpretation of $W'(3)$?`,
     choices: [String.raw`At noon, the amount of water is decreasing at $90$ cubic meters per hour.`, String.raw`At noon, the amount of water is decreasing at $0.9$ cubic meters per hour.`, String.raw`At 3:00 P.M., the amount of water is decreasing at $90$ cubic meters per hour.`, String.raw`At noon, the amount of water is decreasing at $180$ cubic meters per hour.`],
     why: [
@@ -62,7 +62,7 @@ export default [
       String.raw`This is the change $R(9) - R(5)$, not divided by the $4$ days it takes.`,
       String.raw`This is the average rate from $t = 0$ to $t = 9$, $\dfrac{R(9) - R(0)}{9}$, which starts too far from $t = 7$.`,
     ], answer: 0 },
-  { id: "bc4g-007", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "moderate", set: "bc4g-g2",
+  { id: "bc4g-007", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "moderate", set: "bc4g-g1",
     question: String.raw`Based on the table, which of the following best describes the water in the reservoir at $t = 7$?`,
     choices: [String.raw`At $t = 7$, the volume is decreasing at about $1.75$ million gallons per day.`, String.raw`At $t = 7$, the volume is decreasing at about $1.75$ gallons per day.`, String.raw`At $t = 7$, the volume is increasing at about $1.75$ million gallons per day.`, String.raw`From $t = 0$ to $t = 7$, the volume falls by about $1.75$ million gallons.`],
     why: [
@@ -71,7 +71,7 @@ export default [
       String.raw`The values fall from $t = 5$ to $t = 9$, so the estimate is negative and the volume is decreasing.`,
       String.raw`This reads a rate at one instant as a total change over the first $7$ days.`,
     ], answer: 0 },
-  { id: "bc4g-008", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "easy", set: "bc4g-g2",
+  { id: "bc4g-008", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "easy",
     question: String.raw`Let $W(t)$ be the amount of water in a rain barrel, in gallons, where $t$ is measured in minutes. Which statement best explains $W'(3) = 12$?`,
     choices: [String.raw`When $t = 3$, $W$ is increasing at a rate of $12$ gallons per minute.`, String.raw`When $t = 3$, the value of $W$ is $12$ gallons.`, String.raw`Over the first $3$ minutes, $W$ changes by $12$ gallons in total.`, String.raw`When $t = 3$, $W$ is decreasing at a rate of $12$ gallons per minute.`],
     why: [
@@ -80,16 +80,16 @@ export default [
       String.raw`This reads $W'(3)$ as the total change $W(3) - W(0)$. A derivative is a rate at one input.`,
       String.raw`The sign is read backward: $W'(3) = 12$ means $W$ is increasing.`,
     ], answer: 0 },
-  { id: "bc4g-009", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "easy", set: "bc4g-g2",
-    question: String.raw`Let $C(x)$ be the cost, in dollars, of printing $x$ posters. What are the units of $C'(x)$?`,
-    choices: [String.raw`dollars per poster`, String.raw`dollars`, String.raw`posters per dollar`, String.raw`dollars per poster per poster`],
+  { id: "bc4g-009", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "easy",
+    question: String.raw`Let $V(t)$ be the volume of air, in liters, in a balloon $t$ seconds after a pump is turned on. What are the units of $V'(t)$?`,
+    choices: [String.raw`liters per second`, String.raw`liters`, String.raw`seconds per liter`, String.raw`liters per second per second`],
     why: [
-      String.raw`A derivative is output over input: dollars per poster.`,
+      String.raw`A derivative is output over input: liters per second.`,
       String.raw`Those are the units of the function itself, not of its rate of change.`,
       String.raw`The ratio is upside down. The units of a derivative are output per input.`,
       String.raw`Those are the units of the second derivative, the rate of change of the rate.`,
     ], answer: 0 },
-  { id: "bc4g-010", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "easy", set: "bc4g-g2",
+  { id: "bc4g-010", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "easy",
     question: String.raw`Let $P(t)$ be the number of people in a stadium, where $t$ is measured in minutes. At $t = 4$, $P'(4) > 0$ and $P''(4) < 0$. Which statement is true at $t = 4$?`,
     choices: [String.raw`$P$ is increasing, and its rate of change is decreasing.`, String.raw`$P$ is increasing, and its rate of increase is increasing.`, String.raw`$P$ is decreasing, and its rate of decrease is decreasing.`, String.raw`$P$ is decreasing, and its rate of decrease is increasing.`],
     why: [
@@ -98,7 +98,7 @@ export default [
       String.raw`$P'(4) > 0$ means $P$ is increasing. The sign of $P''$ does not give the direction of $P$.`,
       String.raw`Both signs are read backward here.`,
     ], answer: 0 },
-  { id: "bc4g-011", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "easy", set: "bc4g-g2",
+  { id: "bc4g-011", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "easy",
     question: String.raw`Let $W(t)$ be the amount of water, in gallons, in a tank $t$ minutes after a drain is opened. At $t = 9$ minutes, water is draining from the tank at a rate of $6$ gallons per minute. Which of the following is true?`,
     choices: [String.raw`$W'(9) = -6$`, String.raw`$W'(9) = 6$`, String.raw`$W(9) = -6$`, String.raw`$W'(6) = -9$`],
     why: [
@@ -107,14 +107,14 @@ export default [
       String.raw`$W(9)$ is the amount of water at $t = 9$, not the rate.`,
       String.raw`The input and the output are switched. The input of $W'$ is the time, $9$.`,
     ], answer: 0 },
-  { id: "bc4g-012", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "difficult", set: "bc4g-g2",
-    question: String.raw`During a storm, the amount of water in a holding pond, in hundreds of cubic meters, is modeled by $W(t) = 2 + \dfrac{t(6 - t)^{2}}{10}$, where $t$ is the number of hours after 9:00 A.M. and $0 \le t \le 6$. Which of the following is the best interpretation of $W'(3)$?`,
-    choices: [String.raw`At noon, the amount of water is decreasing at $90$ cubic meters per hour.`, String.raw`At noon, the amount of water is decreasing at $0.9$ cubic meters per hour.`, String.raw`At 3:00 P.M., the amount of water is decreasing at $90$ cubic meters per hour.`, String.raw`At noon, the amount of water is decreasing at $180$ cubic meters per hour.`],
+  { id: "bc4g-012", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "difficult",
+    question: String.raw`During a storm, the amount of water in a holding pond, in hundreds of cubic meters, is modeled by $W(t) = 3 + \dfrac{t(8 - t)^{2}}{20}$, where $t$ is the number of hours after 8:00 A.M. and $0 \le t \le 8$. Which of the following is the best interpretation of $W'(4)$?`,
+    choices: [String.raw`At noon, the amount of water is decreasing at $80$ cubic meters per hour.`, String.raw`At noon, the amount of water is decreasing at $0.8$ cubic meters per hour.`, String.raw`At 4:00 P.M., the amount of water is decreasing at $80$ cubic meters per hour.`, String.raw`At noon, the amount of water is decreasing at $160$ cubic meters per hour.`],
     why: [
-      String.raw`$W'(t) = \dfrac{(6 - t)^{2} - 2t(6 - t)}{10}$, so $W'(3) = \dfrac{9 - 18}{10} = -0.9$ hundred cubic meters per hour, which is $90$ cubic meters per hour. $t = 3$ is $3$ hours after 9:00 A.M., which is noon.`,
+      String.raw`$W'(t) = \dfrac{(8 - t)^{2} - 2t(8 - t)}{20}$, so $W'(4) = \dfrac{16 - 32}{20} = -0.8$ hundred cubic meters per hour, which is $80$ cubic meters per hour. $t = 4$ is $4$ hours after 8:00 A.M., which is noon.`,
       String.raw`The model measures water in hundreds of cubic meters, so the rate must be multiplied by $100$.`,
-      String.raw`$t$ counts hours after 9:00 A.M., so $t = 3$ is noon. 3:00 P.M. is $t = 6$.`,
-      String.raw`The product rule is cut short: only $t \cdot \dfrac{d}{dt}(6 - t)^{2}$ is kept, which gives $-1.8$ hundred. The term $(6 - t)^{2}$ from the derivative of $t$ is left out.`,
+      String.raw`$t$ counts hours after 8:00 A.M., so $t = 4$ is noon. 4:00 P.M. is $t = 8$.`,
+      String.raw`The product rule is cut short: only $t \cdot \dfrac{d}{dt}(8 - t)^{2}$ is kept, which gives $-1.6$ hundred. The term $(8 - t)^{2}$ from the derivative of $t$ is left out.`,
     ], answer: 0 },
   { id: "bc4g-013", type: "mcq", skill: "u4", topic: "4.3", calc: false, difficulty: "easy",
     question: String.raw`The cost, in dollars, of making $x$ bicycles is $C(x) = \dfrac{x^{2}}{2} + 12 x + 800$. What is $C'(20)$, the marginal cost at $x = 20$, in dollars per bicycle?`,

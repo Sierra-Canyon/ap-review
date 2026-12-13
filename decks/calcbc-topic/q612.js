@@ -50,7 +50,7 @@ const items = [
       String.raw`Factor $x^{2} - 9 = (x - 3)(x + 3)$ and write the integrand as $\dfrac{A}{x - 3} + \dfrac{B}{x + 3}$ with $A = \dfrac{7}{6}$ and $B = \dfrac{1}{-6}$. Integrating gives $\dfrac{7}{6}\ln|x - 3| - \dfrac{1}{6}\ln|x + 3| + C$.`,
       String.raw`This puts the coefficients on the wrong logarithms.`,
       String.raw`Both coefficients have the wrong sign.`,
-      String.raw`This treats the whole numerator as the derivative of the denominator, which only works when the constant term is zero (and ignores the constant part of the numerator).`,
+      String.raw`This integrates only the $\dfrac{x}{x^{2} - 9}$ part of the integrand and drops $\dfrac{4}{x^{2} - 9}$.`,
     ], answer: 0 },
   { id: "bq612-006", type: "mcq", skill: "u6", topic: "6.12", calc: false, difficulty: "difficult",
     question: String.raw`What is $\displaystyle\int \dfrac{2}{(x + 3)(4x - 5)}\,dx$?`,

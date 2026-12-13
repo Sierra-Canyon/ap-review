@@ -3,9 +3,7 @@
 import { graph } from "../../plot.js";
 
 export const sets = {
-  "bce1-u1x1-g1": { name: "The graphs of f and g", label: "Graph", intro: String.raw`The graphs of the functions $f$ and $g$ are shown below.`,
-    sources: [{ title: "Graph of f", blocks: [{ svg: graph({ x: [-3, 4], y: [-4, 4], xname: "x", yname: "y", segments: [[-3, -3, 2, 2], [2, -2, 4, 0]], dots: [[-3, -3, "closed"], [2, 2, "open"], [2, -2, "open"], [2, 0, "closed"], [4, 0, "closed"]], alt: "Graph of f on [-3, 4]. A line rises from the filled point (-3, -3) through (-1, -1) to an open circle at (2, 2). A separate filled point is at (2, 0). An open circle at (2, -2) starts a line that rises to the filled point (4, 0)." }) }] },
-      { title: "Graph of g", blocks: [{ svg: graph({ x: [-3, 4], y: [-4, 4], xname: "x", yname: "y", segments: [[-3, 3, 1, -1], [1, -1, 3, 3], [3, 3, 4, 3]], dots: [[-3, 3, "closed"], [-1, 1, "open"], [-1, -2, "closed"], [4, 3, "closed"]], alt: "Graph of g on [-3, 4]. A line falls from the filled point (-3, 3) to (1, -1), with an open circle on it at (-1, 1) and a separate filled point at (-1, -2). From (1, -1) a line rises through (2, 1) to (3, 3), and a horizontal segment runs from (3, 3) to the filled point (4, 3)." }) }] }] },
+  "bce1-u6x14-s": { name: "Values of f and f'", label: "Table", intro: String.raw`The function $f$ is differentiable, and $f'$ is continuous. Selected values of $f$ and $f'$ are shown in the table below.`, sources: [{ title: "", blocks: [{ table: { head: [String.raw`$x$`, String.raw`$1$`, String.raw`$2$`, String.raw`$4$`, String.raw`$5$`], rows: [[String.raw`$f(x)$`, String.raw`$5$`, String.raw`$8$`, String.raw`$3$`, String.raw`$6$`], [String.raw`$f'(x)$`, String.raw`$2$`, String.raw`$-3$`, String.raw`$-1$`, String.raw`$-2$`]] } }] }] },
   "bce1-s1": { name: "Passengers on a subway platform", label: "Free response", intro: String.raw`Passengers arrive at a subway platform at a rate modeled by a differentiable function $R$, where $R(t)$ is measured in passengers per minute and $t$ is the number of minutes after 7:00 a.m. Values of $R(t)$ for selected times $t$ are given in the table. Passengers board trains and leave the platform at a rate modeled by $L(t) = 8e^{0.02t}$ passengers per minute. At $t = 0$, there are $150$ passengers on the platform.`,
     sources: [{ title: "", blocks: [{ table: { head: [String.raw`$t$ (minutes)`, "$0$", "$15$", "$35$", "$60$", "$80$"], rows: [[String.raw`$R(t)$ (passengers per minute)`, "$12$", "$20$", "$31$", "$24$", "$9$"]] } }] }] },
   "bce1-ms1": { name: "A skater's speed", label: "Table", intro: String.raw`The speed $v(t)$, in meters per second, of a skater moving along a straight line is given at selected times $t$, in seconds, in the table.`,
@@ -39,7 +37,7 @@ const items = [
       String.raw`Check each joint: at $x = 0$ the left-hand limit and $f(0)$ are $1 \ne 2$ and at $x = 3$ the left-hand limit and $f(3)$ are $8 = 8$.`,
       String.raw`Check each joint: at $x = 3$ the left-hand limit and $f(3)$ are $8 = 8$.`,
     ], answer: 0 },
-  { id: "bce1-u1x1-001", type: "mcq", skill: "u1", topic: "1.5", calc: false, difficulty: "moderate", set: "bce1-u1x1-g1",
+  { id: "bce1-u1x1-001", type: "mcq", skill: "u1", topic: "1.5", calc: false, difficulty: "moderate",
     question: String.raw`If $\displaystyle \lim_{x \to 3} f(x) = 8$ and $\displaystyle \lim_{x \to 3} g(x) = 2$, what is $\displaystyle \lim_{x \to 3} \dfrac{f(x)\,g(x) + 2}{f(x) - g(x)}$?`,
     choices: [String.raw`$3$`, String.raw`$\frac{9}{5}$`, String.raw`$18$`, String.raw`$2$`],
     why: [
@@ -143,7 +141,7 @@ const items = [
     choices: [String.raw`Diverges`, String.raw`Converges to $\frac{1}{16}$`, String.raw`Converges to $0$`, String.raw`Converges to $\ln 16$`],
     why: [
       String.raw`The integrand is unbounded as $x \to 1^+$. Since $p = 1 \ge 1$, $\displaystyle\int_{1}^{17} \dfrac{dx}{x - 1}$ diverges.`,
-      String.raw`This is not an antiderivative of the integrand.`,
+      String.raw`This is the value of the integrand at $x = 17$, $\dfrac{1}{17 - 1}$, not the value of the integral.`,
       String.raw`The integrand is positive, so the area is not $0$.`,
       String.raw`This evaluates $\ln|x - 1|$ at the upper limit and treats the value at the singular endpoint as $0$. As $x \to 1^+$, $\ln|x - 1| \to -\infty$.`,
     ], answer: 0 },
@@ -156,7 +154,7 @@ const items = [
       String.raw`This is only the integral from $0$ to $1$.`,
       String.raw`This evaluates the integrand at the limits and subtracts, as if it were an antiderivative.`,
     ], answer: 0 },
-  { id: "bce1-u6x14-001", type: "mcq", skill: "u6", topic: "6.7", calc: false, difficulty: "moderate",
+  { id: "bce1-u6x14-001", set: "bce1-u6x14-s", type: "mcq", skill: "u6", topic: "6.7", calc: false, difficulty: "moderate",
     question: String.raw`What is the value of $\displaystyle\int_{2}^{5} \left(3f'(x) + 1\right)dx$?`,
     choices: [String.raw`$-3$`, String.raw`$6$`, String.raw`$-5$`, String.raw`$1$`],
     why: [
@@ -298,7 +296,7 @@ const items = [
       String.raw`$\rho = 2 > 1$, so the series diverges by the ratio test.`,
       String.raw`The series converges only when $\rho < 1$. Here $\rho = 2$.`,
       String.raw`The test is inconclusive only when $\rho = 1$. Here $\rho = 2$.`,
-      String.raw`Terms that approach $0$ do not guarantee convergence, and here the ratio test shows the terms do not decrease fast enough.`,
+      String.raw`Here the terms do not approach $0$: with $\rho = 2$, each term is eventually about twice the one before. Even terms that do approach $0$ would not guarantee convergence.`,
     ], answer: 0 },
   { id: "bce1-n1", type: "mcq", skill: "u10", topic: "10.9", calc: false, difficulty: "moderate",
     question: String.raw`Which of the following series converge?
@@ -342,10 +340,10 @@ III. $\displaystyle\sum_{n=1}^{\infty} \dfrac{3n+1}{n^{3}+2}$`,
     ], answer: 0 },
   { id: "bce1-u10x34-001", type: "mcq", skill: "u10", topic: "10.12", calc: true, difficulty: "difficult",
     question: String.raw`The Maclaurin polynomial $P_{5}$ of degree $5$ for $f(x) = \cos x$ is used to approximate $f(2)$. By how much does the Lagrange error bound, using $\left|f^{(6)}(t)\right| \le 1$, exceed the actual error $\left|f(2) - P_{5}(2)\right|$? Give the value to three decimal places.`,
-    choices: [String.raw`$0.006$`, String.raw`$0.095$`, String.raw`$0.172$`, String.raw`$0.083$`],
+    choices: [String.raw`$0.006$`, String.raw`$0.089$`, String.raw`$0.172$`, String.raw`$0.083$`],
     why: [
-      String.raw`The bound is $\dfrac{(2)^{6}}{6!} \approx 0.08889$. The actual error is $\left|-0.41615 - -0.33333\right| \approx 0.08281$. The difference is about $0.006$.`,
-      String.raw`This mixes in the bound for the polynomial of degree one lower.`,
+      String.raw`The bound is $\dfrac{(2)^{6}}{6!} \approx 0.08889$. The actual error is $\left|\cos 2 - P_{5}(2)\right| = \left|-0.41615 - (-0.33333)\right| \approx 0.08281$. The difference is about $0.006$.`,
+      String.raw`This is the Lagrange error bound itself, $\dfrac{2^{6}}{6!} \approx 0.089$, not the amount by which it exceeds the actual error.`,
       String.raw`This adds the two numbers. The question asks by how much the bound exceeds the error.`,
       String.raw`This is the actual error, not the difference from the bound.`,
     ], answer: 0 },

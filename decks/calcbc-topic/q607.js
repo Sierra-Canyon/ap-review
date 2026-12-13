@@ -3,6 +3,8 @@
 import { graph } from "../../plot.js";
 
 export const sets = {
+  "bq607-005-s": { name: "The graph of f'", label: "Graph", intro: String.raw`The graph of $f'$, the derivative of a differentiable function $f$, on the interval $0 \le x \le 7$ is shown below. It consists of line segments and a quarter circle.`, sources: [{ title: "", blocks: [{ svg: graph({ x: [0, 7], y: [-4, 4], step: 1, xname: "x", yname: "y", fns: [{ f: (x) => 1 * Math.sqrt(Math.max(0, 4 - (x - (0)) ** 2)), from: 0, to: 2 }], segments: [[2, 0, 5, -3], [5, -3, 7, 3]], dots: [[0, 2, "closed"], [7, 3, "closed"]], alt: "Graph of f prime for x from 0 to 7, made of the upper quarter of the circle of radius 2 centered at (0, 0), from (0, 2) to (2, 0); then a line segment from (2, 0) to (5, -3); then a line segment from (5, -3) to (7, 3)." }) }] }] },
+  "bq607-006-s": { name: "The graph of f'", label: "Graph", intro: String.raw`The graph of $f'$, the derivative of a differentiable function $f$, on the interval $0 \le x \le 6$ is shown below. It consists of 3 line segments.`, sources: [{ title: "", blocks: [{ svg: graph({ x: [0, 6], y: [-3, 5], step: 1, xname: "x", yname: "y", segments: [[0, 4, 2, 0], [2, 0, 4, -2], [4, -2, 6, 2]], dots: [[0, 4, "closed"], [6, 2, "closed"]], alt: "Graph of f prime for x from 0 to 6, made of a line segment from (0, 4) to (2, 0); then a line segment from (2, 0) to (4, -2); then a line segment from (4, -2) to (6, 2)." }) }] }] },
   "bq607-s1": { name: "A function and its derivative", label: "Free response", intro: String.raw`The function $f$ is differentiable for $x \ge 0$, with $f'(x) = \dfrac{1}{2x + 1}$ and $f(0) = 5$.`, sources: [{ title: "", blocks: [{ p: String.raw`The derivative $f'$ is continuous for $x \ge 0$.` }] }] },
 };
 
@@ -43,7 +45,7 @@ const items = [
       String.raw`This is the velocity at $t = 3$, not the position.`,
       String.raw`This adds the velocity at the end to the starting position. The change in position is the integral of the velocity.`,
     ], answer: 0 },
-  { id: "bq607-005", type: "mcq", skill: "u6", topic: "6.7", calc: false, difficulty: "moderate",
+  { id: "bq607-005", set: "bq607-005-s", type: "mcq", skill: "u6", topic: "6.7", calc: false, difficulty: "moderate",
     question: String.raw`If $f(0) = 2$, what is the value of $f(7)$?`,
     choices: [String.raw`$\pi - \frac{5}{2}$`, String.raw`$\pi - \frac{9}{2}$`, String.raw`$\frac{19}{2} + \pi$`, String.raw`$5$`],
     why: [
@@ -52,7 +54,7 @@ const items = [
       String.raw`This adds the areas of all the regions. Where the graph of $f'$ is below the axis, $f$ decreases, so those areas are subtracted.`,
       String.raw`This adds $f'(7)$, a single value read from the graph, instead of the area under the graph of $f'$.`,
     ], answer: 0 },
-  { id: "bq607-006", type: "mcq", skill: "u6", topic: "6.7", calc: false, difficulty: "difficult",
+  { id: "bq607-006", set: "bq607-006-s", type: "mcq", skill: "u6", topic: "6.7", calc: false, difficulty: "difficult",
     question: String.raw`If $f(6) = -2$, what is the value of $f(1)$?`,
     choices: [String.raw`$-1$`, String.raw`$-3$`, String.raw`$-7$`, String.raw`$1$`],
     why: [

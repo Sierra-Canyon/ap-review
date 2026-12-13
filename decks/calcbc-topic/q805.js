@@ -31,7 +31,7 @@ const items = [
     why: [
       String.raw`In terms of $y$, the curve is $x = y^{2}$ and the line is $x = 6 - y$. They meet where $y^{2} = 6 - y$, at $y = 2$ (the point $(4, 2)$). Each horizontal strip runs from $x = y^{2}$ to $x = 6 - y$, so the area is $\displaystyle\int_0^{2} \left(6 - y - y^{2}\right)dy = \frac{22}{3}$.`,
       String.raw`This is $\displaystyle\int_0^{4} \sqrt{x}\,dx$, the part of the region for $0 \le x \le 4$ only. It leaves out the triangle under the line for $4 \le x \le 6$.`,
-      String.raw`This is $\displaystyle\int_0^{4} \left(6 - x - \sqrt{x}\right)dx$, the region between the curve and the line above the curve, which is not the region bounded by the $x$-axis.`,
+      String.raw`This is $\displaystyle\int_0^{4} \left(6 - x - \sqrt{x}\right)dx$, the region between the line and the curve that is bounded by the $y$-axis, not by the $x$-axis.`,
       String.raw`This integrates $\left(6 - y - y^{2}\right)dy$ from $0$ to $4$, the $x$-coordinate of the intersection point. The limits in $y$ are $0$ and $2$.`,
     ], answer: 0 },
   { id: "bq805-m1", type: "mcq", skill: "u8", topic: "8.5", calc: false, difficulty: "easy", question: String.raw`What is the area of the region enclosed by the graphs of $x = y^2$ and $x = 8 - y^2$?`,

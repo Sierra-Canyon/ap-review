@@ -3,6 +3,9 @@
 import { graph } from "../../plot.js";
 
 export const sets = {
+  "bq603-003-s": { name: "Values of f", label: "Table", intro: String.raw`The function $f$ is continuous. Selected values of $f(x)$ are shown in the table below.`, sources: [{ title: "", blocks: [{ table: { head: [String.raw`$x$`, String.raw`$1$`, String.raw`$3$`, String.raw`$5$`, String.raw`$7$`, String.raw`$9$`], rows: [[String.raw`$f(x)$`, String.raw`$7$`, String.raw`$8$`, String.raw`$4$`, String.raw`$3$`, String.raw`$5$`]] } }] }] },
+  "bq603-004-s": { name: "Values of f", label: "Table", intro: String.raw`The function $f$ is continuous. Selected values of $f(x)$ are shown in the table below.`, sources: [{ title: "", blocks: [{ table: { head: [String.raw`$x$`, String.raw`$1$`, String.raw`$3$`, String.raw`$5$`, String.raw`$7$`, String.raw`$9$`], rows: [[String.raw`$f(x)$`, String.raw`$-2$`, String.raw`$6$`, String.raw`$2$`, String.raw`$3$`, String.raw`$5$`]] } }] }] },
+  "bq603-006-s": { name: "Values of f", label: "Table", intro: String.raw`The function $f$ is continuous. Selected values of $f(x)$ are shown in the table below.`, sources: [{ title: "", blocks: [{ table: { head: [String.raw`$x$`, String.raw`$1$`, String.raw`$3$`, String.raw`$5$`, String.raw`$7$`, String.raw`$9$`], rows: [[String.raw`$f(x)$`, String.raw`$-1$`, String.raw`$2$`, String.raw`$2$`, String.raw`$5$`, String.raw`$5$`]] } }] }] },
   "bq603-s1": { name: "A limit of Riemann sums", label: "Free response", intro: String.raw`Let $L = \displaystyle\lim_{n \to \infty} \sum_{k=1}^{n} \dfrac{5}{n}\left(2 + \dfrac{5k}{n}\right)^{3}$.`, sources: [{ title: "", blocks: [{ p: String.raw`The sum is a right Riemann sum with $n$ subintervals of equal width.` }] }] },
 };
 
@@ -25,7 +28,7 @@ const items = [
       String.raw`These sample points start at $0$, not $1$, so this is the integral on $[0, 3]$.`,
       String.raw`This uses the upper limit $4$ as the length of the interval. The length is $4 - 1 = 3$.`,
     ], answer: 0 },
-  { id: "bq603-003", type: "mcq", skill: "u6", topic: "6.3", calc: false, difficulty: "moderate",
+  { id: "bq603-003", set: "bq603-003-s", type: "mcq", skill: "u6", topic: "6.3", calc: false, difficulty: "moderate",
     question: String.raw`What is the value of $\displaystyle\sum_{k=1}^{4} f(1 + 2k) \cdot 2$, and which integral does it approximate?`,
     choices: [String.raw`$40$, a right sum for $\displaystyle\int_{1}^{9} f(x)\,dx$`, String.raw`$44$, a left sum for $\displaystyle\int_{1}^{9} f(x)\,dx$`, String.raw`$20$, a right sum for $\displaystyle\int_{1}^{9} f(x)\,dx$`, String.raw`$40$, a right sum for $\displaystyle\int_{3}^{9} f(x)\,dx$`],
     why: [
@@ -34,7 +37,7 @@ const items = [
       String.raw`This adds $f(3) + f(5) + f(7) + f(9)$ and leaves out the factor $2$, the width of each subinterval.`,
       String.raw`The value is right, but four subintervals of width $2$ ending at $9$ start at $1$, not $3$.`,
     ], answer: 0 },
-  { id: "bq603-004", type: "mcq", skill: "u6", topic: "6.3", calc: false, difficulty: "moderate",
+  { id: "bq603-004", set: "bq603-004-s", type: "mcq", skill: "u6", topic: "6.3", calc: false, difficulty: "moderate",
     question: String.raw`What is the value of $\displaystyle\sum_{k=1}^{4} f(1 + 2k) \cdot 2$, and which integral does it approximate?`,
     choices: [String.raw`$32$, a right sum for $\displaystyle\int_{1}^{9} f(x)\,dx$`, String.raw`$18$, a left sum for $\displaystyle\int_{1}^{9} f(x)\,dx$`, String.raw`$16$, a right sum for $\displaystyle\int_{1}^{9} f(x)\,dx$`, String.raw`$32$, a right sum for $\displaystyle\int_{3}^{9} f(x)\,dx$`],
     why: [
@@ -52,7 +55,7 @@ const items = [
       String.raw`These sample points start at $0$, not $1$, so this is the integral on $[0, 3]$.`,
       String.raw`This uses the upper limit $4$ as the length of the interval. The length is $4 - 1 = 3$.`,
     ], answer: 0 },
-  { id: "bq603-006", type: "mcq", skill: "u6", topic: "6.3", calc: false, difficulty: "moderate",
+  { id: "bq603-006", set: "bq603-006-s", type: "mcq", skill: "u6", topic: "6.3", calc: false, difficulty: "moderate",
     question: String.raw`What is the value of $\displaystyle\sum_{k=1}^{4} f(1 + 2k) \cdot 2$, and which integral does it approximate?`,
     choices: [String.raw`$28$, a right sum for $\displaystyle\int_{1}^{9} f(x)\,dx$`, String.raw`$16$, a left sum for $\displaystyle\int_{1}^{9} f(x)\,dx$`, String.raw`$14$, a right sum for $\displaystyle\int_{1}^{9} f(x)\,dx$`, String.raw`$28$, a right sum for $\displaystyle\int_{3}^{9} f(x)\,dx$`],
     why: [

@@ -30,9 +30,9 @@ const items = [
     choices: [String.raw`$-10$`, String.raw`$10$`, String.raw`$-2$`, String.raw`$5$`],
     why: [
       String.raw`$h'(x) = 2\left(f(x)\right)^{1} f'(x)$, so $h'(1) = 2(-1)^{1}(5) = -10$.`,
-      String.raw`This raises the derivative to a power instead of the function.`,
+      String.raw`This is $2f'(1)$. It leaves out the factor $f(1) = -1$.`,
       String.raw`This leaves out the factor $f'(1) = 5$.`,
-      String.raw`The power should drop by one, to $1$.`,
+      String.raw`This is $f'(1)$ alone. The chain rule also brings down the power $2$ and keeps the factor $f(1)$: $h'(1) = 2f(1)f'(1)$.`,
     ], answer: 0 },
   { id: "bq301-004", type: "mcq", skill: "u3", topic: "3.1", calc: false, difficulty: "easy",
     question: String.raw`What is $\dfrac{d}{dx}\left[\tan(4x)\right]$?`,

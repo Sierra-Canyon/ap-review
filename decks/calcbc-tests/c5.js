@@ -3,6 +3,9 @@
 import { graph } from "../../plot.js";
 
 export const sets = {
+  "bc5t-005-s": { name: "The graph of f'", label: "Graph", intro: String.raw`The function $f$ is differentiable on the closed interval $[-4, 4]$. The graph of its derivative $f'$, which consists of line segments, is shown below.`, sources: [{ title: "", blocks: [{ svg: graph({ x: [-4, 4], y: [-4, 4], xname: "x", yname: "y", segments: [[-4, -3, 0, 1], [0, 1, 1, 0], [1, 0, 2, 2], [2, 2, 4, -2]], dots: [[-4, -3, "closed"], [4, -2, "closed"]], alt: "Graph of the derivative f prime for x from -4 to 4, made of line segments joining the points (-4, -3), (0, 1), (1, 0), (2, 2), (4, -2). It crosses the x-axis at x = -1 and x = 3. It touches the x-axis without crossing at x = 1." }) }] }] },
+  "bc5t-004-s": { name: "The graph of f''", label: "Graph", intro: String.raw`The function $f$ is twice differentiable on the closed interval $[-4, 4]$. The graph of its second derivative $f''$, which consists of line segments, is shown below.`, sources: [{ title: "", blocks: [{ svg: graph({ x: [-4, 4], y: [-4, 4], xname: "x", yname: "y", segments: [[-4, 3, -3, 2], [-3, 2, -1, -2], [-1, -2, 1, 2], [1, 2, 4, -1]], dots: [[-4, 3, "closed"], [4, -1, "closed"]], alt: "Graph of the second derivative f double prime for x from -4 to 4, made of line segments joining the points (-4, 3), (-3, 2), (-1, -2), (1, 2), (4, -1). It crosses the x-axis at x = -2 and x = 0 and x = 3." }) }] }] },
+  "bc5t-001-s": { name: "A rectangle in a triangle", label: "Diagram", intro: String.raw`A rectangle has its base on the $x$-axis and its two upper corners on the sides of the triangle with vertices $(-4, 0)$, $(4, 0)$, and $(0, 4)$, as shown below. The upper right corner is $(x, y)$.`, sources: [{ title: "", blocks: [{ svg: graph({ x: [-5, 5], y: [0, 5], xname: "x", yname: "y", segments: [[-4, 0, 0, 4], [0, 4, 4, 0], [-1.3333333333333333, 0, -1.3333333333333333, 2.6666666666666665], [-1.3333333333333333, 2.6666666666666665, 1.3333333333333333, 2.6666666666666665], [1.3333333333333333, 2.6666666666666665, 1.3333333333333333, 0]], dots: [[1.3333333333333333, 2.6666666666666665, "closed"]], labels: [[1.5333333333333332, 2.9666666666666663, "(x, y)"]], alt: "An isosceles triangle with base from (-4, 0) to (4, 0) on the x-axis and top vertex at (0, 4). A rectangle stands on the base, centered on the y-axis, with its two upper corners on the slanted sides; the upper right corner is labeled (x, y)." }) }] }] },
   "bc5t-s1": { name: "Viewers of a live stream", label: "Free response", intro: String.raw`The number of people watching a live stream, in hundreds, is modeled by $V(t) = 12te^{-0.25t}$, where $t$ is the number of minutes after the stream starts, for $0 \le t \le 12$. A graphing calculator is allowed.`, sources: [] },
   "bc5t-s2": { name: "The graph of a derivative", label: "Free response", intro: String.raw`The function $f$ is differentiable on the closed interval $[-4, 5]$. The graph of $f'$, the derivative of $f$, consists of four line segments, as shown in the figure. A calculator is not allowed.`, sources: [{ title: "", blocks: [{ svg: graph({ x: [-4, 5], y: [-4, 4], step: 1, xname: "x", yname: "y",
     segments: [[-4, -1, -2, 3], [-2, 3, 1, -3], [1, -3, 3, -1], [3, -1, 5, 3]],
@@ -12,11 +15,11 @@ export const sets = {
 };
 
 const items = [
-  { id: "bc5t-001", type: "mcq", skill: "u5", topic: "5.10", calc: false, difficulty: "moderate",
+  { id: "bc5t-001", set: "bc5t-001-s", type: "mcq", skill: "u5", topic: "5.10", calc: false, difficulty: "moderate",
     question: String.raw`What is the greatest possible area of the rectangle?`,
     choices: [String.raw`$8$`, String.raw`$16$`, String.raw`$2$`, String.raw`$\frac{64}{9}$`],
     why: [
-      String.raw`The right side of the triangle is $y = 4 - 1x$, and the rectangle is $2x$ wide, so $A(x) = 2x\left(4 - 1x\right)$ for $0 < x < 4$. $A'(x) = 8 - 4x = 0$ at $x = 2$, where $A'$ changes from positive to negative. Then $y = 2$ and the area is $2\left(2\right)\left(2\right) = 8$.`,
+      String.raw`The right side of the triangle is $y = 4 - x$, and the rectangle is $2x$ wide, so $A(x) = 2x\left(4 - x\right)$ for $0 < x < 4$. $A'(x) = 8 - 4x = 0$ at $x = 2$, where $A'$ changes from positive to negative. Then $y = 2$ and the area is $2\left(2\right)\left(2\right) = 8$.`,
       String.raw`$16$ is the area of the whole triangle. The rectangle cannot fill it; at best it fills half.`,
       String.raw`$2$ is the value of $x$ that gives the greatest area, not the area.`,
       String.raw`This assumes the best rectangle is a square, $2x = y$. That square fits, but its area, $\frac{64}{9}$, is smaller.`,
@@ -39,7 +42,7 @@ const items = [
       String.raw`$5$ is the right endpoint. The value of $c$ must be strictly between $1$ and $5$, and here $f'(5) \ne -9$.`,
       String.raw`This uses $3 - 2 x$ as $f'(x)$, differentiating $- 2 x^{2}$ as $- 2 x$ instead of $- 4 x$.`,
     ], answer: 0 },
-  { id: "bc5t-004", type: "mcq", skill: "u5", topic: "5.8", calc: false, difficulty: "difficult",
+  { id: "bc5t-004", set: "bc5t-004-s", type: "mcq", skill: "u5", topic: "5.8", calc: false, difficulty: "difficult",
     question: String.raw`At which values of $x$ in the open interval $(-4, 4)$ does $f'$ have a relative minimum?`,
     choices: [String.raw`$x = 0$ only`, String.raw`$x = -2$ and $x = 3$`, String.raw`$x = -1$ only`, String.raw`$x = -2$, $x = 0$, and $x = 3$`],
     why: [
@@ -48,7 +51,7 @@ const items = [
       String.raw`These are where $f''$ itself has a relative minimum. This reads the graph of $f''$ as if it were the graph of $f'$.`,
       String.raw`These are all the zeros of $f''$. An extremum of $f'$ needs $f''$ to change sign, and the type depends on the direction of the change.`,
     ], answer: 0 },
-  { id: "bc5t-005", type: "mcq", skill: "u5", topic: "5.4", calc: false, difficulty: "moderate",
+  { id: "bc5t-005", set: "bc5t-005-s", type: "mcq", skill: "u5", topic: "5.4", calc: false, difficulty: "moderate",
     question: String.raw`At which values of $x$ in the open interval $(-4, 4)$ does $f$ have a relative maximum?`,
     choices: [String.raw`$x = 3$ only`, String.raw`$x = -1$ only`, String.raw`$x = 1$ and $x = 3$`, String.raw`$x = 0$ and $x = 2$`],
     why: [
@@ -71,9 +74,9 @@ const items = [
     choices: [String.raw`$-2$`, String.raw`$2$`, String.raw`$-3$`, String.raw`$\frac{14}{5}$`],
     why: [
       String.raw`Minimize the square of the distance, $S(x) = (x - 2)^{2} + (-2x + 1 - 7)^{2}$. $S'(x) = 2(x - 2) - 4(-2x - 6) = 10x + 20 = 0$ at $x = -2$, and $S'' > 0$.`,
-      String.raw`This takes the point of the line directly above or below $(2, 7)$. The shortest segment to a line is perpendicular to it, not vertical.`,
-      String.raw`This takes the point of the line at the same height, where $-2x + 1 = 7$. The shortest segment is perpendicular to the line, not horizontal.`,
-      String.raw`A sign error in the chain rule: the derivative of $(mx + b - q)^{2}$ is $2m(mx + b - q)$, and the factor $m$ keeps its sign.`,
+      String.raw`This takes the point on the line directly above or below $(2, 7)$. The shortest segment to a line is perpendicular to it, not vertical.`,
+      String.raw`This takes the point on the line at the same height, where $-2x + 1 = 7$. The shortest segment is perpendicular to the line, not horizontal.`,
+      String.raw`This drops the negative sign of the slope and uses the line $y = 2x + 1$: minimizing $(x - 2)^{2} + (2x - 6)^{2}$ gives $10x - 28 = 0$, so $x = \frac{14}{5}$.`,
     ], answer: 0 },
   { id: "bc5t-008", type: "mcq", skill: "u5", topic: "5.2", calc: false, difficulty: "easy",
     question: String.raw`What is the absolute maximum value of $f(x) = - x^{2} + 6 x + 1$ on $\left[0, 4\right]$?`,

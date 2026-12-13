@@ -11,7 +11,7 @@ const items = [
     question: String.raw`What is the coefficient of $(x - 1)^{2}$ in the Taylor polynomial for $f(x) = e^{x}$ about $x = 1$?`,
     choices: [String.raw`$\frac{e}{2}$`, String.raw`$\frac{e}{6}$`, String.raw`$e$`, String.raw`$2 e$`],
     why: [
-      String.raw`The coefficient is $\dfrac{f^{(2)}(1)}{2!} = \dfrac{e}{2} = \dfrac{e}{2}$.`,
+      String.raw`The coefficient is $\dfrac{f^{(2)}(1)}{2!} = \dfrac{e}{2}$.`,
       String.raw`This uses the derivative of order $3$ and divides by $3!$. The coefficient of the power $2$ uses $f^{(2)}(1)$ and $2!$.`,
       String.raw`This is $f^{(2)}(1)$. The coefficient divides by $2! = 2$.`,
       String.raw`This multiplies by $2!$ instead of dividing by it.`,
@@ -29,7 +29,7 @@ const items = [
     question: String.raw`A function $f$ has $f(3) = -2$, $f'(3) = 6$, $f''(3) = -4$. The Taylor polynomial of degree $2$ for $f$ about $x = 3$ is used to approximate $f(\dfrac{7}{2})$. What is the approximation?`,
     choices: [String.raw`$\frac{1}{2}$`, String.raw`$1$`, String.raw`$0$`, String.raw`$- \frac{11}{2}$`],
     why: [
-      String.raw`$P_{2}(\dfrac{7}{2}) = \dfrac{-2}{1}\left(\dfrac{1}{2}\right)^{0} + \dfrac{6}{1}\left(\dfrac{1}{2}\right)^{1} + \dfrac{-4}{2}\left(\dfrac{1}{2}\right)^{2} = \dfrac{1}{2}$.`,
+      String.raw`Here $x - 3 = \dfrac{1}{2}$, so $P_{2}(\dfrac{7}{2}) = -2 + 6\left(\dfrac{1}{2}\right) + \dfrac{-4}{2}\left(\dfrac{1}{2}\right)^{2} = -2 + 3 - \dfrac{1}{2} = \dfrac{1}{2}$.`,
       String.raw`This is the degree-$1$ polynomial. The degree-$2$ term is missing.`,
       String.raw`This leaves out the factorials. The term of order $k$ is $\dfrac{f^{(k)}(a)}{k!}(x-a)^{k}$.`,
       String.raw`This uses $\dfrac{7}{2}$ in place of $x - 3 = \dfrac{1}{2}$ in each power. The polynomial is in powers of $x - a$.`,

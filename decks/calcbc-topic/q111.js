@@ -25,7 +25,7 @@ const items = [
     question: String.raw`Let $f(x) = \begin{cases} x^{2} - 1, & x < -1 \\ x + 2, & -1 \le x < 2 \\ 7, & x \ge 2 \end{cases}$. At which of the values $x = -1$ and $x = 2$ is $f$ continuous?`,
     choices: [String.raw`At neither value`, String.raw`At both $x = -1$ and $x = 2$`, String.raw`At $x = -1$ only`, String.raw`At $x = 2$ only`],
     why: [
-      String.raw`At $x = -1$ the left-hand limit is $0$ and $f(-1) = 1$, which is also the right-hand limit. At $x = 2$ the left-hand limit is $4$ and $f(2) = 7$, which is also the right-hand limit. $f$ is continuous where these agree.`,
+      String.raw`At $x = -1$ the left-hand limit is $0$, but $f(-1) = 1$. At $x = 2$ the left-hand limit is $4$, but $f(2) = 7$. At each value the limit does not exist, so $f$ is continuous at neither.`,
       String.raw`Check each joint: at $x = -1$ the left-hand limit and $f(-1)$ are $0 \ne 1$ and at $x = 2$ the left-hand limit and $f(2)$ are $4 \ne 7$.`,
       String.raw`Check each joint: at $x = -1$ the left-hand limit and $f(-1)$ are $0 \ne 1$.`,
       String.raw`Check each joint: at $x = 2$ the left-hand limit and $f(2)$ are $4 \ne 7$.`,
@@ -52,10 +52,10 @@ const items = [
     question: String.raw`Let $f(x) = \begin{cases} x^{2} - 1, & x < -1 \\ 2 x + 2, & -1 \le x < 2 \\ 9, & x \ge 2 \end{cases}$. At which of the values $x = -1$ and $x = 2$ is $f$ continuous?`,
     choices: [String.raw`At $x = -1$ only`, String.raw`At both $x = -1$ and $x = 2$`, String.raw`At $x = 2$ only`, String.raw`At neither value`],
     why: [
-      String.raw`At $x = -1$ the left-hand limit is $0$ and $f(-1) = 0$, which is also the right-hand limit. At $x = 2$ the left-hand limit is $6$ and $f(2) = 9$, which is also the right-hand limit. $f$ is continuous where these agree.`,
-      String.raw`Check each joint: at $x = 2$ the left-hand limit and $f(2)$ are $6 \ne 9$.`,
-      String.raw`Check each joint: at $x = -1$ the left-hand limit and $f(-1)$ are $0 = 0$ and at $x = 2$ the left-hand limit and $f(2)$ are $6 \ne 9$.`,
-      String.raw`Check each joint: at $x = -1$ the left-hand limit and $f(-1)$ are $0 = 0$.`,
+      String.raw`At $x = -1$ the left-hand limit, the right-hand limit, and $f(-1)$ all equal $0$, so $f$ is continuous there. At $x = 2$ the left-hand limit is $6$, but $f(2) = 9$, so $f$ is not continuous there.`,
+      String.raw`At $x = 2$ the left-hand limit is $6$, but $f(2) = 9$.`,
+      String.raw`At $x = 2$ the left-hand limit is $6$, but $f(2) = 9$, so $f$ is not continuous there. It is continuous at $x = -1$, where both sides and $f(-1)$ equal $0$.`,
+      String.raw`At $x = -1$ the left-hand limit, the right-hand limit, and $f(-1)$ all equal $0$, so $f$ is continuous there.`,
     ], answer: 0 },
   { id: "bq111-006", type: "mcq", skill: "u1", topic: "1.11", calc: false, difficulty: "difficult",
     question: String.raw`Let $f(x) = \begin{cases} \dfrac{x^{2} - 16}{|x - 4|}, & x \ne 4 \\ -8, & x = 4 \end{cases}$. Which of the following is true?`,

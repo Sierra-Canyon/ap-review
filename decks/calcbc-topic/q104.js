@@ -43,7 +43,7 @@ const items = [
     question: String.raw`Which of the following best describes $\displaystyle \lim_{x \to 5^-} g(x)$, based on the table?`,
     choices: [String.raw`$-\infty$`, String.raw`$-996$`, String.raw`$\infty$`, String.raw`$5$`],
     why: [
-      String.raw`As $x \to 5^-$, the values $-6$, $-96$, $-996$ decrease without bound: each time $x$ moves $10$ times closer to $5$, the distance from $4$ grows about $10$ times.`,
+      String.raw`As $x \to 5^-$, the values $-6$, $-96$, $-996$ decrease without bound: each time $x$ moves $10$ times closer to $5$, the value moves $10$ times farther below $4$.`,
       String.raw`$-996$ is the table entry closest to $x = 5$. The pattern shows the values do not level off, so no table entry is the limit.`,
       String.raw`That is the behavior from the right of $5$. From the left the values are negative.`,
       String.raw`$5$ is the input $x$ approaches, not a value of $g$.`,
@@ -70,7 +70,7 @@ const items = [
     question: String.raw`Which of the following best describes $\displaystyle \lim_{x \to 3^+} g(x)$, based on the table?`,
     choices: [String.raw`$\infty$`, String.raw`$1001$`, String.raw`$-\infty$`, String.raw`$3$`],
     why: [
-      String.raw`As $x \to 3^+$, the values $11$, $101$, $1001$ grow without bound: each time $x$ moves $10$ times closer to $3$, the distance from $1$ grows about $10$ times.`,
+      String.raw`As $x \to 3^+$, the values $11$, $101$, $1001$ grow without bound: each time $x$ moves $10$ times closer to $3$, the value moves $10$ times farther above $1$.`,
       String.raw`$1001$ is the table entry closest to $x = 3$. The pattern shows the values do not level off, so no table entry is the limit.`,
       String.raw`That is the behavior from the left of $3$. From the right the values are positive.`,
       String.raw`$3$ is the input $x$ approaches, not a value of $g$.`,

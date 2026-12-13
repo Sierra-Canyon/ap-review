@@ -29,7 +29,7 @@ const items = [
     question: String.raw`Let $y = f(x)$ be the solution to $\dfrac{dy}{dx} = \dfrac{\sec^{2} x}{y}$ with $f(0) = 2$. What is $f\left(- \frac{\pi}{4}\right)$?`,
     choices: [String.raw`$\sqrt{2}$`, String.raw`$- \sqrt{2}$`, String.raw`$0$`, String.raw`$\sqrt{3}$`],
     why: [
-      String.raw`$y\,dy = \sec^{2} x\,dx$ gives $\dfrac{y^{2}}{2} = \tan x + C$, so $y^{2} = 2\tan x + C_1$, and $f(0) = 2$ gives $C_1 = 4$. Since $f(0) > 0$, $f(x) = \sqrt{2\tan x + 4}$ and $f\left(- \frac{\pi}{4}\right) = \sqrt{2} = \sqrt{2}$.`,
+      String.raw`$y\,dy = \sec^{2} x\,dx$ gives $\dfrac{y^{2}}{2} = \tan x + C$, so $y^{2} = 2\tan x + C_1$, and $f(0) = 2$ gives $C_1 = 4$. Since $f(0) > 0$, $f(x) = \sqrt{2\tan x + 4}$ and $f\left(- \frac{\pi}{4}\right) = \sqrt{-2 + 4} = \sqrt{2}$.`,
       String.raw`This is the negative root. The solution passes through a point with $y > 0$, so it takes the positive root.`,
       String.raw`This uses $C_1 = 2$, the value of $y$, in place of $y^{2} = 4$.`,
       String.raw`This drops the factor $2$ when multiplying $\dfrac{y^{2}}{2} = \tan x + C$ by $2$.`,

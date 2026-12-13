@@ -3,7 +3,7 @@
 import { graph } from "../../plot.js";
 
 export const sets = {
-  "bq1010-s1": { name: "Error bound for an alternating series", label: "Free response", intro: String.raw`The series $\displaystyle\sum_{n=1}^{\infty} \dfrac{(-1)^{n+1}}{n^{3}}$ converges to a sum $S$. Let $S_N$ be the sum of the first $N$ terms of the series.`, sources: [{ title: "", blocks: [] }] },
+  "bq1010-s1": { name: "Error bound for an alternating series", label: "Free response", intro: String.raw`The series $\displaystyle\sum_{n=1}^{\infty} \dfrac{(-1)^{n+1}}{n^{4}}$ converges to a sum $S$. Let $S_N$ be the sum of the first $N$ terms of the series.`, sources: [{ title: "", blocks: [] }] },
 };
 
 const items = [
@@ -27,15 +27,15 @@ const items = [
     ], answer: 0 },
   { id: "bq1010-003", type: "mcq", skill: "u10", topic: "10.10", calc: false, difficulty: "difficult",
     question: String.raw`Let $S_{4}$ be the sum of the first $4$ terms of the convergent series $\displaystyle\sum_{n=1}^{\infty} (-1)^{n+1}\,\dfrac{1}{2^{n}}$, and let $S$ be its sum. Which statement is true?`,
-    choices: [String.raw`$S_{4}$ is less than $S$, and the error is less than $\frac{1}{32}$.`, String.raw`$S_{4}$ is greater than $S$, and the error is less than $\frac{1}{32}$.`, String.raw`$S_{4}$ is less than $S$, and the error is less than $\frac{1}{16}$.`, String.raw`$S_{4}$ is greater than $S$, and the error is less than $\frac{1}{16}$.`],
+    choices: [String.raw`$S_{4}$ is less than $S$, and the error is less than $\frac{1}{32}$.`, String.raw`$S_{4}$ is greater than $S$, and the error is less than $\frac{1}{32}$.`, String.raw`$S_{4}$ is less than $S$, and the error is between $\frac{1}{32}$ and $\frac{1}{16}$.`, String.raw`$S_{4}$ is greater than $S$, and the error is between $\frac{1}{32}$ and $\frac{1}{16}$.`],
     why: [
       String.raw`The first omitted term, for $n = 5$, is positive, so the remaining terms add a total that is positive. That makes $S_{4}$ less than $S$. The error is less than the size of that first omitted term, $\dfrac{1}{32}$.`,
       String.raw`The first omitted term is positive, so the remaining terms add a positive total and $S_{4}$ is less than $S$.`,
-      String.raw`The bound uses the first omitted term, $\dfrac{1}{32}$, not the last term used.`,
-      String.raw`This has the direction reversed, and the bound uses the last term used instead of the first omitted term, $\dfrac{1}{32}$.`,
+      String.raw`The error is less than the first omitted term, $\dfrac{1}{32}$, so it is not between $\dfrac{1}{32}$ and $\dfrac{1}{16}$. The last term used, $\dfrac{1}{16}$, plays no part in the bound.`,
+      String.raw`This has the direction reversed, and the error is less than $\dfrac{1}{32}$, not between $\dfrac{1}{32}$ and $\dfrac{1}{16}$.`,
     ], answer: 0 },
   { id: "bq1010-004", type: "mcq", skill: "u10", topic: "10.10", calc: false, difficulty: "difficult",
-    question: String.raw`The series $\displaystyle\sum_{n=1}^{\infty} (-1)^{n+1}\,\dfrac{n}{n^{3}+1}$ converges to a sum $S$. The sum of its first $3$ terms is $S_{3} = \dfrac{97}{252}$. Which interval is guaranteed to contain $S$ by the alternating series error bound, using the first omitted term?`,
+    question: String.raw`The series $\displaystyle\sum_{n=1}^{\infty} (-1)^{n+1}\,\dfrac{n}{n^{3}+1}$ converges to a sum $S$. The sum of its first $3$ terms is $S_{3} = \dfrac{97}{252}$. Let $E$ be the alternating series error bound for $\left|S - S_{3}\right|$. Which interval is $\left[S_{3} - E,\ S_{3} + E\right]$?`,
     choices: [String.raw`$\left[\frac{5297}{16380}, \frac{7313}{16380}\right]$`, String.raw`$\left[\frac{29}{84}, \frac{107}{252}\right]$`, String.raw`$\left[\frac{5}{18}, \frac{31}{63}\right]$`, String.raw`$\left[\frac{4289}{16380}, \frac{8321}{16380}\right]$`],
     why: [
       String.raw`$\left|S - S_{3}\right| \le \dfrac{4}{65}$, the first omitted term, so $S$ lies in $\left[\dfrac{97}{252} - \dfrac{4}{65}, \dfrac{97}{252} + \dfrac{4}{65}\right] = \left[\dfrac{5297}{16380}, \dfrac{7313}{16380}\right]$.`,
@@ -63,12 +63,12 @@ const items = [
     ], answer: 0 },
   { id: "bq1010-f1a", type: "frq", skill: "u10", topic: "10.10", calc: true, set: "bq1010-s1", part: "(a)",
     prompt: String.raw`Find $S_{4}$. Use the alternating series error bound to find an upper bound for $\left|S - S_{4}\right|$.`,
-    rows: [{ name: "$S_4$", earns: String.raw`$S_4 = 1 - \dfrac{1}{8} + \dfrac{1}{27} - \dfrac{1}{64} = 0.896$` }, { name: "Error bound", earns: String.raw`$\left|S - S_4\right| \le a_5 = \dfrac{1}{125} = 0.008$` }],
-    solution: String.raw`$S_4 = 1 - \dfrac{1}{8} + \dfrac{1}{27} - \dfrac{1}{64} = 0.896$. The terms $\dfrac{1}{n^{3}}$ are positive, decrease, and approach $0$, so the alternating series error bound applies. $\left|S - S_4\right| \le a_5 = \dfrac{1}{5^{3}} = \dfrac{1}{125} = 0.008$.` },
+    rows: [{ name: "$S_4$", earns: String.raw`$S_4 = 1 - \dfrac{1}{16} + \dfrac{1}{81} - \dfrac{1}{256} \approx 0.946$` }, { name: "Error bound", earns: String.raw`$\left|S - S_4\right| \le a_5 = \dfrac{1}{625} = 0.0016$` }],
+    solution: String.raw`$S_4 = 1 - \dfrac{1}{16} + \dfrac{1}{81} - \dfrac{1}{256} \approx 0.946$. The terms $\dfrac{1}{n^{4}}$ are positive, decrease, and approach $0$, so the alternating series error bound applies. $\left|S - S_4\right| \le a_5 = \dfrac{1}{5^{4}} = \dfrac{1}{625} = 0.0016$.` },
   { id: "bq1010-f1b", type: "frq", skill: "u10", topic: "10.10", calc: true, set: "bq1010-s1", part: "(b)",
-    prompt: String.raw`Find the least value of $N$ for which the alternating series error bound guarantees that $\left|S - S_N\right| < 0.002$.`,
-    rows: [{ name: "Inequality", earns: String.raw`$\left|S - S_N\right| \le a_{N+1} = \dfrac{1}{(N+1)^{3}} < 0.002$, so $(N+1)^{3} > 500$` }, { name: "Answer", earns: String.raw`$N = 7$, because $7^{3} = 343 < 500$ and $8^{3} = 512 > 500$` }],
-    solution: String.raw`By the alternating series error bound, $\left|S - S_N\right| \le \dfrac{1}{(N+1)^{3}}$. Requiring $\dfrac{1}{(N+1)^{3}} < 0.002$ gives $(N+1)^{3} > 500$. Since $7^{3} = 343$ and $8^{3} = 512$, the least value is $N + 1 = 8$, so $N = 7$.` },
+    prompt: String.raw`Find the least value of $N$ for which the alternating series error bound guarantees that $\left|S - S_N\right| < 0.0002$.`,
+    rows: [{ name: "Inequality", earns: String.raw`$\left|S - S_N\right| \le a_{N+1} = \dfrac{1}{(N+1)^{4}} < 0.0002$, so $(N+1)^{4} > 5000$` }, { name: "Answer", earns: String.raw`$N = 8$, because $8^{4} = 4096 < 5000$ and $9^{4} = 6561 > 5000$` }],
+    solution: String.raw`By the alternating series error bound, $\left|S - S_N\right| \le \dfrac{1}{(N+1)^{4}}$. Requiring $\dfrac{1}{(N+1)^{4}} < 0.0002$ gives $(N+1)^{4} > 5000$. Since $8^{4} = 4096$ and $9^{4} = 6561$, the least value is $N + 1 = 9$, so $N = 8$.` },
 ];
 
 const rank = (it) => (it.type === "frq" ? (it.calc ? 2 : 3) : it.calc ? 1 : 0);

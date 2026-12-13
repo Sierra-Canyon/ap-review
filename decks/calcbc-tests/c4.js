@@ -3,7 +3,6 @@
 import { graph } from "../../plot.js";
 
 export const sets = {
-  "bc4t-g1": { name: "Water in a reservoir", label: "Table", intro: String.raw`The volume of water in a reservoir is $R(t)$ millions of gallons, where $R$ is differentiable and $t$ is measured in days, $0 \le t \le 12$. Selected values of $R(t)$ are shown in the table below.`, sources: [{ title: "", blocks: [{ table: { head: [String.raw`$t$ (days)`, String.raw`$0$`, String.raw`$3$`, String.raw`$5$`, String.raw`$9$`, String.raw`$12$`], rows: [[String.raw`$R(t)$ (millions of gallons)`, String.raw`$81$`, String.raw`$76$`, String.raw`$71$`, String.raw`$66$`, String.raw`$65$`]] } }] }] },
   "bc4t-g2": { name: "Water in a reservoir", label: "Table", intro: String.raw`The volume of water in a reservoir is $R(t)$ millions of gallons, where $R$ is differentiable and $t$ is measured in days, $0 \le t \le 12$. Selected values of $R(t)$ are shown in the table below.`, sources: [{ title: "", blocks: [{ table: { head: [String.raw`$t$ (days)`, String.raw`$0$`, String.raw`$3$`, String.raw`$5$`, String.raw`$9$`, String.raw`$12$`], rows: [[String.raw`$R(t)$ (millions of gallons)`, String.raw`$67$`, String.raw`$63$`, String.raw`$62$`, String.raw`$55$`, String.raw`$53$`]] } }] }] },
   "bc4t-s1": { name: "A cart on a rail", label: "Free response", intro: String.raw`A cart moves along a straight rail. Its position at time $t$ seconds is $x(t) = 1 + t^{2}e^{-0.3t}$ meters from a fixed point on the rail, for $0 \le t \le 10$. A graphing calculator is allowed.`, sources: [] },
   "bc4t-s2": { name: "A point on a curve", label: "Free response", intro: String.raw`Let $f$ be the function defined by $f(x) = \sqrt{x^{2} + 16}$. A point $P(x, y)$ moves along the graph of $y = f(x)$ for $x > 0$, with $x$ increasing at a constant rate of $4$ centimeters per second. Let $A$ be the area, in square centimeters, of the triangle with vertices $(0, 0)$, $(x, 0)$, and $(x, y)$. A calculator is not allowed.`, sources: [] },
@@ -37,7 +36,7 @@ const items = [
       String.raw`This sets $x = 1$ in the derivatives' powers but drops the coefficients the power rule brings down.`,
       String.raw`This uses the lowered exponents as the coefficients. The power rule brings down the original exponent.`,
     ], answer: 0 },
-  { id: "bc4t-004", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "difficult", set: "bc4t-g1",
+  { id: "bc4t-004", type: "mcq", skill: "u4", topic: "4.1", calc: false, difficulty: "difficult",
     question: String.raw`During a storm, the amount of water in a holding pond, in hundreds of cubic meters, is modeled by $W(t) = 2 + \dfrac{t(6 - t)^{2}}{10}$, where $t$ is the number of hours after 9:00 A.M. and $0 \le t \le 6$. Which of the following is the best interpretation of $W'(3)$?`,
     choices: [String.raw`At noon, the amount of water is decreasing at $90$ cubic meters per hour.`, String.raw`At noon, the amount of water is decreasing at $0.9$ cubic meters per hour.`, String.raw`At 3:00 P.M., the amount of water is decreasing at $90$ cubic meters per hour.`, String.raw`At noon, the amount of water is decreasing at $180$ cubic meters per hour.`],
     why: [

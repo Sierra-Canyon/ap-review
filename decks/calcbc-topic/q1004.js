@@ -9,9 +9,9 @@ export const sets = {
 const items = [
   { id: "bq1004-001", type: "mcq", skill: "u10", topic: "10.4", calc: false, difficulty: "moderate",
     question: String.raw`Which of the following series converges by the integral test?`,
-    choices: [String.raw`$\sum_{n=1}^{\infty} \dfrac{1}{n^{2}+1}$`, String.raw`$\sum_{n=1}^{\infty} \dfrac{1}{(n+2)^{\frac{2}{3}}}$`, String.raw`$\sum_{n=1}^{\infty} \dfrac{n}{n^{2}+1}$`, String.raw`$\sum_{n=2}^{\infty} \dfrac{1}{n\ln n}$`],
+    choices: [String.raw`$\sum_{n=1}^{\infty} \dfrac{1}{(2n+1)^{2}}$`, String.raw`$\sum_{n=1}^{\infty} \dfrac{1}{(n+2)^{\frac{2}{3}}}$`, String.raw`$\sum_{n=1}^{\infty} \dfrac{n}{n^{2}+1}$`, String.raw`$\sum_{n=2}^{\infty} \dfrac{1}{n\ln n}$`],
     why: [
-      String.raw`The terms are positive, continuous and decreasing from $n = 1$ on, and $\displaystyle\int_{1}^{\infty} \dfrac{1}{x^{2}+1}\,dx = \dfrac{\pi}{4}$ is finite, so the series converges by the integral test.`,
+      String.raw`The terms are positive, continuous and decreasing from $n = 1$ on, and $\displaystyle\int_{1}^{\infty} \dfrac{1}{(2x+1)^{2}}\,dx = \dfrac{1}{6}$ is finite, so the series converges by the integral test.`,
       String.raw`The integral $\displaystyle\int_{1}^{\infty} \dfrac{1}{(x+2)^{\frac{2}{3}}}\,dx$ diverges, so by the integral test this series diverges.`,
       String.raw`The integral $\displaystyle\int_{1}^{\infty} \dfrac{x}{x^{2}+1}\,dx$ diverges, so by the integral test this series diverges.`,
       String.raw`The integral $\displaystyle\int_{2}^{\infty} \dfrac{1}{x\ln x}\,dx$ diverges, so by the integral test this series diverges.`,
@@ -48,7 +48,7 @@ const items = [
     choices: [String.raw`$\frac{1}{8}$`, String.raw`$\frac{1}{64}$`, String.raw`$\frac{1}{4}$`, String.raw`$- \frac{1}{8}$`],
     why: [
       String.raw`Let $u = x^{2}+3$. Then $\displaystyle\int_{1}^{\infty} \dfrac{x}{(x^{2}+3)^{2}}\,dx = \dfrac{1}{2}\int_{4}^{\infty} u^{-2}\,du = \dfrac{1}{2}\cdot\dfrac{4^{-1}}{1} = \dfrac{1}{8}$.`,
-      String.raw`This uses the exponent $-3$ in the antiderivative instead of $-1$.`,
+      String.raw`This uses $-\dfrac{u^{-2}}{2}$ as the antiderivative of $u^{-2}$. The antiderivative is $-u^{-1}$.`,
       String.raw`This leaves out the factor $\dfrac{1}{2}$ from $du = 2x\,dx$.`,
       String.raw`This has the wrong sign. The upper limit contributes $0$, so the value is the negative of the antiderivative at the lower limit, which is positive here.`,
     ], answer: 0 },
@@ -58,7 +58,7 @@ const items = [
     why: [
       String.raw`Let $u = \ln x$. Then the integral is $\displaystyle\int_{\ln 2}^{\infty} u^{-3}\,du = \dfrac{(\ln 2)^{-2}}{2} = \dfrac{1}{2 \left(\ln 2\right)^{2}}$.`,
       String.raw`This leaves out the division by $2$ in the antiderivative.`,
-      String.raw`This lowers the exponent instead of raising it when integrating.`,
+      String.raw`This keeps the exponent $-3$ and divides by $3$. Integrating $u^{-3}$ raises the exponent to $-2$.`,
       String.raw`This has the wrong sign. The upper limit contributes $0$, so the value is the negative of the antiderivative at the lower limit.`,
     ], answer: 0 },
   { id: "bq1004-f1a", type: "frq", skill: "u10", topic: "10.4", calc: false, set: "bq1004-s1", part: "(a)",

@@ -31,7 +31,7 @@ const items = [
     why: [
       String.raw`Since $\ln(1 + x) = \displaystyle\sum_{n=1}^{\infty} \dfrac{(-1)^{n+1}x^{n}}{n}$, this is the series at $x = \dfrac{1}{4}$, so the sum is $\ln\left(1 + \dfrac{1}{4}\right) = \ln\left(\dfrac{5}{4}\right)$.`,
       String.raw`This is the negative of the correct value. The series gives $\ln(1 + x)$.`,
-      String.raw`This uses $\ln$ of the denominator, not $\ln(1 + x)$ at $x = \dfrac{1}{q}$.`,
+      String.raw`This takes $\ln$ of the base $4$. The series is $\ln(1 + x)$ at $x = \dfrac{1}{4}$.`,
       String.raw`This is only the first term of the series.`,
     ], answer: 0 },
   { id: "bq1015-004", type: "mcq", skill: "u10", topic: "10.15", calc: false, difficulty: "moderate",

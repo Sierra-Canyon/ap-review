@@ -3,11 +3,12 @@
 import { graph } from "../../plot.js";
 
 export const sets = {
+  "bq606-001-s": { name: "The graph of f", label: "Graph", intro: String.raw`The graph of the continuous function $f$ on the interval $0 \le x \le 8$ is shown below. It consists of line segments and a quarter circle.`, sources: [{ title: "", blocks: [{ svg: graph({ x: [0, 9], y: [-3, 3], step: 1, xname: "x", yname: "y", fns: [{ f: (x) => 1 * Math.sqrt(Math.max(0, 4 - (x - (2)) ** 2)), from: 2, to: 4 }], segments: [[0, -2, 2, 2], [4, 0, 6, -2], [6, -2, 8, 0]], dots: [[0, -2, "closed"], [8, 0, "closed"]], alt: "Graph of f for x from 0 to 8, made of a line segment from (0, -2) to (2, 2); then the upper quarter of the circle of radius 2 centered at (2, 0), from (2, 2) to (4, 0); then a line segment from (4, 0) to (6, -2); then a line segment from (6, -2) to (8, 0)." }) }] }] },
   "bq606-s1": { name: "Integrals of f and g", label: "Free response", intro: String.raw`The functions $f$ and $g$ are continuous on the interval $[0, 7]$. The following values are known: $\displaystyle\int_{0}^{3} f(x)\,dx = 4$, $\displaystyle\int_{3}^{7} f(x)\,dx = -6$, $\displaystyle\int_{0}^{3} g(x)\,dx = -1$, and $\displaystyle\int_{0}^{7} g(x)\,dx = 5$.`, sources: [{ title: "", blocks: [{ p: String.raw`Use properties of definite integrals to answer each part.` }] }] },
 };
 
 const items = [
-  { id: "bq606-001", type: "mcq", skill: "u6", topic: "6.6", calc: false, difficulty: "difficult",
+  { id: "bq606-001", set: "bq606-001-s", type: "mcq", skill: "u6", topic: "6.6", calc: false, difficulty: "difficult",
     question: String.raw`What is the value of $\displaystyle\int_{1}^{8} \left(2f(x) - 1\right)dx$?`,
     choices: [String.raw`$2\pi - 13$`, String.raw`$2\pi - 7$`, String.raw`$3 + 2\pi$`, String.raw`$\pi - 10$`],
     why: [

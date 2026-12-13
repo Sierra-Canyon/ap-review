@@ -30,7 +30,7 @@ const items = [
     choices: [String.raw`$p < 2$`, String.raw`$p \le 1$`, String.raw`$p > 2$`, String.raw`$p < 1$`],
     why: [
       String.raw`The terms behave like $\dfrac{(-1)^{n+1}}{n^{2 - p}}$. The alternating series test applies when $b_n \to 0$, which happens when $2 - p > 0$, that is $p < 2$. At $p = 2$ the terms tend to $\pm 1$, so the series diverges.`,
-      String.raw`This is the condition for absolute convergence with the endpoint included. The alternating series test allows $p$ up to, but not including, $2$.`,
+      String.raw`This stops at $p = 1$. For $1 < p < 2$ the terms still decrease to $0$, so the alternating series test shows convergence there too.`,
       String.raw`For these values the terms grow, so the series diverges.`,
       String.raw`This is the condition for absolute convergence, $2 - p > 1$. The alternating series test needs only $2 - p > 0$.`,
     ], answer: 0 },

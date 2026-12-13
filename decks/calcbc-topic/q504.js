@@ -3,6 +3,7 @@
 import { graph } from "../../plot.js";
 
 export const sets = {
+  "bq504-004-s": { name: "The graph of f'", label: "Graph", intro: String.raw`The function $f$ is differentiable on the closed interval $[-1, 5]$. The graph of its derivative $f'$, which consists of line segments, is shown below.`, sources: [{ title: "", blocks: [{ svg: graph({ x: [-1, 5], y: [-4, 4], xname: "x", yname: "y", segments: [[-1, 1, 0, 0], [0, 0, 1, 1], [1, 1, 3, -1], [3, -1, 5, 1]], dots: [[-1, 1, "closed"], [5, 1, "closed"]], alt: "Graph of the derivative f prime for x from -1 to 5, made of line segments joining the points (-1, 1), (0, 0), (1, 1), (3, -1), (5, 1). It crosses the x-axis at x = 2 and x = 4. It touches the x-axis without crossing at x = 0." }) }] }] },
   "bq504-s1": { name: "Relative extrema from the First Derivative Test", label: "Free response", intro: String.raw`Let $f(x) = x^3 e^{-x}$.`, sources: [{ title: "", blocks: [{ p: String.raw`Let $f(x) = x^3 e^{-x}$.` }] }] },
 };
 
@@ -34,7 +35,7 @@ const items = [
       String.raw`$f'(5) = 0$, but the squared factor does not change sign, so $f'$ has the same sign on both sides of $x = 5$.`,
       String.raw`This is a sign error: the zero of $x + 1$ is $x = -1$, not $x = 1$.`,
     ], answer: 0 },
-  { id: "bq504-004", type: "mcq", skill: "u5", topic: "5.4", calc: false, difficulty: "moderate",
+  { id: "bq504-004", set: "bq504-004-s", type: "mcq", skill: "u5", topic: "5.4", calc: false, difficulty: "moderate",
     question: String.raw`At which values of $x$ in the open interval $(-1, 5)$ does $f$ have a relative minimum?`,
     choices: [String.raw`$x = 4$ only`, String.raw`$x = 2$ only`, String.raw`$x = 0$ and $x = 4$`, String.raw`$x = 0$ and $x = 3$`],
     why: [

@@ -3,6 +3,8 @@
 import { graph } from "../../plot.js";
 
 export const sets = {
+  "bq510-005-s": { name: "Profit and staff", label: "Table", intro: String.raw`A shop's daily profit $P(n)$, in dollars, depends on the number $n$ of workers on a shift, treated as a continuous variable. $P$ is twice differentiable and $P''(n) < 0$ for all $n$. Selected values of $P'(n)$ are given in the table below.`, sources: [{ title: "", blocks: [{ table: { head: [String.raw`$n$`, String.raw`$2$`, String.raw`$4$`, String.raw`$6$`, String.raw`$8$`, String.raw`$10$`], rows: [[String.raw`$P'(n)$`, String.raw`$14$`, String.raw`$8$`, String.raw`$5$`, String.raw`$-1$`, String.raw`$-6$`]] } }] }] },
+  "bq510-006-s": { name: "A rectangle in a triangle", label: "Diagram", intro: String.raw`A rectangle has its base on the $x$-axis and its two upper corners on the sides of the triangle with vertices $(-4, 0)$, $(4, 0)$, and $(0, 6)$, as shown below. The upper right corner is $(x, y)$.`, sources: [{ title: "", blocks: [{ svg: graph({ x: [-5, 5], y: [0, 7], xname: "x", yname: "y", segments: [[-4, 0, 0, 6], [0, 6, 4, 0], [-1.3333333333333333, 0, -1.3333333333333333, 4.0], [-1.3333333333333333, 4.0, 1.3333333333333333, 4.0], [1.3333333333333333, 4.0, 1.3333333333333333, 0]], dots: [[1.3333333333333333, 4.0, "closed"]], labels: [[1.5333333333333332, 4.3, "(x, y)"]], alt: "An isosceles triangle with base from (-4, 0) to (4, 0) on the x-axis and top vertex at (0, 6). A rectangle stands on the base, centered on the y-axis, with its two upper corners on the slanted sides; the upper right corner is labeled (x, y)." }) }] }] },
   "bq510-s1": { name: "A pollutant in a pond", label: "Free response", intro: String.raw`After a spill, the concentration of a pollutant in a pond, in milligrams per liter, is modeled by $P(t) = \dfrac{30t}{t^2 + 16}$ for $0 \le t \le 10$, where $t$ is the number of days since the spill.`,
     sources: [{ title: "", blocks: [{ p: String.raw`A graphing calculator is allowed. Give decimal answers to three decimal places.` }] }] },
 };
@@ -44,7 +46,7 @@ const items = [
       String.raw`$-5$ is the smaller number, not the product.`,
       String.raw`$0$ is the product when one number is $0$. A negative product, such as $(-5)(5)$, is smaller.`,
     ], answer: 0 },
-  { id: "bq510-005", type: "mcq", skill: "u5", topic: "5.10", calc: false, difficulty: "moderate",
+  { id: "bq510-005", set: "bq510-005-s", type: "mcq", skill: "u5", topic: "5.10", calc: false, difficulty: "moderate",
     question: String.raw`Based on the table, the number of workers that maximizes the profit is in which interval?`,
     choices: [String.raw`$(6, 8)$`, String.raw`$(2, 4)$`, String.raw`$(4, 6)$`, String.raw`$(8, 10)$`],
     why: [
@@ -53,7 +55,7 @@ const items = [
       String.raw`$P'$ is positive at both ends of $(4, 6)$ and $P'$ is decreasing, so $P' > 0$ there and $P$ is still increasing.`,
       String.raw`$P'$ is negative at both ends of $(8, 10)$, so $P$ is already decreasing there.`,
     ], answer: 0 },
-  { id: "bq510-006", type: "mcq", skill: "u5", topic: "5.10", calc: false, difficulty: "moderate",
+  { id: "bq510-006", set: "bq510-006-s", type: "mcq", skill: "u5", topic: "5.10", calc: false, difficulty: "moderate",
     question: String.raw`What is the greatest possible area of the rectangle?`,
     choices: [String.raw`$12$`, String.raw`$24$`, String.raw`$2$`, String.raw`$\frac{576}{49}$`],
     why: [

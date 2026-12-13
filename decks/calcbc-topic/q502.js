@@ -3,6 +3,9 @@
 import { graph } from "../../plot.js";
 
 export const sets = {
+  "bq502-003-s": { name: "The graph of f", label: "Graph", intro: String.raw`The graph of the continuous function $f$ on the closed interval $[-3, 4]$ consists of line segments and is shown below.`, sources: [{ title: "", blocks: [{ svg: graph({ x: [-3, 4], y: [-4, 4], xname: "x", yname: "y", segments: [[-3, -1, -1, -3], [-1, -3, 0, -1], [0, -1, 1, 0], [1, 0, 2, -1], [2, -1, 3, -3], [3, -3, 4, -2]], dots: [[-3, -1, "closed"], [4, -2, "closed"]], alt: "Graph of the continuous function f for x from -3 to 4, made of line segments joining the points (-3, -1), (-1, -3), (0, -1), (1, 0), (2, -1), (3, -3), (4, -2). It touches the x-axis without crossing at x = 1." }) }] }] },
+  "bq502-004-s": { name: "The graph of f", label: "Graph", intro: String.raw`The graph of the continuous function $f$ on the closed interval $[-2, 4]$ consists of line segments and is shown below.`, sources: [{ title: "", blocks: [{ svg: graph({ x: [-2, 4], y: [-4, 4], xname: "x", yname: "y", segments: [[-2, 3, 0, 1], [0, 1, 1, 3], [1, 3, 2, 1], [2, 1, 3, 0], [3, 0, 4, 1]], dots: [[-2, 3, "closed"], [4, 1, "closed"]], alt: "Graph of the continuous function f for x from -2 to 4, made of line segments joining the points (-2, 3), (0, 1), (1, 3), (2, 1), (3, 0), (4, 1). It touches the x-axis without crossing at x = 3." }) }] }] },
+  "bq502-005-s": { name: "The graph of f", label: "Graph", intro: String.raw`The graph of the continuous function $f$ on the closed interval $[-3, 3]$ consists of line segments and is shown below.`, sources: [{ title: "", blocks: [{ svg: graph({ x: [-3, 3], y: [-4, 4], xname: "x", yname: "y", segments: [[-3, -3, -1, -1], [-1, -1, 0, -3], [0, -3, 1, -1], [1, -1, 2, 0], [2, 0, 3, 2]], dots: [[-3, -3, "closed"], [3, 2, "closed"]], alt: "Graph of the continuous function f for x from -3 to 3, made of line segments joining the points (-3, -3), (-1, -1), (0, -3), (1, -1), (2, 0), (3, 2). It crosses the x-axis at x = 2." }) }] }] },
   "bq502-s1": { name: "Absolute extrema on a closed interval", label: "Free response", intro: String.raw`Let $f(x) = x\sqrt{6 - x}$ for $x \le 6$.`, sources: [{ title: "", blocks: [{ p: String.raw`Let $f(x) = x\sqrt{6 - x}$ for $x \le 6$.` }] }] },
 };
 
@@ -25,16 +28,16 @@ const items = [
       String.raw`$2$ is $f(-1)$, the value at the left endpoint. The value at the critical point $x = 1$ is smaller.`,
       String.raw`$52$ is the absolute maximum value, the largest of the candidates.`,
     ], answer: 0 },
-  { id: "bq502-003", type: "mcq", skill: "u5", topic: "5.2", calc: false, difficulty: "moderate",
+  { id: "bq502-003", set: "bq502-003-s", type: "mcq", skill: "u5", topic: "5.2", calc: false, difficulty: "moderate",
     question: String.raw`How many critical points does $f$ have in the open interval $(-3, 4)$?`,
     choices: [String.raw`$5$`, String.raw`$3$`, String.raw`$1$`, String.raw`$7$`],
     why: [
       String.raw`Each piece is a line, so $f'$ is never $0$ on a piece. At every corner the slopes from the left and right differ, so $f'$ does not exist there, and $f$ is defined there. The corners are at $x = -1$, $x = 0$, $x = 1$, $x = 2$, $x = 3$, so $f$ has $5$ critical points.`,
-      String.raw`This counts only the corners where $f$ changes direction, the relative extrema. At $x = 0$ the graph keeps going the same way, but $f'(0)$ still does not exist, so it is a critical point.`,
+      String.raw`This counts only the corners where $f$ changes direction, the relative extrema. At $x = 0$ and $x = 2$ the graph keeps going the same way, but $f'$ still does not exist there, so they are critical points.`,
       String.raw`This counts the zeros of $f$, where the graph meets the $x$-axis. Critical points come from $f'$.`,
       String.raw`This also counts the two endpoints. They are candidates for absolute extrema on the closed interval, but they are not in the open interval.`,
     ], answer: 0 },
-  { id: "bq502-004", type: "mcq", skill: "u5", topic: "5.2", calc: false, difficulty: "moderate",
+  { id: "bq502-004", set: "bq502-004-s", type: "mcq", skill: "u5", topic: "5.2", calc: false, difficulty: "moderate",
     question: String.raw`How many critical points does $f$ have in the open interval $(-2, 4)$?`,
     choices: [String.raw`$4$`, String.raw`$3$`, String.raw`$1$`, String.raw`$6$`],
     why: [
@@ -43,7 +46,7 @@ const items = [
       String.raw`This counts the zeros of $f$, where the graph meets the $x$-axis. Critical points come from $f'$.`,
       String.raw`This also counts the two endpoints. They are candidates for absolute extrema on the closed interval, but they are not in the open interval.`,
     ], answer: 0 },
-  { id: "bq502-005", type: "mcq", skill: "u5", topic: "5.2", calc: false, difficulty: "moderate",
+  { id: "bq502-005", set: "bq502-005-s", type: "mcq", skill: "u5", topic: "5.2", calc: false, difficulty: "moderate",
     question: String.raw`At what value of $x$ does $f$ attain its absolute maximum on $[-3, 3]$?`,
     choices: [String.raw`$x = 3$`, String.raw`$x = -1$`, String.raw`$x = 2$`, String.raw`$x = -3$`],
     why: [

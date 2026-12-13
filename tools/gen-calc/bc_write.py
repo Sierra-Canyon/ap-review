@@ -55,6 +55,9 @@ def place(groups, prefix, unit, n0=0):
             if it.get("table"):
                 sid = f"{prefix}-t{n}"
                 sets[sid] = table_set(it["table"])
+            elif it.get("setcode"):
+                sid = f"{prefix}-s{n}"
+                sets[sid] = it["setcode"]
             entries.append((it, f"{prefix}-{n:03d}", unit, sid))
     return entries, sets
 

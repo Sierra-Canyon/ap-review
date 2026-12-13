@@ -30,10 +30,22 @@ def mods(unit):
             out.append(importlib.import_module(n))
     return out
 
+def set_code(sid):
+    """The JS code of a stimulus a template registered under sid (u5.py's STIM, u6.py's EXTRA_SETS)."""
+    for m in list(sys.modules.values()):
+        for name in ("STIM", "EXTRA_SETS"):
+            d = getattr(m, name, None)
+            if isinstance(d, dict) and sid in d:
+                return d[sid] if isinstance(d[sid], str) else json.dumps(d[sid])
+    raise KeyError(f"no stimulus registered for set {sid}")
+
 def clean(it):
     keep = {k: it[k] for k in ("topic", "calc", "question", "choices", "why", "difficulty") if k in it}
     if it.get("_table"):
         keep["table"] = it["_table"]
+    # 12/13: items that point to a template-drawn stimulus keep it; before this, those stimuli were dropped.
+    if it.get("set"):
+        keep["setcode"] = set_code(it["set"])
     return keep
 
 def pool(unit):

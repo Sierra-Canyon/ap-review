@@ -21,10 +21,12 @@ for (const it of all) if (it.set) assert(deck.sets[it.set], "missing set " + it.
 for (const it of all) if (it.type === "mcq") assert(it.choices.length === 4 && it.why.length === 4 && it.answer === 0, "mcq shape " + it.id);
 for (const it of all) if (it.type === "essay") assert(it.rows.every((r) => r.levels.length === r.max + 1) && it.model, "essay shape " + it.id);
 const nTopic = deck.forms.filter((f) => f.id.startsWith("t")).length;
-assert(deck.forms.length === 13 + nTopic && nTopic >= 26, "eleven unit assessments, two practice exams, and the topic quizzes, got " + deck.forms.length);
+assert(deck.forms.length === 15 + nTopic && nTopic >= 26, "two final practice forms, eleven unit assessments, two practice exams, and the topic quizzes, got " + deck.forms.length);
 for (const f of deck.forms) {
   const n = (t) => f.items.filter((x) => x.type === t).length;
   // The full practice exams (11/27) span every unit.
+  // The Semester 1 Final practice (12/14): 55 multiple choice on Units 1 to 4, 24 of them on Unit 4, and a DBQ from Units 1 to 3.
+  if (/^Semester 1 Final/.test(f.group)) { assert(n("mcq") === 55 && n("essay") === 1 && f.items.filter((x) => x.skill === "u4").length === 24 && f.total === 62 && f.items.every((x) => ["u1", "u2", "u3", "u4"].includes(x.skill)), `${f.name}: 55 multiple choice (24 on Unit 4) and a DBQ, 62 points`); continue; }
   if (f.group === "Practice exams") { assert(n("mcq") === 55 && f.total === 77, `${f.name}: 55 multiple choice, total ${f.total}`); continue; }
   if (f.id.startsWith("t")) {
     assert(n("mcq") === 8 && n("fr") === 3 && f.total === 11, `${f.name}: 8 multiple choice, 3 short-answer parts, 11 points`);
@@ -73,11 +75,13 @@ const overflow = (page) => page.evaluate(() => document.documentElement.scrollWi
   await page.waitForSelector(".fgroup");
   const first = await page.textContent(".fgroup h3");
   log("first assessment listed:", first.trim());
-  assert(/^Unit 2: Networks of Exchange/.test(first.trim()), "Unit 2 is listed first");
-  assert((await page.$$(".fgroup")).length === 10, "nine units and the practice exams on the page");
-  const firstForms = await page.$eval(".fgroup", (g) => [...g.querySelectorAll(".formrow b")].map((x) => x.textContent));
+  assert(/^Semester 1 Final practice/.test(first.trim()), "the Semester 1 Final practice is listed first");
+  assert((await page.$$(".fgroup")).length === 11, "the final practice, nine units, and the practice exams on the page");
+  const finalForms = await page.$eval(".fgroup", (g) => [...g.querySelectorAll(".formrow b")].map((x) => x.textContent));
+  assert(finalForms.join() === "Semester 1 Final Practice A,Semester 1 Final Practice B", "two final practice forms: " + finalForms.join(" | "));
+  const firstForms = await page.$$eval(".fgroup", (gs) => { const g = gs.find((x) => /^Unit 2/.test(x.querySelector("h3").textContent)); return [...g.querySelectorAll(".formrow b")].map((x) => x.textContent); });
   const earlier = await page.$$eval(".pastforms .fgroup h3", (h) => h.map((x) => x.textContent.trim()));
-  assert(earlier.length === 1 && /^Unit 1: The Global Tapestry/.test(earlier[0]), "Unit 1 is under Earlier this year: " + earlier.join(" | "));
+  assert(earlier.length === 0, "Units 1 and 2 are not hidden under Earlier this year (the final covers Units 1 to 4): " + earlier.join(" | "));
   const unit3 = await page.$$eval(".fgroup", (gs) => { const g = gs.find((x) => /^Unit 3/.test(x.querySelector("h3").textContent)); return g ? [...g.querySelectorAll(".formrow b")].map((x) => x.textContent) : []; });
   assert(unit3.length === 6 && /^Topic 3\.1 Quiz/.test(unit3[0]) && /^Unit 3 Assessment A/.test(unit3[4]) && /^Unit 3 Assessment B/.test(unit3[5]), "Unit 3 lists its four topic quizzes, then its two assessments: " + unit3.join(" | "));
   const unit4 = await page.$$eval(".fgroup", (gs) => { const g = gs.find((x) => /^Unit 4/.test(x.querySelector("h3").textContent)); return g ? [...g.querySelectorAll(".formrow b")].map((x) => x.textContent) : []; });
@@ -136,7 +140,7 @@ const overflow = (page) => page.evaluate(() => document.documentElement.scrollWi
   await page.screenshot({ path: `${out}/w07-done.png`, fullPage: true });
   assert((await overflow(page)) <= 0, "no horizontal scroll on desktop");
   await page.click("#again");
-  assert(/Taken once · best 20 \/ 27/.test(await page.textContent(".forms")), "the list shows Unit 2 Assessment A taken");
+  assert(/Taken once · best 20 \/ 27/.test(await page.$$eval(".fgroup", (gs) => gs.find((x) => /^Unit 2/.test(x.querySelector("h3").textContent)).textContent)), "the list shows Unit 2 Assessment A taken");
 
   // Topic 2.3 Quiz: 6 of 8 multiple choice and 2 of 3 short-answer parts: 8 / 11
   await page.click("[data-form=t23]");
@@ -194,7 +198,7 @@ const overflow = (page) => page.evaluate(() => document.documentElement.scrollWi
   await page.waitForSelector("text=Items, hardest first");
   const heads = await page.$$eval("section.panel:has(h2:text('Students')) thead th", (t) => t.map((x) => x.textContent.trim()));
   log("class columns:", heads.join(", "));
-  assert(heads.includes("U2 test") && heads.includes("U2 quiz"), "the Class tab has Unit 2 test and quiz columns");
+  assert(heads.includes("U2") && heads.includes("Final"), "the Class tab has Unit 2 and final practice columns");
   await page.screenshot({ path: `${out}/w08-teacher.png`, fullPage: true });
 }
 

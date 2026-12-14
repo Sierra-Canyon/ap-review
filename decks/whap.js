@@ -119,6 +119,14 @@ import * as t98 from "./whap-topic/t98.js";
 import * as t99 from "./whap-topic/t99.js";
 import * as whe1 from "./whap-exams/e1.js";
 import * as whe2 from "./whap-exams/e2.js";
+// Semester 1 Final practice (12/14): two forms in the final's shape, 55 multiple choice on Units 1 to 4 (24 on Unit 4) and a DBQ.
+import * as faEarly from "./whap-final/fa-early.js";
+import * as faU4 from "./whap-final/fa-u4.js";
+import * as faDbq from "./whap-final/fa-dbq.js";
+import * as fbEarly from "./whap-final/fb-early.js";
+import * as fbU4 from "./whap-final/fb-u4.js";
+import * as fbDbq from "./whap-final/fb-dbq.js";
+const finalParts = [faEarly, faU4, faDbq, fbEarly, fbU4, fbDbq];
 
 const units = [u1, u2, u3, u4, u5, u6, u7, u8, u9, visual, u1x, u2x, u3x, visual2, u4x, u5x, u6x, u7x, visual3, u8x, u9x];
 const mocks = [w1a, w2a, w2b, w3a, w3b, w4a, w5a, w6a, w7a, w8a, w9a];
@@ -131,16 +139,22 @@ const quizzes = topics.flatMap((m) => m.default.forms).map((f) => ({ ...f, short
 const forms = [1, 2, 3, 4, 5, 6, 7, 8, 9].flatMap((n) => {
   const unit = [...quizzes, ...assessments].filter((f) => f.id[1] === String(n));
   const date = unit.find((f) => f.date)?.date;
-  // Unit 1 was tested before the site had dates: it goes under "Earlier this year" on the quizzes and tests page.
-  return unit.map((f) => ({ ...f, ...(date ? { date } : {}), ...(n === 1 ? { past: true } : {}) }));
+  // Units 1 to 4 are on the Semester 1 Final (12/14 and 12/15): they stay open on the page, not under "Earlier this year".
+  if (n <= 4) return unit.map(({ date: _d, past: _p, ...f }) => f);
+  return unit.map((f) => ({ ...f, ...(date ? { date } : {}) }));
 });
 
 // Full practice exams in the AP exam's shape, after every unit's quizzes and tests.
 const exams = [whe1, whe2];
-const SETS = Object.assign({}, ...exams.map((m) => m.sets), ...units.map((u) => u.sets), ...mocks.map((m) => m.sets), ...topics.map((m) => m.sets));
+const SETS = Object.assign({}, ...finalParts.map((m) => m.sets), ...exams.map((m) => m.sets), ...units.map((u) => u.sets), ...mocks.map((m) => m.sets), ...topics.map((m) => m.sets));
 // A question on a map, chart, picture, or table: its set has a source with an svg, img, or table block.
 const isVisual = (it) => !!SETS[it.set]?.sources?.some((src) => (src.blocks || []).some((b) => b.svg || b.img || b.table));
 
+const FINAL = { group: "Semester 1 Final practice (Units 1 to 4)", date: "2026-12-15" };
+const finalForms = [
+  { id: "fa", name: "Semester 1 Final Practice A", items: [...faEarly.items, ...faU4.items, ...faDbq.items], ...FINAL },
+  { id: "fb", name: "Semester 1 Final Practice B", items: [...fbEarly.items, ...fbU4.items, ...fbDbq.items], ...FINAL },
+].map((f) => ({ ...f, short: "F" + f.id[1].toUpperCase(), total: total(f) }));
 const examForms = exams.flatMap((m) => m.default.forms).map((f, i) => ({ ...f, group: "Practice exams", short: "PE" + (i + 1), total: total(f) }));
 
 export default {
@@ -148,14 +162,20 @@ export default {
   course: "AP World History: Modern",
   title: "Review: all nine units",
   lang: "none",
-  dates: [{ name: "The Unit 2 Test", date: "2026-11-04" }],
+  dates: [{ name: "The Unit 2 Test", date: "2026-11-04" }, { name: "The Semester 1 Final (Period B: 12/14)", date: "2026-12-15" }],
   typeNames: { mcq: "Multiple choice", fr: "Short answer", essay: "Essay" },
   blurb: "Source-based multiple choice, short-answer questions, and LEQ and DBQ essays scored with the AP rubric, for every unit.",
   focus: [
+    // The Semester 1 Final: 55 multiple choice on Units 1 to 4 (44% Unit 4) and a DBQ from Units 1 to 3.
+    { id: "final", name: "Semester 1 Final: Units 1 to 4", skills: ["u1", "u2", "u3", "u4"], types: ["mcq"] },
+    { id: "final-dbq", name: "Final DBQ practice (Units 1 to 3)", filter: (it) => it.kind === "dbq" && ["u1", "u2", "u3"].includes(it.skill), size: 2 },
+    { id: "u1", name: "Unit 1", skills: ["u1"] },
+    { id: "u2", name: "Unit 2", skills: ["u2"] },
+    { id: "u3", name: "Unit 3", skills: ["u3"] },
+    { id: "u4", name: "Unit 4", skills: ["u4"] },
     { id: "mcq", name: "Multiple choice", types: ["mcq"] },
     { id: "saq", name: "Short answer", types: ["fr"], size: 6 },
     { id: "essay", name: "Essays", types: ["essay"], size: 2 },
-    { id: "u2", name: "Unit 2 only", skills: ["u2"] },
     { id: "maps", name: "Maps and charts", filter: isVisual },
   ],
   // Ordinary review sets carry at least two map, chart, or picture questions while any are left to see.
@@ -172,16 +192,17 @@ export default {
     { id: "u9", name: "Unit 9: Globalization", from: "c. 1900 to the present", short: "U9" },
   ],
   sets: SETS,
-  forms: [...forms, ...examForms],
+  forms: [...finalForms, ...forms, ...examForms],
   mock: {
     name: "Quizzes and tests",
     title: "Topic quizzes and unit assessments",
     cta: "Take a quiz or test",
-    stat: [forms.length + examForms.length, "quizzes, tests, and exams"],
+    stat: [finalForms.length + forms.length + examForms.length, "quizzes, tests, and exams"],
     total: 27,
     clock: null,
     blurb: "A quiz for each topic in Units 1 and 2, and an assessment for each unit in the shape of the AP exam. None of their sources or questions are in review.",
     intro: [
+      ["Semester 1 Final practice", "is the final's shape: 55 multiple-choice questions on Units 1 to 4 (24 of them on Unit 4) and one DBQ from Units 1 to 3, 62 points."],
       ["Practice exams", "are the whole AP exam: 55 multiple-choice questions on sources, three short-answer questions, a DBQ with seven documents, and an LEQ."],
       ["Topic quizzes", "(Units 1 and 2) check one topic at a time: 8 multiple-choice questions on sources and one short-answer question of three parts, 11 points."],
       ["Unit assessments", "are the AP exam in miniature: Section I, Part A is 15 multiple-choice questions on sources; Section I, Part B is two short-answer questions of three parts each; Section II is one long essay question. 27 points: 1 for each multiple-choice question, 1 for each short-answer part, and up to 6 for the essay."],

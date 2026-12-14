@@ -41,7 +41,7 @@ await page.click("nav a[href='#questions']");
 await page.waitForSelector("text=Every question");
 const groups = await page.$$eval("details.qgroup > summary b", (b) => b.map((x) => x.textContent));
 log("groups:", groups.join(" | "));
-assert(groups[0] === "Unit 1: The Global Tapestry" && groups.includes("Unit 2: Networks of Exchange") && groups.at(-1) === "Review", "groups by unit, then review");
+assert(groups[0] === "Semester 1 Final practice (Units 1 to 4)" && groups[1] === "Unit 1: The Global Tapestry" && groups.includes("Unit 2: Networks of Exchange") && groups.at(-1) === "Review", "groups by unit, then review");
 await page.click("details.qgroup:has(summary:has-text('Unit 2: Networks')) > summary");
 assert(!(await page.isVisible("details.qitem[data-qid='w2a-m01']")), "each quiz or test starts closed");
 await page.click("details.qform[data-form='w2a'] > summary");

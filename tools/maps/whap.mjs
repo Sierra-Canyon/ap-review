@@ -117,7 +117,7 @@ const zhenghe = {
 const iberia = {
   id: "iberia",
   caption: "Christian conquests in Iberia: the year each city was taken from Muslim rule",
-  alt: "Map of the Iberian Peninsula with the year Christian kingdoms took each city from Muslim rulers: Toledo 1085, Zaragoza 1118, Lisbon 1147, Córdoba 1236, Valencia 1238, Seville 1248, and Granada 1492. An X marks the battle of Las Navas de Tolosa, 1212. The earlier dates are in the north and center, and the later dates are in the south.",
+  alt: "Map of the Iberian Peninsula with the year Christian kingdoms took each city from Muslim rulers: Toledo 1085, Zaragoza 1118, Lisbon 1147, Córdoba 1236, Valencia 1238, Seville 1248, and Granada 1492. An X marks the battle of Las Navas de Tolosa, 1212. The legend marks Granada as the last Muslim kingdom in Iberia.",
   bbox: [-10.2, 35.6, 4.4, 44.2], width: 560, height: 430,
   regions: [{ name: "Atlantic Ocean", at: [-9.0, 41.4], size: 11 }, { name: "Mediterranean Sea", at: [1.6, 37.6], size: 11 }, { name: "NORTH AFRICA", at: [-4.6, 35.75], size: 10 }],
   places: [
@@ -181,7 +181,7 @@ const gunpowder = {
 const tradingPosts = {
   id: "trading-posts",
   caption: "European forts and trading posts from West Africa to Japan, c. 1660",
-  alt: "Map from West Africa to Japan marking European forts and trading posts around 1660. Dutch posts, marked with larger dots: Elmina on the Gold Coast (taken from Portugal 1637 by the Dutch West India Company), Cape Town (1652), Colombo on Ceylon (taken 1656), Malacca (taken 1641), Batavia on Java (1619), and Dejima at Nagasaki (1641). Portuguese posts: Luanda, Mozambique Island, Goa (1510), and Macau (1557). English posts: Surat (1613, where the Dutch also traded from 1616) and Madras (1639). The Spanish held Manila (1571). Almost every post is on a coast or island; the large inland empires are labeled Mughal Empire, Qing China, and Tokugawa Japan.",
+  alt: "Map from West Africa to Japan marking European forts and trading posts around 1660. Dutch posts, marked with larger dots: Elmina on the Gold Coast (taken from Portugal 1637 by the Dutch West India Company), Cape Town (1652), Colombo on Ceylon (taken 1656), Malacca (taken 1641), Batavia on Java (1619), and Dejima at Nagasaki (1641). Portuguese posts: Luanda, Mozambique Island, Goa (1510), and Macau (1557). English posts: Surat (1613, where the Dutch also traded from 1616) and Madras (1639). The Spanish held Manila (1571). The labels Mughal Empire, Qing China, and Tokugawa Japan are written over the interiors of those lands.",
   bbox: [-20, -36, 152, 42], width: 760, height: 370,
   regions: [
     { name: "AFRICA", at: [22, -2], size: 11 }, { name: "Indian Ocean", at: [78, -24], size: 13 }, { name: "Atlantic Ocean", at: [-12, -14], size: 11 },
@@ -233,7 +233,7 @@ const atlanticRev = {
 const treatyPorts = {
   id: "treaty-ports",
   caption: "Chinese ports opened to foreign trade by the treaties of 1842 and 1858 to 1860",
-  alt: "Map of eastern China. Large dots mark Hong Kong, ceded to Britain, and the five ports opened by the Treaty of Nanjing in 1842, all on the southern and central coast: Guangzhou, Xiamen, Fuzhou, Ningbo, and Shanghai. Smaller dots mark ports opened by the treaties of 1858 to 1860: Tianjin and Yantai in the north, Shantou on the south coast, Tainan and Danshui on Taiwan, and Zhenjiang, Jiujiang, and Hankou far up the Yangzi River, which let foreign ships trade deep inside China.",
+  alt: "Map of eastern China. Large dots mark Hong Kong, ceded to Britain, and the five ports opened by the Treaty of Nanjing in 1842, all on the southern and central coast: Guangzhou, Xiamen, Fuzhou, Ningbo, and Shanghai. Smaller dots mark ports opened by the treaties of 1858 to 1860: Tianjin and Yantai in the north, Shantou on the south coast, Tainan and Danshui on Taiwan, and Zhenjiang, Jiujiang, and Hankou far up the Yangzi River.",
   bbox: [108, 19.5, 125, 41], width: 500, height: 600,
   regions: [{ name: "QING CHINA", at: [111.5, 35], size: 11 }, { name: "Yellow Sea", at: [123, 35.5], size: 10 }, { name: "East China Sea", at: [124, 28], size: 10 }, { name: "South China Sea", at: [116, 20.5], size: 10 }, { name: "Yangzi River", at: [113.5, 29.4], size: 9 }],
   routes: [{ kind: "route2", through: [[121.47, 31.23], [120.3, 31.9], [119.45, 32.2], [118.78, 32.06], [117.6, 31.0], [116.0, 29.7], [115.0, 29.9], [114.27, 30.59]] }],
@@ -261,7 +261,7 @@ const treatyPorts = {
 const greatWar = {
   id: "great-war",
   caption: "Battles of the First World War in Europe, the Middle East, Africa, and East Asia, 1914 to 1918",
-  alt: "Map from western Europe to East Asia marking battles of the First World War with an X and the year. The Western Front in France and Belgium, 1914 to 1918, with the battles of Ypres, the Somme, and Verdun. On the Eastern Front: Tannenberg 1914. On the Italian front: Caporetto 1917. In the Ottoman Empire and the Middle East: Gallipoli 1915, Kut 1916, and Megiddo 1918. In East Africa: Tanga 1914. In China: Qingdao 1914, a German-leased port taken by Japan. The battles stretch across three continents.",
+  alt: "Map from western Europe to East Asia marking battles of the First World War with an X and the year. The Western Front in France and Belgium, 1914 to 1918, with the battles of Ypres, the Somme, and Verdun. On the Eastern Front: Tannenberg 1914. On the Italian front: Caporetto 1917. In the Ottoman Empire and the Middle East: Gallipoli 1915, Kut 1916, and Megiddo 1918. In East Africa: Tanga 1914. In China: Qingdao 1914, a German-leased port taken by Japan.",
   bbox: [-26, -12, 126, 60], width: 760, height: 400,
   regions: [{ name: "EUROPE", at: [10, 56.5], size: 10 }, { name: "AFRICA", at: [22, 8], size: 11 }, { name: "Indian Ocean", at: [68, -4], size: 12 }, { name: "CHINA", at: [104, 34], size: 10 }, { name: "Mediterranean Sea", at: [18, 34.5], size: 9 }],
   places: [
@@ -337,7 +337,7 @@ const battuta = {
 const siberia = {
   id: "siberia",
   caption: "Russian forts across Siberia, with the year each was founded, 1587 to 1689",
-  alt: "Map of northern Asia from Moscow to the Pacific marking Russian forts and the year each was founded: Kazan, taken in 1552; Tobolsk 1587; Tomsk 1604; Yeniseysk 1619; Yakutsk 1632; Okhotsk on the Pacific coast 1647; and Irkutsk 1661. Nerchinsk, near the border with Qing China, is marked with the Treaty of Nerchinsk of 1689. Beijing is marked for reference. The forts run eastward along the great rivers of Siberia.",
+  alt: "Map of northern Asia from Moscow to the Pacific marking Russian forts and the year each was founded: Kazan, taken in 1552; Tobolsk 1587; Tomsk 1604; Yeniseysk 1619; Yakutsk 1632; Okhotsk on the Pacific coast 1647; and Irkutsk 1661. Nerchinsk, near the border with Qing China, is marked with the Treaty of Nerchinsk of 1689. Beijing is marked for reference.",
   bbox: [30, 36, 150, 68], width: 760, height: 360,
   regions: [{ name: "SIBERIA", at: [100, 64], size: 12 }, { name: "QING CHINA", at: [112, 41.5], size: 10 }, { name: "Pacific Ocean", at: [146, 45], size: 10 }],
   places: [
@@ -360,7 +360,7 @@ const siberia = {
 const resistance = {
   id: "resistance",
   caption: "Armed resistance to imperial expansion, 1857 to 1900, with the year of a major battle or uprising",
-  alt: "World map marking uprisings and battles against expanding empires: Meerut, India, 1857; Taranaki, New Zealand, 1860; Little Bighorn, United States, 1876; Isandlwana, South Africa, 1879; Khartoum, Sudan, 1885; Adwa, Ethiopia, 1896; Manila, Philippines, 1899; Beijing, China, 1900; and Kumasi, in the Asante kingdom of West Africa, 1900. The places are spread across Asia, Africa, the Americas, and the Pacific.",
+  alt: "World map marking uprisings and battles against expanding empires: Meerut, India, 1857; Taranaki, New Zealand, 1860; Little Bighorn, United States, 1876; Isandlwana, South Africa, 1879; Khartoum, Sudan, 1885; Adwa, Ethiopia, 1896; Manila, Philippines, 1899; Beijing, China, 1900; and Kumasi, in the Asante kingdom of West Africa, 1900.",
   bbox: [-120, -45, 180, 58], width: 760, height: 380,
   regions: [{ name: "AFRICA", at: [20, 2], size: 10 }, { name: "Pacific Ocean", at: [-105, -15], size: 10 }, { name: "Indian Ocean", at: [80, -25], size: 10 }],
   places: [
@@ -382,7 +382,7 @@ const resistance = {
 const africaIndependence = {
   id: "africa-independence",
   caption: "Independence in Africa, 1951 to 1990: capitals with the year each country became independent",
-  alt: "Map of Africa marking capital cities with the year each country became independent. North Africa: Tripoli, Libya, 1951; Rabat, Morocco, Tunis, Tunisia, and Khartoum, Sudan, 1956; Algiers, Algeria, 1962, after a long war against France. West Africa: Accra, Ghana, 1957; Conakry, Guinea, 1958; Dakar, Senegal, and Lagos, Nigeria, 1960; Bissau, Guinea-Bissau, 1974, after an armed struggle against Portugal. Central and East Africa: Léopoldville (now Kinshasa), Congo, and Mogadishu, Somalia, 1960; Dar es Salaam, Tanganyika, 1961; Kampala, Uganda, 1962; Nairobi, Kenya, 1963. Southern Africa: Lusaka, Zambia, 1964; Luanda, Angola, and Lourenço Marques (now Maputo), Mozambique, 1975, after armed struggles against Portugal; Salisbury (now Harare), Zimbabwe, 1980, after a guerrilla war; Windhoek, Namibia, 1990, after a war against South African rule. Most countries north of the equator became independent between 1956 and 1962, and the last colonies to win independence were in the south.",
+  alt: "Map of Africa marking capital cities with the year each country became independent. North Africa: Tripoli, Libya, 1951; Rabat, Morocco, Tunis, Tunisia, and Khartoum, Sudan, 1956; Algiers, Algeria, 1962, after a long war against France. West Africa: Accra, Ghana, 1957; Conakry, Guinea, 1958; Dakar, Senegal, and Lagos, Nigeria, 1960; Bissau, Guinea-Bissau, 1974, after an armed struggle against Portugal. Central and East Africa: Léopoldville (now Kinshasa), Congo, and Mogadishu, Somalia, 1960; Dar es Salaam, Tanganyika, 1961; Kampala, Uganda, 1962; Nairobi, Kenya, 1963. Southern Africa: Lusaka, Zambia, 1964; Luanda, Angola, and Lourenço Marques (now Maputo), Mozambique, 1975, after armed struggles against Portugal; Salisbury (now Harare), Zimbabwe, 1980, after a guerrilla war; Windhoek, Namibia, 1990, after a war against South African rule.",
   bbox: [-20, -36, 55, 38], width: 560, height: 560,
   regions: [{ name: "Atlantic Ocean", at: [-14, -8], size: 11 }, { name: "Indian Ocean", at: [47, -32], size: 11 }, { name: "SAHARA", at: [10, 22], size: 11 }],
   places: [

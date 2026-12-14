@@ -1,7 +1,7 @@
 // Topic 5.9 Quiz: Society and the Industrial Age
 // Sources: every stimulus this quiz uses, keyed by id. Written only for this quiz: no source or item here is in review or a unit assessment.
 import { maps } from "../whap/maps.js";
-const MAP = "Map drawn for this review from Natural Earth land outlines (public domain). Places, dates, and routes checked against ";
+const MAP = "Map drawn for this review from Natural Earth land outlines (public domain). Places and dates checked against ";
 const map = (id, caption, refs) => [{ svg: maps[id], caption }, { cite: MAP + refs + ".", kind: "map" }];
 const PRACTICE = { cite: "Practice passage written for this review, summarizing an interpretation held by many historians.", kind: "practice" };
 const ONE = "Use the source below to answer the questions that follow.";
@@ -100,7 +100,7 @@ export default {
           "Industry caused problems."),
         Q("c", "Explain ONE OTHER way governments in industrial societies responded to social problems in the period 1750 to 1900.",
           "The response names a specific government response other than sanitation and explains it.",
-          ["Britain's Factory Acts limited child labor and the working hours of women and children.", "Germany under Bismarck created health, accident, and old-age insurance for workers in the 1880s.", "Several countries made elementary education free and required, such as Britain's education acts of 1870 and 1880."],
+          ["Britain's Factory Acts limited child labor and the working hours of women and children.", "Germany under Bismarck created health, accident, and old-age insurance for workers in the 1880s.", "Several countries made elementary schooling required and then free, as Britain did with education acts in 1880 and 1891."],
           ["\"Governments built sewers.\" The prompt asks for a response other than sanitation.", "\"Governments helped people.\" This names no specific response.", "\"Governments banned all factories.\" This is false."],
           "In the 1880s, Bismarck's government in Germany created the first national system of health, accident, and old-age insurance for workers. Bismarck hoped these programs would weaken support for socialists by showing that the state could improve workers' lives.",
           "Governments made laws."),

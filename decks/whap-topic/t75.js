@@ -64,7 +64,7 @@ export default {
         // ===== Set 2: map of new states =====
         M(5, "t75-s2", "Causation", "The pattern of new states shown on the map most directly resulted from which of the following?",
           ["The fall of the Russian, Habsburg, and Ottoman empires", "The spread of Soviet rule over Eastern Europe after 1945", "The movements that unified Germany and Italy by 1871", "The decolonization of Africa and Asia after 1945"],
-          ["Correct. Every state marked on the map was formed from lands that Russia, Austria-Hungary, or the Ottoman Empire had ruled, with Poland also taking land from Germany. These empires broke apart in 1917 and 1918, and peoples such as the Poles, Czechs, and Finns formed states of their own.",
+          ["Correct. Every state marked on the map was formed mainly from lands that Russia, Austria-Hungary, or the Ottoman Empire had ruled, with Poland also taking land from Germany and the Kingdom of the Serbs, Croats, and Slovenes joining Habsburg lands to Serbia. These empires broke apart in 1917 and 1918, and peoples such as the Poles, Czechs, and Finns formed states of their own.",
             "Communist governments came to Eastern Europe after 1945, under Soviet occupation. Most of the states on the map were founded in opposition to Bolshevik Russia.",
             "Germany and Italy were unified by 1871. Unification joined small states into large ones, while the map shows large empires breaking into smaller states.",
             "Most colonies in Africa and Asia won independence after 1945. The states on the map are in Europe and Anatolia, and the Arab lands shown became mandates, not independent states."], "easy"),

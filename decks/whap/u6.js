@@ -433,7 +433,7 @@ export default [
       "remained colonies of Spain and Portugal",
     ],
     why: [
-      "Correct. Argentina and Brazil had been independent since the 1810s and 1820s, while Egypt (Alexandria), Ceylon (Colombo), and Burma (Rangoon) were under British rule. Their dependence on foreign markets and investors without formal rule is called economic imperialism.",
+      "Correct. Argentina and Brazil had been independent since the 1810s and 1820s, while Ceylon (Colombo) and Burma (Rangoon) were British colonies and Egypt (Alexandria) had been under British occupation since 1882. Their dependence on foreign markets and investors without formal rule is called economic imperialism.",
       "The map shows beef, wheat, and coffee, which are raw goods, not manufactures.",
       "British investors put large sums into Argentina and Brazil, especially in railways.",
       "Argentina won independence from Spain and Brazil from Portugal decades before 1900.",
@@ -751,7 +751,7 @@ export default [
     yes: [
       "Cheap British factory cloth undercut Indian hand weavers, leaving many artisans without work and willing to sign indenture contracts.",
       "Population growth and small landholdings in southern Italy left many peasants too poor to farm, so millions left for Argentina and the United States.",
-      "Famine and crop failure in Ireland in the 1840s pushed more than a million people to emigrate.",
+      "In Ireland, poor tenant farmers who paid rent to landlords and lived on potatoes were ruined when the potato crop failed in the 1840s, and more than a million people emigrated.",
     ],
     no: [
       "\"People wanted more money.\" This does not name a specific development or explain how it pushed migration.",
@@ -975,7 +975,7 @@ export default [
       "Document 1 (Mill, 1848): An economist calls colonization the most profitable use of a wealthy country's capital and labor; supports an economic motive, and its date shows the idea predated the Scramble for Africa. The source page notes the text was modernized.",
       "Document 2 (Canton declaration, 1842): Chinese residents describe the British as greedy traders who forced opium on China; supports an economic motive from the point of view of people facing imperial pressure, and its purpose of rallying armed resistance explains its harsh language.",
       "Document 3 (Paton, 1883): A missionary urges annexation for religious, commercial, and strategic reasons; shows economic motives mixed with religion and rivalry with other powers (France, in practice), and his audience, the British government, explains why he stresses trade and harbors.",
-      "Document 4 (Hobson, 1902): A British economist argues that investment abroad is the main economic force behind imperialism and that investors use the state's policy, money, and armed force to protect their profits; strong support for economic motives, and as a critic of empire writing just after the South African War, he had reason to stress hidden financial interests over the idealistic reasons leaders gave.",
+      "Document 4 (Hobson, 1902): A British economist argues that investment abroad is the main economic force behind imperialism and that investors use the state's policy, money, and armed force to protect their profits; strong support for economic motives, and as a critic of empire writing as the South African War ended in 1902, he had reason to stress hidden financial interests over the idealistic reasons leaders gave.",
       "Document 5 (Pan-German League, 1898): A nationalist group demands cables, coaling stations, steamship lines, and commercial concessions; shows strategic and national goals bound up with commerce, from a pressure group pushing its own government.",
       "Document 6 (Wilhelm II, 1901): The emperor links a German \"place in the sun\" to trade, sea power, and national pride; supports both economic and prestige motives, and his audience of sailors and shipping supporters explains the focus on the sea and the navy.",
       "Document 7 (Blunt, 1900): In a private diary, an English critic of empire condemns British farm burning in South Africa, the American war in the Philippines, and Leopold II's profits in the Congo; supports both an economic reading (a king investing to \"fill his pockets\") and a reading that stresses violence and national rivalry, and because it is a private diary he could write more bluntly than in public.",

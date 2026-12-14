@@ -52,7 +52,7 @@ export default {
         M(3, "t78-s1", "Causation", "Evidence gathered by Allied commanders such as Eisenhower contributed most directly to which development?",
           ["The Nuremberg trials of the major Nazi leaders", "The division of Germany into four zones", "The founding of the League of Nations", "The Allied decision to bomb Hiroshima"],
           ["Correct. Films and testimony from the camps were used as evidence at Nuremberg in 1945 and 1946.",
-            "The Allied leaders agreed on occupation zones in 1944 and 1945, before the camps were reached, and not because of this evidence.",
+            "The Allies planned the occupation zones in 1944 and 1945 for military and political reasons, not because of evidence from the camps.",
             "The League was founded in 1920, after the First World War.",
             "The bomb was used against Japan for military and political reasons unrelated to the camps."], "easy"),
         M(4, "t78-s1", "Claims and evidence in sources", "Which phrase from the source best supports the claim that the crimes were planned rather than random?",

@@ -370,7 +370,7 @@ export default [
       "The source describes forced, not free, labor.",
       "The repartimiento used local Indigenous labor, not imported enslaved Africans."],
     "difficult"),
-  mcq("u4-n42", "u4-ns12", "4.8", "Comparison", "The system in the source differed from slavery in the Caribbean sugar colonies in that",
+  mcq("u4-n42", "u4-ns12", "4.8", "Comparison", "The system in the source differed from slavery in the Caribbean sugar colonies in that its laborers",
     ["worked in turns for pay and were not owned for life", "were brought from West Africa on Portuguese and Dutch ships", "were protected from punishment by the Spanish officials", "grew only sugarcane for export on large plantations"],
     ["Correct. Repartimiento laborers were assigned week by week, and the settlers spoke of paying them, while enslaved Africans were property for life.",
       "The workers were local Indigenous people.",

@@ -219,7 +219,7 @@ export default [
     "easy"),
   mcq("u6-p02", "u6-ps1", "6.5", "Claims and evidence in sources", "Article V of the treaty most directly shows a change in which earlier Japanese policy?",
     ["Confining foreign traders, as at Nagasaki", "Letting foreigners live and trade anywhere in Japan", "Banning all trade with the merchants of China", "Welcoming Christian missionaries to Japanese ports"],
-    ["Correct. Since the 1630s the Tokugawa had confined Dutch and Chinese traders at Nagasaki; Americans would now be freer to move.",
+    ["Correct. From 1641 the Tokugawa had confined Dutch traders to Dejima at Nagasaki, and Chinese traders were later confined to their own quarter there. Americans would now be freer to move.",
       "Earlier policy confined foreigners, which is why Article V mentions Nagasaki.",
       "Chinese traders were allowed at Nagasaki, as Article V says.",
       "The Tokugawa had banned Christianity since 1614."],

@@ -66,7 +66,7 @@ const biafra = {
 const latam = {
   id: "u8-latin-america",
   caption: "Revolutions, coups, and United States interventions in Latin America, 1954 to 1983",
-  alt: "Map of Latin America and the Caribbean marking eight events with their years. Revolutions that brought leftist governments to power: Havana, Cuba, 1959, and Managua, Nicaragua, 1979. Military coups that overthrew elected left-leaning or reformist governments: Guatemala City, 1954; Brasília, Brazil, 1964; and Santiago, Chile, 1973. United States invasions or United States-backed landings: the Bay of Pigs, Cuba, 1961; Santo Domingo, Dominican Republic, 1965; and Grenada, 1983. Six of the eight events are in Central America and the Caribbean.",
+  alt: "Map of Latin America and the Caribbean marking eight events with their years. Revolutions that brought leftist governments to power: Havana, Cuba, 1959, and Managua, Nicaragua, 1979. Military coups that overthrew elected left-leaning or reformist governments: Guatemala City, 1954; Brasília, Brazil, 1964; and Santiago, Chile, 1973. United States invasions or United States-backed landings: the Bay of Pigs, Cuba, 1961; Santo Domingo, Dominican Republic, 1965; and Grenada, 1983.",
   bbox: [-106, -42, -32, 27], width: 560, height: 620,
   regions: [
     { name: "Gulf of Mexico", at: [-94, 22.3], size: 10 }, { name: "Caribbean Sea", at: [-75, 14.6], size: 10 },

@@ -131,7 +131,7 @@ export default [
       "It was taken by Christian armies at the battle of Las Navas de Tolosa in 1212.",
     ],
     why: [
-      "Correct. Seville fell in 1248 and Granada in 1492, 244 years later, and the key marks Granada as the last Muslim kingdom in Iberia.",
+      "Correct. Seville fell in 1248 and Granada in 1492, 244 years later, and the map's legend marks Granada as the last Muslim kingdom in Iberia.",
       "Córdoba was taken in 1236 and Seville in 1248, more than 240 years before Granada in 1492.",
       "The map dates Granada's conquest to 1492, so in 1248 it was still under Muslim rule.",
       "Las Navas de Tolosa was a Christian victory over a Muslim army, but it did not take Granada, which held out until 1492.",
@@ -241,7 +241,7 @@ export default [
       "Correct. Pack animals could carry only so much over thousands of miles, so overland trade favored costly, light goods such as silk.",
       "Grain was too heavy and cheap to carry thousands of miles by camel. Bulk goods moved by water.",
       "Timber was far too heavy for caravans, and the Mediterranean had its own forests.",
-      "American silver entered world trade only after the 1500s, long after the Ilkhanate, and it flowed toward China, not away from it.",
+      "American silver entered world trade only in the 1500s, long after the Ilkhanate, and it flowed toward China, not away from it.",
     ],
     answer: 0 },
   // ---------------------------------------------------------------- Unit 2: the Black Death
@@ -254,7 +254,7 @@ export default [
       "Muslim cities such as Cairo and Damascus escaped the plague altogether.",
     ],
     why: [
-      "Correct. Ports such as Constantinople, Messina, Marseille, and Alexandria have the earliest dates (1347), and inland and northern cities such as Paris, Bergen, and Moscow come later.",
+      "Correct. After Kaffa (1346), ports such as Constantinople, Messina, Marseille, and Alexandria have the earliest dates (1347), and inland and northern cities such as Paris, Bergen, and Moscow come later.",
       "Kaffa has the earliest date on the map, 1346, so the spread ran from east to west.",
       "Bergen (1349) and Moscow (1353) were struck after Messina and Marseille (1347).",
       "Tunis, Alexandria, Cairo, and Damascus all appear with dates of 1347 or 1348.",

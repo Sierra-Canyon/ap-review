@@ -324,8 +324,8 @@ export default [
     why: [
       "Correct. Truman argues that \"misery and want\" breed totalitarianism and that aid should be economic, and the Marshall Plan (1948) applied that idea to Western Europe.",
       "NATO (1949) also grew out of containment, but it was a military alliance, while these paragraphs call for \"economic and financial aid\" against \"misery and want.\"",
+      "The Warsaw Pact (1955) was the Soviet bloc's answer to NATO and West German rearmament, not an outgrowth of Truman's call for American economic aid.",
       "The Non-Aligned Movement (1961) was formed by states such as India, Egypt, and Yugoslavia, not by the United States.",
-      "The League of Nations was created after the First World War, decades before this speech.",
     ],
     answer: 0 },
 
@@ -535,7 +535,7 @@ export default [
       "Correct. Both superpowers built thousands of warheads so that a first strike would bring certain destruction in return, which kept them from fighting each other directly.",
       "Containment through economic aid shaped the Marshall Plan, not the growth of nuclear stockpiles.",
       "Détente eased tension in the 1970s, but it did not explain building tens of thousands of warheads; the stockpiles grew because each side wanted enough to destroy the other after a first strike.",
-      "Self-determination was the principle behind decolonization, not the arms race.",
+      "Non-alignment was the policy of new states such as India that stayed out of both blocs, not an idea that explains the superpowers' arms race.",
     ],
     answer: 0 },
 

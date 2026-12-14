@@ -279,7 +279,7 @@ export default [
   mcq("u1-n33", "u1-ns9", "1.7", "Comparison", "easy", "Unlike the Mexica, the Inca",
     ["governed conquered lands directly through officials", "took goods and soldiers from conquered peoples", "left local rulers in place if they paid tribute", "ruled through military commanders paid with land tax"],
     ["Correct. The passage contrasts the Mexica, who built no large administration, with the Inca, who ruled provinces through officials, moved communities, built roads, and required mit'a.",
-      "Both empires took goods or labor from conquered peoples, so this is not a difference.",
+      "Both empires took goods and soldiers from conquered peoples, so this is not a difference.",
       "The passage says this of the Mexica and of Mali, not of the Inca.",
       "The passage describes this for the Delhi Sultanate, not the Inca."]),
   mcq("u1-n34", "u1-ns9", "1.4", "Causation", "difficult", "Which of the following best explains why the Mexica way of ruling, as described in the passage, left their empire open to attack when the Spanish arrived in 1519?",

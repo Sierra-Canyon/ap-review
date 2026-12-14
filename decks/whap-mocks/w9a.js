@@ -188,7 +188,7 @@ export default {
             "Their emissions had stayed equal to those of the United States since 1970.",
           ],
           why: [
-            "Source 1 shows China's emissions rising from 3,648 million tons in 2000 to far above the United States by 2010, so agreements covering only wealthy states left out the fastest-growing emitters.",
+            "Correct. Source 1 shows China's emissions rising from 3,648 million tons in 2000 to far above the United States by 2010, so agreements covering only wealthy states left out the fastest-growing emitters.",
             "Source 1 shows China's and India's emissions rising, not falling.",
             "Source 2 says the targets in the Paris Agreement were voluntary, not binding, and nothing in the sources says the populations fell.",
             "Source 1 shows that China and India produced far less than the United States in 1970, so their emissions were not equal.",
@@ -267,7 +267,7 @@ export default {
             "criticize the WTO, because it lowered trade barriers too quickly for American workers",
           ],
           why: [
-            "In 2000 Clinton was asking Congress to approve permanent normal trade relations with China, and the excerpt argues that trade would bring both markets for \"our products\" and political change.",
+            "Correct. In 2000 Clinton was asking Congress to approve permanent normal trade relations with China, and the excerpt argues that trade would bring both markets for \"our products\" and political change.",
             "Clinton describes China lowering its own tariffs and does not threaten new American tariffs.",
             "The Soviet Union had broken up in 1991, nine years before this speech.",
             "Clinton praises the effects of joining the WTO rather than criticizing the organization.",

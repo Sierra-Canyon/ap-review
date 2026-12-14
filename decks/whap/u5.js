@@ -256,13 +256,13 @@ export default [
   { id: "u5-m08", skill: "u5", type: "mcq", set: "u5-s3", topic: "5.3", reasoning: "Causation", difficulty: "moderate",
     question: "Which of the following pieces of evidence would best support the passage's argument about farming?",
     choices: [
-      "Enclosure and new crop rotations raised yields with fewer farmhands",
+      "English farm output rose while the share of farm workers fell",
       "The Irish Potato Famine of the 1840s killed about a million people",
       "Britain's Corn Laws taxed imported grain until their repeal in 1846",
       "Russian peasants stayed legally bound to the land until 1861",
     ],
     why: [
-      "Correct. The passage claims that changes in farming raised output while freeing workers for mines and mills; enclosure and the four-field rotation with turnips and clover did both in eighteenth-century England.",
+      "Correct. The passage claims that changes in farming raised output while freeing workers for mines and mills. Rising output from a shrinking share of farm workers is the evidence that claim needs, and in eighteenth-century England enclosure and the four-field rotation with turnips and clover produced it.",
       "The famine is a real event, but it came after British industrialization was well under way and shows a food disaster, not rising output.",
       "The Corn Laws are real, but they concern trade policy on grain, not how farm changes freed workers for industry.",
       "Russian serfdom is a contrast case and does not show what happened in Britain.",

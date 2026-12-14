@@ -24,7 +24,7 @@ export const sets = {
     id: "t67-s2", name: "Europeans and Indians in Natal, 1891 and 1904", intro: "Use the chart and tables below to answer the questions that follow.", label: "Chart",
     sources: [{ title: "Chart", blocks: [
       { svg: bars({ labels: NATAL.labels, values: NATAL.values.map((v) => v / 1000), y: [0, 120], step: 20, yname: "Thousands of people", fmt: (v) => v.toFixed(1), width: 600, height: 300,
-        alt: "Bar chart of the number of Europeans and of Indians in the colony of Natal, in thousands: " + NATAL.labels.map((n, i) => `${n}, ${(NATAL.values[i] / 1000).toFixed(1)}`).join("; ") + ". In 1891 Europeans slightly outnumbered Indians; by 1904 both groups had roughly doubled, and Asians slightly outnumbered Europeans." }),
+        alt: "Bar chart of the number of Europeans and of Indians in the colony of Natal, in thousands: " + NATAL.labels.map((n, i) => `${n}, ${(NATAL.values[i] / 1000).toFixed(1)}`).join("; ") + "." }),
         caption: "Europeans and Indians in the colony of Natal at the censuses of 1891 and 1904, in thousands" },
       { table: { head: ["Census", "Europeans", "Indians or Asians", "Total population"], rows: [["1891", "46,788", "41,142", "543,913"], ["1904", "97,109", "100,918", "1,108,754"]] } },
       { table: { head: ["1904 census, by sex", "Males", "Females"], rows: [["Europeans", "56,758", "40,351"], ["Asians", "63,497", "37,421"]] } },

@@ -18,7 +18,7 @@ export const sets = {
       { p: "We have furnished the British great material support and we will furnish far more in the future. ..." },
       { p: "So, I appeal to the owners of plants—to the managers—to the workers—to our own Government employees—to put every ounce of effort into producing these munitions swiftly and without stint. ..." },
       { p: "We must be the great arsenal of democracy. For us this is an emergency as serious as war itself. ..." },
-      { cite: "Franklin D. Roosevelt, fireside chat broadcast by radio, December 29, 1940, as published by The American Presidency Project, University of California, Santa Barbara. The agreement of September 27, 1940, was the Tripartite Pact among Germany, Italy, and Japan. The United States was not yet at war; France had fallen in June 1940, and Britain was being bombed.", url: "https://www.presidency.ucsb.edu/documents/fireside-chat-9", kind: "primary" },
+      { cite: "Franklin D. Roosevelt, fireside chat broadcast by radio, December 29, 1940, as published by The American Presidency Project, University of California, Santa Barbara. The agreement of September 27, 1940, was the Tripartite Pact among Germany, Italy, and Japan. The United States was not yet at war.", url: "https://www.presidency.ucsb.edu/documents/fireside-chat-9", kind: "primary" },
     ] }],
   },
   "t77-s2": {

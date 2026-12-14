@@ -179,7 +179,7 @@ export default {
             "Britain's loss of naval power, which left its ports open to German attack",
           ],
           why: [
-            "Germany feared that the United States, with its large economy and army, would tip the war against it, and hoped that a Mexican attack would keep American forces at home.",
+            "Correct. Germany feared that the United States, with its large economy and population, would tip the war against it, and hoped that a Mexican attack would keep American forces at home.",
             "Austria-Hungary broke apart only in 1918, after the telegram was sent.",
             "Japan joined the Allies in 1914 and took German colonies in the Pacific, but the telegram is about the United States.",
             "Britain's navy kept its power and blockaded Germany, which is why Germany announced submarine warfare.",
@@ -196,7 +196,7 @@ export default {
             "persuade the Ottomans to make peace, because the declaration offered them land",
           ],
           why: [
-            "In 1917 Britain was fighting Ottoman forces in Palestine and hoped to win Jewish support in Allied and neutral countries, while control of Palestine would also protect the route to the Suez Canal.",
+            "Correct. In 1917 Britain was fighting Ottoman forces in Palestine and hoped to win Jewish support in Allied and neutral countries, while control of Palestine would also protect the route to the Suez Canal.",
             "Palestine was still part of the Ottoman Empire in November 1917, so Britain did not yet rule it.",
             "The League of Nations did not exist until after the war.",
             "The declaration concerns the future of Ottoman land and offers the Ottoman government nothing.",

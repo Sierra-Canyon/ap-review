@@ -212,7 +212,7 @@ export default [
       "The Korean War, in which United Nations forces led by the United States fought North Korea"],
     ["Correct. The Cominform was founded in September 1947, months after both American policies were announced, to coordinate communist parties against them.",
       "NATO was founded in 1949, two years after the speech, so the speech could not be a response to it.",
-      "NATO was founded two years after the speech.",
+      "The Berlin Wall went up in 1961, fourteen years after the speech.",
       "The Korean War began in 1950, three years after the speech."], "moderate"),
   mcq("u8-n09", "u8-ns3", "8.2", "Comparison", "Zhdanov's division of the world into two camps is most similar to which American statement?",
     ["Truman's 1947 contrast between a free way of life and one based on terror",

@@ -47,7 +47,7 @@ export default {
           ["Correct. Mao says education had been \"the exclusive preserve of the landlords\" and that once their power ended, peasants began setting up evening schools of their own.",
             "He says the peasants were setting up new schools, not closing old ones.",
             "He says the peasants were organizing the schools themselves, and he mentions no teachers sent from Beijing.",
-            "He describes a dispute over school funds, so differences remained."], "moderate"),
+            "The excerpt says nothing about differences among peasants. It shows them as a group setting up their own schools, so a claim that all differences ended goes beyond the source."], "moderate"),
         M(3, "t84-s1", "Contextualization", "Mao wrote this report in 1927 partly to answer critics who were most likely",
           ["Nationalist leaders, many tied to landowning families, who feared the peasants", "Japanese officers, who feared the spread of rural schools", "Soviet leaders, who wanted the peasants to buy land from landlords", "Qing officials, who wanted to restore the examination system"],
           ["Correct. In 1927 the Communists were allied with the Nationalists, many of whose officers came from landowning families and who said the peasants were \"going too far.\"",

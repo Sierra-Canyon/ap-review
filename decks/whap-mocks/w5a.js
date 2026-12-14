@@ -65,7 +65,7 @@ export const sets = {
         { cite: "The National Petition of the Chartist movement, a British working-class reform movement, adopted in 1838 and presented to the House of Commons in 1839. Text from The Life and Struggles of William Lovett (New York: Knopf, 1920), as excerpted in the Internet Modern History Sourcebook, Fordham University.", url: "https://sourcebooks.web.fordham.edu/mod/1838chartism.asp", kind: "primary" },
       ] },
       { title: "Source 2", blocks: [
-        { p: "Many historians argue that the Chartist movement failed in the short run but succeeded in the long run. Parliament rejected the Chartists' petitions in 1839, 1842, and 1848, and the movement faded after 1848. But five of the six demands in the People's Charter later became law in Britain. The property qualification for members of Parliament ended in 1858, the secret ballot came in 1872, and votes for all men over the age of twenty-one came in 1918, along with payment for members of Parliament in 1911. Only the demand for annual elections to Parliament was never adopted. Historians also note that the large Chartist meetings taught workers to organize and helped win later reforms in working conditions." },
+        { p: "Many historians argue that the Chartist movement failed in the short run but succeeded in the long run. Parliament rejected the Chartists' petitions in 1839, 1842, and 1848, and the movement faded after 1848. But five of the six demands in the People's Charter later became law in Britain. The property qualification for members of Parliament ended in 1858, the secret ballot came in 1872, payment for members of Parliament came in 1911, and votes for all men over the age of twenty-one came in 1918. Districts of more equal size came gradually, through redistribution laws such as the one of 1885. Only the demand for annual elections to Parliament was never adopted. Historians also note that the large Chartist meetings taught workers to organize and helped win later reforms in working conditions." },
         { cite: "Practice passage written for this review, summarizing an interpretation held by many historians.", kind: "practice" },
       ] },
     ],
@@ -244,7 +244,7 @@ export default {
             "warn that factory work would harm workers, because European factories had harmed theirs",
           ],
           why: [
-            "Writing as Secretary of the Treasury, Hamilton argues that because other nations pay bounties to their own producers, \"the interference and aid of their own government are indispensible\" for new American manufacturers.",
+            "Correct. Writing as Secretary of the Treasury, Hamilton argues that because other nations pay bounties to their own producers, \"the interference and aid of their own government are indispensible\" for new American manufacturers.",
             "This is the laissez-faire position, which Hamilton's call for government \"interference and aid\" rejects.",
             "Hamilton asks for government aid to help American producers compete; the excerpt does not call for banning imports or judge their quality.",
             "The excerpt is about competition with foreign producers, not the health of workers.",
@@ -303,13 +303,13 @@ export default {
         { id: "w5a-m14", skill: "u5", type: "mcq", set: "w5a-s5", topic: "5.7", reasoning: "Continuity and change", difficulty: "difficult",
           question: "Source 2 best supports which conclusion about the demands in Source 1?",
           choices: [
-            "Most of the demands were later adopted by Parliament, though not as Chartists had asked.",
+            "Most of the demands were adopted by Parliament, but only decades later.",
             "None of the demands was ever adopted, because Parliament rejected every petition.",
             "All of the demands were adopted in 1839 when Parliament accepted the petition.",
             "The demands ended after 1848 because workers no longer wanted the vote.",
           ],
           why: [
-            "Source 2 says that five of the six demands of the People's Charter later became law, while Parliament rejected the petitions at the time.",
+            "Correct. Source 2 says that Parliament rejected the petitions at the time, but five of the six demands of the People's Charter became law between 1858 and 1918.",
             "Source 2 says five of the six demands later became law, so the claim that none was adopted is wrong.",
             "Source 2 says Parliament rejected the petitions of 1839, 1842, and 1848.",
             "Source 2 says the movement faded after 1848, but it says most demands later became law and does not say workers stopped wanting the vote.",

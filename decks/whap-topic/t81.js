@@ -104,7 +104,7 @@ export default {
           "The response names and explains a specific link.",
           ["The war left European powers such as Britain and France economically exhausted and less able to hold their colonies.", "Japan's wartime conquest of European colonies in Asia showed that European rule could be broken.", "Colonial soldiers who fought for the Allies returned home demanding the freedom they had fought for, as in India and Africa."],
           ["\"The war ended.\" This explains no link.", "\"The United States wanted more colonies.\" This is inaccurate.", "\"Decolonization happened in 1919.\" This is false."],
-          "Japan's conquest of British Malaya, Dutch Indonesia, and French Indochina between 1941 and 1942 showed that European rule could be overthrown. When the Europeans returned in 1945, nationalists such as Sukarno in Indonesia refused to accept their return.",
+          "Japan's conquest of British Malaya and the Dutch East Indies in 1941 and 1942 showed that European rule could be overthrown. When the Europeans returned in 1945, nationalists such as Sukarno in Indonesia refused to accept their return.",
           "The war led to independence."),
       ] },
   ],

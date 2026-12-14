@@ -131,13 +131,13 @@ export default {
         { id: "w8a-m03", skill: "u8", type: "mcq", set: "w8a-s1", topic: "8.4", reasoning: "Causation", difficulty: "difficult",
           question: "The American policy described in the third paragraph of the excerpt was most directly a response to which Soviet policy?",
           choices: [
-            "Support for communist governments in the lands the Soviets occupied",
+            "Running its zone of Germany apart from the other zones",
             "Payment of reparations to the western zones of Germany",
             "Withdrawal of all Soviet troops from eastern Europe in 1946",
             "A blockade of West Berlin that cut off supplies in 1946",
           ],
           why: [
-            "As the Soviets took reparations from their zone and backed communist parties across eastern Europe, the Americans and British joined their zones economically, which led toward West Germany and the spread of the Cold War.",
+            "Correct. The Soviets ran their zone as a self-contained unit, taking reparations from it and keeping its food from the western zones. The United States answered by offering to merge its zone with any willing zone, Britain agreed, and the merged zone led toward a separate West Germany.",
             "The Soviets took reparations from their own zone and did not pay reparations to the western zones.",
             "Soviet troops stayed in eastern Europe for decades, and they did not leave in 1946.",
             "The Berlin blockade began in 1948, after the speech, and was itself a response to western policy.",
@@ -170,7 +170,7 @@ export default {
             "The UN declaration on independence, because it called for an end to colonial rule",
           ],
           why: [
-            "Both treaties set up collective defense, with each member agreeing that an attack on another member would endanger its own safety.",
+            "Correct. Both treaties set up collective defense, with each member agreeing that an attack on another member would endanger its own safety.",
             "The Non-Aligned Movement rejected the kind of bloc alliance that Article IV creates.",
             "The Truman Doctrine also aimed at communism, but it was a one-sided offer of aid, not a mutual defense pact among members.",
             "That declaration concerned decolonization, not military defense among allies.",
@@ -186,7 +186,7 @@ export default {
             "New states formed their alliances only with each other.",
           ],
           why: [
-            "Thailand, the Philippines, and Pakistan were among the members, so newly independent states were drawn into the American-led alliance system against communism.",
+            "Correct. The Philippines (independent in 1946) and Pakistan (1947) joined, so newly independent states were drawn into the American-led alliance system against communism. Thailand, the third Asian member, had never been a colony.",
             "The treaty is an alliance backed by the United States, not a pact to keep out both superpowers.",
             "The members were independent states joining a treaty, not states giving up independence.",
             "The treaty includes the United States, Britain, France, Australia, and New Zealand, so it was not limited to Asian states.",

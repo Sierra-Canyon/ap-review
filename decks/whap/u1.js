@@ -645,7 +645,7 @@ export default [
       "Correct. The passage describes Muslim rule shrinking in Iberia. The fall of Granada in 1492 ended it. Jews were expelled that same year, and Muslims were forced to convert in the decades after.",
       "The Ottoman capture of Constantinople came soon after this period, but it expanded Muslim rule in southeastern Europe, the opposite of the Iberian trend.",
       "The Umayyad conquest of Iberia began in 711, before the period, and it brought Muslim rule to Iberia rather than ending it.",
-      "The sack of Baghdad came before the period's end but concerns Mongol conquest in Southwest Asia, not the Christian advance in Iberia that the last sentence describes.",
+      "The Mongol sack of Baghdad in 1258 was a conquest in Southwest Asia. It has nothing to do with the Christian advance in Iberia that the last sentence describes.",
     ],
     answer: 0 },
 

@@ -134,7 +134,7 @@ export default {
           why: [
             "Correct. Mongke's death in 1259 set off a war among his brothers, and the empire divided into the Yuan, the Ilkhanate, the Chagatai Khanate, and the Golden Horde. Each khanate pursued its own aims, and the campaigns shown after 1260 were those of Khubilai, who ruled China as the Yuan dynasty.",
             "Ain Jalut stopped the Mongol advance toward Egypt, but the Mongol Ilkhanate went on ruling Persia and Iraq until the 1330s.",
-            "The western khans did become Muslim, but only from the 1290s on, and they kept fighting: the Ilkhanate fought the Mamluks and the Golden Horde for decades. Their conversion does not explain why the later campaigns on the map came from China.",
+            "Some western khans did become Muslim, Berke of the Golden Horde in the 1250s and the Ilkhans from 1295, but they kept fighting: the Ilkhanate fought the Mamluks and the Golden Horde for decades. Their conversion does not explain why the later campaigns on the map came from China.",
             "The Ming drove the Mongols from China in 1368, long after the campaigns on the map.",
           ],
           answer: 0 },

@@ -84,7 +84,7 @@ export default {
         M(7, "t99-s2", "Comparison", "Urban growth in Asia, Africa, and Latin America after 1950 was most similar to urban growth in Britain during the Industrial Revolution in that both",
           ["drew rural migrants into crowded, poor housing", "were driven mainly by new factory machinery", "came mostly from immigrants crossing oceans", "ended urban poverty within one generation"],
           ["Correct. In both, rural people moved to cities faster than housing and services could be built.",
-            "Factories drove British growth, but the passage says many newcomers after 1950 worked in jobs without contracts, not mainly in factories.",
+            "Factories drove British growth, but the passage gives lower death rates and the search for work, not new machinery, as the causes after 1950.",
             "The passage says the migrants came from the countryside of their own countries.",
             "The passage describes informal settlements and insecure work, so poverty remained."],
           "difficult"),

@@ -4,7 +4,7 @@
 const partition = {
   id: "e1-partition",
   caption: "The partition of British India, August 1947: the two new states and some of their cities (borders not drawn). Lahore and Amritsar, about 50 kilometers apart, ended up in different states.",
-  alt: "Map of South Asia in 1947. The region marked WEST PAKISTAN holds Karachi and Lahore. The region marked INDIA holds New Delhi, Amritsar, and Calcutta. The region marked EAST PAKISTAN, in eastern Bengal, holds Dhaka, and it lies far to the east of West Pakistan with India between them. Lahore, in West Pakistan, and Amritsar, in India, are close together in the Punjab.",
+  alt: "Map of South Asia in 1947. The region marked WEST PAKISTAN holds Karachi and Lahore. The region marked INDIA holds New Delhi, Amritsar, and Calcutta. The region marked EAST PAKISTAN, in eastern Bengal near the Bay of Bengal, holds Dhaka. Lahore and Amritsar are close together in the Punjab.",
   bbox: [60, 6, 96, 38], width: 640, height: 560,
   regions: [
     { name: "WEST PAKISTAN", at: [67.5, 29.5], size: 12 },
@@ -32,7 +32,7 @@ const partition = {
 const suez = {
   id: "e1-suez",
   caption: "Two sea routes from London to Bombay after the Suez Canal opened in 1869 (routes approximate)",
-  alt: "Map from Britain to India. One line runs south from London along the Atlantic coast of Africa, around the Cape of Good Hope, and northeast across the Indian Ocean to Bombay. A second, much shorter line runs from London through the Strait of Gibraltar and the Mediterranean to Port Said, through the Suez Canal to Suez, down the Red Sea past Aden, and across the Arabian Sea to Bombay.",
+  alt: "Map from Britain to India. One line runs south from London along the Atlantic coast of Africa, around the Cape of Good Hope, and northeast across the Indian Ocean to Bombay. A second line runs from London through the Strait of Gibraltar and the Mediterranean to Port Said, through the Suez Canal to Suez, down the Red Sea past Aden, and across the Arabian Sea to Bombay.",
   bbox: [-20, -38, 80, 56], width: 640, height: 600,
   regions: [
     { name: "AFRICA", at: [20, 8], size: 14 },

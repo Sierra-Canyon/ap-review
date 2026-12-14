@@ -74,7 +74,7 @@ export default {
             "The passage says it was carried from place to place, not that it began everywhere at once.",
             "The passage mentions closings as a response but does not say they came too late or explain the spread."],
           "difficult"),
-        M(6, "t92-s2", "Comparison", "The 1918 pandemic differed from later outbreaks such as polio in that in 1918",
+        M(6, "t92-s2", "Comparison", "The 1918 pandemic differed from the later fight against polio in that in 1918",
           ["doctors had no vaccine or drugs against the disease", "the disease struck mainly children under the age of five", "the disease spread mainly through contaminated water", "one global health agency coordinated the response"],
           ["Correct. The virus had not been identified, and neither a vaccine nor antibiotics existed, while polio was fought with the Salk and Sabin vaccines.",
             "Polio mainly struck children; the 1918 flu killed many healthy young adults.",

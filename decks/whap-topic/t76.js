@@ -15,7 +15,7 @@ export const sets = {
       { p: "(2) The United Kingdom, France and Italy agree that the evacuation of the territory shall be completed by the 10th October, without any existing installations having been destroyed, and that the Czechoslovak Government will be held responsible for carrying out the evacuation without damage to the said installations. ..." },
       { p: "(4) The occupation by stages of the predominantly German territory by German troops will begin on 1st October. ..." },
       { p: "(7) There will be a right of option into and out of the transferred territories, the option to be exercised within six months from the date of this agreement. ..." },
-      { cite: "Agreement concluded at Munich, September 29, 1938, between Germany, Great Britain, France and Italy, signed by Adolf Hitler, Neville Chamberlain, Edouard Daladier, and Benito Mussolini, as published by the Avalon Project, Yale Law School. Czechoslovakia, which had a defensive alliance with France, was not invited to the conference. The \"right of option\" let residents choose which state to belong to.", url: "https://avalon.law.yale.edu/imt/munich1.asp", kind: "primary" },
+      { cite: "Agreement concluded at Munich, September 29, 1938, between Germany, Great Britain, France and Italy, signed by Adolf Hitler, Neville Chamberlain, Edouard Daladier, and Benito Mussolini, as published by the Avalon Project, Yale Law School. Czechoslovakia had a defensive alliance with France. The \"right of option\" let residents choose which state to belong to.", url: "https://avalon.law.yale.edu/imt/munich1.asp", kind: "primary" },
     ] }],
   },
   "t76-s2": {

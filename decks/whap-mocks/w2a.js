@@ -182,10 +182,10 @@ export default {
         { id: "w2a-m08", skill: "u2", type: "mcq", set: "w2a-s3", topic: "2.1", reasoning: "Causation", difficulty: "moderate",
           question: "Which of the following best explains why the Italian posts at Tana and Kaffa could prosper in the early fourteenth century?",
           choices: [
-            "The Golden Horde ruled the steppe, because Mongol rule kept the caravan routes open",
-            "The Ottoman sultans held the straits, because they protected Italian ships passing through",
-            "The Byzantine Empire had regained the Crimea, because it granted ports to its Italian allies",
-            "The Mamluk Sultanate had closed Egypt, because it wanted Italians to use the northern route",
+            "The Golden Horde ruled the steppe, and its rule kept the caravan routes open",
+            "The Ottoman sultans held the straits, and they protected Italian ships passing through",
+            "The Byzantine Empire had regained the Crimea, and it granted ports to its Italian allies",
+            "The Mamluk Sultanate had closed Egypt, so Italians had to use the northern route",
           ],
           why: [
             "Kaffa was granted to the Genoese by the Golden Horde, and under Mongol rule caravans crossed the steppe from Tana through Sarai toward Central Asia and China, the route the map labels on the Golden Horde's lands.",

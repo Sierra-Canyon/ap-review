@@ -99,8 +99,8 @@ export default {
         // ===== SAQ: The Philippines =====
         Q("a", "Identify ONE reason, described in the passage, that the United States kept the Philippines after 1898.",
           "The response names one reason from the passage.",
-          ["American leaders wanted the islands as a base for trade with China.", "The United States bought the islands from Spain for 20 million dollars in the peace treaty.", "The American victory in Manila Bay gave the United States control of the area."],
-          ["\"Filipinos asked to be ruled by the United States.\" The passage says they declared independence.", "\"The Philippines were rich in oil.\" This is not in the passage.", "\"The United States wanted to help Spain.\" This is not supported."],
+          ["American leaders wanted the islands as a base for trade with China.", "Leaders saw the Philippines as a stepping stone to China's large market.", "After the victory in Manila Bay, American leaders chose to hold the islands as a base for trade in Asia, especially with China."],
+          ["\"Filipinos asked to be ruled by the United States.\" The passage says they declared independence.", "\"The Philippines were rich in oil.\" This is not in the passage.", "\"The United States paid Spain 20 million dollars.\" This tells how the United States got the islands, not why it kept them."],
           "The passage says American leaders decided to keep the islands as a base for trade with China, whose large market many Americans hoped to enter.",
           "The United States wanted the islands."),
         Q("b", "Explain ONE way the American conquest of the Philippines was similar to European imperial expansion in the period 1750 to 1900.",

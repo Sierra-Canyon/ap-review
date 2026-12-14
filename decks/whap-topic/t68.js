@@ -16,7 +16,7 @@ export const sets = {
     sources: [{ title: "Source", blocks: [
       { p: "ARTICLE VI. ... From the date of the exchange of the ratifications of this Act until the said Treaty and Convention are brought into actual operation, the Japanese Government; its officials; commerce; navigation; frontier intercourse and trade; industries; ships and subjects, shall, in every respect, be accorded by China most favored nation treatment." },
       { p: "China makes in addition the following concessions ... 1st.-- The following cities, towns and ports, in addition to those already opened, shall be opened to the trade, residence, industries and manufactures of Japanese subjects ...: 1.-- Shashih in the Province of Hupeh. 2.-- Chung King in the Province of Szechuan. 3.-- Suchow in the Province of Kiang Su. 4.-- Hangchow in the Province of Chekiang. ... 4th.-- Japanese subjects shall be free to engage in all kinds of manufacturing industries in all the open cities, towns and ports of China, and shall be at liberty to import into China all kinds of machinery paying only the stipulated import duties thereon." },
-      { cite: "Treaty of Peace between the Empire of Japan and the Empire of China (Treaty of Shimonoseki), signed April 17, 1895, by Itō Hirobumi and Mutsu Munemitsu for Japan and Li Hongzhang for China, ending the Sino-Japanese War of 1894 and 1895, Article VI, English text as published in \"The World and Japan\" Database (National Graduate Institute for Policy Studies and the University of Tokyo); two printing errors in that text corrected, and the bracketed explanation added for this review. Shashih is Shashi, Chung King is Chongqing, Suchow is Suzhou, and Hangchow is Hangzhou. Six days later, Russia, France, and Germany pressed Japan to return the Liaodong Peninsula, which it did in exchange for a larger indemnity.", url: "https://worldjpn.net/documents/texts/pw/18950417.T1E.html", kind: "primary" },
+      { cite: "Treaty of Peace between the Empire of Japan and the Empire of China (Treaty of Shimonoseki), signed April 17, 1895, by Itō Hirobumi and Mutsu Munemitsu for Japan and Li Hongzhang for China, ending the Sino-Japanese War of 1894 and 1895, Article VI, English text as published in \"The World and Japan\" Database (National Graduate Institute for Policy Studies and the University of Tokyo); two printing errors in that text corrected. Shashih is Shashi, Chung King is Chongqing, Suchow is Suzhou, and Hangchow is Hangzhou. Six days later, Russia, France, and Germany pressed Japan to return the Liaodong Peninsula, which it did in exchange for a larger indemnity.", url: "https://worldjpn.net/documents/texts/pw/18950417.T1E.html", kind: "primary" },
     ] }],
   },
   "t68-s2": {
@@ -26,7 +26,7 @@ export const sets = {
         alt: "Bar chart of the percent of each region's land held by European colonial powers and the United States in 1876: " + SUPAN.regions.map((r, i) => `${r}, ${SUPAN.y1876[i].toFixed(1)}`).join("; ") + "." }),
         caption: "Percent of each region's land held by European colonial powers and the United States, 1876" },
       { svg: bars({ labels: SUPAN.regions, values: SUPAN.y1900, y: [0, 100], step: 20, yname: "Percent of land", fmt: (v) => v.toFixed(1), width: 560, height: 300,
-        alt: "Bar chart of the percent of each region's land held by European colonial powers and the United States in 1900: " + SUPAN.regions.map((r, i) => `${r}, ${SUPAN.y1900[i].toFixed(1)}`).join("; ") + ". Africa rose from about a tenth to about nine tenths, Polynesia to almost all, Asia changed little, and the Americas stayed about the same." }),
+        alt: "Bar chart of the percent of each region's land held by European colonial powers and the United States in 1900: " + SUPAN.regions.map((r, i) => `${r}, ${SUPAN.y1900[i].toFixed(1)}`).join("; ") + "." }),
         caption: "Percent of each region's land held by European colonial powers and the United States, 1900" },
       { table: { head: ["Region", "1876", "1900", "Change"], rows: SUPAN.regions.map((r, i) => [r, SUPAN.y1876[i].toFixed(1), SUPAN.y1900[i].toFixed(1), (SUPAN.y1900[i] - SUPAN.y1876[i] > 0 ? "+" : "") + (SUPAN.y1900[i] - SUPAN.y1876[i]).toFixed(1)]) } },
       { cite: "Figures of the German geographer Alexander Supan, Die territoriale Entwicklung der europäischen Kolonien (1906), as given in the table \"Percentage of territory belonging to the European colonial powers (including the United States)\" in V. I. Lenin, Imperialism, the Highest Stage of Capitalism (written 1916, published 1917), chapter VI. \"Polynesia\" means the islands of the Pacific.", url: "https://www.marxists.org/archive/lenin/works/1916/imp-hsc/ch06.htm", kind: "data" },
@@ -35,7 +35,7 @@ export const sets = {
   "t68-s3": {
     id: "t68-s3", name: "Africa in 1900", intro: SAQ,
     sources: [{ title: "Source", blocks: [
-      { p: "Many historians argue that the colonial conquest of Africa between 1880 and 1900 changed the continent more quickly than any earlier event since the Atlantic slave trade. In 1870, Europeans ruled only about a tenth of Africa, mostly along the coasts. By 1900, only Ethiopia and Liberia remained independent. Colonial borders, often drawn in Europe, cut across older states and peoples. Colonial governments taxed Africans in cash, which forced many to grow export crops or work for wages in mines and on plantations. Railways were built from the mines and plantations to the ports, not to link African regions with one another. At the same time, African rulers, merchants, and religious leaders found ways to resist, negotiate, or work within the new order, and mission schools trained a small group of Africans who would later lead movements for independence." },
+      { p: "Many historians argue that the colonial conquest of Africa between 1880 and 1900 changed the continent faster than anything since the Atlantic slave trade. In 1870, Europeans ruled only about a tenth of Africa, mostly along the coasts. By 1900, only Ethiopia and Liberia remained independent. Colonial borders, often drawn in Europe, cut across older states and peoples. Colonial governments taxed Africans in cash, which forced many to grow export crops or work for wages in mines and on plantations. Railways were built from the mines and plantations to the ports, not to link African regions with one another. At the same time, African rulers, merchants, and religious leaders found ways to resist, negotiate, or work within the new order, and mission schools trained a small group of Africans who would later lead movements for independence." },
       PRACTICE,
     ] }],
   },
@@ -47,8 +47,8 @@ export default {
       items: [
         // ===== Set 1: Shimonoseki =====
         M(1, "t68-s1", "Claims and evidence in sources", "Article VI best supports which claim about Japan's aims in China in 1895?",
-          ["Japan sought the trade and industrial rights that Western powers held.", "Japan sought to end all trade between itself and China.", "Japan sought to place China's ports under Russian control.", "Japan sought to give up the rights it had won in the war."],
-          ["Correct. Japan asked for most favored nation treatment, more open ports, and the right to run factories there, the kind of privileges European powers already had.",
+          ["Japan sought trade privileges like those the Western powers held.", "Japan sought to end all trade between itself and China.", "Japan sought to place China's ports under Russian control.", "Japan sought to give up the rights it had won in the war."],
+          ["Correct. Japan asked for most favored nation treatment and more open ports, privileges the Western powers already held, and also won the right to run factories in the open ports, which those powers then claimed too.",
             "The article opens more trade and more ports to Japanese subjects.",
             "Russia is not mentioned, and Japan was claiming rights for itself.",
             "The article adds concessions to those Japan won, so it does not give them up."],
@@ -62,7 +62,7 @@ export default {
           "moderate"),
         M(3, "t68-s1", "Continuity and change", "Article VI's right for Japanese subjects to run factories in the open ports most directly shows that",
           ["Japan was now using unequal treaties as Western powers had", "Japan was now itself bound by an unequal treaty", "China was now ending its trade with all other states", "Japan was now returning to its Tokugawa policies"],
-          ["Correct. Britain and others had won such privileges in China after 1842, and in 1895 Japan won similar ones, joining the powers that pressed China.",
+          ["Correct. Britain and others had forced unequal treaties on China after 1842, and in 1895 Japan won similar privileges, and more, joining the powers that pressed China.",
             "In this treaty it is Japan that wins the privileges and China that gives them.",
             "The article opens more ports to trade and does not end China's trade.",
             "The Tokugawa had restricted foreign contact, and this article seeks wider access to China."],
@@ -71,7 +71,7 @@ export default {
           ["The Russo-Japanese War of 1904 and 1905", "Japan's return of Taiwan to China in 1898", "The Boxer attacks on foreigners in China", "China's alliance with Japan against Russia"],
           ["Correct. Russia soon leased Port Arthur on the same peninsula Japan had been forced to return, angering Japan and leading to war.",
             "Japan kept Taiwan until 1945.",
-            "The Boxer Rising of 1900 grew from anger at foreign influence and missionaries, not from this intervention.",
+            "The Boxer Rising of 1900 grew mainly from anger at missionaries and foreign influence in northern China, and its link to this intervention is indirect at most.",
             "China signed a secret alliance with Russia against Japan in 1896, the reverse of this choice."],
           "difficult"),
         // ===== Set 2: Chart of colonial rule by region =====

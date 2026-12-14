@@ -29,7 +29,7 @@ export const sets = {
         alt: "Bar chart of the land area of each great power's colonies in 1876, in millions of square kilometers: " + POWERS.names.map((n, i) => `${n}, ${POWERS.area1876[i] ? POWERS.area1876[i].toFixed(1) : "none"}`).join("; ") + "." }),
         caption: "Land area of each power's colonies in 1876, in millions of square kilometers" },
       { svg: bars({ labels: POWERS.names, values: POWERS.area1914, y: [0, 35], step: 5, yname: "Million square kilometers", fmt: (v) => v.toFixed(1), width: 600, height: 300,
-        alt: "Bar chart of the land area of each great power's colonies in 1914, in millions of square kilometers: " + POWERS.names.map((n, i) => `${n}, ${POWERS.area1914[i].toFixed(1)}`).join("; ") + ". Britain's colonies grew, France's grew more than tenfold, and Germany, the United States, and Japan, which had none in 1876, all held colonies by 1914." }),
+        alt: "Bar chart of the land area of each great power's colonies in 1914, in millions of square kilometers: " + POWERS.names.map((n, i) => `${n}, ${POWERS.area1914[i].toFixed(1)}`).join("; ") + "." }),
         caption: "Land area of each power's colonies in 1914, in millions of square kilometers" },
       { table: { head: ["Power", "Colonial area, 1876", "Colonial population, 1876", "Colonial area, 1914", "Colonial population, 1914"],
         rows: POWERS.names.map((n, i) => [n, POWERS.area1876[i] ? POWERS.area1876[i].toFixed(1) : "none", POWERS.pop1876[i] ? POWERS.pop1876[i].toFixed(1) : "none", POWERS.area1914[i].toFixed(1), POWERS.pop1914[i].toFixed(1)]) } },

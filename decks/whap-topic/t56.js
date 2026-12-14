@@ -67,7 +67,7 @@ export default {
           ["Correct. The map shows his forces fighting in Arabia, Sudan, Greece, Syria, and Anatolia between 1812 and 1839.",
             "The map shows campaigns in almost every decade from the 1810s to the 1830s.",
             "The map marks battles, sieges, and captures, not purchases.",
-            "Only the fleet sent to Greece reached Europe; most campaigns were in Africa and Southwest Asia."], "easy"),
+            "Only the expedition to Greece reached Europe; most campaigns were in Africa and Southwest Asia."], "easy"),
         M(6, "t56-s2", "Causation", "In 1840 and 1841, Britain and other powers forced Muhammad Ali to give up Syria and cut his army. The battles marked at Konya and Nezib help explain this because they",
           ["showed his army could threaten the Ottoman sultan", "showed that Egypt's navy ruled the Mediterranean", "were fought against British and French armies", "gave Egyptian ships control of the Suez route"],
           ["Correct. Victories deep in Anatolia put Istanbul within reach, and the powers wanted to keep the Ottoman Empire intact.",

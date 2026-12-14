@@ -281,13 +281,13 @@ export default [
     choices: [
       "Revolts against British rule in Iraq and French rule in Syria in the 1920s",
       "The Berlin Conference of 1884 to 1885, which set rules for claiming Africa",
-      "The Atlantic Charter of 1941, which endorsed self-government for all peoples",
+      "The Treaty of Sevres of 1920, which divided Ottoman lands among the Allies",
       "The Balfour Declaration of 1917, which backed a Jewish homeland in Palestine",
     ],
     why: [
       "Correct. Uprisings in Iraq in 1920 and in Syria from 1925 showed that people in the mandates rejected outside rule and were ready to govern themselves.",
       "The Berlin Conference came decades earlier and expanded European control instead of challenging it.",
-      "The Atlantic Charter spoke of self-government, but it was a statement by two outside powers, not an action by people in the mandates.",
+      "The Treaty of Sevres carried out the division of Ottoman lands among the victors, so it applied the mandate system instead of challenging it.",
       "The Balfour Declaration was a British promise that shaped the Palestine mandate; it did not show the mandated peoples governing themselves.",
     ],
     answer: 0 },

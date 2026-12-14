@@ -3,7 +3,7 @@
 const smallpox = {
   id: "u9-smallpox",
   caption: "The last cases of smallpox in each region, 1971 to 1977, and the headquarters of the World Health Organization",
-  alt: "Map from South America to Southeast Asia marking the place and year of the last smallpox case in each region. Rio de Janeiro, Brazil, 1971, the last case in the Americas. Java, Indonesia, 1972. Bhola Island, Bangladesh, 1975, the last case in Asia. El Kere, Ethiopia, 1976. Merca, Somalia, 1977, the last natural case in the world. A larger dot marks Geneva, Switzerland, the headquarters of the World Health Organization. The last cases move from the Americas and Southeast Asia to South Asia and then to the Horn of Africa.",
+  alt: "Map from South America to Southeast Asia marking the place and year of the last smallpox case in each region. Rio de Janeiro, Brazil, 1971, the last case in the Americas. Java, Indonesia, 1972. Bhola Island, Bangladesh, 1975, the last case in Asia. El Kere, Ethiopia, 1976. Merca, Somalia, 1977, the last natural case in the world. A larger dot marks Geneva, Switzerland, the headquarters of the World Health Organization.",
   bbox: [-75, -36, 120, 54], width: 780, height: 440,
   regions: [
     { name: "SOUTH AMERICA", at: [-58, -8], size: 10 }, { name: "AFRICA", at: [20, 16], size: 11 }, { name: "EUROPE", at: [22, 52], size: 10 },

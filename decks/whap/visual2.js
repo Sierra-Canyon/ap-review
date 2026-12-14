@@ -30,7 +30,7 @@ export const sets = {
     id: "u6-vs2", name: "Ireland's population, 1841 to 1911", intro: "Use the chart below to answer the questions that follow.", label: "Chart",
     sources: [{ title: "Chart", blocks: [
       { svg: bars({ labels: ireland.years, values: ireland.pop, y: [0, 7], step: 1, yname: "Millions of people", fmt: (v) => v.toFixed(2), width: 560, height: 300,
-        alt: "Bar chart of the population, in millions, of the area that is now the Republic of Ireland at each census: " + ireland.years.map((y, i) => `${y}, ${ireland.pop[i].toFixed(2)}`).join("; ") + ". The largest drop is between 1841 and 1851, and the population keeps falling at every census after that." }),
+        alt: "Bar chart of the population, in millions, of the area that is now the Republic of Ireland at each census: " + ireland.years.map((y, i) => `${y}, ${ireland.pop[i].toFixed(2)}`).join("; ") + "." }),
         caption: "Population of the area of the present Republic of Ireland at each census, 1841 to 1911, in millions" },
       { table: { head: ["Year", ...ireland.years], rows: [["Millions", ...ireland.pop.map((v) => v.toFixed(2))]] } },
       { cite: "Central Statistics Office (Ireland), Statistical Yearbook of Ireland 2016, Table 2.1, \"Population of each province, 1841 to 2016\" (totals for the area of the present state; 6,528,799 in 1841 and 3,139,688 in 1911). The Great Famine lasted from 1845 to about 1852.", url: "https://www.cso.ie/en/releasesandpublications/ep/p-syi/psyi2016/people/cen/", kind: "data" },
@@ -147,10 +147,10 @@ export default [
       "It shows traders in a port town, not life at sea."],
     "moderate"),
   mcq("u4-v06", "u4-vs2", "4.4", "Making connections", "The priests in black robes shown on the screen are best understood as evidence of",
-    ["Catholic missions that came with Portuguese trade", "Protestant churches that Dutch traders founded in Japan", "a Japanese ban on Christianity in force during the 1500s", "the conversion of the Tokugawa shogun to Christianity"],
+    ["Catholic missions that came with Portuguese trade", "Protestant churches that Dutch traders founded in Japan", "a Tokugawa law that made Christianity Japan's official faith", "the conversion of the Tokugawa shogun to Christianity"],
     ["Correct. Jesuits traveled with Portuguese traders and won many converts in Japan before the Tokugawa bans.",
       "The caption names the priests as Jesuits, a Catholic order, and the Dutch did not reach Japan until 1600.",
-      "The ban came in 1614, and the screen shows missionaries welcomed.",
+      "The Tokugawa did the opposite. They banned Christianity in 1614.",
       "No shogun converted."],
     "easy"),
   // ---------------------------------------------------------------- Yoshifuji print

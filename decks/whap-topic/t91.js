@@ -98,7 +98,7 @@ export default {
         // ===== SAQ: Mobile phones =====
         Q("a", "Identify ONE way mobile phones changed economic life in Africa, as described in the passage.",
           "The response names one change from the passage.",
-          ["Farmers and fishers checked prices in different markets before selling.", "M-Pesa let people send and receive money by text message.", "Phones spread quickly because networks needed towers, not wires to every home."],
+          ["Farmers and fishers checked prices in different markets before selling.", "M-Pesa let people send and receive money by text message.", "Within a decade of 2007, most Kenyan households used their phones to send and receive money."],
           ["\"Phones spread rumors.\" This is a social effect, not economic.", "\"Rural areas lacked electricity.\" This is a limit.", "\"Landlines were common in 2000.\" The passage says the opposite."],
           "The passage says farmers and fishers used phones to check prices in different markets before selling their goods.",
           "Phones changed things."),

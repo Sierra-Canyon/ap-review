@@ -57,7 +57,7 @@ export const sets = {
       { title: "Source", blocks: [
         { p: "Another Grievance was, when their King sold Land, the English wold say, it was more than they agreed to, and a Writing must be prove against all them, and sum of their Kings had dun Rong to sell so much. He left his Peopell none, and sum being given to Drunknes the English made them drunk and then cheated them in Bargains, but now ther Kings wear forwarned not for to part with Land, for nothing in Cumparison to the Value thereof." },
         { p: "Now home the English had owned for King or Queen, they wold disinheret, and make another King that wold give or sell them these Lands; that now, they had no Hopes left to kepe ani Land." },
-        { cite: "John Easton, deputy governor of Rhode Island and a Quaker, A Relacion of the Indyan Warre (written 1675), reporting what Metacom (called King Philip by the English), the Wampanoag leader, and his men told a party of Rhode Island colonists at a meeting about a week before King Philip's War began. The \"King\" is Metacom and \"their King's Father\" is Massasoit. Original spelling. From John Easton, A Narrative of the Causes which led to Philip's Indian War, of 1675 and 1676, ed. Franklin B. Hough (Albany: J. Munsell, 1858).", url: "https://www.gutenberg.org/cache/epub/79766/pg79766-images.html", kind: "primary" },
+        { cite: "John Easton, deputy governor of Rhode Island and a Quaker, A Relacion of the Indyan Warre (written 1675), reporting what Metacom (called King Philip by the English), the Wampanoag leader, and his men told a party of Rhode Island colonists at a meeting about a week before King Philip's War began. \"King\" and \"Queen\" are the English words for Native sachems, or leaders, such as Metacom. Original spelling. From John Easton, A Narrative of the Causes which led to Philip's Indian War, of 1675 and 1676, ed. Franklin B. Hough (Albany: J. Munsell, 1858).", url: "https://www.gutenberg.org/cache/epub/79766/pg79766-images.html", kind: "primary" },
       ] },
     ],
   },
@@ -416,7 +416,7 @@ export default [
       "Correct. Easton, a Quaker official from Rhode Island, met Metacom's men and wrote down their grievances, so his account preserves Native complaints, though only as an English colonist understood and reported them.",
       "The excerpt records grievances from before the fighting, not plans for how to fight.",
       "Easton was from Rhode Island, not Plymouth, and he reports the Wampanoag view rather than Plymouth's official one.",
-      "The excerpt mentions English cattle and fences only as causes of Native complaints; it does not describe English farming methods.",
+      "The excerpt is about land sales and the English choice of Native leaders; it does not describe English farming methods.",
     ], answer: 0 },
   { id: "u4-m18", skill: "u4", type: "mcq", set: "u4-s5", topic: "4.6", reasoning: "Claims and evidence in sources", difficulty: "easy",
     question: "The first paragraph of the excerpt best supports which of the following claims?",

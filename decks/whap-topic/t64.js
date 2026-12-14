@@ -24,7 +24,7 @@ export const sets = {
     id: "t64-s2", name: "Gold Coast exports, 1911", intro: "Use the chart and table below to answer the questions that follow.", label: "Chart",
     sources: [{ title: "Chart", blocks: [
       { svg: bars({ labels: GC.names, values: GC.pounds.map((v) => v / 1000), y: [0, 1800], step: 300, yname: "Thousands of pounds", fmt: (v) => Math.round(v).toLocaleString("en-US"), width: 600, height: 300,
-        alt: "Bar chart of the value of the Gold Coast colony's chief exports in 1911, in thousands of pounds sterling: " + GC.names.map((n, i) => `${n}, ${Math.round(GC.pounds[i] / 1000).toLocaleString("en-US")}`).join("; ") + ". Cocoa is the largest, gold is second, and palm oil is the smallest." }),
+        alt: "Bar chart of the value of the Gold Coast colony's chief exports in 1911, in thousands of pounds sterling: " + GC.names.map((n, i) => `${n}, ${Math.round(GC.pounds[i] / 1000).toLocaleString("en-US")}`).join("; ") + "." }),
         caption: "Value of the Gold Coast colony's chief exports in 1911, in thousands of pounds sterling" },
       { table: { head: ["Export", "Value in 1911 (pounds)"], rows: GC.names.map((n, i) => [n, GC.pounds[i].toLocaleString("en-US")]) } },
       { cite: "The Statesman's Year-Book 1913 (London: Macmillan, 1913), p. 285, \"Chief exports (1911)\" for the Gold Coast, as transcribed on Wikisource (copy fetched from a Kiwix mirror of Wikisource, 2022). The Gold Coast was a British colony in West Africa, today part of Ghana.", url: "https://kwx.liehendr.com/content/wikisource_en_all_maxi_2022-09/A/Page%3AStatesman's_Year-Book_1913.djvu/357", kind: "data" },
@@ -96,7 +96,7 @@ export default {
           "difficult"),
         M(8, "t64-s2", "Comparison", "The pattern of exports in the chart is most similar to that of which other economy around 1900?",
           ["Egypt, which mainly exported raw cotton", "Britain, which mainly exported textiles and machines", "Germany, which mainly exported steel and chemicals", "Switzerland, which mainly exported watches and cloth"],
-          ["Correct. Like the Gold Coast, Egypt depended on exporting one raw material whose price was set in distant markets.",
+          ["Correct. Like the Gold Coast, Egypt depended on exporting raw materials, above all one cash crop, whose prices were set in distant markets.",
             "Britain exported manufactured goods, not raw materials.",
             "Germany exported industrial goods.",
             "Switzerland exported manufactured goods such as watches, machines, and textiles."],

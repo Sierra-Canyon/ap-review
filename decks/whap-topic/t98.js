@@ -110,7 +110,7 @@ export default {
           "They were not the same."),
         Q("c", "Explain ONE way international organizations after 1945 helped solve OR failed to solve a global problem.",
           "The response names an organization and explains a specific success or failure.",
-          ["The World Health Organization led the campaign that eradicated smallpox by 1980.", "The UN failed to prevent the genocide in Rwanda in 1994, when its peacekeepers were withdrawn.", "The European Union helped make war among its members unthinkable."],
+          ["The World Health Organization led the campaign that eradicated smallpox by 1980.", "The UN failed to prevent the genocide in Rwanda in 1994, when most of its peacekeepers were withdrawn.", "The European Union helped make war among its members unthinkable."],
           ["\"Organizations helped.\" This names no organization.", "\"The League of Nations stopped the Second World War.\" This is false.", "\"OPEC eradicated smallpox.\" This is false."],
           "In 1994, the United Nations had peacekeepers in Rwanda, but the Security Council cut their numbers as the genocide began, and about 800,000 people were killed in a hundred days. Many later saw this as a major failure of international institutions.",
           "Organizations had results."),

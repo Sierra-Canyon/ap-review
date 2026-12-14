@@ -21,7 +21,7 @@ export const sets = {
   },
   "t55-s2": {
     id: "t55-s2", name: "Telegraph cables to India, Asia, and Australia", intro: "Use the map below to answer the questions that follow.", label: "Map",
-    sources: [{ title: "Map", blocks: map("u5-cables", "Undersea telegraph cables from Britain to India, Southeast Asia, Hong Kong, and Australia, 1870 to 1872, with the year each place was linked to London (routes approximate)", "\"The Silver Jubilee of the Eastern Telegraph Company\" (1894) and the British-Indian Submarine Telegraph history on atlantic-cable.com, and the PK Porthcurno museum, \"Porthcurno to Port Darwin\"") }],
+    sources: [{ title: "Map", blocks: map("u5-cables", "Undersea telegraph cables from Britain to India, Southeast Asia, Hong Kong, and Australia, 1870 to 1872, with the year this cable route reached each place (routes approximate)", "\"The Silver Jubilee of the Eastern Telegraph Company\" (1894) and the British-Indian Submarine Telegraph history on atlantic-cable.com, and the PK Porthcurno museum, \"Porthcurno to Port Darwin\"") }],
   },
   "t55-s3": {
     id: "t55-s3", name: "Railways in British India", intro: SAQ,
@@ -64,7 +64,7 @@ export default {
         // ===== Set 2: Telegraph cables (map) =====
         M(5, "t55-s2", "Developments and processes", "The map best illustrates which development of the industrial age?",
           ["A communication network linking Britain with Asia and Australia", "Railways across Africa carrying raw materials to the coast", "Sailing routes that followed the Indian Ocean monsoon winds", "Overland Silk Road caravan routes between China and Europe"],
-          ["Correct. The map traces telegraph cables from Porthcurno in Britain to Bombay, Singapore, Hong Kong, and Australia, opened between 1870 and 1872, which let messages cross in hours what ships took weeks to carry.",
+          ["Correct. The map traces telegraph cables from Porthcurno in Britain to Bombay, Singapore, Hong Kong, and Australia, opened between 1870 and 1872, so a message that took weeks by ship could arrive in hours.",
             "The lines on the map are telegraph cables and land lines, mostly under the sea, and none crosses Africa.",
             "The map shows wires laid on the sea floor, not sailing routes.",
             "The map's lines run by sea from Britain around Europe and across the Indian Ocean, not overland through Central Asia."], "easy"),
@@ -82,7 +82,7 @@ export default {
             "The map shows each of them on the coast, where cables came ashore."], "difficult"),
         M(8, "t55-s2", "Continuity and change", "Compared with the period before 1870, the links shown on the map most likely changed the British Empire in which way?",
           ["London could exchange messages with Bombay in hours, not weeks.", "Goods could travel from Britain to India by wire instead of ship.", "Britain no longer needed a navy to guard its routes to Asia.", "India and Australia gained control of their own foreign policy."],
-          ["Correct. Before the cables, a letter to India went by ship and took weeks; the telegraph let governments direct colonial officials and let traders follow markets almost at once.",
+          ["Correct. Before the cables, a letter to India went by ship and took weeks, and the older overland telegraph through the Ottoman Empire and Persia was slow and unreliable; the telegraph let governments direct colonial officials and let traders follow markets almost at once.",
             "The telegraph carried messages, not goods; cargo still went by ship.",
             "Britain kept and expanded its navy, which protected both shipping and the cable stations.",
             "Faster messages tightened London's control; they did not give these colonies their own foreign policy."], "moderate"),

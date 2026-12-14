@@ -4,7 +4,7 @@
 const centralAsia = {
   id: "u6-central-asia",
   caption: "Russia's advance into Central Asia, 1853 to 1884: the year Russian forces took or founded each place",
-  alt: "Map of Central Asia between the Caspian Sea and the Qing Empire, with the Russian base at Orenburg in the north. Dots mark the year Russian forces took or founded each place: Perovsk, on the Syr Darya, 1853; Tashkent, 1865; Samarkand, 1868; Bukhara, 1868, made a protectorate; Krasnovodsk, on the Caspian coast, 1869; Khiva, 1873, made a protectorate; Kokand, 1876; and Merv, 1884. A cross marks the battle of Geok Tepe, 1881. The dates move from the steppe in the north toward Persia and Afghanistan in the south, and British India lies beyond Afghanistan to the southeast.",
+  alt: "Map of Central Asia between the Caspian Sea and the Qing Empire, with the Russian base at Orenburg in the north. Dots mark the year Russian forces took or founded each place: Perovsk, on the Syr Darya, 1853; Tashkent, 1865; Samarkand, 1868; Bukhara, 1868, made a protectorate; Krasnovodsk, on the Caspian coast, 1869; Khiva, 1873, made a protectorate; Kokand, 1876; and Merv, 1884. A cross marks the battle of Geok Tepe, 1881.",
   bbox: [48, 31, 80, 53], width: 640, height: 500,
   regions: [
     { name: "RUSSIAN EMPIRE", at: [57.5, 49.6], size: 11 },
@@ -38,7 +38,7 @@ const centralAsia = {
 const goldRushes = {
   id: "u6-gold-rushes",
   caption: "Major gold rushes, 1848 to 1896, with the year each began",
-  alt: "World map marking the places where major gold rushes began, with the year: California, 1848; Victoria, in southeastern Australia, 1851; the Fraser River in British Columbia, 1858; Otago, in New Zealand, 1861; the Witwatersrand in South Africa, 1886; Kalgoorlie, in Western Australia, 1893; and the Klondike in northwestern Canada, 1896. All of them lie in lands that Europeans had recently settled or were settling around the Pacific and in southern Africa, far from Europe and China.",
+  alt: "World map marking the places where major gold rushes began, with the year: California, 1848; Victoria, in southeastern Australia, 1851; the Fraser River in British Columbia, 1858; Otago, in New Zealand, 1861; the Witwatersrand in South Africa, 1886; Kalgoorlie, in Western Australia, 1893; and the Klondike in northwestern Canada, 1896.",
   bbox: [-145, -48, 180, 66], width: 760, height: 400,
   regions: [
     { name: "Pacific Ocean", at: [-130, 10], size: 10 }, { name: "Atlantic Ocean", at: [-35, 15], size: 10 },

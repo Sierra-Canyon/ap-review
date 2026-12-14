@@ -664,7 +664,7 @@ export default [
     yes: [
       "The Mongol capture of Baghdad in 1258 killed many of its people and ended the Abbasid Caliphate.",
       "Mongol armies destroyed Central Asian cities such as Merv and Nishapur in the 1220s and damaged the irrigation systems that farms depended on.",
-      "After the Ilkhanate broke apart in the 1330s, fighting among rival rulers made overland trade routes less safe.",
+      "Mongol armies sacked Kiev in 1240, and for more than a century afterward the Rus princes had to pay tribute to the khans of the Golden Horde.",
     ],
     no: [
       "\"The Mongols were cruel.\" It describes no specific effect.",
@@ -849,7 +849,7 @@ export default [
     evidence: [
       "Plague spread along Silk Road and Mediterranean sea routes, and reached Caffa, Constantinople, Alexandria, and Italian ports in the 1340s.",
       "Historians estimate that Europe lost roughly a third or more of its people, and cities such as Florence and Paris lost much of their populations.",
-      "Labor shortages in western Europe raised wages and weakened serfdom in some regions, and landlords tried to cap wages, as in the English Statute of Labourers of 1351.",
+      "Labor shortages in western Europe raised wages and weakened serfdom in some regions, and landlords tried to cap wages, as in the English Statute of Laborers of 1351.",
       "Some people blamed Jewish communities, and violent attacks took place in cities of the Rhineland and elsewhere in 1348 and 1349.",
       "Many Christians reacted with processions and flagellant movements, and some questioned the Church after clergy died in large numbers.",
       "Ibn Battuta and other travelers described the plague in Damascus and Cairo, where Mamluk Egypt lost many people and revenue.",

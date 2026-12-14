@@ -37,7 +37,7 @@ export const sets = {
     sources: [{ title: "Source", blocks: [
       { p: "Not like the brazen giant of Greek fame, / With conquering limbs astride from land to land; / Here at our sea-washed, sunset gates shall stand / A mighty woman with a torch, whose flame / Is the imprisoned lightning, and her name / Mother of Exiles. From her beacon-hand / Glows world-wide welcome; her mild eyes command / The air-bridged harbor that twin cities frame." },
       { p: "\"Keep, ancient lands, your storied pomp!\" cries she / With silent lips. \"Give me your tired, your poor, / Your huddled masses yearning to breathe free, / The wretched refuse of your teeming shore. / Send these, the homeless, tempest-tost to me, / I lift my lamp beside the golden door!\"" },
-      { cite: "Emma Lazarus, American poet, \"The New Colossus,\" written November 2, 1883, to help raise money for the pedestal of the Statue of Liberty, as published by the National Park Service, Statue of Liberty National Monument (line breaks shown with slashes). The poem was put on a plaque inside the pedestal in 1903. Lazarus had worked with Jewish refugees fleeing violence in the Russian Empire. In 1882 the United States Congress had passed the Chinese Exclusion Act.", url: "https://www.nps.gov/stli/learn/historyculture/colossus.htm", kind: "primary" },
+      { cite: "Emma Lazarus, American poet, \"The New Colossus,\" written November 2, 1883, to help raise money for the pedestal of the Statue of Liberty, as published by the National Park Service, Statue of Liberty National Monument (line breaks shown with slashes). The poem was put on a plaque inside the pedestal in 1903. Lazarus had worked with Jewish refugees fleeing violence in the Russian Empire.", url: "https://www.nps.gov/stli/learn/historyculture/colossus.htm", kind: "primary" },
     ] }],
   },
   "u6-ns7": {
@@ -65,7 +65,7 @@ export default [
     ["Correct. The passage lists these three economic needs.",
       "The passage does not give farmland for European peasants as an economic argument.",
       "Paying for Chinese goods with silver belongs mainly to the earlier period and is not in the passage.",
-      "The slave trade had been abolished by Britain and the United States long before the late 1800s, and the passage does not mention slavery as a motive."]),
+      "Slavery had ended in the United States in 1865, and the passage does not mention slave labor as a motive for empire."]),
   mcq("u6-n03", "u6-ns1", "6.1", "Claims and evidence in sources", "moderate", "Hobson's argument, as described in the passage, most directly challenges which claim?",
     ["That empire served the nation as a whole", "That colonies supplied factories with raw materials", "That missionaries brought Christianity to Africa", "That Japan's empire brought progress to Asia"],
     ["Correct. Hobson argued that imperialism served a small group of investors, not the nation as a whole.",
@@ -156,8 +156,8 @@ export default [
       "Telegraph cables carried messages, not people, so they could not account for the size of the migration."]),
   mcq("u6-n17", "u6-ns5", "6.6", "Claims and evidence in sources", "difficult", "The map best supports which claim about migration from 1846 to 1940?",
     ["Asian migration rivaled European migration in size.", "Most long-distance migrants were Europeans.", "Chinese migrants went mainly to the Americas.", "Indian migrants went mainly to Europe and Africa."],
-    ["Correct. The two Asian streams, 48 to 52 million and 46 to 51 million, were each close to the European stream of 55 to 58 million.",
-      "The map's totals show that Europeans made up only about a third of these migrants.",
+    ["Correct. The stream from India and southern China, 48 to 52 million, was nearly as large as the stream from Europe, 55 to 58 million, and the northern stream added millions more from northern China.",
+      "The stream from Europe, 55 to 58 million, is only about a third of the total shown. Russians in the northern stream add some millions more, but most of that stream came from northern China, so Europeans were still fewer than half.",
       "The map shows Chinese migration mainly to Southeast Asia and Manchuria.",
       "The map shows Indian migration to Southeast Asia and the Indian Ocean rim, and only Durban is in Africa."]),
   mcq("u6-n18", "u6-ns5", "6.6", "Comparison", "moderate", "Migration from India and southern China along the routes shown differed from the stream from Europe in that it went mainly to",

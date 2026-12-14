@@ -2,7 +2,7 @@
 
 const cables = {
   id: "u5-cables",
-  caption: "Submarine telegraph cables from Britain to India, Southeast Asia, China, and Australia, with the year each place was linked to London by telegraph (routes approximate)",
+  caption: "Submarine telegraph cables from Britain to India, Southeast Asia, China, and Australia, with the year each cable line opened (routes approximate)",
   alt: "Map from Britain to Australia. A cable line runs from Porthcurno in Cornwall past Lisbon to Gibraltar and Malta, then to Alexandria in Egypt. A land line crosses Egypt to Suez. From Suez a cable runs down the Red Sea to Aden and across the Arabian Sea to Bombay, opened in 1870. A land line crosses India from Bombay to Madras. From Madras a cable runs to Penang and Singapore, 1870, and from Singapore to Batavia on Java, 1870, and on to Port Darwin in northern Australia, 1871. A land line runs from Port Darwin across Australia to Adelaide, 1872. Another cable runs from Singapore north to Hong Kong, 1871.",
   bbox: [-12, -38, 146, 56], width: 760, height: 440,
   regions: [

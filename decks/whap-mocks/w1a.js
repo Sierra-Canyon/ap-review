@@ -257,7 +257,7 @@ export default {
             "The Mexica fed Tenochtitlan with raised fields built in the lake.",
           ],
           why: [
-            "Correct as the exception. The passage says that Swahili city-states such as Kilwa were separate cities that grew rich from trade, and it does not say that one sultan ruled them all.",
+            "Correct as the exception. The passage calls Kilwa one of several Swahili city-states, each a separate city that grew rich from trade, and it never says that one sultan ruled them all.",
             "The passage says the Inca built a road network and organized the labor of their subjects, so this is true.",
             "The passage says the rulers of Great Zimbabwe controlled the gold trade, so this is true.",
             "The passage says the Mexica fed Tenochtitlan with chinampas, raised fields built in the lake, so this is true.",
